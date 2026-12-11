@@ -51,7 +51,7 @@ The Hollow приходит из главной комнаты, копируя �
 - `scripts/audio/sound_manager.gd` — Autoload `SoundManager`: 3D-звуки и `sound_reported` (что «слышит» мир).
 - `scenes/horror/hollow.tscn` — The Hollow; `scripts/horror/first_visitor_event.gd` — постановка сцены.
 - `scenes/interactables/wardrobe.tscn` (`hiding_spot.gd`) — укрытие; `scripts/player/footsteps.gd` — шаги игрока.
-- `assets/audio/sfx/` — временные синтезированные звуки; пересоздаются `python3 tools/generate_audio.py`.
+- `assets/audio/sfx/` — звуки, сгенерированные в ElevenLabs (источник и лицензия — `assets/audio/CREDITS.md`). Синтетические заглушки можно вернуть: `python3 tools/generate_audio.py`.
 - `scenes/ui/game_ui.tscn` — HUD, журнал, пауза; `GameUI` — единственный владелец паузы и курсора.
 
 ## Новое воспоминание
