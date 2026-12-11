@@ -139,8 +139,31 @@ REALITY, MEMORY = 0, 1
 
 
 # --- Материалы ----------------------------------------------------------------------------------
-def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False):
+# Текстуры Poly Haven (CC0): имя набора -> размер узора в метрах (из каталога Poly Haven).
+TEXTURES = {
+    "wood_floor_worn": 2.0, "beige_wall_001": 3.0, "white_plaster_02": 1.0,
+    "floor_tiles_06": 1.5, "dark_wood": 2.0, "wood_table_001": 1.5,
+}
+
+
+def tex(name, kind):
+    return S.ext_res("Texture2D", f"res://assets/textures/{name}/{name}_{kind}_1k.jpg")
+
+
+def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None):
+    """texture — набор из TEXTURES. Наложение мировое трипланарное: у коробок нет своей UV-развёртки,
+    а так узор идёт непрерывно через соседние сегменты стен и не растягивается. rgb для текстурного
+    материала — оттенок (REALITY холоднее и темнее, MEMORY теплее)."""
     props = {"albedo_color": color(*rgb), "roughness": f(rough)}
+    if texture:
+        scale = 1.0 / TEXTURES[texture]
+        props.update({
+            "albedo_texture": tex(texture, "diff"),
+            "roughness": "1.0", "roughness_texture": tex(texture, "rough"),
+            "normal_enabled": "true", "normal_texture": tex(texture, "nor_gl"),
+            "uv1_scale": vec3(scale, scale, scale),
+            "uv1_triplanar": "true", "uv1_world_triplanar": "true",
+        })
     if metal:
         props["metallic"] = f(metal)
     if emission:
@@ -153,17 +176,17 @@ def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=Fa
 
 
 M = {
-    "wall_r": mat("wall_r", (0.33, 0.34, 0.36), 0.95),
-    "wall_m": mat("wall_m", (0.72, 0.63, 0.5), 0.9),
-    "wall_lina_m": mat("wall_lina_m", (0.78, 0.62, 0.68), 0.9),
-    "ceil_r": mat("ceil_r", (0.24, 0.25, 0.27), 0.95),
-    "ceil_m": mat("ceil_m", (0.82, 0.78, 0.7), 0.9),
-    "wood_floor_r": mat("wood_floor_r", (0.17, 0.15, 0.13), 0.9),
-    "wood_floor_m": mat("wood_floor_m", (0.46, 0.31, 0.19), 0.7),
-    "tile_r": mat("tile_r", (0.27, 0.29, 0.3), 0.8),
-    "tile_m": mat("tile_m", (0.72, 0.76, 0.76), 0.4),
-    "wood_dark": mat("wood_dark", (0.26, 0.19, 0.13), 0.75),
-    "wood_light": mat("wood_light", (0.5, 0.38, 0.25), 0.7),
+    "wall_r": mat("wall_r", (0.5, 0.53, 0.58), texture="beige_wall_001"),
+    "wall_m": mat("wall_m", (1.0, 0.9, 0.76), texture="beige_wall_001"),
+    "wall_lina_m": mat("wall_lina_m", (1.0, 0.82, 0.88), texture="beige_wall_001"),
+    "ceil_r": mat("ceil_r", (0.38, 0.4, 0.44), texture="white_plaster_02"),
+    "ceil_m": mat("ceil_m", (0.95, 0.9, 0.82), texture="white_plaster_02"),
+    "wood_floor_r": mat("wood_floor_r", (0.42, 0.42, 0.45), texture="wood_floor_worn"),
+    "wood_floor_m": mat("wood_floor_m", (1.0, 0.88, 0.76), texture="wood_floor_worn"),
+    "tile_r": mat("tile_r", (0.45, 0.48, 0.52), texture="floor_tiles_06"),
+    "tile_m": mat("tile_m", (1.0, 1.0, 0.97), texture="floor_tiles_06"),
+    "wood_dark": mat("wood_dark", (0.62, 0.55, 0.5), texture="dark_wood"),
+    "wood_light": mat("wood_light", (1.0, 0.95, 0.9), texture="wood_table_001"),
     "fabric_blue": mat("fabric_blue", (0.22, 0.27, 0.37), 0.95),
     "fabric_red": mat("fabric_red", (0.45, 0.18, 0.18), 0.95),
     "fabric_pink": mat("fabric_pink", (0.8, 0.5, 0.6), 0.95),
@@ -188,7 +211,7 @@ M = {
     "lamp_shade": mat("lamp_shade", (0.9, 0.82, 0.6), 0.9, emission=(1.0, 0.8, 0.5), energy=0.6),
     "debris": mat("debris", (0.2, 0.19, 0.18), 1.0),
     "rug": mat("rug", (0.5, 0.2, 0.15), 1.0),
-    "landing": mat("landing", (0.12, 0.12, 0.13), 1.0),
+    "landing": mat("landing", (0.22, 0.22, 0.24), texture="white_plaster_02"),
     "dark_void": mat("dark_void", (0.0, 0.0, 0.0), 1.0, unshaded=True),
 }
 
@@ -484,9 +507,9 @@ alarm = examinable(FURN, "AlarmClock", (2.15, 0.56, 0.42), [
     ((0, 0.07, 0), (0.22, 0.14, 0.09), M["clock_face"])], "apt_alarm_clock", "Посмотреть на будильник")
 label(alarm, "Digits", (0, 0.075, 0.047), "03:17", size=40, pixel=0.0022)
 prop(FURN, "BedroomWardrobe", (3.35, 0, 1.6), [((0, 1.0, 0), (0.8, 2.0, 1.4), M["wood_dark"])])
-prop(FURN, "Chair", (2.9, 0, 3.6), [((0, 0.23, 0), (0.42, 0.04, 0.42), M["wood_light"]),
+prop(FURN, "Chair", (3.35, 0, 2.75), [((0, 0.23, 0), (0.42, 0.04, 0.42), M["wood_light"]),
                                      ((0, 0.55, -0.19), (0.42, 0.6, 0.04), M["wood_light"]),
-                                     ((0, 0.11, 0), (0.38, 0.22, 0.38), M["wood_light"])], yaw=200)
+                                     ((0, 0.11, 0), (0.38, 0.22, 0.38), M["wood_light"])], yaw=250)
 examine_zone(FURN, "BedroomWindowLook", (2.5, 1.5, -0.1), (1.2, 1.2, 0.1), "apt_window", "Посмотреть в окно")
 # Обрывок C: в REALITY на полу у шкафа.
 piece_c = S.node("PhotoPieceC", None, REAL, {"transform": tf((3.0, 0.03, 2.5), 25), "item_flag": '&"photo_piece_c"',

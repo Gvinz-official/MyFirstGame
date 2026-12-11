@@ -1,4 +1,4 @@
-[gd_scene load_steps=350 format=3]
+[gd_scene load_steps=368 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -18,93 +18,188 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/memory_fragment.tscn" id="16_memory_fragment"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/wardrobe.tscn" id="17_wardrobe"]
 [ext_resource type="PackedScene" path="res://scenes/horror/hollow.tscn" id="18_hollow"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_03.wav" id="19_footstep_03"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_intro.tres" id="20_apt_intro"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_footsteps.tres" id="21_apt_footsteps"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_front_door_open.tres" id="22_apt_front_door_o"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_reality.ogg" id="23_ambience_reality"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_memory.ogg" id="24_ambience_memory"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_door_locked.tres" id="25_apt_lina_door_lo"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_door_unlocked.tres" id="26_apt_lina_door_un"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_front_door_locked.tres" id="27_apt_front_door_l"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_bed.tres" id="28_apt_bed"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_alarm_clock.tres" id="29_apt_alarm_clock"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_window.tres" id="30_apt_window"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piece_c.tres" id="31_apt_piece_c"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_coat.tres" id="32_apt_coat"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_radio.tres" id="33_apt_radio"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_radio_memory.tres" id="34_apt_radio_memory"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_living_clock_memory.tres" id="35_apt_living_clock"]
-[ext_resource type="Resource" path="res://resources/memories/memory_001_drawing.tres" id="36_memory_001_drawi"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_incomplete.tres" id="37_apt_photo_incomp"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_partial.tres" id="38_apt_photo_partia"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_solved.tres" id="39_apt_photo_solved"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_reread.tres" id="40_apt_photo_reread"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_visitor.tres" id="41_apt_photo_visito"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/radio_static.wav" id="42_radio_static"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_radio_voice.tres" id="43_apt_radio_voice"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_fridge.tres" id="44_apt_fridge"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_kitchen_clock.tres" id="45_apt_kitchen_cloc"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piece_a.tres" id="46_apt_piece_a"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piggy_early.tres" id="47_apt_piggy_early"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piggy_key.tres" id="48_apt_piggy_key"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piggy_shards.tres" id="49_apt_piggy_shards"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_slam.wav" id="50_door_slam"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_door_slam.tres" id="51_apt_door_slam"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_bathtub.tres" id="52_apt_bathtub"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_mirror.tres" id="53_apt_mirror"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_mirror_message.tres" id="54_apt_mirror_messa"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piece_b.tres" id="55_apt_piece_b"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_drawings.tres" id="56_apt_drawings"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_toys.tres" id="57_apt_toys"]
-[ext_resource type="Resource" path="res://resources/memories/memory_002_music_box.tres" id="58_memory_002_music"]
-[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_room_enter.tres" id="59_apt_lina_room_en"]
-[ext_resource type="Resource" path="res://resources/dialogues/visitor_warning.tres" id="60_visitor_warning"]
-[ext_resource type="Resource" path="res://resources/dialogues/visitor_after.tres" id="61_visitor_after"]
+[ext_resource type="Texture2D" path="res://assets/textures/beige_wall_001/beige_wall_001_diff_1k.jpg" id="19_beige_wall_001_d"]
+[ext_resource type="Texture2D" path="res://assets/textures/beige_wall_001/beige_wall_001_rough_1k.jpg" id="20_beige_wall_001_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/beige_wall_001/beige_wall_001_nor_gl_1k.jpg" id="21_beige_wall_001_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/white_plaster_02/white_plaster_02_diff_1k.jpg" id="22_white_plaster_02"]
+[ext_resource type="Texture2D" path="res://assets/textures/white_plaster_02/white_plaster_02_rough_1k.jpg" id="23_white_plaster_02"]
+[ext_resource type="Texture2D" path="res://assets/textures/white_plaster_02/white_plaster_02_nor_gl_1k.jpg" id="24_white_plaster_02"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_floor_worn/wood_floor_worn_diff_1k.jpg" id="25_wood_floor_worn_"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_floor_worn/wood_floor_worn_rough_1k.jpg" id="26_wood_floor_worn_"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_floor_worn/wood_floor_worn_nor_gl_1k.jpg" id="27_wood_floor_worn_"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_06/floor_tiles_06_diff_1k.jpg" id="28_floor_tiles_06_d"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_06/floor_tiles_06_rough_1k.jpg" id="29_floor_tiles_06_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_06/floor_tiles_06_nor_gl_1k.jpg" id="30_floor_tiles_06_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/dark_wood/dark_wood_diff_1k.jpg" id="31_dark_wood_diff_1"]
+[ext_resource type="Texture2D" path="res://assets/textures/dark_wood/dark_wood_rough_1k.jpg" id="32_dark_wood_rough_"]
+[ext_resource type="Texture2D" path="res://assets/textures/dark_wood/dark_wood_nor_gl_1k.jpg" id="33_dark_wood_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_table_001/wood_table_001_diff_1k.jpg" id="34_wood_table_001_d"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_table_001/wood_table_001_rough_1k.jpg" id="35_wood_table_001_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_table_001/wood_table_001_nor_gl_1k.jpg" id="36_wood_table_001_n"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_03.wav" id="37_footstep_03"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_intro.tres" id="38_apt_intro"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_footsteps.tres" id="39_apt_footsteps"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_front_door_open.tres" id="40_apt_front_door_o"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_reality.ogg" id="41_ambience_reality"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_memory.ogg" id="42_ambience_memory"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_door_locked.tres" id="43_apt_lina_door_lo"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_door_unlocked.tres" id="44_apt_lina_door_un"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_front_door_locked.tres" id="45_apt_front_door_l"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_bed.tres" id="46_apt_bed"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_alarm_clock.tres" id="47_apt_alarm_clock"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_window.tres" id="48_apt_window"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piece_c.tres" id="49_apt_piece_c"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_coat.tres" id="50_apt_coat"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_radio.tres" id="51_apt_radio"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_radio_memory.tres" id="52_apt_radio_memory"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_living_clock_memory.tres" id="53_apt_living_clock"]
+[ext_resource type="Resource" path="res://resources/memories/memory_001_drawing.tres" id="54_memory_001_drawi"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_incomplete.tres" id="55_apt_photo_incomp"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_partial.tres" id="56_apt_photo_partia"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_solved.tres" id="57_apt_photo_solved"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_reread.tres" id="58_apt_photo_reread"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_photo_visitor.tres" id="59_apt_photo_visito"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/radio_static.wav" id="60_radio_static"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_radio_voice.tres" id="61_apt_radio_voice"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_fridge.tres" id="62_apt_fridge"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_kitchen_clock.tres" id="63_apt_kitchen_cloc"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piece_a.tres" id="64_apt_piece_a"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piggy_early.tres" id="65_apt_piggy_early"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piggy_key.tres" id="66_apt_piggy_key"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piggy_shards.tres" id="67_apt_piggy_shards"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_slam.wav" id="68_door_slam"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_door_slam.tres" id="69_apt_door_slam"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_bathtub.tres" id="70_apt_bathtub"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_mirror.tres" id="71_apt_mirror"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_mirror_message.tres" id="72_apt_mirror_messa"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_piece_b.tres" id="73_apt_piece_b"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_drawings.tres" id="74_apt_drawings"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_toys.tres" id="75_apt_toys"]
+[ext_resource type="Resource" path="res://resources/memories/memory_002_music_box.tres" id="76_memory_002_music"]
+[ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_room_enter.tres" id="77_apt_lina_room_en"]
+[ext_resource type="Resource" path="res://resources/dialogues/visitor_warning.tres" id="78_visitor_warning"]
+[ext_resource type="Resource" path="res://resources/dialogues/visitor_after.tres" id="79_visitor_after"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.33, 0.34, 0.36, 1)
-roughness = 0.95
+albedo_color = Color(0.5, 0.53, 0.58, 1)
+roughness = 1.0
+albedo_texture = ExtResource("19_beige_wall_001_d")
+roughness_texture = ExtResource("20_beige_wall_001_r")
+normal_enabled = true
+normal_texture = ExtResource("21_beige_wall_001_n")
+uv1_scale = Vector3(0.3333, 0.3333, 0.3333)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-albedo_color = Color(0.72, 0.63, 0.5, 1)
-roughness = 0.9
+albedo_color = Color(1, 0.9, 0.76, 1)
+roughness = 1.0
+albedo_texture = ExtResource("19_beige_wall_001_d")
+roughness_texture = ExtResource("20_beige_wall_001_r")
+normal_enabled = true
+normal_texture = ExtResource("21_beige_wall_001_n")
+uv1_scale = Vector3(0.3333, 0.3333, 0.3333)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
-albedo_color = Color(0.78, 0.62, 0.68, 1)
-roughness = 0.9
+albedo_color = Color(1, 0.82, 0.88, 1)
+roughness = 1.0
+albedo_texture = ExtResource("19_beige_wall_001_d")
+roughness_texture = ExtResource("20_beige_wall_001_r")
+normal_enabled = true
+normal_texture = ExtResource("21_beige_wall_001_n")
+uv1_scale = Vector3(0.3333, 0.3333, 0.3333)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
-albedo_color = Color(0.24, 0.25, 0.27, 1)
-roughness = 0.95
+albedo_color = Color(0.38, 0.4, 0.44, 1)
+roughness = 1.0
+albedo_texture = ExtResource("22_white_plaster_02")
+roughness_texture = ExtResource("23_white_plaster_02")
+normal_enabled = true
+normal_texture = ExtResource("24_white_plaster_02")
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
-albedo_color = Color(0.82, 0.78, 0.7, 1)
-roughness = 0.9
+albedo_color = Color(0.95, 0.9, 0.82, 1)
+roughness = 1.0
+albedo_texture = ExtResource("22_white_plaster_02")
+roughness_texture = ExtResource("23_white_plaster_02")
+normal_enabled = true
+normal_texture = ExtResource("24_white_plaster_02")
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
-albedo_color = Color(0.17, 0.15, 0.13, 1)
-roughness = 0.9
+albedo_color = Color(0.42, 0.42, 0.45, 1)
+roughness = 1.0
+albedo_texture = ExtResource("25_wood_floor_worn_")
+roughness_texture = ExtResource("26_wood_floor_worn_")
+normal_enabled = true
+normal_texture = ExtResource("27_wood_floor_worn_")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
-albedo_color = Color(0.46, 0.31, 0.19, 1)
-roughness = 0.7
+albedo_color = Color(1, 0.88, 0.76, 1)
+roughness = 1.0
+albedo_texture = ExtResource("25_wood_floor_worn_")
+roughness_texture = ExtResource("26_wood_floor_worn_")
+normal_enabled = true
+normal_texture = ExtResource("27_wood_floor_worn_")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
-albedo_color = Color(0.27, 0.29, 0.3, 1)
-roughness = 0.8
+albedo_color = Color(0.45, 0.48, 0.52, 1)
+roughness = 1.0
+albedo_texture = ExtResource("28_floor_tiles_06_d")
+roughness_texture = ExtResource("29_floor_tiles_06_r")
+normal_enabled = true
+normal_texture = ExtResource("30_floor_tiles_06_n")
+uv1_scale = Vector3(0.6667, 0.6667, 0.6667)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
-albedo_color = Color(0.72, 0.76, 0.76, 1)
-roughness = 0.4
+albedo_color = Color(1, 1, 0.97, 1)
+roughness = 1.0
+albedo_texture = ExtResource("28_floor_tiles_06_d")
+roughness_texture = ExtResource("29_floor_tiles_06_r")
+normal_enabled = true
+normal_texture = ExtResource("30_floor_tiles_06_n")
+uv1_scale = Vector3(0.6667, 0.6667, 0.6667)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
-albedo_color = Color(0.26, 0.19, 0.13, 1)
-roughness = 0.75
+albedo_color = Color(0.62, 0.55, 0.5, 1)
+roughness = 1.0
+albedo_texture = ExtResource("31_dark_wood_diff_1")
+roughness_texture = ExtResource("32_dark_wood_rough_")
+normal_enabled = true
+normal_texture = ExtResource("33_dark_wood_nor_gl")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
-albedo_color = Color(0.5, 0.38, 0.25, 1)
-roughness = 0.7
+albedo_color = Color(1, 0.95, 0.9, 1)
+roughness = 1.0
+albedo_texture = ExtResource("34_wood_table_001_d")
+roughness_texture = ExtResource("35_wood_table_001_r")
+normal_enabled = true
+normal_texture = ExtResource("36_wood_table_001_n")
+uv1_scale = Vector3(0.6667, 0.6667, 0.6667)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
 albedo_color = Color(0.22, 0.27, 0.37, 1)
@@ -217,8 +312,15 @@ albedo_color = Color(0.5, 0.2, 0.15, 1)
 roughness = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_36"]
-albedo_color = Color(0.12, 0.12, 0.13, 1)
-roughness = 1
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+roughness = 1.0
+albedo_texture = ExtResource("22_white_plaster_02")
+roughness_texture = ExtResource("23_white_plaster_02")
+normal_enabled = true
+normal_texture = ExtResource("24_white_plaster_02")
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37"]
 albedo_color = Color(0, 0, 0, 1)
@@ -1141,10 +1243,10 @@ size = Vector3(1.2, 2, 1.2)
 script = ExtResource("13_apartment")
 front_door = NodePath("Doors/FrontDoor")
 corridor_steps = NodePath("CorridorSteps")
-step_sound = ExtResource("19_footstep_03")
-intro_dialogue = ExtResource("20_apt_intro")
-footsteps_dialogue = ExtResource("21_apt_footsteps")
-front_door_open_dialogue = ExtResource("22_apt_front_door_o")
+step_sound = ExtResource("37_footstep_03")
+intro_dialogue = ExtResource("38_apt_intro")
+footsteps_dialogue = ExtResource("39_apt_footsteps")
+front_door_open_dialogue = ExtResource("40_apt_front_door_o")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_38")
@@ -1154,8 +1256,8 @@ memory_environment = SubResource("Environment_39")
 
 [node name="Ambience" type="Node" parent="."]
 script = ExtResource("5_reality_ambience")
-reality_stream = ExtResource("23_ambience_reality")
-memory_stream = ExtResource("24_ambience_memory")
+reality_stream = ExtResource("41_ambience_reality")
+memory_stream = ExtResource("42_ambience_memory")
 volume_db = -6.0
 
 [node name="Geometry" type="Node3D" parent="."]
@@ -2079,14 +2181,14 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.72, 0, 4.5)
 door_id = &"lina_room_door"
 locked = true
 required_flag = &"lina_key"
-locked_dialogue = ExtResource("25_apt_lina_door_lo")
-unlock_dialogue = ExtResource("26_apt_lina_door_un")
+locked_dialogue = ExtResource("43_apt_lina_door_lo")
+unlock_dialogue = ExtResource("44_apt_lina_door_un")
 
 [node name="FrontDoor" parent="Doors" instance=ExtResource("14_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0, 4.82)
 door_id = &"front_door"
 locked = true
-locked_dialogue = ExtResource("27_apt_front_door_l")
+locked_dialogue = ExtResource("45_apt_front_door_l")
 
 [node name="RealityOnly" type="Node3D" parent="."]
 script = ExtResource("1_reality_visibili")
@@ -2102,7 +2204,7 @@ visible_in = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 1.4)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть кровать"
-dialogue = ExtResource("28_apt_bed")
+dialogue = ExtResource("46_apt_bed")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/Bed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
@@ -2159,7 +2261,7 @@ shape = SubResource("BoxShape3D_152")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0.56, 0.42)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть на будильник"
-dialogue = ExtResource("29_apt_alarm_clock")
+dialogue = ExtResource("47_apt_alarm_clock")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/AlarmClock"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
@@ -2189,7 +2291,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_156")
 
 [node name="Chair" type="StaticBody3D" parent="Furniture"]
-transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 2.9, 0, 3.6)
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 3.35, 0, 2.75)
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/Chair"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
@@ -2219,7 +2321,7 @@ shape = SubResource("BoxShape3D_162")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, -0.1)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть в окно"
-dialogue = ExtResource("30_apt_window")
+dialogue = ExtResource("48_apt_window")
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/BedroomWindowLook"]
 shape = SubResource("BoxShape3D_163")
@@ -2228,7 +2330,7 @@ shape = SubResource("BoxShape3D_163")
 transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 3, 0.03, 2.5)
 item_flag = &"photo_piece_c"
 display_name = "обрывок фотографии"
-pickup_dialogue = ExtResource("31_apt_piece_c")
+pickup_dialogue = ExtResource("49_apt_piece_c")
 
 [node name="Mesh" type="MeshInstance3D" parent="RealityOnly/PhotoPieceC"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2259,7 +2361,7 @@ shape = SubResource("BoxShape3D_168")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0, 4.8)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть пальто"
-dialogue = ExtResource("32_apt_coat")
+dialogue = ExtResource("50_apt_coat")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/CoatRack"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -2430,7 +2532,7 @@ shape = SubResource("BoxShape3D_195")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.8, 7.1)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть радио"
-dialogue = ExtResource("33_apt_radio")
+dialogue = ExtResource("51_apt_radio")
 
 [node name="Part0" type="MeshInstance3D" parent="RealityOnly/Radio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
@@ -2452,7 +2554,7 @@ shape = SubResource("BoxShape3D_199")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.8, 7.1)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть радио"
-dialogue = ExtResource("34_apt_radio_memory")
+dialogue = ExtResource("52_apt_radio_memory")
 
 [node name="Part0" type="MeshInstance3D" parent="MemoryOnly/RadioMemory"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
@@ -2508,7 +2610,7 @@ font_size = 48
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 1.9, 7.4)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть на часы"
-dialogue = ExtResource("35_apt_living_clock")
+dialogue = ExtResource("53_apt_living_clock")
 
 [node name="Part0" type="MeshInstance3D" parent="MemoryOnly/LivingClockMemory"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2520,17 +2622,17 @@ shape = SubResource("BoxShape3D_201")
 
 [node name="DrawingFragment" parent="." instance=ExtResource("16_memory_fragment")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.75, 9.1)
-memory = ExtResource("36_memory_001_drawi")
+memory = ExtResource("54_memory_001_drawi")
 
 [node name="PhotoFrame" type="StaticBody3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 1.65, 10.97)
 script = ExtResource("11_photo_frame_puzz")
 required_flags = Array[StringName]([&"photo_piece_a", &"photo_piece_b", &"photo_piece_c"])
 solved_flag = &"photo_restored"
-incomplete_dialogue = ExtResource("37_apt_photo_incomp")
-partial_dialogue = ExtResource("38_apt_photo_partia")
-solved_dialogue = ExtResource("39_apt_photo_solved")
-reread_dialogue = ExtResource("40_apt_photo_reread")
+incomplete_dialogue = ExtResource("55_apt_photo_incomp")
+partial_dialogue = ExtResource("56_apt_photo_partia")
+solved_dialogue = ExtResource("57_apt_photo_solved")
+reread_dialogue = ExtResource("58_apt_photo_reread")
 
 [node name="Frame" type="MeshInstance3D" parent="PhotoFrame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2595,7 +2697,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1, 9.6)
 script = ExtResource("10_anomaly_trigger")
 played_flag = &"apt_photo_visitor_seen"
 required_flag = &"lina_key"
-dialogue = ExtResource("41_apt_photo_visito")
+dialogue = ExtResource("59_apt_photo_visito")
 dialogue_delay = 0.0
 
 [node name="Shape" type="CollisionShape3D" parent="PhotoVisitorAnomaly"]
@@ -2628,9 +2730,9 @@ mesh = SubResource("BoxMesh_217")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 5.3)
 script = ExtResource("10_anomaly_trigger")
 played_flag = &"apt_radio_played"
-sound = ExtResource("42_radio_static")
+sound = ExtResource("60_radio_static")
 sound_volume_db = 2.0
-dialogue = ExtResource("43_apt_radio_voice")
+dialogue = ExtResource("61_apt_radio_voice")
 dialogue_delay = 1.2
 sound_source = NodePath("../RadioPoint")
 
@@ -2668,7 +2770,7 @@ shape = SubResource("BoxShape3D_224")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.65, 0, 6.75)
 script = ExtResource("7_examinable")
 prompt = "Открыть холодильник"
-dialogue = ExtResource("44_apt_fridge")
+dialogue = ExtResource("62_apt_fridge")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/Fridge"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -2782,7 +2884,7 @@ shape = SubResource("BoxShape3D_234")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.63, 1.9, 10)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть на часы"
-dialogue = ExtResource("45_apt_kitchen_cloc")
+dialogue = ExtResource("63_apt_kitchen_cloc")
 
 [node name="Part0" type="MeshInstance3D" parent="RealityOnly/KitchenClock"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0, 0)
@@ -2808,7 +2910,7 @@ mesh = SubResource("BoxMesh_237")
 transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 7.95, 0.03, 9.05)
 item_flag = &"photo_piece_a"
 display_name = "обрывок фотографии"
-pickup_dialogue = ExtResource("46_apt_piece_a")
+pickup_dialogue = ExtResource("64_apt_piece_a")
 
 [node name="Mesh" type="MeshInstance3D" parent="RealityOnly/PhotoPieceA"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2832,7 +2934,7 @@ visible_when_set = false
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 1.37, 10.85)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть копилку"
-dialogue = ExtResource("47_apt_piggy_early")
+dialogue = ExtResource("65_apt_piggy_early")
 
 [node name="Part0" type="MeshInstance3D" parent="MemoryOnly/PiggyMemory/BeforePhoto/PiggyBank"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
@@ -2859,7 +2961,7 @@ visible_when_set = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.45, 10.85)
 item_flag = &"lina_key"
 display_name = "ключ — разбить копилку"
-pickup_dialogue = ExtResource("48_apt_piggy_key")
+pickup_dialogue = ExtResource("66_apt_piggy_key")
 
 [node name="Body" type="MeshInstance3D" parent="MemoryOnly/PiggyMemory/AfterPhoto/PiggyKey"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
@@ -2873,7 +2975,7 @@ mesh = SubResource("BoxMesh_241")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 10.7)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть осколки"
-dialogue = ExtResource("49_apt_piggy_shards")
+dialogue = ExtResource("67_apt_piggy_shards")
 
 [node name="Part0" type="MeshInstance3D" parent="RealityOnly/PiggyShards"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
@@ -2895,8 +2997,8 @@ shape = SubResource("BoxShape3D_246")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 1, 7.2)
 script = ExtResource("10_anomaly_trigger")
 played_flag = &"apt_door_slammed"
-slam_sound = ExtResource("50_door_slam")
-dialogue = ExtResource("51_apt_door_slam")
+slam_sound = ExtResource("68_door_slam")
+dialogue = ExtResource("69_apt_door_slam")
 dialogue_delay = 1.0
 door_to_slam = NodePath("../Doors/BedroomDoor")
 
@@ -2907,7 +3009,7 @@ shape = SubResource("BoxShape3D_247")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 0.5)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть ванну"
-dialogue = ExtResource("52_apt_bathtub")
+dialogue = ExtResource("70_apt_bathtub")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/Bathtub"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
@@ -2959,7 +3061,7 @@ shape = SubResource("BoxShape3D_257")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.17, 1.6, 2.5)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть в зеркало"
-dialogue = ExtResource("53_apt_mirror")
+dialogue = ExtResource("71_apt_mirror")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/Mirror"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2990,7 +3092,7 @@ font_size = 36
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1.6, 2.5)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть в зеркало"
-dialogue = ExtResource("54_apt_mirror_messa")
+dialogue = ExtResource("72_apt_mirror_messa")
 
 [node name="Collision" type="CollisionShape3D" parent="MirrorMessage/RealityOnly/MirrorMessageLook"]
 shape = SubResource("BoxShape3D_260")
@@ -3003,7 +3105,7 @@ mesh = SubResource("BoxMesh_261")
 transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 5.9, 0.9, 2.45)
 item_flag = &"photo_piece_b"
 display_name = "обрывок фотографии"
-pickup_dialogue = ExtResource("55_apt_piece_b")
+pickup_dialogue = ExtResource("73_apt_piece_b")
 
 [node name="Mesh" type="MeshInstance3D" parent="MemoryOnly/PhotoPieceB"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -3055,7 +3157,7 @@ shape = SubResource("BoxShape3D_270")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 1.6)
 script = ExtResource("7_examinable")
 prompt = "Посмотреть рисунки"
-dialogue = ExtResource("56_apt_drawings")
+dialogue = ExtResource("74_apt_drawings")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/LinaDesk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
@@ -3085,7 +3187,7 @@ shape = SubResource("BoxShape3D_276")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 3.6)
 script = ExtResource("7_examinable")
 prompt = "Осмотреть игрушки"
-dialogue = ExtResource("57_apt_toys")
+dialogue = ExtResource("75_apt_toys")
 
 [node name="Part0" type="MeshInstance3D" parent="Furniture/Toys"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
@@ -3121,7 +3223,7 @@ mesh = SubResource("BoxMesh_284")
 
 [node name="MusicBoxFragment" parent="." instance=ExtResource("16_memory_fragment")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, 0.72, 0.45)
-memory = ExtResource("58_memory_002_music")
+memory = ExtResource("76_memory_002_music")
 
 [node name="LinaWardrobe" parent="." instance=ExtResource("17_wardrobe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0.35)
@@ -3129,7 +3231,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0.35)
 [node name="LinaRoomEnter" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1, 3.5)
 script = ExtResource("8_dialogue_trigger")
-dialogue = ExtResource("59_apt_lina_room_en")
+dialogue = ExtResource("77_apt_lina_room_en")
 played_flag = &"apt_lina_room_entered"
 
 [node name="Shape" type="CollisionShape3D" parent="LinaRoomEnter"]
@@ -3165,8 +3267,8 @@ main_light = NodePath("../Lights/CorridorLight")
 player_barrier = NodePath("../EventBarrier")
 room_door = NodePath("../Doors/LinaRoomDoor")
 extra_lights = [NodePath("../Lights/LivingLight"), NodePath("../Lights/KitchenLight")]
-warning_dialogue = ExtResource("60_visitor_warning")
-after_dialogue = ExtResource("61_visitor_after")
+warning_dialogue = ExtResource("78_visitor_warning")
+after_dialogue = ExtResource("79_visitor_after")
 
 [node name="SpawnPoint" type="Marker3D" parent="FirstVisitorEvent"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0, 5.3)
