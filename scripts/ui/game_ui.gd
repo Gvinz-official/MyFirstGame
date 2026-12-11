@@ -1,0 +1,61 @@
+extends CanvasLayer
+## Корень интерфейса уровня. Единственный владелец паузы и режима курсора:
+## нет открытого меню — игра идёт, курсор захвачен; меню открыто — пауза, курсор свободен.
+
+enum Menu { NONE, PAUSE, JOURNAL }
+
+## Игрок, чьи подсказки взаимодействия показывает HUD.
+@export var player: Node
+
+var _menu: Menu = Menu.NONE
+
+@onready var _hud: Control = $HUD
+@onready var _pause_menu: Control = $PauseMenu
+@onready var _journal: Control = $MemoryJournal
+
+
+func _ready() -> void:
+	_hud.bind_player(player)
+	_pause_menu.resume_requested.connect(_set_menu.bind(Menu.NONE))
+	_journal.close_requested.connect(_set_menu.bind(Menu.NONE))
+	_set_menu(Menu.NONE)
+
+
+## _input, а не _unhandled_input: Tab иначе перехватывается GUI как переход фокуса.
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		_set_menu(Menu.PAUSE if _menu == Menu.NONE else Menu.NONE)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("open_journal"):
+		if _menu == Menu.NONE:
+			_set_menu(Menu.JOURNAL)
+		elif _menu == Menu.JOURNAL:
+			_set_menu(Menu.NONE)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed and _menu == Menu.NONE \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		# Окно потеряло захват мыши без меню (например, после Alt+Tab): клик возвращает его.
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _menu == Menu.NONE:
+		_set_menu(Menu.PAUSE)
+
+
+func is_menu_open() -> bool:
+	return _menu != Menu.NONE
+
+
+func _set_menu(menu: Menu) -> void:
+	if _menu == Menu.PAUSE and menu != Menu.PAUSE:
+		SettingsManager.save_settings()
+	_menu = menu
+	_pause_menu.visible = menu == Menu.PAUSE
+	_journal.visible = menu == Menu.JOURNAL
+	_hud.visible = menu == Menu.NONE
+	if menu == Menu.JOURNAL:
+		_journal.refresh()
+	get_tree().paused = menu != Menu.NONE
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if menu == Menu.NONE else Input.MOUSE_MODE_VISIBLE

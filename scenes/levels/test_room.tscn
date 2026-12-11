@@ -1,7 +1,12 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/memory_fragment.tscn" id="2_fragment"]
+[ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="3_rvis"]
+[ext_resource type="Script" path="res://scripts/reality/reality_environment.gd" id="4_renv"]
+[ext_resource type="Script" path="res://scripts/reality/reality_light.gd" id="5_rlight"]
+[ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="6_rmat"]
+[ext_resource type="Resource" path="res://resources/memories/memory_001_drawing.tres" id="7_mem"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_floor"]
 albedo_color = Color(0.22, 0.2, 0.19, 1)
@@ -68,17 +73,107 @@ fog_enabled = true
 fog_light_color = Color(0.05, 0.055, 0.07, 1)
 fog_density = 0.03
 
+[sub_resource type="StandardMaterial3D" id="Mat_floor_memory"]
+albedo_color = Color(0.42, 0.28, 0.18, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall_memory"]
+albedo_color = Color(0.72, 0.62, 0.48, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_ceiling_memory"]
+albedo_color = Color(0.85, 0.82, 0.76, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood_memory"]
+albedo_color = Color(0.5, 0.33, 0.2, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_rug_memory"]
+albedo_color = Color(0.55, 0.16, 0.14, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_paper_memory"]
+albedo_color = Color(0.95, 0.9, 0.7, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_debris"]
+albedo_color = Color(0.2, 0.19, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Mesh_table"]
+material = SubResource("Mat_wood_memory")
+size = Vector3(1.2, 0.75, 0.7)
+
+[sub_resource type="BoxShape3D" id="Shape_table"]
+size = Vector3(1.2, 0.75, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_chair"]
+material = SubResource("Mat_wood_memory")
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxShape3D" id="Shape_chair"]
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_rug"]
+material = SubResource("Mat_rug_memory")
+size = Vector3(2.4, 0.02, 1.8)
+
+[sub_resource type="QuadMesh" id="Mesh_drawing"]
+material = SubResource("Mat_paper_memory")
+size = Vector2(0.6, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_debris_big"]
+material = SubResource("Mat_debris")
+size = Vector3(0.5, 0.3, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_debris_big"]
+size = Vector3(0.5, 0.3, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_debris_small"]
+material = SubResource("Mat_debris")
+size = Vector3(0.3, 0.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape_debris_small"]
+size = Vector3(0.3, 0.2, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_plank"]
+material = SubResource("Mat_debris")
+size = Vector3(2, 0.05, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_plank"]
+size = Vector3(2, 0.05, 0.2)
+
+[sub_resource type="Environment" id="Environment_memory"]
+background_mode = 1
+background_color = Color(0.05, 0.035, 0.025, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.48, 0.36, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.3, 0.22, 0.15, 1)
+fog_density = 0.012
+
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1_room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_room")
+script = ExtResource("4_renv")
+reality_environment = SubResource("Environment_room")
+memory_environment = SubResource("Environment_memory")
 
 [node name="CeilingLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 0.5
 omni_range = 8.0
+script = ExtResource("5_rlight")
+reality_color = Color(0.8, 0.82, 0.95, 1)
+reality_energy = 0.45
+memory_color = Color(1, 0.82, 0.6, 1)
+memory_energy = 1.1
 
 [node name="Geometry" type="Node3D" parent="."]
 
@@ -87,6 +182,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Floor"]
 mesh = SubResource("Mesh_10_0p2_10_floor")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_floor_memory")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Floor"]
 shape = SubResource("Shape_10_0p2_10_floor")
@@ -96,6 +193,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Ceiling"]
 mesh = SubResource("Mesh_10_0p2_10_wall")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_ceiling_memory")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Ceiling"]
 shape = SubResource("Shape_10_0p2_10_wall")
@@ -105,6 +204,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/WallNorth"]
 mesh = SubResource("Mesh_10_3_0p2_wall")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/WallNorth"]
 shape = SubResource("Shape_10_3_0p2_wall")
@@ -114,6 +215,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/WallSouth"]
 mesh = SubResource("Mesh_10_3_0p2_wall")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/WallSouth"]
 shape = SubResource("Shape_10_3_0p2_wall")
@@ -123,6 +226,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/WallEast"]
 mesh = SubResource("Mesh_0p2_3_10_wall")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/WallEast"]
 shape = SubResource("Shape_0p2_3_10_wall")
@@ -132,6 +237,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/WallWest"]
 mesh = SubResource("Mesh_0p2_3_10_wall")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/WallWest"]
 shape = SubResource("Shape_0p2_3_10_wall")
@@ -154,5 +261,67 @@ mesh = SubResource("Mesh_1_1_1_prop")
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Crate"]
 shape = SubResource("Shape_1_1_1_prop")
 
+[node name="MemoryOnly" type="Node3D" parent="Geometry"]
+script = ExtResource("3_rvis")
+visible_in = 1
+
+[node name="Table" type="StaticBody3D" parent="Geometry/MemoryOnly"]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -2.5, 0.375, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/Table"]
+mesh = SubResource("Mesh_table")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/MemoryOnly/Table"]
+shape = SubResource("Shape_table")
+
+[node name="Chair" type="StaticBody3D" parent="Geometry/MemoryOnly"]
+transform = Transform3D(0.965926, 0, -0.258819, -0, 1, 0, 0.258819, 0, 0.965926, -2.5, 0.225, -1.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/Chair"]
+mesh = SubResource("Mesh_chair")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/MemoryOnly/Chair"]
+shape = SubResource("Shape_chair")
+
+[node name="Rug" type="MeshInstance3D" parent="Geometry/MemoryOnly"]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -2.5, 0.01, -2)
+mesh = SubResource("Mesh_rug")
+
+[node name="Drawing" type="MeshInstance3D" parent="Geometry/MemoryOnly"]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -2.5, 1.6, -4.89)
+mesh = SubResource("Mesh_drawing")
+
+[node name="RealityOnly" type="Node3D" parent="Geometry"]
+script = ExtResource("3_rvis")
+visible_in = 0
+
+[node name="DebrisBig" type="StaticBody3D" parent="Geometry/RealityOnly"]
+transform = Transform3D(0.906308, 0, -0.422618, -0, 1, 0, 0.422618, 0, 0.906308, -2.3, 0.15, -1.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/DebrisBig"]
+mesh = SubResource("Mesh_debris_big")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/RealityOnly/DebrisBig"]
+shape = SubResource("Shape_debris_big")
+
+[node name="DebrisSmall" type="StaticBody3D" parent="Geometry/RealityOnly"]
+transform = Transform3D(0.766044, 0, 0.642788, -0, 1, -0, -0.642788, 0, 0.766044, -2.9, 0.1, -2.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/DebrisSmall"]
+mesh = SubResource("Mesh_debris_small")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/RealityOnly/DebrisSmall"]
+shape = SubResource("Shape_debris_small")
+
+[node name="Plank" type="StaticBody3D" parent="Geometry/RealityOnly"]
+transform = Transform3D(0.861281, 0.104528, -0.497261, -0.0905243, 0.994522, 0.0522642, 0.5, 0, 0.866025, -2.0, 0.12, -2.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/Plank"]
+mesh = SubResource("Mesh_plank")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/RealityOnly/Plank"]
+shape = SubResource("Shape_plank")
+
 [node name="MemoryFragment" parent="." instance=ExtResource("2_fragment")]
+memory = ExtResource("7_mem")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -3)
