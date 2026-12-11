@@ -5,3 +5,4 @@
 resource_name = "photo"
 albedo_color = Color(0.55, 0.5, 0.42, 1)
 roughness = 0.6
+vertex_color_use_as_albedo = true

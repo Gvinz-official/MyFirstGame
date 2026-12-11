@@ -1,8 +1,8 @@
 # Texture credits
 
 All textures in this folder are from **Poly Haven** (https://polyhaven.com), licensed **CC0**
-(public domain: free for commercial use, no attribution required). Downloaded 2026-12-11 at 1K,
-JPG: color (`_diff`), OpenGL normal map (`_nor_gl`), roughness (`_rough`).
+(public domain: free for commercial use, no attribution required). Downloaded 2026-12-11 at 1K or 2K,
+JPG (re-saved at quality 82–90; 2K roughness maps downscaled to 1K): color (`_diff`), OpenGL normal map (`_nor_gl`), roughness (`_rough`).
 
 | Folder | Poly Haven asset | Real size | Used for |
 |---|---|---|---|
@@ -12,6 +12,26 @@ JPG: color (`_diff`), OpenGL normal map (`_nor_gl`), roughness (`_rough`).
 | floor_tiles_06 | Floor Tiles 06 | 3 m (used at 1.5 m) | kitchen and bathroom floors |
 | dark_wood | Dark Wood | 2 m | dark furniture, doors frames |
 | wood_table_001 | Wood Table 001 | 1.5 m | light furniture |
+| herringbone_parquet | Herringbone Parquet | 3.4 m | apartment wooden floors (2K) |
+| beige_wall_002 | Beige Wall 002 | 3 m | apartment walls (2K) |
+| white_stucco | White Stucco | 2 m | ceilings (2K) |
+| interior_tiles | Interior Tiles | 1.9 m | kitchen and bathroom floors (2K) |
+| worn_tile_floor | Worn Tile Floor | 2 m | reserve (2K) |
+| terrazzo_tiles | Terrazzo Tiles | 2 m | school corridors and lobby (2K) |
+| laminate_floor_02 | Laminate Floor 02 | 1.7 m | school classrooms (2K) |
+| plastered_wall | Plastered Wall | 2 m | school walls (2K) |
+| concrete_floor_worn_001 | Concrete Floor Worn 001 | 3 m | stair landing, debris |
+| worn_plaster_wall | Worn Plaster Wall | 1.8 m | stair landing walls |
+| american_walnut_veneer | American Walnut Veneer | 1 m | dark furniture, doors |
+| oak_veneer_01 | Oak Veneer 01 | 1.83 m | light furniture |
+| velour_velvet | Velour Velvet | 0.28 m | sofa, chair cushions |
+| rough_linen | Rough Linen | 0.27 m | bedding |
+| cotton_jersey | Cotton Jersey | 0.26 m | Lina's blanket |
+| caban | Caban | 0.27 m | coat, blue blanket |
+| wool_boucle | Wool Boucle | 0.35 m | rugs, teddy bear |
+| poly_wool_herringbone | Poly Wool Herringbone | 0.27 m | upholstery |
+| brown_leather | Brown Leather | 0.4 m | leather details |
+| painted_metal_shutter | Painted Metal Shutter | 2 m | school lockers and metal furniture |
 
 Import settings: VRAM compressed, mipmaps on, normal maps flagged as normal maps.
 Materials use world triplanar mapping (`tools/build_apartment.py`), so box geometry needs no UVs.

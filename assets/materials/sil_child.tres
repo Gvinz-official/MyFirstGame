@@ -5,3 +5,4 @@
 resource_name = "sil_child"
 albedo_color = Color(0.75, 0.45, 0.4, 1)
 roughness = 0.8
+vertex_color_use_as_albedo = true

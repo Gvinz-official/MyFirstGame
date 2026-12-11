@@ -17,6 +17,7 @@
 """
 import math
 import os
+import random
 import sys
 
 import bpy  # noqa: I001 — bpy должен импортироваться первым, он подключает bmesh и mathutils
@@ -43,6 +44,59 @@ def g2b(v):
     return Vector((v[0], -v[2], v[1]))
 
 
+STEP = 0.14          # максимальная длина ребра на плоских гранях: нужна для запекания AO в цвета вершин
+AO_STRENGTH = 0.8    # 0 — без AO, 1 — полное затенение из Cycles
+SHADOW_ALPHA = 0.85  # максимальная плотность контактной тени на полу
+AO_MIN = 0.42        # самый тёмный цвет вершины: без чёрных полос в местах стыка деталей
+
+
+def _slice(part, dims, step=STEP, axes=(0, 1, 2)):
+    """Нарезает bmesh плоскостями (в осях Blender), чтобы на больших гранях были вершины для AO."""
+    for axis in axes:
+        d = dims[axis]
+        n = int(d / step)
+        if n < 1:
+            continue
+        for k in range(1, n + 1):
+            co = [0.0, 0.0, 0.0]
+            co[axis] = -d / 2 + d * k / (n + 1)
+            no = [0.0, 0.0, 0.0]
+            no[axis] = 1.0
+            bmesh.ops.bisect_plane(part, geom=list(part.verts) + list(part.edges) + list(part.faces),
+                                   plane_co=Vector(co), plane_no=Vector(no))
+
+
+def _bevel(part, offset, seg):
+    if offset <= 0:
+        return
+    edges = [e for e in part.edges if e.is_manifold and e.calc_face_angle(0) > 0.6]
+    if edges:
+        bmesh.ops.bevel(part, geom=edges, offset=offset, segments=seg, profile=0.5, affect="EDGES",
+                        clamp_overlap=True)
+
+
+def _shell(part, thick, inside):
+    """Лист ткани -> тонкая оболочка. Лицевая сторона смотрит от точки inside (под тканью / за шторой).
+    Делается вручную: bmesh.ops.solidify и пересчёт нормалей путаются на складках."""
+    inside = Vector(inside)
+    for fc in part.faces:
+        if fc.normal.dot(fc.calc_center_median() - inside) < 0:
+            fc.normal_flip()
+    part.normal_update()
+    top_faces = list(part.faces)
+    back = {v: part.verts.new(v.co - v.normal * thick) for v in list(part.verts)}
+    for fc in top_faces:
+        part.faces.new([back[v] for v in reversed(fc.verts)])
+    for e in [e for e in part.edges if e.is_boundary and e.verts[0] in back and e.verts[1] in back]:
+        lf = e.link_faces[0]
+        a, b = e.verts
+        # Порядок как в лицевой грани, чтобы бортик смотрел наружу.
+        loop = next(lp for lp in lf.loops if lp.edge == e)
+        if loop.vert != a:
+            a, b = b, a
+        part.faces.new((b, a, back[a], back[b]))
+
+
 class Model:
     """Одна модель = один меш с несколькими материалами."""
 
@@ -51,20 +105,17 @@ class Model:
         self.bm = bmesh.new()
         self.mats = []
         self._tmp = bpy.data.meshes.new("tmp")
+        self.floor_shadow = True      # контактная тень под предметом (плоскость на y = 0)
 
     def _mat_index(self, mat):
         if mat not in self.mats:
             self.mats.append(mat)
         return self.mats.index(mat)
 
-    def _add(self, part, mat, bevel=0.0, seg=2, rot=(0, 0, 0), pos=(0, 0, 0)):
-        """part — временный bmesh в координатах Godot с центром в 0; rot — градусы (x, y, z) Godot."""
+    def _place(self, part, mat, rot=(0, 0, 0), pos=(0, 0, 0)):
         idx = self._mat_index(mat)
         for fc in part.faces:
             fc.material_index = idx
-        if bevel > 0:
-            bmesh.ops.bevel(part, geom=list(part.edges) + list(part.verts), offset=bevel, segments=seg,
-                            profile=0.5, affect="EDGES", clamp_overlap=True)
         rx, ry, rz = (math.radians(a) for a in rot)
         # Поворот в Godot: Y (yaw), затем X, затем Z. Переводим оси в Blender: Gx=Bx, Gy=Bz, Gz=-By.
         m = (Matrix.Rotation(ry, 4, "Z") @ Matrix.Rotation(rx, 4, "X") @ Matrix.Rotation(-rz, 4, "Y"))
@@ -74,42 +125,166 @@ class Model:
         part.free()
         self.bm.from_mesh(self._tmp)
 
+    def _add(self, part, mat, bevel=0.0, seg=3, rot=(0, 0, 0), pos=(0, 0, 0)):
+        """part — временный bmesh в координатах Godot с центром в 0; rot — градусы (x, y, z) Godot."""
+        _bevel(part, bevel, seg)
+        self._place(part, mat, rot, pos)
+
     # --- Примитивы ---------------------------------------------------------------------------
-    def box(self, pos, size, mat, bevel=0.006, seg=2, rot=(0, 0, 0)):
+    def box(self, pos, size, mat, bevel=0.006, seg=3, rot=(0, 0, 0)):
         part = bmesh.new()
         bmesh.ops.create_cube(part, size=1.0)
-        bmesh.ops.scale(part, vec=Vector((size[0], size[2], size[1])), verts=part.verts)
-        b = min(bevel, min(size) * 0.45)
-        self._add(part, mat, b, seg, rot, pos)
+        dims = (size[0], size[2], size[1])
+        bmesh.ops.scale(part, vec=Vector(dims), verts=part.verts)
+        _bevel(part, min(bevel, min(size) * 0.45), seg)
+        _slice(part, dims)
+        self._place(part, mat, rot, pos)
 
-    def cyl(self, pos, radius, height, mat, seg=14, rot=(0, 0, 0), radius_top=None, bevel=0.0):
+    def cyl(self, pos, radius, height, mat, seg=20, rot=(0, 0, 0), radius_top=None, bevel=0.0):
         """Цилиндр вдоль оси Y Godot."""
         part = bmesh.new()
         bmesh.ops.create_cone(part, cap_ends=True, cap_tris=False, segments=seg, radius1=radius,
                               radius2=radius if radius_top is None else radius_top, depth=height)
-        self._add(part, mat, min(bevel, radius * 0.4), 2, rot, pos)
+        _bevel(part, min(bevel, radius * 0.4), 2)
+        _slice(part, (1, 1, height), axes=(2,))
+        self._place(part, mat, rot, pos)
 
-    def ellipsoid(self, pos, radii, mat, seg=14, rot=(0, 0, 0)):
+    def ellipsoid(self, pos, radii, mat, seg=18, rot=(0, 0, 0)):
         part = bmesh.new()
-        bmesh.ops.create_uvsphere(part, u_segments=seg, v_segments=max(6, seg // 2), radius=1.0)
+        bmesh.ops.create_uvsphere(part, u_segments=seg, v_segments=max(8, seg // 2), radius=1.0)
         bmesh.ops.scale(part, vec=Vector((radii[0], radii[2], radii[1])), verts=part.verts)
-        self._add(part, mat, 0.0, 2, rot, pos)
+        self._place(part, mat, rot, pos)
+
+    def torus(self, pos, r_major, r_minor, mat, seg=24, seg_minor=8, rot=(0, 0, 0)):
+        """Тор в плоскости XZ Godot (кольцо, ручка-полукольцо — через часть дуги не делаем)."""
+        part = bmesh.new()
+        verts = []
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            ring = []
+            for j in range(seg_minor):
+                b = 2 * math.pi * j / seg_minor
+                r = r_major + r_minor * math.cos(b)
+                ring.append(part.verts.new((r * math.cos(a), r * math.sin(a), r_minor * math.sin(b))))
+            verts.append(ring)
+        for i in range(seg):
+            for j in range(seg_minor):
+                a, b = verts[i][j], verts[(i + 1) % seg][j]
+                c, d = verts[(i + 1) % seg][(j + 1) % seg_minor], verts[i][(j + 1) % seg_minor]
+                part.faces.new((a, b, c, d))
+        bmesh.ops.recalc_face_normals(part, faces=part.faces)
+        self._place(part, mat, rot, pos)
 
     def cushion(self, pos, size, mat, soft=0.35, rot=(0, 0, 0)):
-        """Мягкая подушка: коробка с сильно скруглёнными кромками."""
-        self.box(pos, size, mat, bevel=min(size) * soft, seg=3, rot=rot)
+        """Плотная подушка (сиденье, матрас): коробка с сильно скруглёнными кромками."""
+        self.box(pos, size, mat, bevel=min(size) * soft, seg=4, rot=rot)
+
+    def pillow(self, pos, size, mat, puff=0.7, rot=(0, 0, 0), seed=0, cuts=9):
+        """Подушка/мягкий элемент: края сходятся к шву, центр «надут», лёгкие неровности."""
+        rnd = random.Random(seed)
+        part = bmesh.new()
+        bmesh.ops.create_cube(part, size=1.0)
+        bmesh.ops.subdivide_edges(part, edges=list(part.edges), cuts=cuts, use_grid_fill=True)
+        for v in part.verts:
+            x, y, z = v.co.x * 2, v.co.y * 2, v.co.z * 2          # -1..1
+            fx = 1 - abs(x) ** 3
+            fy = 1 - abs(y) ** 3
+            k = (1 - puff) + puff * max(0.0, fx * fy) ** 0.6
+            v.co.z *= k
+            v.co.x *= 1 - 0.06 * (1 - abs(z)) * abs(y) ** 2      # талия по краям
+            v.co.y *= 1 - 0.06 * (1 - abs(z)) * abs(x) ** 2
+        for v in part.verts:
+            v.co.z += rnd.uniform(-1, 1) * 0.04 * (1 - abs(v.co.x * 2)) * (1 - abs(v.co.y * 2))
+        bmesh.ops.scale(part, vec=Vector((size[0], size[2], size[1])), verts=part.verts)
+        self._place(part, mat, rot, pos)
+
+    def drape(self, pos, size, mat, drop=(0.2, 0.2, 0.0, 0.2), thick=0.02, res=0.035, wrinkle=0.01, fold=0.02,
+              seed=1, round_r=0.05, max_drop=None, rot=(0, 0, 0)):
+        """Ткань, накинутая на прямоугольник size = (ширина X, длина Z) с верхом в pos.
+        drop = свисание по сторонам (-X, +X, -Z, +Z). Сначала сетка, потом изгиб через край и складки."""
+        rnd = random.Random(seed)
+        w, l = size
+        x0, x1 = -w / 2 - drop[0], w / 2 + drop[1]
+        z0, z1 = -l / 2 - drop[2], l / 2 + drop[3]
+        nx = max(2, int((x1 - x0) / res))
+        nz = max(2, int((z1 - z0) / res))
+        part = bmesh.new()
+        grid = []
+        ph = [rnd.uniform(0, 6.28) for _ in range(6)]
+        for i in range(nx + 1):
+            row = []
+            for j in range(nz + 1):
+                gx = x0 + (x1 - x0) * i / nx
+                gz = z0 + (z1 - z0) * j / nz
+
+                def bend(c, half):
+                    s = abs(c) - half
+                    if s <= 0:
+                        return c, 0.0, 0.0
+                    sg = 1 if c > 0 else -1
+                    arc = round_r * math.pi / 2
+                    if s < arc:
+                        a = s / round_r
+                        return sg * (half + round_r * math.sin(a)), -round_r * (1 - math.cos(a)), 0.0
+                    hang = s - arc
+                    return sg * (half + round_r), -round_r - hang, hang
+                bx, by_x, hx = bend(gx, w / 2)
+                bz, by_z, hz = bend(gz, l / 2)
+                y = min(by_x, by_z)
+                if max_drop is not None:
+                    y = max(y, -max_drop)
+                hang = max(hx, hz)
+                # Складки: на свисающей части — вертикальные волны, сверху — мягкие бугры.
+                top = 1.0 if hang == 0 else 0.0
+                y += top * wrinkle * (math.sin(gx * 9 + ph[0]) * math.sin(gz * 7 + ph[1])
+                                      + 0.5 * math.sin(gx * 23 + gz * 17 + ph[2]))
+                if hx > 0:
+                    bx += (1 if gx > 0 else -1) * fold * min(1, hx / 0.12) * math.sin(gz * 26 + ph[3])
+                if hz > 0:
+                    bz += (1 if gz > 0 else -1) * fold * min(1, hz / 0.12) * math.sin(gx * 26 + ph[4])
+                row.append(part.verts.new((bx, -bz, y)))
+            grid.append(row)
+        for i in range(nx):
+            for j in range(nz):
+                part.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+        _shell(part, thick, (0, 0, -0.6))
+        self._place(part, mat, rot, pos)
+
+    def curtain(self, pos, width, height, mat, folds=7, depth=0.045, gather=0.6, seed=3):
+        """Штора в плоскости XY Godot, складки по Z; верх собран сильнее, низ свободнее."""
+        rnd = random.Random(seed)
+        nx, ny = folds * 8, max(6, int(height / 0.08))
+        part = bmesh.new()
+        grid = []
+        ph = rnd.uniform(0, 6.28)
+        for i in range(nx + 1):
+            row = []
+            u = i / nx
+            for j in range(ny + 1):
+                v = j / ny                                   # 0 — низ, 1 — верх
+                x = (u - 0.5) * width * (gather + (1 - gather) * (1 - v) * 0.9 + (1 - gather) * 0.1)
+                amp = depth * (0.7 + 0.3 * v)
+                z = amp * math.sin(u * folds * 2 * math.pi + ph) + 0.004 * math.sin(u * 61 + v * 9)
+                y = v * height - 0.01 * math.sin(u * folds * 2 * math.pi) * (1 - v)
+                row.append(part.verts.new((x, -z, y)))
+            grid.append(row)
+        for i in range(nx):
+            for j in range(ny):
+                part.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+        _shell(part, 0.006, (0, 1.0, height / 2))      # «внутри» = со стороны стены (-Z Godot = +Y Blender)
+        self._place(part, mat, (0, 0, 0), pos)
 
     def basin(self, pos, size, mat, wall=0.05, depth=None, bevel=0.02, inner_mat=None):
-        """Ёмкость (ванна, раковина): коробка с углублением сверху."""
+        """Ёмкость (ванна, раковина): скруглённая коробка с углублением сверху."""
         depth = size[1] - wall if depth is None else depth
         part = bmesh.new()
         bmesh.ops.create_cube(part, size=1.0)
         bmesh.ops.scale(part, vec=Vector((size[0], size[2], size[1])), verts=part.verts)
         b = min(bevel, wall * 0.45)
-        bmesh.ops.bevel(part, geom=list(part.edges) + list(part.verts), offset=b, segments=2,
+        bmesh.ops.bevel(part, geom=list(part.edges), offset=b, segments=3,
                         profile=0.5, affect="EDGES", clamp_overlap=True)
         top = max(part.faces, key=lambda fc: fc.calc_center_median().z)
-        ret = bmesh.ops.inset_individual(part, faces=[top], thickness=wall, depth=0.0)
+        bmesh.ops.inset_individual(part, faces=[top], thickness=wall, depth=0.0)
         inner = top
         ext = bmesh.ops.extrude_face_region(part, geom=[inner])
         new_verts = [e for e in ext["geom"] if isinstance(e, bmesh.types.BMVert)]
@@ -118,16 +293,18 @@ class Model:
         bmesh.ops.recalc_face_normals(part, faces=part.faces)
         idx = self._mat_index(mat)
         in_idx = self._mat_index(inner_mat or mat)
-        for fc in part.faces:
-            fc.material_index = idx
         new_set = set(new_verts)
         for fc in part.faces:
-            if any(v in new_set for v in fc.verts):
-                fc.material_index = in_idx
+            fc.material_index = in_idx if any(v in new_set for v in fc.verts) else idx
+        _slice(part, (size[0], size[2], size[1]))
         bmesh.ops.translate(part, vec=g2b(pos), verts=part.verts)
         part.to_mesh(self._tmp)
         part.free()
         self.bm.from_mesh(self._tmp)
+
+    def screw(self, pos, axis="z", mat="chrome", r=0.005):
+        rot = (90, 0, 0) if axis == "z" else (0, 0, 90) if axis == "x" else (0, 0, 0)
+        self.cyl(pos, r, 0.003, mat, seg=8, rot=rot)
 
     # --- Составные детали -----------------------------------------------------------------------
     def legs(self, xs, zs, height, mat, size=0.045, y0=0.0, taper=0.75, round_legs=False):
@@ -199,10 +376,33 @@ class Model:
         put(0, 0, w - frame * 2 - 0.03, h - frame * 2 - 0.03, 0.01, 0.008 + inset * 0.2)  # филёнка
 
     # --- Экспорт -----------------------------------------------------------------------------------
+    def _add_shadow_plane(self, bm):
+        """Сетка на полу под предметом: после запекания AO её затенение станет прозрачностью тени."""
+        xs = [v.co.x for v in bm.verts]
+        ys = [v.co.y for v in bm.verts]
+        zs = [v.co.z for v in bm.verts]
+        if min(zs) > 0.03:                     # предмет не стоит на y = 0 (висит на стене)
+            return None
+        pad = 0.25
+        x0, x1, y0, y1 = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
+        nx, ny = max(2, int((x1 - x0) / 0.05)), max(2, int((y1 - y0) / 0.05))
+        idx = self._mat_index("contact_shadow")
+        first = len(bm.verts)
+        grid = [[bm.verts.new((x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, 0.002)) for j in range(ny + 1)]
+                for i in range(nx + 1)]
+        for i in range(nx):
+            for j in range(ny):
+                fc = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+                fc.material_index = idx
+        return first
+
     def export(self):
         bm = self.bm
+        # Нормали не пересчитываются для всего меша: детали пересекаются, и общий пересчёт
+        # переворачивает грани (например, верх одеяла внутри матраса). Каждая деталь уже ориентирована.
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0002)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.verts.ensure_lookup_table()
+        shadow_from = self._add_shadow_plane(bm) if self.floor_shadow else None
         # Простая кубическая UV-развёртка (метр = 1 UV): нужна Godot для касательных (normal map).
         uv = bm.loops.layers.uv.new("UVMap")
         for fc in bm.faces:
@@ -226,14 +426,52 @@ class Model:
         for o in bpy.context.scene.objects:
             o.select_set(o == obj)
         bpy.context.view_layer.objects.active = obj
+        # Запекание ambient occlusion (Cycles) в цвета вершин: в Godot материал умножает альбедо на цвет.
+        # Предмет — короткий радиус (углы, щели); тень на полу — длинный (мягкое пятно под мебелью).
+        attr = mesh.color_attributes.new("AO", "BYTE_COLOR", "POINT")
+        mesh.color_attributes.active_color = attr
+        shadow_verts = set()
+        if shadow_from is not None:
+            sidx = self.mats.index("contact_shadow")
+            for p in mesh.polygons:
+                if p.material_index == sidx:
+                    shadow_verts.update(p.vertices)
+        world = bpy.context.scene.world.light_settings
+        world.distance = 0.35
+        bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+        near = [d.color[0] for d in attr.data]
+        far = near
+        if shadow_verts:
+            world.distance = 1.0
+            bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+            far = [d.color[0] for d in attr.data]
+        raw = sorted(near[i] for i in range(len(near)) if i not in shadow_verts)
+        self.ao_info = f"AO p10/p50/p90 {raw[len(raw) // 10]:.2f}/{raw[len(raw) // 2]:.2f}/{raw[len(raw) * 9 // 10]:.2f}"
+        for i, d in enumerate(attr.data):
+            if i in shadow_verts:
+                d.color = (1.0, 1.0, 1.0, min(1.0, (1.0 - far[i]) * SHADOW_ALPHA * 1.4))
+            else:
+                c = max(AO_MIN, 1.0 - (1.0 - near[i]) * AO_STRENGTH)
+                d.color = (c, c, c, 1.0)
         path = os.path.join(OUT_DIR, f"{self.name}.glb")
         bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_yup=True,
                                   export_apply=True, export_texcoords=True, export_normals=True,
-                                  export_materials="EXPORT", export_extras=False, export_animations=False)
+                                  export_vertex_color="ACTIVE", export_materials="EXPORT", export_extras=False,
+                                  export_animations=False)
         tris = sum(len(p.vertices) - 2 for p in mesh.polygons)
         bpy.data.objects.remove(obj)
-        print(f"  {self.name}.glb  {tris} tris  materials: {', '.join(self.mats)}")
+        print(f"  {self.name}.glb  {tris} tris  {self.ao_info}  materials: {', '.join(self.mats)}", flush=True)
         return tris
+
+
+def setup_bake():
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 48
+    if sc.world is None:
+        sc.world = bpy.data.worlds.new("World")
+    sc.world.light_settings.distance = 0.35     # радиус AO: мягкие тени в углах, без затемнения всего предмета
 
 
 MODELS = {}
@@ -265,13 +503,16 @@ def bed_double(m: Model):
     # Изножье.
     m.box((0, 0.38, L / 2 - 0.03), (W, 0.16, 0.06), "wood_dark", bevel=0.015)
     # Матрас, простыня, подушка, скомканное одеяло.
-    m.cushion((0, 0.4, 0.02), (W - 0.1, 0.16, L - 0.12), "white", soft=0.25)
-    m.cushion((-0.3, 0.53, -0.78), (0.55, 0.12, 0.36), "white", soft=0.45, rot=(0, 4, 0))
-    m.cushion((0.3, 0.53, -0.8), (0.55, 0.12, 0.36), "white", soft=0.45, rot=(0, -3, 0))
-    m.cushion((0, 0.51, 0.3), (W - 0.04, 0.07, 1.35), "fabric_blue", soft=0.4)
-    m.cushion((0.05, 0.56, -0.32), (W - 0.12, 0.1, 0.3), "fabric_blue", soft=0.5, rot=(0, 2, 0))
-    m.box((W / 2 - 0.01, 0.38, 0.3), (0.03, 0.28, 1.3), "fabric_blue", bevel=0.012)   # свисающий край
-    m.box((-W / 2 + 0.01, 0.38, 0.3), (0.03, 0.28, 1.3), "fabric_blue", bevel=0.012)
+    m.cushion((0, 0.39, 0.02), (W - 0.1, 0.18, L - 0.12), "linen", soft=0.22)          # матрас
+    for y in (0.3, 0.48):                                                              # кант матраса
+        m.box((0, y, L / 2 - 0.1), (W - 0.12, 0.012, 0.012), "linen", bevel=0.005)
+    m.pillow((-0.33, 0.54, -0.8), (0.6, 0.15, 0.4), "linen", rot=(-8, 5, 0), seed=1)
+    m.pillow((0.32, 0.54, -0.82), (0.6, 0.15, 0.4), "linen", rot=(-6, -4, 0), seed=2)
+    # Одеяло откинуто: накинуто на матрас, свисает по бокам и в ногах.
+    m.drape((0, 0.508, 0.3), (W - 0.1, 1.42), "fabric_blue", drop=(0.24, 0.24, 0.0, 0.04), thick=0.025,
+            wrinkle=0.012, fold=0.02, seed=4, round_r=0.06)
+    m.drape((0.02, 0.56, -0.38), (W - 0.12, 0.26), "fabric_blue", drop=(0.08, 0.08, 0.04, 0.05), thick=0.03,
+            wrinkle=0.02, seed=5, round_r=0.04)                                         # отвёрнутый край
 
 
 @model
@@ -335,7 +576,7 @@ def chair(m: Model):
     for z in (-S / 2 + 0.03, S / 2 - 0.03):                                   # проножки
         m.box((0, 0.15, z), (S - 0.06, 0.02, 0.02), "wood_light", bevel=0.004)
     m.box((0, 0.435, 0), (S, 0.035, S), "wood_light", bevel=0.01)
-    m.cushion((0, 0.465, 0.01), (S - 0.05, 0.03, S - 0.06), "fabric_red", soft=0.45)
+    m.pillow((0, 0.47, 0.01), (S - 0.04, 0.045, S - 0.05), "upholstery", puff=0.6, seed=20)
     m.box((0, 0.84, -S / 2 + 0.035), (S - 0.04, 0.12, 0.025), "wood_light", bevel=0.008, rot=(-4, 0, 0))
     for x in (-0.09, 0, 0.09):
         m.box((x, 0.64, -S / 2 + 0.04), (0.03, 0.28, 0.018), "wood_light", bevel=0.005, rot=(-4, 0, 0))
@@ -406,10 +647,17 @@ def sofa(m: Model):
     m.box((0, 0.55, D / 2 - 0.1), (W, 0.6, 0.2), "fabric_red", bevel=0.06, seg=3)           # спинка
     for x in (-W / 2 + 0.1, W / 2 - 0.1):                                                   # подлокотники
         m.box((x, 0.38, 0), (0.2, 0.5, D), "fabric_red", bevel=0.07, seg=3)
-    for x in (-0.45, 0.45):                                                                 # сиденья
-        m.cushion((x, 0.38, -0.06), (0.88, 0.14, 0.66), "fabric_red", soft=0.35)
-        m.cushion((x, 0.6, D / 2 - 0.24), (0.86, 0.42, 0.16), "fabric_red", soft=0.4, rot=(-12, 0, 0))
-    m.cushion((-0.8, 0.55, -0.05), (0.32, 0.3, 0.12), "fabric_blue", soft=0.5, rot=(-20, 15, 8))   # декоративная
+    for i, x in enumerate((-0.45, 0.45)):                                                   # сиденья
+        m.pillow((x, 0.39, -0.06), (0.88, 0.16, 0.68), "fabric_red", puff=0.35, seed=10 + i)
+        m.pillow((x, 0.62, D / 2 - 0.24), (0.86, 0.44, 0.18), "fabric_red", puff=0.45, rot=(-12, 0, 0), seed=12 + i)
+        for bx in (-0.22, 0.22):                                                            # утяжка: пуговицы
+            for by in (0.52, 0.7):
+                m.ellipsoid((x + bx, by, D / 2 - 0.15 - (by - 0.52) * 0.2), (0.012, 0.012, 0.008), "fabric_red",
+                            seg=8, rot=(-12, 0, 0))
+    m.pillow((-0.78, 0.58, -0.02), (0.36, 0.34, 0.13), "fabric_blue", puff=0.8, rot=(-22, 15, 8), seed=14)
+    m.pillow((0.82, 0.56, 0.0), (0.32, 0.3, 0.12), "upholstery", puff=0.8, rot=(-18, -20, -6), seed=15)
+    for x in (-W / 2 + 0.1, W / 2 - 0.1):                                                   # кант подлокотников
+        m.cyl((x, 0.63, 0), 0.008, D - 0.02, "fabric_red", seg=8, rot=(90, 0, 0))
 
 
 @model
@@ -492,6 +740,7 @@ def sideboard(m: Model):
 @model
 def radio(m: Model):
     """Старое ламповое радио 0.3 (X) x 0.24 x 0.5 (Z), динамик на -X."""
+    m.floor_shadow = True
     m.box((0, 0.12, 0), (0.3, 0.24, 0.5), "wood_light", bevel=0.03, seg=3)
     m.box((-0.15, 0.135, -0.08), (0.012, 0.15, 0.26), "metal", bevel=0.004)          # решётка динамика
     for i in range(6):
@@ -577,6 +826,7 @@ def kitchen_table(m: Model):
 @model
 def wall_shelf(m: Model):
     """Полка 0.8 x 0.04 x 0.3 на кронштейнах (центр полки — в начале координат)."""
+    m.floor_shadow = False
     m.box((0, 0, 0), (0.8, 0.035, 0.3), "wood_dark", bevel=0.006)
     for x in (-0.28, 0.28):
         m.box((x, -0.08, 0.13), (0.02, 0.13, 0.02), "metal", bevel=0.003)
@@ -587,6 +837,7 @@ def wall_shelf(m: Model):
 @model
 def piggy_bank(m: Model):
     """Копилка-свинка: тело 0.2 x 0.15 x 0.12, пятачок на +X."""
+    m.floor_shadow = True
     m.ellipsoid((0, 0.08, 0), (0.1, 0.07, 0.065), "piggy", seg=18)
     m.cyl((0.1, 0.085, 0), 0.026, 0.03, "piggy", seg=12, rot=(0, 0, 90), bevel=0.006)
     for z in (-0.007, 0.007):
@@ -642,6 +893,7 @@ def toilet(m: Model):
 @model
 def mirror(m: Model):
     """Зеркало 0.03 (X) x 0.6 x 0.5 на стене, лицом на -X, с полочкой."""
+    m.floor_shadow = False
     m.box((0.005, 0, 0), (0.025, 0.64, 0.54), "wood_light", bevel=0.008)
     m.box((-0.01, 0, 0), (0.006, 0.56, 0.46), "mirror", bevel=0.0)
     m.box((-0.04, -0.34, 0), (0.1, 0.015, 0.44), "ceramic", bevel=0.004)
@@ -663,16 +915,19 @@ def bed_single_kid(m: Model):
     m.ellipsoid((-0.05, 0.62, -L / 2 + 0.065), (0.06, 0.06, 0.01), "fabric_pink", seg=12)
     m.ellipsoid((0.05, 0.62, -L / 2 + 0.065), (0.06, 0.06, 0.01), "fabric_pink", seg=12)
     m.box((0, 0.57, -L / 2 + 0.065), (0.1, 0.1, 0.02), "fabric_pink", bevel=0.004, rot=(0, 0, 45))
-    m.cushion((0, 0.33, 0.02), (W - 0.1, 0.13, L - 0.14), "white", soft=0.3)
-    m.cushion((0, 0.43, -0.7), (0.6, 0.1, 0.3), "white", soft=0.45)
-    m.cushion((0, 0.41, 0.15), (W - 0.04, 0.06, 1.35), "fabric_pink", soft=0.4)
-    for x in (-W / 2 + 0.01, W / 2 - 0.01):
-        m.box((x, 0.3, 0.15), (0.025, 0.22, 1.3), "fabric_pink", bevel=0.01)
+    m.cushion((0, 0.33, 0.02), (W - 0.1, 0.14, L - 0.14), "linen", soft=0.25)
+    m.pillow((0, 0.44, -0.7), (0.62, 0.13, 0.36), "linen", rot=(-6, 3, 0), seed=7)
+    m.drape((0, 0.428, 0.18), (W - 0.1, 1.4), "fabric_pink", drop=(0.2, 0.2, 0.0, 0.04), thick=0.022,
+            wrinkle=0.01, seed=8, round_r=0.05)
     # Плюшевый заяц на подушке.
-    m.ellipsoid((0.25, 0.52, -0.68), (0.07, 0.09, 0.06), "white", seg=12)
-    m.ellipsoid((0.25, 0.64, -0.68), (0.055, 0.055, 0.05), "white", seg=12)
-    for dx in (-0.02, 0.02):
-        m.ellipsoid((0.25 + dx, 0.73, -0.69), (0.014, 0.05, 0.01), "fabric_pink", seg=8)
+    m.ellipsoid((0.25, 0.56, -0.68), (0.07, 0.09, 0.06), "linen", seg=16)
+    m.ellipsoid((0.25, 0.68, -0.68), (0.055, 0.055, 0.05), "linen", seg=16)
+    for dx in (-0.022, 0.022):
+        m.ellipsoid((0.25 + dx, 0.77, -0.69), (0.016, 0.055, 0.011), "linen", seg=10, rot=(0, 0, dx * 300))
+        m.ellipsoid((0.25 + dx, 0.77, -0.682), (0.009, 0.04, 0.005), "fabric_pink", seg=10, rot=(0, 0, dx * 300))
+        m.ellipsoid((0.25 + dx, 0.69, -0.635), (0.007, 0.007, 0.005), "black", seg=8)
+        m.ellipsoid((0.25 + dx * 2.6, 0.56, -0.66), (0.022, 0.05, 0.022), "linen", seg=10, rot=(0, 0, dx * 600))
+    m.ellipsoid((0.25, 0.675, -0.632), (0.008, 0.006, 0.005), "fabric_pink", seg=8)
 
 
 @model
@@ -719,6 +974,7 @@ def toys(m: Model):
 @model
 def door_panel(m: Model):
     """Полотно двери: 0.06 (X) x 2.1 x 0.96 (Z), петли в z = 0, ручки с обеих сторон у z = 0.85."""
+    m.floor_shadow = False
     m.box((0, 1.05, 0.5), (0.04, 2.1, 0.94), "wood_door", bevel=0.006)
     for side in (-1, 1):
         x = side * 0.02
@@ -730,7 +986,12 @@ def door_panel(m: Model):
         m.box((x + side * 0.05, 1.02, 0.8), (0.016, 0.016, 0.12), "chrome", bevel=0.006)         # ручка
         m.cyl((x + side * 0.008, 0.94, 0.85), 0.007, 0.006, "black", seg=8, rot=(0, 0, 90))      # скважина
     for y in (0.3, 1.8):
-        m.cyl((0, y, 0.0), 0.012, 0.1, "chrome", seg=8)
+        m.cyl((0, y, 0.0), 0.012, 0.1, "brass", seg=12)
+        m.ellipsoid((0, y + 0.055, 0.0), (0.012, 0.01, 0.012), "brass", seg=10)
+        for side in (-1, 1):
+            m.box((side * 0.021, y, 0.03), (0.003, 0.09, 0.04), "brass", bevel=0.001)
+            for dy in (-0.03, 0.03):
+                m.screw((side * 0.023, y + dy, 0.035), axis="x", mat="brass", r=0.004)
 
 
 @model
@@ -758,10 +1019,347 @@ def wardrobe_hide(m: Model):
         m.knob((side * 0.05, 1.0, D / 2 + 0.002), "metal", r=0.016)
 
 
+# ================================================================================================
+# Текстиль и отопление (обе локации)
+# ================================================================================================
+def _curtains(m: Model, W, mat):
+    """Пара штор на карнизе: начало координат — центр окна на уровне пола у стены, шторы на +Z."""
+    m.floor_shadow = False
+    rod_w = W + 0.7
+    m.cyl((0, 2.32, 0.11), 0.013, rod_w, "brass", seg=12, rot=(0, 0, 90))
+    for sx in (-1, 1):
+        m.ellipsoid((sx * rod_w / 2, 2.32, 0.11), (0.024, 0.024, 0.024), "brass", seg=12)
+        m.box((sx * (rod_w / 2 - 0.08), 2.32, 0.055), (0.012, 0.012, 0.11), "brass", bevel=0.003)
+        m.cyl((sx * (rod_w / 2 - 0.08), 2.32, 0.004), 0.02, 0.008, "brass", seg=12, rot=(90, 0, 0))
+        cx = sx * (W / 2 + 0.05)
+        for k in range(7):                                                     # кольца
+            m.torus((cx - 0.17 + k * 0.057, 2.32, 0.11), 0.02, 0.003, mat="brass", seg=12, seg_minor=5,
+                    rot=(90, 0, 0))
+        m.curtain((cx, 0.06, 0.11), 0.42, 2.24, mat, folds=6, depth=0.04, gather=0.75, seed=30 + sx)
+
+
+@model
+def curtains_120(m: Model):
+    """Шторы для окна шириной 1.2 м."""
+    _curtains(m, 1.2, "fabric_blue")
+
+
+@model
+def curtains_140(m: Model):
+    """Шторы для окна шириной 1.4 м."""
+    _curtains(m, 1.4, "fabric_blue")
+
+
+@model
+def curtains_kid(m: Model):
+    """Шторы в комнате Лины (окно 1.2 м)."""
+    _curtains(m, 1.2, "fabric_pink")
+
+
+@model
+def radiator(m: Model):
+    """Чугунный радиатор 0.9 x 0.6 x 0.1 у стены (стена на -Z), секции и подводка."""
+    n = 11
+    W = 0.9
+    for i in range(n):
+        x = -W / 2 + W * (i + 0.5) / n
+        m.box((x, 0.42, 0.05), (W / n - 0.012, 0.54, 0.085), "radiator", bevel=0.02, seg=3)
+        m.box((x, 0.42, 0.05), (W / n - 0.03, 0.44, 0.1), "radiator", bevel=0.012, seg=2)
+    for y in (0.17, 0.67):                                                        # коллекторы
+        m.cyl((0, y, 0.05), 0.022, W, "radiator", seg=12, rot=(0, 0, 90))
+    for x in (-W / 2 - 0.03, W / 2 + 0.03):                                       # пробки и трубы
+        m.cyl((x, 0.17, 0.05), 0.026, 0.03, "radiator", seg=12, rot=(0, 0, 90), bevel=0.006)
+    m.cyl((-W / 2 - 0.07, 0.08, 0.05), 0.012, 0.16, "radiator", seg=10)
+    m.cyl((-W / 2 - 0.05, 0.17, 0.05), 0.012, 0.05, "radiator", seg=10, rot=(0, 0, 90))
+    m.cyl((-W / 2 - 0.08, 0.25, 0.05), 0.02, 0.05, "brass", seg=12, rot=(90, 0, 0))   # вентиль
+    for x in (-0.3, 0.3):                                                         # кронштейны
+        m.box((x, 0.6, 0.01), (0.03, 0.04, 0.03), "radiator", bevel=0.004)
+
+
+# ================================================================================================
+# Школа
+# ================================================================================================
+def _tube(m, a, b, r, mat, seg=12):
+    """Труба между точками a и b (Godot)."""
+    va, vb = Vector(a), Vector(b)
+    d = vb - va
+    length = d.length
+    mid = (va + vb) / 2
+    # Направление -> углы: сначала вокруг Z (наклон от Y), потом вокруг Y.
+    yaw = math.degrees(math.atan2(d.x, d.z)) if (abs(d.x) + abs(d.z)) > 1e-6 else 0.0
+    pitch = math.degrees(math.atan2(math.hypot(d.x, d.z), d.y))
+    m.cyl(tuple(mid), r, length, mat, seg=seg, rot=(pitch, yaw, 0))
+
+
+@model
+def school_desk(m: Model):
+    """Парта на двоих: столешница 1.2 x 0.5 на 0.72, полка для портфелей, трубчатая рама (передняя панель на -Z)."""
+    m.box((0, 0.72, 0), (1.2, 0.03, 0.5), "wood_light", bevel=0.004)
+    m.box((0, 0.7, 0), (1.2, 0.012, 0.5), "black", bevel=0.002)                      # кромка ДСП
+    m.box((0, 0.6, -0.2), (1.1, 0.2, 0.018), "wood_light", bevel=0.003)               # передняя панель
+    m.box((0, 0.58, -0.02), (1.06, 0.015, 0.34), "wood_light", bevel=0.002)           # полка
+    m.box((0, 0.66, 0.155), (1.06, 0.012, 0.012), "metal_green", bevel=0.003)
+    for x in (-0.55, 0.55):
+        for z in (-0.19, 0.19):
+            _tube(m, (x, 0.02, z), (x, 0.705, z * 0.85), 0.015, "metal_green")
+        _tube(m, (x, 0.025, -0.23), (x, 0.025, 0.23), 0.014, "metal_green")
+        _tube(m, (x, 0.68, -0.2), (x, 0.68, 0.2), 0.012, "metal_green")
+        for z in (-0.23, 0.23):
+            m.cyl((x, 0.01, z), 0.017, 0.02, "black", seg=10)
+        m.box((x * 0.97, 0.55, 0.12), (0.008, 0.05, 0.012), "chrome", bevel=0.002)    # крючок для портфеля
+    _tube(m, (-0.55, 0.3, -0.19), (0.55, 0.3, -0.19), 0.012, "metal_green")
+    # Царапины-надписи и карандаш на столешнице.
+    m.cyl((0.25, 0.742, 0.08), 0.004, 0.17, "toy_yellow", seg=6, rot=(90, 70, 0))
+
+
+def _school_chair(m: Model):
+    """Ученический стул: сиденье на 0.42, спинка на -Z."""
+    S = 0.38
+    m.box((0, 0.43, 0.01), (S, 0.014, S), "wood_light", bevel=0.004)
+    m.box((0, 0.72, -S / 2 + 0.01), (S - 0.02, 0.17, 0.012), "wood_light", bevel=0.004, rot=(-6, 0, 0))
+    for x in (-S / 2 + 0.02, S / 2 - 0.02):
+        _tube(m, (x, 0.0, S / 2 - 0.02), (x, 0.42, S / 2 - 0.04), 0.012, "metal_green")
+        _tube(m, (x, 0.0, -S / 2 + 0.02), (x, 0.82, -S / 2 - 0.01), 0.012, "metal_green")
+        _tube(m, (x, 0.42, -S / 2 + 0.02), (x, 0.42, S / 2 - 0.04), 0.01, "metal_green")
+    _tube(m, (-S / 2 + 0.02, 0.18, S / 2 - 0.025), (S / 2 - 0.02, 0.18, S / 2 - 0.025), 0.009, "metal_green")
+
+
+def _merge_transformed(dst: Model, builder, rot_deg_x=0.0, rot_deg_y=0.0, offset=(0, 0, 0)):
+    tmp = Model("_tmp")
+    builder(tmp)
+    mat = (Matrix.Rotation(math.radians(rot_deg_y), 4, "Z") @ Matrix.Rotation(math.radians(rot_deg_x), 4, "X"))
+    bmesh.ops.transform(tmp.bm, matrix=mat, verts=tmp.bm.verts)
+    bmesh.ops.translate(tmp.bm, vec=g2b(offset), verts=tmp.bm.verts)
+    remap = [dst._mat_index(n) for n in tmp.mats]
+    for fc in tmp.bm.faces:
+        fc.material_index = remap[fc.material_index]
+    tmp.bm.to_mesh(tmp._tmp)
+    dst.bm.from_mesh(tmp._tmp)
+    tmp.bm.free()
+
+
+@model
+def school_chair(m: Model):
+    """Ученический стул (спинка на -Z)."""
+    _school_chair(m)
+
+
+@model
+def school_chairs_stacked(m: Model):
+    """Два стула, перевёрнутые на парту на ночь (начало координат — как у парты, на полу)."""
+    m.floor_shadow = False
+    for x in (-0.3, 0.3):
+        # Переворот вокруг X на 180°: сиденье ложится на столешницу (0.735), спинка свисает за край на +Z.
+        _merge_transformed(m, _school_chair, rot_deg_x=180, offset=(x, 0.735 + 0.437, 0.08))
+
+
+@model
+def teacher_desk(m: Model):
+    """Учительский стол 1.4 x 0.7 (верх на 0.75), тумба с ящиками справа, панель на +Z (к классу)."""
+    m.box((0, 0.755, 0), (1.4, 0.035, 0.7), "wood_dark", bevel=0.008)
+    m.box((0, 0.73, 0), (1.36, 0.02, 0.66), "wood_dark", bevel=0.002)
+    m.box((0, 0.42, 0.3), (1.3, 0.6, 0.025), "wood_dark", bevel=0.004)                # панель
+    m.box((0.48, 0.37, -0.01), (0.4, 0.72, 0.62), "wood_dark", bevel=0.005)           # тумба
+    for k, (y, h) in enumerate(((0.62, 0.16), (0.43, 0.2), (0.17, 0.3))):
+        m.box((0.48, y, -0.325), (0.36, h - 0.012, 0.02), "wood_dark", bevel=0.004)
+        m.bar_handle((0.48, y + h / 2 - 0.05, -0.34), 0.1, "brass", axis="x", facing="-z")
+        m.box((0.48, y + h / 2 - 0.035, -0.336), (0.06, 0.02, 0.004), "paper", bevel=0.0)   # бирка
+    m.box((-0.66, 0.37, -0.01), (0.04, 0.72, 0.62), "wood_dark", bevel=0.005)         # левая стойка
+    # На столе: стопка тетрадей, стакан с ручками, настольная лампа.
+    rnd = random.Random(41)
+    for k in range(6):
+        m.box((-0.35 + rnd.uniform(-0.01, 0.01), 0.778 + k * 0.009, 0.05), (0.2, 0.008, 0.28),
+              ["toy_blue", "fabric_red", "book_green", "paper"][k % 4], bevel=0.002, rot=(0, rnd.uniform(-6, 6), 0))
+    m.cyl((0.1, 0.82, -0.2), 0.035, 0.1, "metal", seg=16)
+    for i, c in enumerate(("toy_blue", "fabric_red", "black")):
+        m.cyl((0.1 + (i - 1) * 0.012, 0.9, -0.2), 0.004, 0.14, c, seg=6, rot=(6 * (i - 1), 0, 5))
+    m.cyl((0.5, 0.78, -0.15), 0.07, 0.02, "black", seg=20)
+    _tube(m, (0.5, 0.78, -0.15), (0.45, 1.05, -0.1), 0.008, "black")
+    _tube(m, (0.45, 1.05, -0.1), (0.35, 1.08, 0.02), 0.008, "black")
+    m.cyl((0.33, 1.05, 0.03), 0.07, 0.1, "metal_green", seg=20, radius_top=0.03, rot=(30, 0, 0))
+
+
+@model
+def chalkboard(m: Model):
+    """Доска 3.0 x 1.1 (начало координат — центр доски), рама, полочка с мелом и губкой, лицом на +Z."""
+    m.floor_shadow = False
+    m.box((0, 0, 0), (3.0, 1.1, 0.025), "chalkboard", bevel=0.002)
+    for y in (-0.57, 0.57):
+        m.box((0, y, 0.012), (3.08, 0.05, 0.04), "wood_light", bevel=0.006)
+    for x in (-1.52, 1.52):
+        m.box((x, 0, 0.012), (0.05, 1.18, 0.04), "wood_light", bevel=0.006)
+    m.box((0, -0.6, 0.06), (2.9, 0.02, 0.1), "wood_light", bevel=0.004)              # полочка
+    m.box((0, -0.585, 0.105), (2.9, 0.03, 0.012), "wood_light", bevel=0.003)
+    for i, x in enumerate((-0.9, -0.84, 0.3, 1.1)):
+        m.cyl((x, -0.582, 0.05), 0.006, 0.07, "paper", seg=8, rot=(0, 20 * i, 90))
+    m.box((0.7, -0.565, 0.05), (0.14, 0.05, 0.06), "fabric_blue", bevel=0.01, rot=(0, 8, 0))   # губка
+    m.box((0.7, -0.535, 0.05), (0.14, 0.012, 0.06), "black", bevel=0.004, rot=(0, 8, 0))
+    m.box((-1.45, 0.65, 0.01), (0.02, 0.1, 0.02), "metal", bevel=0.003)                # крепления
+    m.box((1.45, 0.65, 0.01), (0.02, 0.1, 0.02), "metal", bevel=0.003)
+
+
+@model
+def locker(m: Model):
+    """Шкафчик 0.6 x 1.8 x 0.4 (дверца на +Z): прорези вентиляции, ручка, номерок, ножки."""
+    m.box((0, 0.95, -0.01), (0.6, 1.7, 0.38), "metal_green", bevel=0.006)
+    m.box((0, 0.05, -0.01), (0.56, 0.1, 0.36), "black", bevel=0.003)
+    m.box((0, 1.81, -0.005), (0.62, 0.02, 0.4), "metal_green", bevel=0.004)
+    for x in (-0.15, 0.15):
+        m.box((x, 0.95, 0.185), (0.27, 1.62, 0.015), "metal_green", bevel=0.005)
+        for k in range(6):                                                             # вентиляция
+            m.box((x, 1.6 + k * 0.03, 0.19), (0.16, 0.009, 0.012), "black", bevel=0.002)
+            m.box((x, 0.2 + k * 0.03, 0.19), (0.16, 0.009, 0.012), "black", bevel=0.002)
+        m.box((x + 0.09, 1.0, 0.2), (0.025, 0.12, 0.02), "chrome", bevel=0.006)        # ручка
+        m.cyl((x + 0.09, 1.1, 0.195), 0.008, 0.01, "black", seg=10, rot=(90, 0, 0))   # замок
+        m.box((x, 1.48, 0.194), (0.07, 0.035, 0.004), "paper", bevel=0.0)             # номерок
+        m.box((x - 0.12, 0.95, 0.19), (0.012, 1.5, 0.008), "metal", bevel=0.002)      # петля
+    m.box((0, 0.95, 0.19), (0.012, 1.62, 0.01), "black", bevel=0.0)
+
+
+@model
+def school_bench(m: Model):
+    """Скамья 0.35 x 4.0 (сиденье на 0.42): три бруска на металлических опорах."""
+    for z in (-0.11, 0, 0.11):
+        m.box((z, 0.43, 0), (0.1, 0.035, 4.0), "wood_light", bevel=0.008)
+    for zc in (-1.8, 0, 1.8):
+        for x in (-0.13, 0.13):
+            _tube(m, (x, 0.0, zc), (x, 0.41, zc), 0.018, "metal_green")
+        _tube(m, (-0.15, 0.41, zc), (0.15, 0.41, zc), 0.016, "metal_green")
+        _tube(m, (-0.15, 0.03, zc), (0.15, 0.03, zc), 0.016, "metal_green")
+
+
+@model
+def reception_desk(m: Model):
+    """Стойка вахты 2.4 x 1.1 x 0.6, столешница 2.5 x 0.75 на 1.12, филёнки с двух сторон."""
+    m.box((0, 0.05, 0), (2.34, 0.1, 0.54), "black", bevel=0.003)
+    m.box((0, 0.6, 0), (2.4, 1.0, 0.6), "wood_dark", bevel=0.006)
+    m.box((0, 1.12, 0.05), (2.5, 0.04, 0.75), "wood_light", bevel=0.01)
+    m.box((0, 1.095, 0.05), (2.52, 0.015, 0.77), "wood_dark", bevel=0.004)
+    for x in (-0.8, 0, 0.8):
+        for side in ("z", "-z"):
+            zz = 0.3 if side == "z" else -0.3
+            m.panel_front((x, 0.6, zz), (0.72, 0.8), "wood_dark", facing=side, frame=0.05)
+    # Телефон с диском, настольная лампа, стопка бумаг.
+    m.box((0.6, 1.17, 0.1), (0.22, 0.06, 0.18), "black", bevel=0.015)
+    m.cyl((0.6, 1.205, 0.14), 0.05, 0.01, "metal", seg=20)
+    m.box((0.6, 1.225, 0.06), (0.24, 0.035, 0.05), "black", bevel=0.015)
+    m.box((-0.5, 1.15, 0.15), (0.3, 0.03, 0.22), "paper", bevel=0.002, rot=(0, 8, 0))
+    m.cyl((-0.95, 1.15, 0.2), 0.07, 0.02, "brass", seg=20)
+    _tube(m, (-0.95, 1.15, 0.2), (-0.95, 1.5, 0.2), 0.008, "brass")
+    m.cyl((-0.95, 1.5, 0.2), 0.1, 0.12, "fabric_red", seg=20, radius_top=0.06)
+
+
+@model
+def archive_shelf(m: Model):
+    """Металлический стеллаж архива 0.6 (X) x 2.0 x 1.4 (Z), открыт на +X, папки и коробки."""
+    for x in (-0.28, 0.28):
+        for z in (-0.68, 0.68):
+            m.box((x, 1.0, z), (0.035, 2.0, 0.035), "metal", bevel=0.004)
+            for k in range(14):                                                          # перфорация
+                m.box((x + (0.018 if x > 0 else -0.018), 0.2 + k * 0.12, z), (0.002, 0.03, 0.012), "black",
+                      bevel=0.0)
+    shelves = [0.06, 0.5, 0.95, 1.4, 1.95]
+    for y in shelves:
+        m.box((0, y, 0), (0.6, 0.02, 1.4), "metal", bevel=0.004)
+        m.box((0.29, y - 0.025, 0), (0.02, 0.05, 1.4), "metal", bevel=0.003)
+    rnd = random.Random(55)
+    for y in shelves[:-1]:
+        z = -0.64
+        while z < 0.6:
+            kind = rnd.random()
+            if kind < 0.6:                                                               # папка-регистратор
+                t = rnd.uniform(0.05, 0.08)
+                h = rnd.uniform(0.3, 0.33)
+                m.box((0.02, y + 0.01 + h / 2, z + t / 2), (0.32, h, t),
+                      rnd.choice(["book_beige", "fabric_blue", "book_green", "book_beige"]), bevel=0.004)
+                m.box((0.185, y + 0.01 + h * 0.65, z + t / 2), (0.004, 0.06, t * 0.6), "paper", bevel=0.0)
+                z += t + 0.004
+            elif kind < 0.85:                                                            # коробка
+                w = 0.28
+                m.box((0.02, y + 0.13, z + w / 2), (0.36, 0.24, w), "book_beige", bevel=0.01)
+                m.box((0.2, y + 0.16, z + w / 2), (0.004, 0.08, 0.12), "paper", bevel=0.0)
+                z += w + 0.01
+            else:                                                                        # стопка бумаг
+                for k in range(rnd.randint(3, 7)):
+                    m.box((0.0, y + 0.015 + k * 0.012, z + 0.12), (0.3, 0.01, 0.22), "paper", bevel=0.001,
+                          rot=(0, rnd.uniform(-5, 5), 0))
+                z += 0.26
+
+
+@model
+def school_cupboard(m: Model):
+    """Шкаф для поделок 0.6 (X) x 2.0 x 1.2 (Z), фасад на -X (в сцене поворачивается)."""
+    _wardrobe(m, 1.2, 2.0, 0.6, "wood_dark", facing="-x")
+
+
+@model
+def hook_board(m: Model):
+    """Вешалка холла: доска 5.6 м вдоль Z у стены (стена на -X), двойные крючки, полка для шапок."""
+    m.box((-0.18, 1.45, 0), (0.025, 0.55, 5.6), "wood_light", bevel=0.006)
+    m.box((-0.17, 1.72, 0), (0.04, 0.04, 5.62), "wood_dark", bevel=0.008)
+    m.box((-0.17, 1.18, 0), (0.04, 0.04, 5.62), "wood_dark", bevel=0.008)
+    m.box((-0.03, 1.62, 0), (0.3, 0.02, 5.6), "wood_dark", bevel=0.006)                # полка
+    for z in (-2.7, -0.9, 0.9, 2.7):
+        m.box((-0.05, 1.56, z), (0.26, 0.1, 0.02), "wood_dark", bevel=0.006, rot=(0, 0, 25))
+    for i in range(12):
+        z = -2.4 + i * 0.44
+        m.box((-0.155, 1.5, z), (0.012, 0.05, 0.025), "brass", bevel=0.003)
+        _tube(m, (-0.155, 1.5, z), (-0.07, 1.49, z), 0.005, "brass", seg=8)
+        _tube(m, (-0.07, 1.49, z), (-0.06, 1.53, z), 0.005, "brass", seg=8)
+        _tube(m, (-0.155, 1.53, z), (-0.1, 1.58, z), 0.004, "brass", seg=8)
+        m.box((-0.164, 1.7, z), (0.004, 0.035, 0.12), "paper", bevel=0.0)               # табличка
+
+
+def _coat(m: Model, mat, hood=False):
+    """Пальто/куртка на крючке: толщина по X, ширина по Z, начало координат — у пола под крючком.
+    Подушки строятся «лёжа» (толщина по Y) и поворачиваются на 90° вокруг Z, чтобы встать вертикально."""
+    up = (0, 0, 90)
+    m.pillow((0.0, 1.42, 0), (0.14, 0.12, 0.38), mat, puff=0.5, rot=up, seed=60)                 # плечи
+    m.pillow((0.015, 1.08, 0), (0.64, 0.11, 0.36), mat, puff=0.55, rot=(0, 0, 88), seed=61)       # полы
+    for sz in (-1, 1):
+        m.pillow((0.03, 1.12, sz * 0.165), (0.56, 0.08, 0.09), mat, puff=0.6, rot=(sz * 4, 0, 87), seed=62 + sz)
+        m.box((0.05, 0.86, sz * 0.17), (0.04, 0.05, 0.07), mat, bevel=0.015)                     # манжеты
+    m.box((0.068, 1.1, 0), (0.004, 0.58, 0.01), "black", bevel=0.0)                            # молния / борт
+    for k in range(4):
+        m.ellipsoid((0.07, 0.9 + k * 0.13, 0.025), (0.006, 0.011, 0.011), "black", seg=10)
+    for sz in (-1, 1):                                                                           # карманы
+        m.box((0.066, 0.98, sz * 0.1), (0.006, 0.012, 0.11), "black", bevel=0.0)
+    if hood:
+        m.pillow((-0.02, 1.5, 0), (0.22, 0.1, 0.26), mat, puff=0.7, rot=(0, 0, 70), seed=65)
+    else:
+        m.pillow((0.03, 1.51, 0), (0.08, 0.05, 0.22), mat, puff=0.6, rot=up, seed=66)            # воротник
+
+
+@model
+def coat_blue(m: Model):
+    m.floor_shadow = False
+    _coat(m, "fabric_blue")
+
+
+@model
+def coat_red(m: Model):
+    m.floor_shadow = False
+    _coat(m, "fabric_red")
+
+
+@model
+def coat_brown(m: Model):
+    m.floor_shadow = False
+    _coat(m, "teddy")
+
+
+@model
+def raincoat(m: Model):
+    """Жёлтый детский дождевик Лины (с капюшоном)."""
+    m.floor_shadow = False
+    _coat(m, "raincoat_yellow", hood=True)
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     only = set(sys.argv[1:])
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    setup_bake()
     total = 0
     for name, fn in MODELS.items():
         if only and name not in only:

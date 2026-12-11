@@ -136,35 +136,54 @@ REALITY, MEMORY = 0, 1
 
 # --- Материалы ----------------------------------------------------------------------------------
 # Текстуры Poly Haven (CC0): имя набора -> размер узора в метрах (из каталога Poly Haven).
+# Имя набора -> (размер узора в метрах, разрешение цвета и нормалей). Шероховатость всегда 1K.
 TEXTURES = {
-    "wood_floor_worn": 2.0, "beige_wall_001": 3.0, "white_plaster_02": 1.0,
-    "floor_tiles_06": 1.5, "dark_wood": 2.0, "wood_table_001": 1.5,
+    # Первые наборы (1K).
+    "wood_floor_worn": (2.0, "1k"), "beige_wall_001": (3.0, "1k"), "white_plaster_02": (1.0, "1k"),
+    "floor_tiles_06": (1.5, "1k"), "dark_wood": (2.0, "1k"), "wood_table_001": (1.5, "1k"),
+    # Большие поверхности (2K).
+    "herringbone_parquet": (3.4, "2k"), "beige_wall_002": (3.0, "2k"), "white_stucco": (2.0, "2k"),
+    "interior_tiles": (1.9, "2k"), "worn_tile_floor": (2.0, "2k"), "terrazzo_tiles": (2.0, "2k"),
+    "laminate_floor_02": (1.7, "2k"), "plastered_wall": (2.0, "2k"),
+    # Мебель, ткани, металл (1K).
+    "concrete_floor_worn_001": (3.0, "1k"), "worn_plaster_wall": (1.8, "1k"),
+    "american_walnut_veneer": (1.0, "1k"), "oak_veneer_01": (1.83, "1k"),
+    "velour_velvet": (0.28, "1k"), "rough_linen": (0.27, "1k"), "cotton_jersey": (0.26, "1k"),
+    "caban": (0.27, "1k"), "wool_boucle": (0.35, "1k"), "poly_wool_herringbone": (0.27, "1k"),
+    "brown_leather": (0.4, "1k"), "painted_metal_shutter": (2.0, "1k"),
 }
 
 
 MAT_DIR = os.path.join(ROOT, "assets", "materials")
 
 
-def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None, world=True):
+def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None, world=True,
+        vcol=True, normal_scale=1.0):
     """Пишет материал в assets/materials/<name>.tres и возвращает ссылку на него.
     Общие файлы нужны, чтобы модели из Blender (tools/blender/) использовали те же материалы.
     texture — набор из TEXTURES. Наложение мировое трипланарное: у коробок нет своей UV-развёртки,
     а так узор идёт непрерывно через соседние сегменты и не растягивается. rgb для текстурного
-    материала — оттенок (REALITY холоднее и темнее, MEMORY теплее)."""
+    материала — оттенок (REALITY холоднее и темнее, MEMORY теплее).
+    vcol: цвет вершин умножается на цвет материала — так модели из Blender несут запечённое затенение (AO);
+    у коробок и стен цвета вершин нет, для них ничего не меняется."""
     ext = []
     props = {"albedo_color": color(*rgb), "roughness": f(rough)}
     if texture:
+        size_m, res = TEXTURES[texture]
+
         def t(kind):
-            ext.append(f"res://assets/textures/{texture}/{texture}_{kind}_1k.jpg")
+            ext.append(f"res://assets/textures/{texture}/{texture}_{kind}_{'1k' if kind == 'rough' else res}.jpg")
             return f'ExtResource("{len(ext)}")'
-        scale = 1.0 / TEXTURES[texture]
+        scale = 1.0 / size_m
         props.update({
             "albedo_texture": t("diff"),
             "roughness": "1.0", "roughness_texture": t("rough"),
-            "normal_enabled": "true", "normal_texture": t("nor_gl"),
+            "normal_enabled": "true", "normal_scale": f(normal_scale), "normal_texture": t("nor_gl"),
             "uv1_scale": vec3(scale, scale, scale),
             "uv1_triplanar": "true", "uv1_world_triplanar": "true" if world else "false",
         })
+    if vcol:
+        props["vertex_color_use_as_albedo"] = "true"
     if metal:
         props["metallic"] = f(metal)
     if emission:
@@ -183,21 +202,25 @@ def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=Fa
 
 
 M = {
-    "wall_r": mat("wall_r", (0.5, 0.53, 0.58), texture="beige_wall_001"),
-    "wall_m": mat("wall_m", (1.0, 0.9, 0.76), texture="beige_wall_001"),
-    "wall_lina_m": mat("wall_lina_m", (1.0, 0.82, 0.88), texture="beige_wall_001"),
-    "ceil_r": mat("ceil_r", (0.38, 0.4, 0.44), texture="white_plaster_02"),
-    "ceil_m": mat("ceil_m", (0.95, 0.9, 0.82), texture="white_plaster_02"),
-    "wood_floor_r": mat("wood_floor_r", (0.42, 0.42, 0.45), texture="wood_floor_worn"),
-    "wood_floor_m": mat("wood_floor_m", (1.0, 0.88, 0.76), texture="wood_floor_worn"),
-    "tile_r": mat("tile_r", (0.45, 0.48, 0.52), texture="floor_tiles_06"),
-    "tile_m": mat("tile_m", (1.0, 1.0, 0.97), texture="floor_tiles_06"),
-    "wood_dark": mat("wood_dark", (0.62, 0.55, 0.5), texture="dark_wood"),
-    "wood_light": mat("wood_light", (1.0, 0.95, 0.9), texture="wood_table_001"),
-    "fabric_blue": mat("fabric_blue", (0.22, 0.27, 0.37), 0.95),
-    "fabric_red": mat("fabric_red", (0.45, 0.18, 0.18), 0.95),
-    "fabric_pink": mat("fabric_pink", (0.8, 0.5, 0.6), 0.95),
-    "white": mat("white", (0.78, 0.78, 0.76), 0.5),
+    "wall_r": mat("wall_r", (0.52, 0.55, 0.6), texture="beige_wall_002"),
+    "wall_m": mat("wall_m", (1.0, 0.9, 0.78), texture="beige_wall_002"),
+    "wall_lina_m": mat("wall_lina_m", (1.0, 0.84, 0.9), texture="beige_wall_002"),
+    "ceil_r": mat("ceil_r", (0.4, 0.42, 0.46), texture="white_stucco", normal_scale=0.5),
+    "ceil_m": mat("ceil_m", (0.97, 0.93, 0.86), texture="white_stucco", normal_scale=0.5),
+    "wood_floor_r": mat("wood_floor_r", (0.45, 0.45, 0.48), texture="herringbone_parquet"),
+    "wood_floor_m": mat("wood_floor_m", (1.0, 0.9, 0.8), texture="herringbone_parquet"),
+    "tile_r": mat("tile_r", (0.5, 0.53, 0.57), texture="interior_tiles"),
+    "tile_m": mat("tile_m", (1.0, 1.0, 0.97), texture="interior_tiles"),
+    "wood_dark": mat("wood_dark", (0.75, 0.66, 0.6), texture="american_walnut_veneer"),
+    "wood_light": mat("wood_light", (1.0, 0.96, 0.9), texture="oak_veneer_01"),
+    "fabric_blue": mat("fabric_blue", (0.42, 0.5, 0.68), texture="caban"),
+    "fabric_red": mat("fabric_red", (0.75, 0.32, 0.3), texture="velour_velvet"),
+    "fabric_pink": mat("fabric_pink", (1.0, 0.72, 0.8), texture="cotton_jersey"),
+    "linen": mat("linen", (0.95, 0.93, 0.88), texture="rough_linen"),
+    "upholstery": mat("upholstery", (0.8, 0.6, 0.5), texture="poly_wool_herringbone"),
+    "leather": mat("leather", (0.85, 0.75, 0.7), texture="brown_leather"),
+    "white": mat("white", (0.8, 0.8, 0.78), 0.5),
+    "trim": mat("trim", (0.86, 0.85, 0.82), 0.55),
     "metal": mat("metal", (0.55, 0.56, 0.58), 0.35, metal=0.6),
     "black": mat("black", (0.04, 0.04, 0.05), 0.6),
     "paper": mat("paper", (0.85, 0.82, 0.74), 0.9, emission=(0.35, 0.33, 0.28), energy=0.35),
@@ -208,23 +231,29 @@ M = {
     "sil_visitor": mat("sil_visitor", (0.02, 0.02, 0.025), 1.0),
     "window_r": mat("window_r", (0.1, 0.13, 0.2), 0.2, emission=(0.22, 0.3, 0.45), energy=0.7),
     "window_m": mat("window_m", (0.3, 0.2, 0.12), 0.2, emission=(0.95, 0.55, 0.3), energy=0.8),
+    "glass": mat("glass", (0.6, 0.7, 0.75), 0.05, metal=0.3),
     "mirror": mat("mirror", (0.16, 0.18, 0.21), 0.3, metal=0.7),
     "clock_face": mat("clock_face", (0.06, 0.06, 0.07), 0.6),
-    "ceramic": mat("ceramic", (0.86, 0.87, 0.85), 0.25),
-    "piggy": mat("piggy", (0.95, 0.62, 0.7), 0.4),
-    "toy_yellow": mat("toy_yellow", (0.9, 0.75, 0.2), 0.7),
-    "toy_blue": mat("toy_blue", (0.25, 0.45, 0.8), 0.7),
-    "teddy": mat("teddy", (0.55, 0.38, 0.22), 1.0),
+    "ceramic": mat("ceramic", (0.86, 0.87, 0.85), 0.2),
+    "piggy": mat("piggy", (0.95, 0.62, 0.7), 0.35),
+    "toy_yellow": mat("toy_yellow", (0.9, 0.75, 0.2), 0.6),
+    "toy_blue": mat("toy_blue", (0.25, 0.45, 0.8), 0.6),
+    "teddy": mat("teddy", (0.75, 0.55, 0.38), texture="wool_boucle"),
     "lamp_shade": mat("lamp_shade", (0.9, 0.82, 0.6), 0.9, emission=(1.0, 0.8, 0.5), energy=0.6),
-    "debris": mat("debris", (0.2, 0.19, 0.18), 1.0),
-    "rug": mat("rug", (0.5, 0.2, 0.15), 1.0),
-    "landing": mat("landing", (0.22, 0.22, 0.24), texture="white_plaster_02"),
+    "debris": mat("debris", (0.32, 0.3, 0.28), texture="concrete_floor_worn_001"),
+    "rug": mat("rug", (0.7, 0.32, 0.25), texture="wool_boucle"),
+    "landing": mat("landing", (0.45, 0.45, 0.47), texture="concrete_floor_worn_001"),
+    "landing_wall": mat("landing_wall", (0.5, 0.52, 0.5), texture="worn_plaster_wall"),
     "dark_void": mat("dark_void", (0.0, 0.0, 0.0), 1.0, unshaded=True),
     # Только для моделей из tools/blender/: двери двигаются, поэтому у них узор в координатах объекта.
-    "wood_door": mat("wood_door", (0.55, 0.47, 0.42), texture="dark_wood", world=False),
-    "chrome": mat("chrome", (0.78, 0.79, 0.8), 0.18, metal=0.9),
+    "wood_door": mat("wood_door", (0.7, 0.62, 0.56), texture="american_walnut_veneer", world=False),
+    "chrome": mat("chrome", (0.78, 0.79, 0.8), 0.15, metal=0.95),
+    "brass": mat("brass", (0.78, 0.6, 0.3), 0.3, metal=0.9),
     "book_green": mat("book_green", (0.2, 0.32, 0.22), 0.8),
     "book_beige": mat("book_beige", (0.7, 0.62, 0.48), 0.85),
+    "radiator": mat("radiator", (0.82, 0.82, 0.8), 0.45, metal=0.2),
+    # Тень под мебелью: чёрная, прозрачность берётся из цвета вершин (запечена в Blender).
+    "contact_shadow": S.ext_res("Material", "res://assets/materials/contact_shadow.tres"),
 }
 
 
@@ -343,13 +372,63 @@ TILE_R = (M["tile_r"], M["tile_m"])
 _wall_n = [0]
 
 
+TRIM = True          # плинтусы, карнизы, наличники и подоконники вдоль стен
+
+
+def _faces(x0, x1, z0, z1):
+    """Две длинные грани стены: (ось вдоль стены, координата грани, знак нормали)."""
+    if x1 - x0 >= z1 - z0:
+        return "x", [(z0, -1), (z1, 1)]
+    return "z", [(x0, -1), (x1, 1)]
+
+
+def _trim_strip(parent, name, axis, face, sign, a, b, y, h, depth):
+    """Планка вдоль стены от a до b на высоте y (центр), выступает на depth от грани."""
+    if b - a < 0.03:
+        return
+    off = face + sign * depth / 2
+    if axis == "x":
+        mesh(parent, name, ((a + b) / 2, y, off), (b - a, h, depth), M["trim"])
+    else:
+        mesh(parent, name, (off, y, (a + b) / 2), (depth, h, b - a), M["trim"])
+
+
 def wall_box(parent, x0, x1, y0, y1, z0, z1, reality=WALL_R):
     if x1 - x0 < 0.01 or y1 - y0 < 0.01 or z1 - z0 < 0.01:
         return
     _wall_n[0] += 1
+    n = _wall_n[0]
     center = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
     size = (x1 - x0, y1 - y0, z1 - z0)
-    solid(parent, f"W{_wall_n[0]:02d}", center, size, reality[0], reality=reality)
+    solid(parent, f"W{n:02d}", center, size, reality[0], reality=reality)
+    if not TRIM or min(x1 - x0, z1 - z0) > 0.4:
+        return
+    axis, faces = _faces(x0, x1, z0, z1)
+    a, b = (x0, x1) if axis == "x" else (z0, z1)
+    for k, (face, sign) in enumerate(faces):
+        if y0 <= 0.001:
+            _trim_strip(parent, f"W{n:02d}Skirt{k}", axis, face, sign, a, b, 0.045, 0.09, 0.014)
+        if abs(y1 - H) < 0.001:
+            _trim_strip(parent, f"W{n:02d}Cornice{k}", axis, face, sign, a, b, H - 0.035, 0.07, 0.03)
+
+
+def _opening_trim(parent, axis, z0, z1, a, b, yb, yt):
+    """Наличники проёма с двух сторон стены; у окна ещё подоконник."""
+    if not TRIM:
+        return
+    _wall_n[0] += 1
+    n = _wall_n[0]
+    w = 0.07
+    for k, (face, sign) in enumerate([(z0, -1), (z1, 1)]):
+        def strip(name, pa, pb, y, h, depth=0.02):
+            _trim_strip(parent, f"O{n:02d}{name}{k}", axis, face, sign, pa, pb, y, h, depth)
+        bottom = max(yb, 0.0)
+        strip("L", a - w, a, (bottom + yt + w) / 2, yt + w - bottom)
+        strip("R", b, b + w, (bottom + yt + w) / 2, yt + w - bottom)
+        strip("Top", a - w, b + w, yt + w / 2, w)
+        if yb > 0.01:
+            strip("Sill", a - w - 0.03, b + w + 0.03, yb - 0.02, 0.04, depth=0.2)
+            strip("Apron", a - w, b + w, yb - 0.07, 0.08, depth=0.016)
 
 
 def wall_x(parent, z0, z1, x0, x1, openings=(), reality=WALL_R):
@@ -359,6 +438,8 @@ def wall_x(parent, z0, z1, x0, x1, openings=(), reality=WALL_R):
         wall_box(parent, cur, a, 0, H, z0, z1, reality)
         wall_box(parent, a, b, 0, yb, z0, z1, reality)
         wall_box(parent, a, b, yt, H, z0, z1, reality)
+        if z1 - z0 <= 0.4:
+            _opening_trim(parent, "x", z0, z1, a, b, yb, yt)
         cur = b
     wall_box(parent, cur, x1, 0, H, z0, z1, reality)
 
@@ -370,6 +451,8 @@ def wall_z(parent, x0, x1, z0, z1, openings=(), reality=WALL_R):
         wall_box(parent, x0, x1, 0, H, cur, a, reality)
         wall_box(parent, x0, x1, 0, yb, a, b, reality)
         wall_box(parent, x0, x1, yt, H, a, b, reality)
+        if x1 - x0 <= 0.4:
+            _opening_trim(parent, "z", x0, x1, a, b, yb, yt)
         cur = b
     wall_box(parent, x0, x1, 0, H, cur, z1, reality)
 

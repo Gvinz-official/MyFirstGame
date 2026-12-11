@@ -5,6 +5,7 @@
 resource_name = "yard_fog"
 albedo_color = Color(0.5, 0.55, 0.6, 1)
 roughness = 1
+vertex_color_use_as_albedo = true
 emission_enabled = true
 emission = Color(0.35, 0.38, 0.42, 1)
 emission_energy_multiplier = 0.6

@@ -119,12 +119,14 @@ DLG_S = {
 # ================================================================================================
 SM = {
     # Классическая школьная покраска: стены светлые, в REALITY холодные и грязные.
-    "wall_r": mat("school_wall_r", (0.42, 0.48, 0.46), texture="beige_wall_001"),
-    "wall_m": mat("school_wall_m", (0.85, 0.95, 0.85), texture="beige_wall_001"),
-    "corr_floor_r": mat("school_corridor_floor_r", (0.35, 0.36, 0.38), texture="floor_tiles_06"),
-    "corr_floor_m": mat("school_corridor_floor_m", (0.9, 0.85, 0.78), texture="floor_tiles_06"),
+    "wall_r": mat("school_wall_r", (0.5, 0.58, 0.55), texture="plastered_wall"),
+    "wall_m": mat("school_wall_m", (0.88, 1.0, 0.9), texture="plastered_wall"),
+    "corr_floor_r": mat("school_corridor_floor_r", (0.5, 0.5, 0.52), texture="terrazzo_tiles"),
+    "corr_floor_m": mat("school_corridor_floor_m", (1.0, 0.97, 0.92), texture="terrazzo_tiles"),
+    "class_floor_r": mat("school_class_floor_r", (0.45, 0.45, 0.47), texture="laminate_floor_02"),
+    "class_floor_m": mat("school_class_floor_m", (1.0, 0.92, 0.82), texture="laminate_floor_02"),
     "chalkboard": mat("chalkboard", (0.08, 0.16, 0.12), 0.9),
-    "metal_green": mat("metal_green", (0.18, 0.32, 0.24), 0.5, metal=0.4),
+    "metal_green": mat("metal_green", (0.45, 0.7, 0.55), texture="painted_metal_shutter"),
     "glass_glow_r": mat("memory_glass_r", (0.3, 0.45, 0.6), 0.1, emission=(0.35, 0.55, 0.8), energy=0.8),
     "fog": mat("yard_fog", (0.5, 0.55, 0.6), 1.0, emission=(0.35, 0.38, 0.42), energy=0.6),
     "raincoat": mat("raincoat_yellow", (0.95, 0.78, 0.15), 0.6),
@@ -133,7 +135,7 @@ SM = {
 S_WALL = (SM["wall_r"], SM["wall_m"])
 S_CORR = (SM["corr_floor_r"], SM["corr_floor_m"])
 S_CEIL = (M["ceil_r"], M["ceil_m"])
-S_WOOD = (M["wood_floor_r"], M["wood_floor_m"])
+S_WOOD = (SM["class_floor_r"], SM["class_floor_m"])
 
 # ================================================================================================
 # Корень уровня
@@ -239,7 +241,9 @@ for i, cx in enumerate([10.5, 14.0, 19.8, 23.5]):
     mesh(WINDOWS, f"Glass{i}", (cx, 1.5, -11.62), (2.0, 1.2, 0.02), WIN_R[0], reality=WIN_R)
     mesh(WINDOWS, f"FrameH{i}", (cx, 1.5, -11.56), (2.0, 0.05, 0.05), M["white"])
     mesh(WINDOWS, f"FrameV{i}", (cx, 1.5, -11.56), (0.05, 1.2, 0.05), M["white"])
-    mesh(WINDOWS, f"Sill{i}", (cx, 0.88, -11.3), (2.1, 0.04, 0.3), M["white"])
+
+for i, cx in enumerate([10.5, 14.0, 19.8, 23.5]):
+    prop(WINDOWS, f"Radiator{i}", (cx, 0, -11.4), [], collide=False, model="radiator")
 
 # ================================================================================================
 # Свет
@@ -306,7 +310,7 @@ def desk(parent, name, pos, yaw=0.0, collide=True):
         ((0, 0.72, 0), (1.2, 0.04, 0.5), M["wood_light"]),
         ((0, 0.6, -0.2), (1.1, 0.2, 0.03), M["wood_light"]),
         ((-0.55, 0.35, 0), (0.04, 0.7, 0.45), SM["metal_green"]),
-        ((0.55, 0.35, 0), (0.04, 0.7, 0.45), SM["metal_green"])], yaw=yaw, collide=collide)
+        ((0.55, 0.35, 0), (0.04, 0.7, 0.45), SM["metal_green"])], yaw=yaw, collide=collide, model="school_desk")
 
 
 # ================================================================================================
@@ -315,19 +319,18 @@ def desk(parent, name, pos, yaw=0.0, collide=True):
 examinable(FURN, "CoatRack", (0.25, 0, 5.0), [
     ((0, 1.6, 0), (0.08, 0.06, 5.6), M["wood_dark"]), ((-0.18, 1.45, 0), (0.04, 0.55, 5.6), M["wood_light"]),
     ((0.15, 0.22, -2.7), (0.3, 0.44, 0.06), M["wood_dark"]), ((0.15, 0.22, 2.7), (0.3, 0.44, 0.06), M["wood_dark"])],
-    DLG_S["hooks"], "Осмотреть крючки")
+    DLG_S["hooks"], "Осмотреть крючки", model="hook_board")
 for i in range(12):
     z = 2.6 + i * 0.44
-    mesh(FURN, f"Hook{i}", (0.12, 1.5, z), (0.1, 0.03, 0.03), M["metal"])
     if i != 6:
         label(FURN, f"HookName{i}", (0.06, 1.7, z), ["Маша К.", "Дима С.", "Оля П.", "Артём Р.", "Саша Б.",
                                                      "Катя Л.", "", "Ваня М.", "Лиза Г.", "Петя Н.", "Аня Ф.",
                                                      "Миша Т."][i], yaw=90, size=22, pixel=0.0025,
               rgb=(0.15, 0.15, 0.15))
-for i, (z, c) in enumerate([(3.0, "fabric_blue"), (3.9, "fabric_red"), (5.7, "fabric_blue"), (6.6, "teddy")]):
-    mesh(MEM, f"Coat{i}", (0.25, 1.15, z), (0.12, 0.6, 0.35), M[c])
-raincoat = examinable(MEM, "Raincoat", (0.25, 0, 5.24), [((0, 1.15, 0), (0.14, 0.62, 0.36), SM["raincoat"])],
-                      DLG_S["raincoat"], "Осмотреть дождевик")
+for i, (z, c) in enumerate([(3.0, "coat_blue"), (3.9, "coat_red"), (5.7, "coat_blue"), (6.6, "coat_brown")]):
+    prop(MEM, f"Coat{i}", (0.17, 0, z), [], collide=False, model=c)
+raincoat = examinable(MEM, "Raincoat", (0.17, 0, 5.24), [((0, 1.15, 0), (0.14, 0.62, 0.36), SM["raincoat"])],
+                      DLG_S["raincoat"], "Осмотреть дождевик", model="raincoat")
 label(MEM, "LinaHookName", (0.06, 1.7, 5.24), "Лина В.", yaw=90, size=22, pixel=0.0025, rgb=(0.15, 0.15, 0.15))
 tag = S.node("NameTag", None, REAL, {"transform": tf((1.4, 0.02, 2.5), 30), "item_flag": '&"school_trace_name_tag"',
                                       "display_name": '"бирка с именем"', "pickup_dialogue": DLG_S["name_tag"]},
@@ -335,11 +338,11 @@ tag = S.node("NameTag", None, REAL, {"transform": tf((1.4, 0.02, 2.5), 30), "ite
 mesh(tag, "Mesh", (0, 0, 0), (0.12, 0.01, 0.05), M["paper"])
 prop(FURN, "Bench", (1.0, 0, 5.0), [((0, 0.42, 0), (0.35, 0.05, 4.0), M["wood_light"]),
                                     ((0, 0.2, -1.8), (0.3, 0.4, 0.05), SM["metal_green"]),
-                                    ((0, 0.2, 1.8), (0.3, 0.4, 0.05), SM["metal_green"])])
+                                    ((0, 0.2, 1.8), (0.3, 0.4, 0.05), SM["metal_green"])], model="school_bench")
 
 examinable(FURN, "Reception", (7.6, 0, 3.0), [((0, 0.55, 0), (2.4, 1.1, 0.6), M["wood_dark"]),
                                               ((0, 1.12, 0.05), (2.5, 0.04, 0.75), M["wood_light"])],
-           DLG_S["reception"], "Посмотреть журнал посещений", model=None)
+           DLG_S["reception"], "Посмотреть журнал посещений", model="reception_desk")
 
 # Стенд «Наш класс — 2Б» на южной стене коридора? Нет: на северной стене холла, справа от проёма.
 board = S.node("ClassPhotoBoard", "StaticBody3D", ".", {"transform": tf((7.8, 1.6, 0.04)), "script": EXAMINE,
@@ -372,7 +375,8 @@ mesh(REAL, "LobbyPapers", (6.4, 0.01, 6.0), (0.6, 0.01, 0.4), M["paper"], yaw=-2
 
 # Шкафчики вдоль коридора A (декор).
 for i in range(6):
-    prop(FURN, f"Locker{i}", (1.0 + i * 0.62, 0, -3.0), [((0, 0.9, 0), (0.6, 1.8, 0.4), SM["metal_green"])])
+    prop(FURN, f"Locker{i}", (1.0 + i * 0.62, 0, -3.0), [((0, 0.9, 0), (0.6, 1.8, 0.4), SM["metal_green"])],
+         model="locker")
 
 # ================================================================================================
 # Класс 1А: шкатулка звучит в REALITY из шкафа для поделок; там рисунок Лины.
@@ -385,15 +389,16 @@ area(".", "MusicHint", (12.0, 1.0, -1.7), (3.0, 2.0, 2.4), HINT_TRIGGER, {
 for r_i in range(3):
     for c in range(2):
         desk(FURN, f"Desk1A_{r_i}{c}", (10.5 + c * 3.2, 0, -9.3 + r_i * 1.6))
-        mesh(REAL, f"Chairs1A_{r_i}{c}", (10.5 + c * 3.2, 0.95, -9.3 + r_i * 1.6), (0.9, 0.4, 0.35), M["wood_light"])
+        prop(REAL, f"Chairs1A_{r_i}{c}", (10.5 + c * 3.2, 0, -9.3 + r_i * 1.6), [], collide=False,
+             model="school_chairs_stacked")
 cupboard = examinable(FURN, "Cupboard1A", (8.4, 0, -10.6), [((0, 1.0, 0), (0.6, 2.0, 1.2), M["wood_dark"])],
-                      DLG_S["cupboard"], "Осмотреть шкаф")
+                      DLG_S["cupboard"], "Осмотреть шкаф", yaw=180, model="school_cupboard")
 MUSIC_POINT = S.node("MusicPoint", "Marker3D", ".", {"transform": tf((8.8, 1.2, -10.6))})
 drawing = S.node("LinaDrawing", None, REAL, {"transform": tf((8.85, 1.05, -10.0), 80),
                                               "item_flag": '&"school_trace_drawing"', "display_name": '"рисунок Лины"',
                                               "pickup_dialogue": DLG_S["drawing"]}, instance=PICKUP)
 mesh(drawing, "Mesh", (0, 0, 0), (0.3, 0.006, 0.21), M["paper"])
-mesh(FURN, "Chalkboard1A", (12.4, 1.6, -11.35), (3.0, 1.1, 0.05), SM["chalkboard"])
+prop(FURN, "Chalkboard1A", (12.4, 1.6, -11.35), [], collide=False, model="chalkboard")
 for i in range(5):
     mesh(MEM, f"KidsDrawing1A_{i}", (9.0 + i * 1.6, 1.8, -3.45), (0.4, 0.3, 0.01), M["paper"])
 
@@ -413,15 +418,15 @@ lina_desk = desk(MEM, "LinaDesk", (19.5, 0, -9.3))
 mesh(MEM, "LinaPencilCase", (19.3, 0.76, -9.3), (0.22, 0.05, 0.08), SM["raincoat"])
 S.node("DeskMemory", None, MEM, {"transform": tf((19.75, 1.0, -9.3)), "memory": MEM_DESK}, instance=FRAGMENT)
 prop(FURN, "TeacherDesk2B", (21.5, 0, -5.0), [((0, 0.75, 0), (1.4, 0.05, 0.7), M["wood_dark"]),
-                                              ((0, 0.37, 0.3), (1.3, 0.7, 0.05), M["wood_dark"])])
+                                              ((0, 0.37, 0.3), (1.3, 0.7, 0.05), M["wood_dark"])], model="teacher_desk")
 S.node("FalseMemory", None, REAL, {"transform": tf((21.2, 1.05, -5.0)), "memory": MEM_FALSE}, instance=FRAGMENT)
 mesh(REAL, "GreenBag", (22.3, 0.12, -4.4), (0.3, 0.24, 0.15), SM["green_bag"], yaw=20)
 board2 = examinable(REAL, "Chalkboard2B", (21.5, 1.6, -11.33), [((0, 0, 0), (3.0, 1.1, 0.05), SM["chalkboard"])],
-                    DLG_S["chalkboard"], "Прочитать надпись на доске")
+                    DLG_S["chalkboard"], "Прочитать надпись на доске", model="chalkboard")
 label(REAL, "BoardText", (21.5, 1.65, -11.29), "Не забудьте забрать детей ДО 16:00", size=34, pixel=0.003,
       rgb=(0.9, 0.9, 0.85))
 examinable(MEM, "Chalkboard2BMemory", (21.5, 1.6, -11.33), [((0, 0, 0), (3.0, 1.1, 0.05), SM["chalkboard"])],
-           DLG_S["chalkboard_m"], "Прочитать надпись на доске")
+           DLG_S["chalkboard_m"], "Прочитать надпись на доске", model="chalkboard")
 label(MEM, "BoardTextMemory", (21.5, 1.65, -11.29), "Тема урока: МОЯ СЕМЬЯ", size=34, pixel=0.003,
       rgb=(0.95, 0.95, 0.9))
 for i in range(6):
@@ -453,7 +458,8 @@ for i, (center, size, spot) in enumerate([
 mesh(REAL, "WingDebris1", (44, 0.05, -2.4), (0.6, 0.1, 0.4), M["debris"], yaw=15)
 mesh(REAL, "WingDebris2", (49.3, 0.04, 5.0), (0.4, 0.08, 0.6), M["debris"], yaw=-25)
 for i in range(4):
-    prop(FURN, f"WingLocker{i}", (39.5 + i * 0.62, 0, -3.0), [((0, 0.9, 0), (0.6, 1.8, 0.4), SM["metal_green"])])
+    prop(FURN, f"WingLocker{i}", (39.5 + i * 0.62, 0, -3.0), [((0, 0.9, 0), (0.6, 1.8, 0.4), SM["metal_green"])],
+         model="locker")
 
 # ================================================================================================
 # Учительская: классный журнал (применение воспоминания) и стекло-замок архива (жертва).
@@ -506,9 +512,7 @@ S.node("Glow", "OmniLight3D", plate, {"transform": tf((0, 0, -0.3)), "light_colo
 # ================================================================================================
 for i in range(3):
     examinable(FURN, f"ArchiveShelf{i}", (34.45, 0, 31.2 + i * 1.6), [((0, 1.0, 0), (0.6, 2.0, 1.4), M["metal"])],
-               DLG_S["archive_shelves"], "Осмотреть папки")
-    for k in range(4):
-        mesh(FURN, f"Files{i}_{k}", (34.5, 0.4 + k * 0.45, 31.2 + i * 1.6), (0.35, 0.3, 1.2), M["book_beige"])
+               DLG_S["archive_shelves"], "Осмотреть папки", model="archive_shelf")
 prop(FURN, "ArchiveDesk", (39.5, 0, 34.8), [((0, 0.74, 0), (1.2, 0.04, 0.9), None)], model="kitchen_table")
 S.node("AnnaNote", None, ".", {"transform": tf((39.5, 1.05, 34.8)), "memory": MEM_ANNA}, instance=FRAGMENT)
 

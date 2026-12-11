@@ -5,4 +5,5 @@
 resource_name = "mirror"
 albedo_color = Color(0.16, 0.18, 0.21, 1)
 roughness = 0.3
+vertex_color_use_as_albedo = true
 metallic = 0.7

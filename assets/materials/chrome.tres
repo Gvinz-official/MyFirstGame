@@ -4,5 +4,6 @@
 [resource]
 resource_name = "chrome"
 albedo_color = Color(0.78, 0.79, 0.8, 1)
-roughness = 0.18
-metallic = 0.9
+roughness = 0.15
+vertex_color_use_as_albedo = true
+metallic = 0.95

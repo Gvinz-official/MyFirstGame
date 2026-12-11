@@ -5,6 +5,7 @@
 resource_name = "paper"
 albedo_color = Color(0.85, 0.82, 0.74, 1)
 roughness = 0.9
+vertex_color_use_as_albedo = true
 emission_enabled = true
 emission = Color(0.35, 0.33, 0.28, 1)
 emission_energy_multiplier = 0.35

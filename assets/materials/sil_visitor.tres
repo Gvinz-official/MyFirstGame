@@ -5,3 +5,4 @@
 resource_name = "sil_visitor"
 albedo_color = Color(0.02, 0.02, 0.025, 1)
 roughness = 1
+vertex_color_use_as_albedo = true

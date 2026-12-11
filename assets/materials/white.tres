@@ -3,5 +3,6 @@
 
 [resource]
 resource_name = "white"
-albedo_color = Color(0.78, 0.78, 0.76, 1)
+albedo_color = Color(0.8, 0.8, 0.78, 1)
 roughness = 0.5
+vertex_color_use_as_albedo = true

@@ -107,12 +107,13 @@ The Hollow приходит из главной комнаты, копируя �
 - `scenes/horror/hollow.tscn` — The Hollow; `scripts/horror/first_visitor_event.gd` — постановка сцены.
 - `scenes/interactables/wardrobe.tscn` (`hiding_spot.gd`) — укрытие; `scripts/player/footsteps.gd` — шаги игрока.
 - `assets/textures/` — текстуры Poly Haven (CC0), источники в `assets/textures/CREDITS.md`.
-- `assets/materials/` — общие материалы (`.tres`) квартиры и моделей; их пишет `tools/build_apartment.py`.
-- `assets/models/furniture/` — модели мебели, дверей и шкафа-укрытия (`.glb`), созданные скриптом Blender `tools/blender/build_furniture.py`; сторонних ассетов в них нет. Пересборка:
+- `assets/materials/` — общие материалы (`.tres`) уровней и моделей; их пишут `tools/build_apartment.py` и `tools/build_school.py` (общие функции — `tools/level_kit.py`, там же плинтусы, карнизы, наличники и подоконники). `contact_shadow.tres` — мягкая тень под мебелью.
+- `assets/models/furniture/` — модели мебели квартиры и школы, дверей, штор, радиаторов и шкафа-укрытия (`.glb`), созданные скриптом Blender `tools/blender/build_furniture.py`; сторонних ассетов в них нет. Ткани (одеяла, шторы, подушки) строятся процедурно со складками; затенение в углах (ambient occlusion) запекается в Cycles в цвета вершин, под предметами на полу — сетка контактной тени. Пересборка:
   1. `pip install bpy` (модуль Blender для Python; проверено на Blender 5.3 и Python 3.13);
-  2. `python3 tools/build_apartment.py` — материалы и сцена квартиры;
+  2. `python3 tools/build_apartment.py` и `python3 tools/build_school.py` — материалы и сцены уровней;
   3. `python3 tools/blender/build_furniture.py` — модели (можно перечислить имена, например `chair sofa`);
   4. открыть проект в Godot (импорт), затем `python3 tools/blender/set_external_materials.py` и ещё раз открыть проект: модели получат материалы из `assets/materials/`.
+  5. Параметры импорта текстур (сжатие для 3D, mipmaps, normal map): `python3 tools/set_texture_imports.py`, затем ещё один импорт.
 - `assets/audio/sfx/`, `assets/audio/ambience/` — звуки, сгенерированные в ElevenLabs (источник и лицензия — `assets/audio/CREDITS.md`). Синтетические заглушки можно вернуть: `python3 tools/generate_audio.py`.
 - `scenes/ui/game_ui.tscn` — HUD, журнал, пауза; `GameUI` — единственный владелец паузы и курсора.
 

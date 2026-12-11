@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+
+[resource]
+resource_name = "trim"
+albedo_color = Color(0.86, 0.85, 0.82, 1)
+roughness = 0.55
+vertex_color_use_as_albedo = true

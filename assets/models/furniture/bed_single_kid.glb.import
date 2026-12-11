@@ -42,15 +42,25 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
+"contact_shadow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
+"use_external/path": "res://assets/materials/contact_shadow.tres"
+},
 "fabric_pink": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/fabric_pink.tres",
 "use_external/path": "res://assets/materials/fabric_pink.tres"
 },
-"white": {
+"linen": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/white.tres",
-"use_external/path": "res://assets/materials/white.tres"
+"use_external/fallback_path": "res://assets/materials/linen.tres",
+"use_external/path": "res://assets/materials/linen.tres"
 },
 "wood_light": {
 "use_external/enabled": true,

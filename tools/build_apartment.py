@@ -69,9 +69,9 @@ wall_z(WALLS, 3.8, 4.0, 0, 4.4)
 wall_z(WALLS, 6.2, 6.4, 0, 4.4)
 wall_z(WALLS, 6.4, 6.6, 6.2, 11, [(8.0, 9.2, 0.0, DOOR_H)])
 # Лестничная площадка за входной дверью.
-wall_x(WALLS, 4.4, 4.6, 11 + T, 13.2, reality=(M["landing"], M["landing"]))
-wall_x(WALLS, 6.0, 6.2, 11 + T, 13.2, reality=(M["landing"], M["landing"]))
-wall_z(WALLS, 13.0, 13.2, 4.6, 6.0, reality=(M["landing"], M["landing"]))
+wall_x(WALLS, 4.4, 4.6, 11 + T, 13.2, reality=(M["landing_wall"], M["landing_wall"]))
+wall_x(WALLS, 6.0, 6.2, 11 + T, 13.2, reality=(M["landing_wall"], M["landing_wall"]))
+wall_z(WALLS, 13.0, 13.2, 4.6, 6.0, reality=(M["landing_wall"], M["landing_wall"]))
 
 # Полы и потолки (каждая комната на полстены шире, чтобы стыки были под стенами и в проёмах).
 FLOORS = S.node("Floors", "Node3D", G)
@@ -92,7 +92,7 @@ for name, (x0, x1, z0, z1, floor_mats) in ROOMS.items():
     solid(FLOORS, f"{name}Floor", ((x0e + x1e) / 2, -0.05, (z0e + z1e) / 2), size_f, floor_mats[0], reality=floor_mats)
     solid(FLOORS, f"{name}Ceiling", ((x0e + x1e) / 2, H + 0.05, (z0e + z1e) / 2), size_f, CEIL_R[0], reality=CEIL_R)
 solid(FLOORS, "LandingFloor", (12.1, -0.05, 5.3), (1.8, 0.1, 1.6), M["landing"])
-solid(FLOORS, "LandingCeiling", (12.1, H + 0.05, 5.3), (1.8, 0.1, 1.6), M["landing"])
+solid(FLOORS, "LandingCeiling", (12.1, H + 0.05, 5.3), (1.8, 0.1, 1.6), M["landing_wall"])
 # Тёмный пролёт лестницы вниз: чёрная «пустота», в которую уходит площадка.
 mesh(FLOORS, "StairVoid", (12.6, 0.006, 5.3), (0.7, 0.02, 1.2), M["dark_void"])
 
@@ -106,7 +106,13 @@ for i, (cx, cz, w, along_x) in enumerate([
     mesh(WINDOWS, f"Glass{i}", (cx, 1.5, cz), size, WIN_R[0], reality=WIN_R)
     mesh(WINDOWS, f"FrameH{i}", (cx, 1.5, cz + (0.06 if cz < 0 else -0.06)), (w, 0.04, 0.04), M["wood_dark"])
     mesh(WINDOWS, f"FrameV{i}", (cx, 1.5, cz + (0.06 if cz < 0 else -0.06)), (0.04, 1.2, 0.04), M["wood_dark"])
-    mesh(WINDOWS, f"Sill{i}", (cx, 0.88, cz + (0.2 if cz < 0 else -0.2)), (w + 0.1, 0.04, 0.3), M["white"])
+
+# Радиаторы под окнами и шторы (кроме кухни: там полка с копилкой рядом с окном).
+for i, (cx, cz, yaw, curtains) in enumerate([(2.5, 0.0, 0, "curtains_120"), (9.5, 0.0, 0, "curtains_kid"),
+                                             (4.1, 11.0, 180, "curtains_140"), (9.2, 11.0, 180, None)]):
+    prop(WINDOWS, f"Radiator{i}", (cx, 0, cz), [], yaw=yaw, collide=False, model="radiator")
+    if curtains:
+        prop(WINDOWS, f"Curtains{i}", (cx, 0, cz), [], yaw=yaw, collide=False, model=curtains)
 
 # --- Свет -----------------------------------------------------------------------------------------
 LIGHTS = S.node("Lights", "Node3D")
