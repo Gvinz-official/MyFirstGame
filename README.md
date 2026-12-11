@@ -1,4 +1,4 @@
-# The Last One Who Remembers — Prototype 0.3
+# The Last One Who Remembers — Horror Prototype (этап 4)
 
 Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, GDScript, Compatibility renderer.
 
@@ -25,6 +25,13 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 один обрывок лежит на коробке только в REALITY, второй — на столе только в MEMORY. Сложенная фотография
 даёт подсказку, после которой в MEMORY у ковра появляется ключ Лины. Ключ отпирает дверь; внутри второе воспоминание.
 
+## Хоррор-сцена «The First Visitor» (этап 4)
+
+После шкатулки в комнате Лины мелодия обрывается, гаснет свет, мир возвращается в REALITY (Q заблокирована).
+The Hollow приходит из главной комнаты, копируя услышанные ранее звуки (шаги Элиаса, скрип двери), появляется
+в проёме и преследует игрока. Спасение — спрятаться в шкаф (E) и не выходить, пока оно не исчезнет, или продержаться
+до конца погони. Если поймает — перезапуск с автоматического чекпоинта в начале сцены.
+
 ## Структура
 
 - `scenes/main/main.tscn` — точка входа: тестовая комната + игрок.
@@ -40,6 +47,11 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 - `scripts/dialogue/` — Autoload `DialogueManager` и ресурсы `DialogueData` / `DialogueLine` (`resources/dialogues/*.tres`), субтитры.
 - `scripts/save/save_manager.gd` — Autoload `SaveManager`, один слот в `user://savegame.json`.
 - `scenes/interactables/door.tscn`, `pickup_item.tscn`; компоненты `examinable.gd`, `dialogue_trigger.gd`, `flag_visibility.gd`, `photo_frame_puzzle.gd`.
+- `scripts/horror/horror_director.gd` — Autoload `HorrorDirector`: активное событие, блокировка реальности, напряжение (гул/сердцебиение), «пойман → чекпоинт».
+- `scripts/audio/sound_manager.gd` — Autoload `SoundManager`: 3D-звуки и `sound_reported` (что «слышит» мир).
+- `scenes/horror/hollow.tscn` — The Hollow; `scripts/horror/first_visitor_event.gd` — постановка сцены.
+- `scenes/interactables/wardrobe.tscn` (`hiding_spot.gd`) — укрытие; `scripts/player/footsteps.gd` — шаги игрока.
+- `assets/audio/sfx/` — временные синтезированные звуки; пересоздаются `python3 tools/generate_audio.py`.
 - `scenes/ui/game_ui.tscn` — HUD, журнал, пауза; `GameUI` — единственный владелец паузы и курсора.
 
 ## Новое воспоминание

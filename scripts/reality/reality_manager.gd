@@ -7,6 +7,8 @@ signal reality_changed(new_state: State)
 enum State { REALITY, MEMORY }
 
 var current_state: State = State.REALITY
+## Пока true, игрок не может переключать реальность (ставит HorrorDirector во время событий).
+var locked: bool = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -16,6 +18,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func toggle() -> void:
+	if locked:
+		print("[RealityManager] Toggle ignored: reality is locked")
+		return
 	set_state(State.MEMORY if current_state == State.REALITY else State.REALITY)
 
 

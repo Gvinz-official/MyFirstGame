@@ -20,6 +20,11 @@ func _on_body_entered(body: Node3D) -> void:
 	set_deferred("monitoring", false)
 	PuzzleManager.set_flag(played_flag)
 	if delay > 0.0:
-		await get_tree().create_timer(delay, false).timeout
+		# Таймер — дочерний узел: если сцену перезагрузят во время задержки, он удалится вместе с триггером.
+		var timer := Timer.new()
+		timer.one_shot = true
+		add_child(timer)
+		timer.start(delay)
+		await timer.timeout
 	DialogueManager.play(dialogue)
 	queue_free()

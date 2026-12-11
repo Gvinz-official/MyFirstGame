@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.26, 0.19, 0.14, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="Mesh_Back"]
+material = SubResource("Mat_wood")
+size = Vector3(1.0, 2.0, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_SideLeft"]
+material = SubResource("Mat_wood")
+size = Vector3(0.03, 2.0, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_SideRight"]
+material = SubResource("Mat_wood")
+size = Vector3(0.03, 2.0, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_Top"]
+material = SubResource("Mat_wood")
+size = Vector3(1.0, 0.03, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_Bottom"]
+material = SubResource("Mat_wood")
+size = Vector3(1.0, 0.03, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorLeft"]
+material = SubResource("Mat_wood")
+size = Vector3(0.48, 1.94, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorRight"]
+material = SubResource("Mat_wood")
+size = Vector3(0.48, 1.94, 0.03)
+
+[sub_resource type="BoxShape3D" id="Shape_wardrobe"]
+size = Vector3(1, 2, 0.6)
+
+[node name="Wardrobe" type="StaticBody3D"]
+script = ExtResource("1_hide")
+prompt = "Спрятаться в шкаф"
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_wardrobe")
+
+[node name="Shell" type="Node3D" parent="."]
+
+[node name="Back" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.285)
+mesh = SubResource("Mesh_Back")
+
+[node name="SideLeft" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.485, 1.0, 0)
+mesh = SubResource("Mesh_SideLeft")
+
+[node name="SideRight" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.485, 1.0, 0)
+mesh = SubResource("Mesh_SideRight")
+
+[node name="Top" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.985, 0)
+mesh = SubResource("Mesh_Top")
+
+[node name="Bottom" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("Mesh_Bottom")
+
+[node name="DoorLeft" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.0, 0.285)
+mesh = SubResource("Mesh_DoorLeft")
+
+[node name="DoorRight" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 1.0, 0.285)
+mesh = SubResource("Mesh_DoorRight")
+
+[node name="ViewPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.6, 0.12)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.85)

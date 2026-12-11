@@ -32,6 +32,8 @@ func _on_visibility_changed() -> void:
 		_update_sensitivity_label()
 		_status.text = ""
 		_load_button.disabled = not SaveManager.has_save()
+		_save_button.disabled = HorrorDirector.is_event_active()
+		_save_button.tooltip_text = "Сейчас нельзя сохраниться" if _save_button.disabled else ""
 		_resume_button.grab_focus()
 
 

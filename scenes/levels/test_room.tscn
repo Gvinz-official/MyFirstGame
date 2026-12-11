@@ -1,4 +1,4 @@
-[gd_scene load_steps=99 format=3]
+[gd_scene load_steps=104 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/memory_fragment.tscn" id="2_fragment"]
@@ -14,6 +14,11 @@
 [ext_resource type="Script" path="res://scripts/puzzles/flag_visibility.gd" id="12_flagvis"]
 [ext_resource type="Script" path="res://scripts/puzzles/photo_frame_puzzle.gd" id="13_photo"]
 [ext_resource type="Resource" path="res://resources/memories/memory_002_music_box.tres" id="14_mem2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/wardrobe.tscn" id="15_wardrobe"]
+[ext_resource type="PackedScene" path="res://scenes/horror/hollow.tscn" id="16_hollow"]
+[ext_resource type="Script" path="res://scripts/horror/first_visitor_event.gd" id="17_visitor"]
+[ext_resource type="Resource" path="res://resources/dialogues/visitor_warning.tres" id="18_vwarn"]
+[ext_resource type="Resource" path="res://resources/dialogues/visitor_after.tres" id="19_vafter"]
 [ext_resource type="Resource" path="res://resources/dialogues/intro.tres" id="d0_intro"]
 [ext_resource type="Resource" path="res://resources/dialogues/door_locked.tres" id="d1_door_locked"]
 [ext_resource type="Resource" path="res://resources/dialogues/door_unlocked.tres" id="d2_door_unlocked"]
@@ -701,3 +706,30 @@ played_flag = &"lina_room_entered"
 
 [node name="Collision" type="CollisionShape3D" parent="LinaRoomTrigger"]
 shape = SubResource("Shape_small_room_trigger")
+
+[node name="Wardrobe" parent="." instance=ExtResource("15_wardrobe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, -1.65)
+
+[node name="Hollow" parent="." instance=ExtResource("16_hollow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 3.5)
+
+[node name="FirstVisitorEvent" type="Node3D" parent="." node_paths=PackedStringArray("hollow", "hiding_spot", "room_light", "main_light")]
+script = ExtResource("17_visitor")
+hollow = NodePath("../Hollow")
+hiding_spot = NodePath("../Wardrobe")
+room_light = NodePath("../LinaRoomLight")
+main_light = NodePath("../CeilingLight")
+warning_dialogue = ExtResource("18_vwarn")
+after_dialogue = ExtResource("19_vafter")
+
+[node name="SpawnPoint" type="Marker3D" parent="FirstVisitorEvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 3.5)
+
+[node name="DoorwayOuter" type="Marker3D" parent="FirstVisitorEvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 0)
+
+[node name="DoorwayInner" type="Marker3D" parent="FirstVisitorEvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, 0)
+
+[node name="MusicBoxPoint" type="Marker3D" parent="FirstVisitorEvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.05, 0)

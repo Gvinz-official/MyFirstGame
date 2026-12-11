@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_64jf2"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_3u6cr"]
+
+[sub_resource type="Resource" id="Resource_kf574"]
+script = ExtResource("1_64jf2")
+speaker = "Лина"
+text = "Папа... слышишь шаги? Это не твои шаги."
+duration = 3.2
+
+[sub_resource type="Resource" id="Resource_iq3st"]
+script = ExtResource("1_64jf2")
+speaker = "Лина"
+text = "Спрячься. Пожалуйста."
+duration = 2.4
+
+[resource]
+script = ExtResource("2_3u6cr")
+dialogue_id = &"visitor_warning"
+lines = Array[ExtResource("1_64jf2")]([SubResource("Resource_kf574"), SubResource("Resource_iq3st")])

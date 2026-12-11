@@ -15,6 +15,7 @@ signal closed
 @export var unlock_dialogue: DialogueData
 @export var open_angle_degrees: float = 95.0
 @export var open_duration: float = 0.9
+@export var creak_sound: AudioStream = preload("res://assets/audio/sfx/door_creak.wav")
 
 var _is_open: bool = false
 var _closed_yaw: float = 0.0
@@ -63,6 +64,10 @@ func set_open(value: bool) -> void:
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_tween.tween_property(self, "rotation:y", target, open_duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if creak_sound != null:
+		var sound_position: Vector3 = global_position + Vector3(0, 1.2, 0)
+		SoundManager.play_3d(creak_sound, sound_position, -4.0, randf_range(0.92, 1.08))
+		SoundManager.report_sound(&"door_creak", creak_sound, sound_position, self)
 	if value:
 		opened.emit()
 	else:

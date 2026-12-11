@@ -8,6 +8,8 @@ signal game_saved
 signal game_loaded
 
 const SAVE_PATH: String = "user://savegame.json"
+## Автоматический чекпоинт перед хоррор-событиями; используется при поимке игрока.
+const CHECKPOINT_PATH: String = "user://checkpoint.json"
 const SAVE_VERSION: int = 1
 
 
@@ -15,7 +17,15 @@ func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 
 
-func save_game() -> bool:
+func save_checkpoint() -> bool:
+	return save_game(CHECKPOINT_PATH)
+
+
+func load_checkpoint() -> bool:
+	return load_game(CHECKPOINT_PATH)
+
+
+func save_game(path: String = SAVE_PATH) -> bool:
 	var scene: Node = get_tree().current_scene
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if scene == null or scene.scene_file_path.is_empty() or player == null:
@@ -29,21 +39,22 @@ func save_game() -> bool:
 		"memories": MemoryManager.get_save_data(),
 		"puzzles": PuzzleManager.get_save_data(),
 	}
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_warning("SaveManager: cannot write save (%s)" % error_string(FileAccess.get_open_error()))
 		return false
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
-	print("[SaveManager] Saved to %s" % SAVE_PATH)
-	game_saved.emit()
+	print("[SaveManager] Saved to %s" % path)
+	if path == SAVE_PATH:
+		game_saved.emit()
 	return true
 
 
-func load_game() -> bool:
-	if not has_save():
+func load_game(path: String = SAVE_PATH) -> bool:
+	if not FileAccess.file_exists(path):
 		return false
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not parsed is Dictionary:
 		push_warning("SaveManager: save file is corrupted")
 		return false
@@ -57,6 +68,7 @@ func load_game() -> bool:
 		return false
 
 	DialogueManager.stop()
+	HorrorDirector.reset()
 	RealityManager.apply_save_data(data.get("reality", {}))
 	MemoryManager.apply_save_data(data.get("memories", {}))
 	PuzzleManager.apply_save_data(data.get("puzzles", {}))
@@ -65,16 +77,16 @@ func load_game() -> bool:
 	if get_tree().change_scene_to_file(scene_path) != OK:
 		push_warning("SaveManager: failed to change scene to %s" % scene_path)
 		return false
-	_finish_load(data.get("player", {}))
+	_finish_load(data.get("player", {}), path)
 	return true
 
 
 ## Вторая половина загрузки: ждёт новую сцену и ставит игрока на сохранённое место.
 ## Корутина живёт в Autoload, поэтому не прерывается удалением старой сцены.
-func _finish_load(player_data: Dictionary) -> void:
+func _finish_load(player_data: Dictionary, path: String) -> void:
 	await get_tree().scene_changed
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if player != null:
 		player.apply_save_data(player_data)
-	print("[SaveManager] Loaded %s" % SAVE_PATH)
+	print("[SaveManager] Loaded %s" % path)
 	game_loaded.emit()

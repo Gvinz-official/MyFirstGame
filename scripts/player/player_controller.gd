@@ -2,6 +2,7 @@ extends CharacterBody3D
 ## Игрок от первого лица: движение, прыжок, обзор мышью, фонарик и луч взаимодействия.
 ## Логика конкретных объектов живёт в самих объектах (методы interact() и get_interaction_prompt()).
 ## Курсором и паузой управляет GameUI, а не игрок.
+## Может прятаться в укрытиях (HidingSpot): тело выключается, камера стоит внутри укрытия.
 
 ## Текст подсказки для объекта под прицелом; пустая строка, если взаимодействовать не с чем.
 signal interaction_prompt_changed(prompt: String)
@@ -15,12 +16,20 @@ signal interaction_prompt_changed(prompt: String)
 ## Радиан на пиксель движения мыши при множителе чувствительности 1.0.
 @export var base_mouse_sensitivity: float = 0.0025
 @export_range(10.0, 89.0) var max_pitch_degrees: float = 85.0
+## Насколько можно повернуть голову влево/вправо, сидя в укрытии.
+@export_range(10.0, 90.0) var hiding_yaw_limit_degrees: float = 50.0
+
+## false — игрок не двигается и не взаимодействует (постановочные моменты, затемнение).
+var controls_enabled: bool = true
 
 var _current_prompt: String = ""
+var _hiding_spot: Node3D
+var _hiding_yaw: float = 0.0
 
 @onready var _head: Node3D = $Head
 @onready var _interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 @onready var _flashlight: SpotLight3D = $Head/Camera3D/Flashlight
+@onready var _collision: CollisionShape3D = $CollisionShape3D
 
 
 func _ready() -> void:
@@ -33,17 +42,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			_look(event as InputEventMouseMotion)
 	elif event.is_action_pressed("toggle_flashlight"):
 		_flashlight.visible = not _flashlight.visible
-	elif event.is_action_pressed("interact"):
-		_try_interact()
+	elif event.is_action_pressed("interact") and controls_enabled:
+		if is_hidden():
+			exit_hiding()
+		else:
+			_try_interact()
 
 
 func _physics_process(delta: float) -> void:
+	if is_hidden():
+		velocity = Vector3.ZERO
+		_update_interaction_prompt()
+		return
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	elif Input.is_action_just_pressed("jump"):
+	elif Input.is_action_just_pressed("jump") and controls_enabled:
 		velocity.y = jump_velocity
 
-	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input_dir: Vector2 = Vector2.ZERO
+	if controls_enabled:
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	var target: Vector3 = direction * walk_speed
 	var weight: float = clampf(acceleration * delta, 0.0, 1.0)
@@ -56,7 +75,12 @@ func _physics_process(delta: float) -> void:
 
 func _look(motion: InputEventMouseMotion) -> void:
 	var sensitivity: float = base_mouse_sensitivity * SettingsManager.mouse_sensitivity
-	rotate_y(-motion.relative.x * sensitivity)
+	if is_hidden():
+		var yaw_limit: float = deg_to_rad(hiding_yaw_limit_degrees)
+		var offset: float = wrapf(rotation.y - motion.relative.x * sensitivity - _hiding_yaw, -PI, PI)
+		rotation.y = _hiding_yaw + clampf(offset, -yaw_limit, yaw_limit)
+	else:
+		rotate_y(-motion.relative.x * sensitivity)
 	# Наклон считаем числом и ограничиваем до применения: резкий рывок мыши не перевернёт камеру.
 	var limit: float = deg_to_rad(max_pitch_degrees)
 	_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * sensitivity, -limit, limit)
@@ -73,17 +97,50 @@ func _get_interaction_target() -> Object:
 
 func _update_interaction_prompt() -> void:
 	var prompt: String = ""
-	var target: Object = _get_interaction_target()
-	if target != null:
+	var target: Object = null if is_hidden() else _get_interaction_target()
+	if is_hidden():
+		prompt = "Выйти из укрытия"
+	elif target != null:
 		prompt = target.get_interaction_prompt() if target.has_method("get_interaction_prompt") else "Взаимодействовать"
 	if prompt != _current_prompt:
 		_current_prompt = prompt
 		interaction_prompt_changed.emit(prompt)
 
 
+## Спрятаться: тело выключается, камера переносится в точку обзора укрытия.
+func enter_hiding(spot: Node3D) -> void:
+	if is_hidden() or spot == null:
+		return
+	_hiding_spot = spot
+	var view: Node3D = spot.get_view_point()
+	_collision.set_deferred("disabled", true)
+	velocity = Vector3.ZERO
+	global_position = view.global_position - Vector3(0, _head.position.y, 0)
+	rotation.y = view.global_rotation.y
+	_hiding_yaw = rotation.y
+	_head.rotation.x = 0.0
+	spot.on_player_entered(self)
+
+
+func exit_hiding() -> void:
+	if not is_hidden():
+		return
+	var spot: Node3D = _hiding_spot
+	_hiding_spot = null
+	global_position = spot.get_exit_position()
+	_collision.set_deferred("disabled", false)
+	spot.on_player_exited(self)
+
+
+func is_hidden() -> bool:
+	return _hiding_spot != null
+
+
 func get_save_data() -> Dictionary:
+	# Сохраняясь в укрытии, записываем точку выхода, чтобы после загрузки не оказаться внутри шкафа.
+	var pos: Vector3 = _hiding_spot.get_exit_position() if is_hidden() else global_position
 	return {
-		"position": [global_position.x, global_position.y, global_position.z],
+		"position": [pos.x, pos.y, pos.z],
 		"yaw": rotation.y,
 		"pitch": _head.rotation.x,
 		"flashlight": _flashlight.visible,

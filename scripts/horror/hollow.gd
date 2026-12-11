@@ -1,0 +1,156 @@
+extends Node3D
+## The Hollow — проявление повреждённых воспоминаний. Не обычный враг: не патрулирует и не атакует сам.
+## Им полностью управляет скрипт события: показать, провести по точкам, преследовать цель, скрыть.
+## Двигается рывками с задержками. Запоминает услышанные звуки (SoundManager) и воспроизводит их как свои.
+
+signal arrived
+
+enum Mode { IDLE, WALK, PURSUE }
+
+@export var default_footstep: AudioStream = preload("res://assets/audio/sfx/footstep.wav")
+@export var stride: float = 0.75
+## Множитель скорости во время «рывка»: компенсирует паузы, чтобы средняя скорость была близка к заданной.
+@export var burst_multiplier: float = 1.6
+
+var _mode: Mode = Mode.IDLE
+var _path: Array[Vector3] = []
+var _goal_provider: Callable
+var _speed: float = 1.0
+var _moving_phase: bool = true
+var _phase_left: float = 0.0
+var _step_distance: float = 0.0
+var _heard: Dictionary = {}  # tag -> AudioStream
+
+@onready var _visual: Node3D = $Visual
+@onready var _voice: AudioStreamPlayer3D = $Voice
+
+
+func _ready() -> void:
+	visible = false
+	SoundManager.sound_reported.connect(_on_sound_reported)
+
+
+func _physics_process(delta: float) -> void:
+	match _mode:
+		Mode.WALK:
+			if _path.is_empty():
+				_finish_walk()
+			elif _advance_toward(_path[0], delta):
+				_path.pop_front()
+				if _path.is_empty():
+					_finish_walk()
+		Mode.PURSUE:
+			if _goal_provider.is_valid():
+				_advance_toward(_goal_provider.call(), delta)
+
+
+## Пройти по точкам (можно невидимым — тогда слышны только шаги). По прибытии — сигнал arrived.
+func walk_path(points: Array[Vector3], speed: float) -> void:
+	_path = points.duplicate()
+	_speed = speed
+	_mode = Mode.WALK
+
+
+## Двигаться к точке, которую каждый кадр возвращает goal_provider.
+func pursue(goal_provider: Callable, speed: float) -> void:
+	_goal_provider = goal_provider
+	_speed = speed
+	_mode = Mode.PURSUE
+
+
+func stop() -> void:
+	_mode = Mode.IDLE
+	_path.clear()
+
+
+## Manifestation: появиться, мерцая.
+func manifest() -> void:
+	await _flicker(true)
+
+
+## Disappearance: исчезнуть, мерцая, и остановиться.
+func vanish() -> void:
+	stop()
+	await _flicker(false)
+
+
+## Резкие смещения на месте (стадия Distortion).
+func distort(duration: float) -> void:
+	var elapsed: float = 0.0
+	while elapsed < duration:
+		_visual.position = Vector3(randf_range(-0.12, 0.12), 0, randf_range(-0.12, 0.12))
+		_visual.rotation.z = randf_range(-0.15, 0.15)
+		await _wait(0.07)
+		elapsed += 0.07
+	_visual.position = Vector3.ZERO
+	_visual.rotation.z = 0.0
+
+
+## Воспроизвести ранее услышанный звук по тегу; если такого не слышал — fallback.
+func mimic(tag: StringName, fallback: AudioStream = null) -> void:
+	var stream: AudioStream = _heard.get(tag, fallback)
+	if stream == null:
+		return
+	_voice.stream = stream
+	_voice.pitch_scale = randf_range(0.85, 0.95)  # чуть ниже оригинала — почти как настоящий
+	_voice.play()
+
+
+func has_heard(tag: StringName) -> bool:
+	return _heard.has(tag)
+
+
+func face_toward(point: Vector3) -> void:
+	var to := point - global_position
+	to.y = 0.0
+	if to.length() > 0.01:
+		rotation.y = atan2(-to.x, -to.z)
+
+
+func _advance_toward(goal: Vector3, delta: float) -> bool:
+	_phase_left -= delta
+	if _phase_left <= 0.0:
+		_moving_phase = not _moving_phase
+		_phase_left = randf_range(0.3, 0.55) if _moving_phase else randf_range(0.12, 0.3)
+	var to := goal - global_position
+	to.y = 0.0
+	var remaining: float = to.length()
+	if remaining < 0.05:
+		return true
+	if not _moving_phase:
+		return false
+	face_toward(goal)
+	var step: float = minf(_speed * burst_multiplier * delta, remaining)
+	global_position += to / remaining * step
+	_step_distance += step
+	if _step_distance >= stride:
+		_step_distance = 0.0
+		mimic(&"elias_footstep", default_footstep)
+	return remaining - step < 0.05
+
+
+func _finish_walk() -> void:
+	_mode = Mode.IDLE
+	arrived.emit()
+
+
+func _flicker(show: bool) -> void:
+	for i in 6:
+		visible = (i % 2 == 0) == show
+		await _wait(randf_range(0.04, 0.12))
+	visible = show
+
+
+func _on_sound_reported(tag: StringName, stream: AudioStream, _position: Vector3, _source: Node) -> void:
+	if stream != null:
+		_heard[tag] = stream
+
+
+## Пауза через дочерний Timer: при перезагрузке сцены корутина не продолжится на удалённом узле.
+func _wait(seconds: float) -> void:
+	var timer := Timer.new()
+	timer.one_shot = true
+	add_child(timer)
+	timer.start(seconds)
+	await timer.timeout
+	timer.queue_free()
