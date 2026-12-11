@@ -41,32 +41,38 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
- "materials": {
-  "black": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/black.tres"
-  },
-  "book_beige": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/book_beige.tres"
-  },
-  "fabric_red": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/fabric_red.tres"
-  },
-  "teddy": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/teddy.tres"
-  },
-  "toy_blue": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/toy_blue.tres"
-  },
-  "toy_yellow": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/toy_yellow.tres"
-  }
- }
+"materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
+"book_beige": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/book_beige.tres",
+"use_external/path": "res://assets/materials/book_beige.tres"
+},
+"fabric_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/fabric_red.tres",
+"use_external/path": "res://assets/materials/fabric_red.tres"
+},
+"teddy": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/teddy.tres",
+"use_external/path": "res://assets/materials/teddy.tres"
+},
+"toy_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_blue.tres",
+"use_external/path": "res://assets/materials/toy_blue.tres"
+},
+"toy_yellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_yellow.tres",
+"use_external/path": "res://assets/materials/toy_yellow.tres"
+}
+}
 }
 gltf/naming_version=2
 gltf/embedded_image_handling=1

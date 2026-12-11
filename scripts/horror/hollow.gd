@@ -20,6 +20,7 @@ var _moving_phase: bool = true
 var _phase_left: float = 0.0
 var _step_distance: float = 0.0
 var _heard: Dictionary = {}  # tag -> AudioStream
+var _flicker_id: int = 0  # новое мерцание отменяет начатое раньше: побеждает последний вызов
 
 @onready var _visual: Node3D = $Visual
 @onready var _voice: AudioStreamPlayer3D = $Voice
@@ -135,9 +136,13 @@ func _finish_walk() -> void:
 
 
 func _flicker(show: bool) -> void:
+	_flicker_id += 1
+	var id: int = _flicker_id
 	for i in 6:
 		visible = (i % 2 == 0) == show
 		await _wait(randf_range(0.04, 0.12))
+		if id != _flicker_id:
+			return
 	visible = show
 
 

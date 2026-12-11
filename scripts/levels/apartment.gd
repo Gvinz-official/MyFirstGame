@@ -1,9 +1,10 @@
 extends Node3D
 ## Уровень «Квартира» (Vertical Slice). Сюжетный порядок событий, которые не привязаны к одной зоне:
 ## вступление и подсказки, шаги в коридоре после ключа, открытая входная дверь после The First Visitor,
-## автосохранение на важных шагах и финальная карточка демо.
+## автосохранение на важных шагах и переход в школу с лестничной площадки.
 ## Остальное (головоломки, аномалии в зонах, хоррор-сцена) живёт в своих узлах уровня.
 
+const NEXT_LEVEL_SCENE: String = "res://scenes/main/school_game.tscn"
 const AUTOSAVE_FLAGS: Array[StringName] = [
 	&"photo_restored", &"lina_key", &"lina_room_door_unlocked", &"first_visitor_done", &"front_door_unlocked",
 ]
@@ -18,6 +19,7 @@ const AUTOSAVE_FLAGS: Array[StringName] = [
 @export var intro_dialogue: DialogueData
 @export var footsteps_dialogue: DialogueData
 @export var front_door_open_dialogue: DialogueData
+@export var leave_dialogue: DialogueData
 
 @export_group("Timing")
 @export var footsteps_delay: float = 5.0
@@ -58,14 +60,15 @@ func _on_memory_added(memory: MemoryData) -> void:
 		_autosave.call_deferred()
 
 
-## Вызывается зоной EndTrigger на лестничной площадке.
+## Вызывается зоной EndTrigger на лестничной площадке: Элиас уходит вниз по лестнице — в школу.
 func finish_demo() -> void:
 	if _ending:
 		return
 	_ending = true
-	PuzzleManager.set_flag(&"demo_finished")
-	if game_ui != null and game_ui.has_method("show_demo_end"):
-		game_ui.show_demo_end()
+	PuzzleManager.set_flag(&"apartment_done")
+	DialogueManager.play(leave_dialogue)
+	await _wait(2.5)
+	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 
 func _on_end_trigger_body_entered(body: Node3D) -> void:

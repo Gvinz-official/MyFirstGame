@@ -41,20 +41,23 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
- "materials": {
-  "black": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/black.tres"
-  },
-  "chrome": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/chrome.tres"
-  },
-  "wood_door": {
-   "use_external/enabled": true,
-   "use_external/path": "res://assets/materials/wood_door.tres"
-  }
- }
+"materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
+"chrome": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/chrome.tres",
+"use_external/path": "res://assets/materials/chrome.tres"
+},
+"wood_door": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_door.tres",
+"use_external/path": "res://assets/materials/wood_door.tres"
+}
+}
 }
 gltf/naming_version=2
 gltf/embedded_image_handling=1

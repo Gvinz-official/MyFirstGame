@@ -38,8 +38,9 @@ def main():
             if not os.path.exists(os.path.join(ROOT, "assets", "materials", f"{name}.tres")):
                 missing.add(name)
                 continue
-            mats[name] = {"use_external/enabled": True, "use_external/path": tres}
-        sub = json.dumps({"materials": mats}, indent=1, sort_keys=True)
+            mats[name] = {"use_external/enabled": True, "use_external/fallback_path": tres,
+                          "use_external/path": tres}
+        sub = json.dumps({"materials": mats}, indent=0, sort_keys=True)  # формат, в котором Godot сам пишет .import
         with open(imp, encoding="utf-8") as fh:
             lines = fh.read().split("\n")
         out, skip = [], False

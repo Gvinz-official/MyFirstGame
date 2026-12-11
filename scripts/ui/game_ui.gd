@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Корень интерфейса уровня. Единственный владелец паузы и режима курсора:
 ## нет открытого меню — игра идёт, курсор захвачен; меню открыто — пауза, курсор свободен.
 
-enum Menu { NONE, PAUSE, JOURNAL, END }
+enum Menu { NONE, PAUSE, JOURNAL, END, SACRIFICE }
 
 const MAIN_MENU_SCENE: String = "res://scenes/main/main_menu.tscn"
 
@@ -15,6 +15,7 @@ var _menu: Menu = Menu.NONE
 @onready var _pause_menu: Control = $PauseMenu
 @onready var _journal: Control = $MemoryJournal
 @onready var _end_screen: Control = $DemoEndScreen
+@onready var _sacrifice: Control = $SacrificePanel
 
 
 func _ready() -> void:
@@ -22,6 +23,8 @@ func _ready() -> void:
 	_pause_menu.resume_requested.connect(_set_menu.bind(Menu.NONE))
 	_journal.close_requested.connect(_set_menu.bind(Menu.NONE))
 	_end_screen.main_menu_requested.connect(_on_end_main_menu)
+	_sacrifice.close_requested.connect(_set_menu.bind(Menu.NONE))
+	add_to_group("game_ui")
 	_set_menu(Menu.NONE)
 
 
@@ -32,6 +35,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if _menu == Menu.PAUSE and _pause_menu.handle_back():
 			pass  # Esc закрыл только панель настроек.
+		elif _menu == Menu.SACRIFICE:
+			_set_menu(Menu.NONE)  # Esc — отказаться от жертвы.
 		else:
 			_set_menu(Menu.PAUSE if _menu == Menu.NONE else Menu.NONE)
 		get_viewport().set_input_as_handled()
@@ -51,6 +56,12 @@ func _input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _menu == Menu.NONE and not _end_screen.visible:
 		_set_menu(Menu.PAUSE)
+
+
+## Memory Sacrifice: панель выбора воспоминания для point (sacrifice_point.gd).
+func open_sacrifice(point: Node) -> void:
+	_set_menu(Menu.SACRIFICE)
+	_sacrifice.open(point)
 
 
 ## Показать финальную карточку демо (вызывает уровень в конце).
@@ -75,6 +86,7 @@ func _set_menu(menu: Menu) -> void:
 	_journal.visible = menu == Menu.JOURNAL
 	_hud.visible = menu == Menu.NONE
 	_end_screen.visible = menu == Menu.END
+	_sacrifice.visible = menu == Menu.SACRIFICE
 	if menu == Menu.JOURNAL:
 		_journal.refresh()
 	get_tree().paused = menu != Menu.NONE

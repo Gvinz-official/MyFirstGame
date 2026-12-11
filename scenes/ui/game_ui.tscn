@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1_gameui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/memory_journal.tscn" id="3_journal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/demo_end_screen.tscn" id="5_end"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sacrifice_panel.tscn" id="6_sacrifice"]
 
 [node name="GameUI" type="CanvasLayer"]
 process_mode = 3
@@ -19,4 +20,7 @@ visible = false
 visible = false
 
 [node name="DemoEndScreen" parent="." instance=ExtResource("5_end")]
+visible = false
+
+[node name="SacrificePanel" parent="." instance=ExtResource("6_sacrifice")]
 visible = false

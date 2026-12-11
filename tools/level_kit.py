@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Общий набор для генераторов уровней (tools/build_apartment.py, tools/build_school.py).
+
+Запись сцены .tscn, материалы assets/materials/*.tres, стены с проёмами, мебель из коробок или моделей
+и стандартные компоненты проекта (осмотр, зоны, группы реальностей).
+Координаты: X — восток, Z — юг, Y — вверх; пол на y = 0.
+Высота потолка H по умолчанию 2.7; уровень может поменять её через set_height() до постройки стен.
+"""
+import math
+import os
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+H = 2.7          # высота потолка
+T = 0.2          # толщина стен
+DOOR_W = 1.0     # ширина дверного проёма
+DOOR_H = 2.15    # высота дверного проёма
+
+
+def f(v):
+    s = f"{v:.4f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def vec3(x, y, z):
+    return f"Vector3({f(x)}, {f(y)}, {f(z)})"
+
+
+def color(r, g, b, a=1.0):
+    return f"Color({f(r)}, {f(g)}, {f(b)}, {f(a)})"
+
+
+def tf(pos=(0, 0, 0), yaw=0.0, pitch=0.0):
+    """Transform3D с поворотом yaw (вокруг Y) и pitch (вокруг X), базис записывается по строкам."""
+    cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    cp, sp = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
+    # R = Ry * Rx
+    rows = [
+        [cy, sy * sp, sy * cp],
+        [0.0, cp, -sp],
+        [-sy, cy * sp, cy * cp],
+    ]
+    vals = [rows[r][c] for r in range(3) for c in range(3)] + list(pos)
+    return "Transform3D(" + ", ".join(f(v) for v in vals) + ")"
+
+
+class Scene:
+    def __init__(self):
+        self.ext = []        # (type, path, id)
+        self.subs = []       # text blocks
+        self.nodes = []      # text blocks
+        self._ext_ids = {}
+        self._sub_keys = {}
+        self._n = 0
+
+    def ext_res(self, typ, path):
+        if path not in self._ext_ids:
+            rid = f"{len(self.ext) + 1}_{os.path.splitext(os.path.basename(path))[0][:16]}"
+            self._ext_ids[path] = rid
+            self.ext.append((typ, path, rid))
+        return f'ExtResource("{self._ext_ids[path]}")'
+
+    def sub(self, typ, props, key=None):
+        if key is not None and key in self._sub_keys:
+            return self._sub_keys[key]
+        self._n += 1
+        rid = f"{typ}_{self._n}"
+        block = [f'[sub_resource type="{typ}" id="{rid}"]'] + [f"{k} = {v}" for k, v in props.items()]
+        self.subs.append("\n".join(block))
+        ref = f'SubResource("{rid}")'
+        if key is not None:
+            self._sub_keys[key] = ref
+        return ref
+
+    def node(self, name, typ=None, parent=".", props=None, instance=None, groups=None, node_paths=None):
+        head = f'[node name="{name}"'
+        if typ:
+            head += f' type="{typ}"'
+        if parent is not None:
+            head += f' parent="{parent}"'
+        if node_paths:
+            head += " node_paths=PackedStringArray(" + ", ".join(f'"{p}"' for p in node_paths) + ")"
+        if groups:
+            head += " groups=[" + ", ".join(f'"{g}"' for g in groups) + "]"
+        if instance:
+            head += f" instance={instance}"
+        head += "]"
+        lines = [head] + [f"{k} = {v}" for k, v in (props or {}).items()]
+        self.nodes.append("\n".join(lines))
+        if parent is None:
+            return "."
+        return name if parent == "." else f"{parent}/{name}"
+
+    def write(self, path):
+        load_steps = len(self.ext) + len(self.subs) + 1
+        out = [f"[gd_scene load_steps={load_steps} format=3]", ""]
+        for typ, p, rid in self.ext:
+            out.append(f'[ext_resource type="{typ}" path="{p}" id="{rid}"]')
+        out.append("")
+        out += [s + "\n" for s in self.subs]
+        out += [n + "\n" for n in self.nodes]
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(out))
+
+
+S = Scene()
+
+# --- Внешние ресурсы ----------------------------------------------------------------------------
+SCR = lambda p: S.ext_res("Script", f"res://scripts/{p}")
+SCN = lambda p: S.ext_res("PackedScene", f"res://scenes/{p}")
+RES = lambda p: S.ext_res("Resource", f"res://resources/{p}")
+DLG = lambda name: RES(f"dialogues/apartment/{name}.tres")
+SND = lambda p: S.ext_res("AudioStream", f"res://assets/audio/{p}")
+
+R_VIS = SCR("reality/reality_visibility.gd")
+R_MAT = SCR("reality/reality_material.gd")
+R_LIGHT = SCR("reality/reality_light.gd")
+R_ENV = SCR("reality/reality_environment.gd")
+R_AMB = SCR("reality/reality_ambience.gd")
+FLAG_VIS = SCR("puzzles/flag_visibility.gd")
+EXAMINE = SCR("interactables/examinable.gd")
+DLG_TRIGGER = SCR("interactables/dialogue_trigger.gd")
+HINT_TRIGGER = SCR("interactables/hint_trigger.gd")
+ANOMALY = SCR("interactables/anomaly_trigger.gd")
+PHOTO = SCR("puzzles/photo_frame_puzzle.gd")
+VISITOR = SCR("horror/first_visitor_event.gd")
+
+DOOR = SCN("interactables/door.tscn")
+PICKUP = SCN("interactables/pickup_item.tscn")
+FRAGMENT = SCN("interactables/memory_fragment.tscn")
+WARDROBE = SCN("interactables/wardrobe.tscn")
+HOLLOW = SCN("horror/hollow.tscn")
+
+REALITY, MEMORY = 0, 1
+
+
+# --- Материалы ----------------------------------------------------------------------------------
+# Текстуры Poly Haven (CC0): имя набора -> размер узора в метрах (из каталога Poly Haven).
+TEXTURES = {
+    "wood_floor_worn": 2.0, "beige_wall_001": 3.0, "white_plaster_02": 1.0,
+    "floor_tiles_06": 1.5, "dark_wood": 2.0, "wood_table_001": 1.5,
+}
+
+
+MAT_DIR = os.path.join(ROOT, "assets", "materials")
+
+
+def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None, world=True):
+    """Пишет материал в assets/materials/<name>.tres и возвращает ссылку на него.
+    Общие файлы нужны, чтобы модели из Blender (tools/blender/) использовали те же материалы.
+    texture — набор из TEXTURES. Наложение мировое трипланарное: у коробок нет своей UV-развёртки,
+    а так узор идёт непрерывно через соседние сегменты и не растягивается. rgb для текстурного
+    материала — оттенок (REALITY холоднее и темнее, MEMORY теплее)."""
+    ext = []
+    props = {"albedo_color": color(*rgb), "roughness": f(rough)}
+    if texture:
+        def t(kind):
+            ext.append(f"res://assets/textures/{texture}/{texture}_{kind}_1k.jpg")
+            return f'ExtResource("{len(ext)}")'
+        scale = 1.0 / TEXTURES[texture]
+        props.update({
+            "albedo_texture": t("diff"),
+            "roughness": "1.0", "roughness_texture": t("rough"),
+            "normal_enabled": "true", "normal_texture": t("nor_gl"),
+            "uv1_scale": vec3(scale, scale, scale),
+            "uv1_triplanar": "true", "uv1_world_triplanar": "true" if world else "false",
+        })
+    if metal:
+        props["metallic"] = f(metal)
+    if emission:
+        props["emission_enabled"] = "true"
+        props["emission"] = color(*emission)
+        props["emission_energy_multiplier"] = f(energy)
+    if unshaded:
+        props["shading_mode"] = "0"
+    lines = [f'[gd_resource type="StandardMaterial3D" load_steps={len(ext) + 1} format=3]', ""]
+    lines += [f'[ext_resource type="Texture2D" path="{p}" id="{i + 1}"]' for i, p in enumerate(ext)]
+    lines += ["", "[resource]", f'resource_name = "{name}"'] + [f"{k} = {v}" for k, v in props.items()]
+    os.makedirs(MAT_DIR, exist_ok=True)
+    with open(os.path.join(MAT_DIR, f"{name}.tres"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return S.ext_res("Material", f"res://assets/materials/{name}.tres")
+
+
+M = {
+    "wall_r": mat("wall_r", (0.5, 0.53, 0.58), texture="beige_wall_001"),
+    "wall_m": mat("wall_m", (1.0, 0.9, 0.76), texture="beige_wall_001"),
+    "wall_lina_m": mat("wall_lina_m", (1.0, 0.82, 0.88), texture="beige_wall_001"),
+    "ceil_r": mat("ceil_r", (0.38, 0.4, 0.44), texture="white_plaster_02"),
+    "ceil_m": mat("ceil_m", (0.95, 0.9, 0.82), texture="white_plaster_02"),
+    "wood_floor_r": mat("wood_floor_r", (0.42, 0.42, 0.45), texture="wood_floor_worn"),
+    "wood_floor_m": mat("wood_floor_m", (1.0, 0.88, 0.76), texture="wood_floor_worn"),
+    "tile_r": mat("tile_r", (0.45, 0.48, 0.52), texture="floor_tiles_06"),
+    "tile_m": mat("tile_m", (1.0, 1.0, 0.97), texture="floor_tiles_06"),
+    "wood_dark": mat("wood_dark", (0.62, 0.55, 0.5), texture="dark_wood"),
+    "wood_light": mat("wood_light", (1.0, 0.95, 0.9), texture="wood_table_001"),
+    "fabric_blue": mat("fabric_blue", (0.22, 0.27, 0.37), 0.95),
+    "fabric_red": mat("fabric_red", (0.45, 0.18, 0.18), 0.95),
+    "fabric_pink": mat("fabric_pink", (0.8, 0.5, 0.6), 0.95),
+    "white": mat("white", (0.78, 0.78, 0.76), 0.5),
+    "metal": mat("metal", (0.55, 0.56, 0.58), 0.35, metal=0.6),
+    "black": mat("black", (0.04, 0.04, 0.05), 0.6),
+    "paper": mat("paper", (0.85, 0.82, 0.74), 0.9, emission=(0.35, 0.33, 0.28), energy=0.35),
+    "photo": mat("photo", (0.55, 0.5, 0.42), 0.6),
+    "photo_dark": mat("photo_dark", (0.08, 0.07, 0.07), 0.9),
+    "sil_adult": mat("sil_adult", (0.25, 0.22, 0.2), 0.8),
+    "sil_child": mat("sil_child", (0.75, 0.45, 0.4), 0.8),
+    "sil_visitor": mat("sil_visitor", (0.02, 0.02, 0.025), 1.0),
+    "window_r": mat("window_r", (0.1, 0.13, 0.2), 0.2, emission=(0.22, 0.3, 0.45), energy=0.7),
+    "window_m": mat("window_m", (0.3, 0.2, 0.12), 0.2, emission=(0.95, 0.55, 0.3), energy=0.8),
+    "mirror": mat("mirror", (0.16, 0.18, 0.21), 0.3, metal=0.7),
+    "clock_face": mat("clock_face", (0.06, 0.06, 0.07), 0.6),
+    "ceramic": mat("ceramic", (0.86, 0.87, 0.85), 0.25),
+    "piggy": mat("piggy", (0.95, 0.62, 0.7), 0.4),
+    "toy_yellow": mat("toy_yellow", (0.9, 0.75, 0.2), 0.7),
+    "toy_blue": mat("toy_blue", (0.25, 0.45, 0.8), 0.7),
+    "teddy": mat("teddy", (0.55, 0.38, 0.22), 1.0),
+    "lamp_shade": mat("lamp_shade", (0.9, 0.82, 0.6), 0.9, emission=(1.0, 0.8, 0.5), energy=0.6),
+    "debris": mat("debris", (0.2, 0.19, 0.18), 1.0),
+    "rug": mat("rug", (0.5, 0.2, 0.15), 1.0),
+    "landing": mat("landing", (0.22, 0.22, 0.24), texture="white_plaster_02"),
+    "dark_void": mat("dark_void", (0.0, 0.0, 0.0), 1.0, unshaded=True),
+    # Только для моделей из tools/blender/: двери двигаются, поэтому у них узор в координатах объекта.
+    "wood_door": mat("wood_door", (0.55, 0.47, 0.42), texture="dark_wood", world=False),
+    "chrome": mat("chrome", (0.78, 0.79, 0.8), 0.18, metal=0.9),
+    "book_green": mat("book_green", (0.2, 0.32, 0.22), 0.8),
+    "book_beige": mat("book_beige", (0.7, 0.62, 0.48), 0.85),
+}
+
+
+def box_mesh(size, material):
+    return S.sub("BoxMesh", {"material": material, "size": vec3(*size)}, key=("box", size, material))
+
+
+def box_shape(size):
+    return S.sub("BoxShape3D", {"size": vec3(*size)}, key=("shape", size))
+
+
+def sphere_mesh(radius, material):
+    return S.sub("SphereMesh", {"material": material, "radius": f(radius), "height": f(radius * 2),
+                                "radial_segments": "16", "rings": "8"}, key=("sphere", radius, material))
+
+
+def cyl_mesh(radius, height, material):
+    return S.sub("CylinderMesh", {"material": material, "top_radius": f(radius), "bottom_radius": f(radius),
+                                  "height": f(height), "radial_segments": "16"},
+                 key=("cyl", radius, height, material))
+
+
+def mesh(parent, name, pos, size, material, yaw=0.0, reality=None):
+    """Визуальный меш-коробка без коллизии. reality=(mat_r, mat_m) — материал меняется по реальности."""
+    props = {"transform": tf(pos, yaw), "mesh": box_mesh(size, material)}
+    if reality:
+        props["script"] = R_MAT
+        props["reality_material"] = reality[0]
+        props["memory_material"] = reality[1]
+    return S.node(name, "MeshInstance3D", parent, props)
+
+
+def solid(parent, name, center, size, material, reality=None, yaw=0.0, script=None, extra=None):
+    """Статичное тело-коробка: меш + коллизия. Возвращает путь узла."""
+    props = {"transform": tf(center, yaw)}
+    if script:
+        props["script"] = script
+    props.update(extra or {})
+    path = S.node(name, "StaticBody3D", parent, props)
+    mesh(path, "Mesh", (0, 0, 0), size, material, reality=reality)
+    S.node("Collision", "CollisionShape3D", path, {"shape": box_shape(size)})
+    return path
+
+
+def MODEL(name):
+    """Модель из tools/blender/build_furniture.py."""
+    return S.ext_res("PackedScene", f"res://assets/models/furniture/{name}.glb")
+
+
+def prop(parent, name, pos, parts, yaw=0.0, collide=True, script=None, extra=None, model=None, pitch=0.0):
+    """Предмет мебели: parts = [(offset, size, material), ...].
+    Без model части рисуются коробками. С model рисуется модель, а parts задают только коллизию."""
+    props = {"transform": tf(pos, yaw, pitch)}
+    if script:
+        props["script"] = script
+    props.update(extra or {})
+    path = S.node(name, "StaticBody3D" if collide else "Node3D", parent, props)
+    if model:
+        S.node("Model", None, path, instance=MODEL(model))
+    for i, (off, size, material) in enumerate(parts):
+        if not model:
+            mesh(path, f"Part{i}", off, size, material)
+        if collide:
+            S.node(f"Shape{i}", "CollisionShape3D", path, {"transform": tf(off), "shape": box_shape(size)})
+    return path
+
+
+def _dlg(dialogue):
+    """Имя диалога квартиры или уже готовая ссылка ExtResource(...)."""
+    return dialogue if dialogue.startswith("ExtResource(") else DLG(dialogue)
+
+
+def examinable(parent, name, pos, parts, dialogue, prompt="Осмотреть", yaw=0.0, model=None):
+    return prop(parent, name, pos, parts, yaw=yaw, script=EXAMINE, model=model,
+                extra={"prompt": f'"{prompt}"', "dialogue": _dlg(dialogue)})
+
+
+def examine_zone(parent, name, center, size, dialogue, prompt="Осмотреть"):
+    """Осматриваемая зона без видимого меша (например, окно): только коллизия для луча взаимодействия."""
+    path = S.node(name, "StaticBody3D", parent, {"transform": tf(center), "script": EXAMINE,
+                                                 "prompt": f'"{prompt}"', "dialogue": _dlg(dialogue)})
+    S.node("Collision", "CollisionShape3D", path, {"shape": box_shape(size)})
+    return path
+
+
+def label(parent, name, pos, text, yaw=0.0, size=48, rgb=(1, 0.2, 0.15), pixel=0.004, outline=0):
+    return S.node(name, "Label3D", parent, {
+        "transform": tf(pos, yaw), "pixel_size": f(pixel), "modulate": color(*rgb),
+        "outline_size": str(outline), "text": f'"{text}"', "font_size": str(size),
+    })
+
+
+def reality_group(parent, name, state):
+    return S.node(name, "Node3D", parent, {"script": R_VIS, "visible_in": str(state)})
+
+
+def flag_group(parent, name, flag, when_set=True):
+    return S.node(name, "Node3D", parent, {"script": FLAG_VIS, "flag": f'&"{flag}"',
+                                           "visible_when_set": "true" if when_set else "false"})
+
+
+def area(parent, name, center, size, script, extra, signal_to=None):
+    props = {"transform": tf(center), "script": script}
+    props.update(extra)
+    path = S.node(name, "Area3D", parent, props)
+    S.node("Shape", "CollisionShape3D", path, {"shape": box_shape(size)})
+    return path
+
+
+# --- Стены с проёмами -----------------------------------------------------------------------------
+WALL_R = (M["wall_r"], M["wall_m"])
+CEIL_R = (M["ceil_r"], M["ceil_m"])
+WOOD_R = (M["wood_floor_r"], M["wood_floor_m"])
+TILE_R = (M["tile_r"], M["tile_m"])
+
+_wall_n = [0]
+
+
+def wall_box(parent, x0, x1, y0, y1, z0, z1, reality=WALL_R):
+    if x1 - x0 < 0.01 or y1 - y0 < 0.01 or z1 - z0 < 0.01:
+        return
+    _wall_n[0] += 1
+    center = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+    size = (x1 - x0, y1 - y0, z1 - z0)
+    solid(parent, f"W{_wall_n[0]:02d}", center, size, reality[0], reality=reality)
+
+
+def wall_x(parent, z0, z1, x0, x1, openings=(), reality=WALL_R):
+    """Стена вдоль оси X (между z0..z1). openings = [(a, b, y_bottom, y_top), ...] по X."""
+    cur = x0
+    for a, b, yb, yt in sorted(openings):
+        wall_box(parent, cur, a, 0, H, z0, z1, reality)
+        wall_box(parent, a, b, 0, yb, z0, z1, reality)
+        wall_box(parent, a, b, yt, H, z0, z1, reality)
+        cur = b
+    wall_box(parent, cur, x1, 0, H, z0, z1, reality)
+
+
+def wall_z(parent, x0, x1, z0, z1, openings=(), reality=WALL_R):
+    """Стена вдоль оси Z (между x0..x1). openings = [(a, b, y_bottom, y_top), ...] по Z."""
+    cur = z0
+    for a, b, yb, yt in sorted(openings):
+        wall_box(parent, x0, x1, 0, H, cur, a, reality)
+        wall_box(parent, x0, x1, 0, yb, a, b, reality)
+        wall_box(parent, x0, x1, yt, H, a, b, reality)
+        cur = b
+    wall_box(parent, x0, x1, 0, H, cur, z1, reality)
+
+
+def door_gap(center, width=DOOR_W):
+    return (center - width / 2, center + width / 2, 0.0, DOOR_H)
+
+
+def window_gap(a, b):
+    return (a, b, 0.9, 2.1)
+
+
+def set_height(h):
+    """Высота потолка для wall_x / wall_z этого уровня."""
+    global H
+    H = h
+
+
+def write_dialogue(folder, dialogue_id, lines):
+    """Пишет resources/dialogues/<folder>/<dialogue_id>.tres.
+    lines — [(говорящий, текст) или (говорящий, текст, длительность)]; пустой говорящий — ремарка."""
+    out = [f'[gd_resource type="Resource" script_class="DialogueData" load_steps={len(lines) + 3} format=3]', "",
+           '[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]',
+           '[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]', ""]
+    for i, line in enumerate(lines):
+        speaker, text = line[0], line[1]
+        out += [f'[sub_resource type="Resource" id="Line_{i}"]', 'script = ExtResource("1_line")',
+                f'speaker = "{speaker}"', f'text = "{text}"']
+        if len(line) > 2:
+            out.append(f"duration = {f(line[2])}")
+        out.append("")
+    refs = ", ".join(f'SubResource("Line_{i}")' for i in range(len(lines)))
+    out += ["[resource]", 'script = ExtResource("2_data")', f'dialogue_id = &"{dialogue_id}"',
+            f'lines = Array[ExtResource("1_line")]([{refs}])', ""]
+    path = os.path.join(ROOT, "resources", "dialogues", folder)
+    os.makedirs(path, exist_ok=True)
+    with open(os.path.join(path, f"{dialogue_id}.tres"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out))
+    return S.ext_res("Resource", f"res://resources/dialogues/{folder}/{dialogue_id}.tres")
+
+
+EMOTIONS = {"neutral": 0, "love": 1, "joy": 2, "grief": 3, "guilt": 4, "fear": 5, "anger": 6, "confusion": 7}
+
+
+def write_memory(file_name, memory_id, title, description, emotion, owner, tags, cost, events=()):
+    """Пишет resources/memories/<file_name>.tres (MemoryData) и возвращает ссылку на него."""
+    tags_s = ", ".join(f'"{t}"' for t in tags)
+    events_s = ", ".join(f'&"{e}"' for e in events)
+    text = "\n".join([
+        '[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]', "",
+        '[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]', "",
+        "[resource]", 'script = ExtResource("1_data")', f'memory_id = &"{memory_id}"', f'title = "{title}"',
+        f'description = "{description}"', f"emotion = {EMOTIONS[emotion]}", f'owner_name = "{owner}"',
+        f"tags = PackedStringArray({tags_s})", f"sacrifice_cost = {cost}",
+        f"linked_events = Array[StringName]([{events_s}])", ""])
+    with open(os.path.join(ROOT, "resources", "memories", f"{file_name}.tres"), "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return S.ext_res("Resource", f"res://resources/memories/{file_name}.tres")
