@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_blaei"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_wb4ul"]
+
+[sub_resource type="Resource" id="Resource_1pq3i"]
+script = ExtResource("1_blaei")
+text = "Коробка. «Лина — игрушки». Внутри пусто."
+
+[resource]
+script = ExtResource("2_wb4ul")
+dialogue_id = &"examine_crate"
+lines = Array[ExtResource("1_blaei")]([SubResource("Resource_1pq3i")])

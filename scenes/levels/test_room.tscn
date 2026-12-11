@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3]
+[gd_scene load_steps=99 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/memory_fragment.tscn" id="2_fragment"]
@@ -7,6 +7,26 @@
 [ext_resource type="Script" path="res://scripts/reality/reality_light.gd" id="5_rlight"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="6_rmat"]
 [ext_resource type="Resource" path="res://resources/memories/memory_001_drawing.tres" id="7_mem"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="8_door"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/pickup_item.tscn" id="9_pickup"]
+[ext_resource type="Script" path="res://scripts/interactables/examinable.gd" id="10_exam"]
+[ext_resource type="Script" path="res://scripts/interactables/dialogue_trigger.gd" id="11_trigger"]
+[ext_resource type="Script" path="res://scripts/puzzles/flag_visibility.gd" id="12_flagvis"]
+[ext_resource type="Script" path="res://scripts/puzzles/photo_frame_puzzle.gd" id="13_photo"]
+[ext_resource type="Resource" path="res://resources/memories/memory_002_music_box.tres" id="14_mem2"]
+[ext_resource type="Resource" path="res://resources/dialogues/intro.tres" id="d0_intro"]
+[ext_resource type="Resource" path="res://resources/dialogues/door_locked.tres" id="d1_door_locked"]
+[ext_resource type="Resource" path="res://resources/dialogues/door_unlocked.tres" id="d2_door_unlocked"]
+[ext_resource type="Resource" path="res://resources/dialogues/photo_incomplete.tres" id="d3_photo_incomplete"]
+[ext_resource type="Resource" path="res://resources/dialogues/photo_partial.tres" id="d4_photo_partial"]
+[ext_resource type="Resource" path="res://resources/dialogues/photo_solved.tres" id="d5_photo_solved"]
+[ext_resource type="Resource" path="res://resources/dialogues/photo_reread.tres" id="d6_photo_reread"]
+[ext_resource type="Resource" path="res://resources/dialogues/pickup_photo_piece_a.tres" id="d7_pickup_photo_piece_a"]
+[ext_resource type="Resource" path="res://resources/dialogues/pickup_photo_piece_b.tres" id="d8_pickup_photo_piece_b"]
+[ext_resource type="Resource" path="res://resources/dialogues/pickup_lina_key.tres" id="d9_pickup_lina_key"]
+[ext_resource type="Resource" path="res://resources/dialogues/examine_crate.tres" id="d10_examine_crate"]
+[ext_resource type="Resource" path="res://resources/dialogues/examine_drawing.tres" id="d11_examine_drawing"]
+[ext_resource type="Resource" path="res://resources/dialogues/small_room_enter.tres" id="d12_small_room_enter"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_floor"]
 albedo_color = Color(0.22, 0.2, 0.19, 1)
@@ -155,6 +175,139 @@ fog_enabled = true
 fog_light_color = Color(0.3, 0.22, 0.15, 1)
 fog_density = 0.012
 
+[sub_resource type="BoxMesh" id="Mesh_wall_seg"]
+material = SubResource("Mat_wall")
+size = Vector3(0.2, 3, 4.5)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_seg"]
+size = Vector3(0.2, 3, 4.5)
+
+[sub_resource type="BoxMesh" id="Mesh_lintel"]
+material = SubResource("Mat_wall")
+size = Vector3(0.2, 0.9, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_lintel"]
+size = Vector3(0.2, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_small_floor"]
+material = SubResource("Mat_floor")
+size = Vector3(4.2, 0.2, 4.4)
+
+[sub_resource type="BoxShape3D" id="Shape_small_floor"]
+size = Vector3(4.2, 0.2, 4.4)
+
+[sub_resource type="BoxMesh" id="Mesh_small_ceiling"]
+material = SubResource("Mat_wall")
+size = Vector3(4.2, 0.2, 4.4)
+
+[sub_resource type="BoxMesh" id="Mesh_small_wall_long"]
+material = SubResource("Mat_wall")
+size = Vector3(4.2, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_small_wall_long"]
+size = Vector3(4.2, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_small_wall_end"]
+material = SubResource("Mat_wall")
+size = Vector3(0.2, 3, 4.4)
+
+[sub_resource type="BoxShape3D" id="Shape_small_wall_end"]
+size = Vector3(0.2, 3, 4.4)
+
+[sub_resource type="BoxMesh" id="Mesh_nightstand"]
+material = SubResource("Mat_prop")
+size = Vector3(0.5, 0.7, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_nightstand"]
+size = Vector3(0.5, 0.7, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lina_wall_memory"]
+albedo_color = Color(0.78, 0.6, 0.66, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.18, 0.13, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_photo_torn"]
+albedo_color = Color(0.33, 0.32, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_photo_hole"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_photo_restored"]
+albedo_color = Color(0.78, 0.66, 0.48, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_silhouette"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_photo_piece"]
+albedo_color = Color(0.7, 0.62, 0.5, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_key"]
+albedo_color = Color(0.85, 0.7, 0.3, 1)
+roughness = 0.3
+metallic = 0.8
+emission_enabled = true
+emission = Color(0.4, 0.3, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_frame"]
+material = SubResource("Mat_frame")
+size = Vector3(0.04, 0.56, 0.72)
+
+[sub_resource type="BoxShape3D" id="Shape_frame"]
+size = Vector3(0.06, 0.56, 0.72)
+
+[sub_resource type="QuadMesh" id="Mesh_photo"]
+material = SubResource("Mat_photo_torn")
+size = Vector2(0.62, 0.46)
+
+[sub_resource type="QuadMesh" id="Mesh_photo_hole_a"]
+material = SubResource("Mat_photo_hole")
+size = Vector2(0.2, 0.22)
+
+[sub_resource type="QuadMesh" id="Mesh_photo_hole_b"]
+material = SubResource("Mat_photo_hole")
+size = Vector2(0.16, 0.2)
+
+[sub_resource type="QuadMesh" id="Mesh_photo_restored"]
+material = SubResource("Mat_photo_restored")
+size = Vector2(0.62, 0.46)
+
+[sub_resource type="QuadMesh" id="Mesh_sil_adult"]
+material = SubResource("Mat_silhouette")
+size = Vector2(0.08, 0.26)
+
+[sub_resource type="QuadMesh" id="Mesh_sil_child"]
+material = SubResource("Mat_silhouette")
+size = Vector2(0.07, 0.16)
+
+[sub_resource type="QuadMesh" id="Mesh_sil_visitor"]
+material = SubResource("Mat_silhouette")
+size = Vector2(0.06, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_photo_piece"]
+material = SubResource("Mat_photo_piece")
+size = Vector3(0.15, 0.005, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_key"]
+material = SubResource("Mat_key")
+size = Vector3(0.12, 0.015, 0.035)
+
+[sub_resource type="BoxShape3D" id="Shape_drawing"]
+size = Vector3(0.6, 0.45, 0.04)
+
+[sub_resource type="SphereShape3D" id="Shape_intro_trigger"]
+radius = 1.5
+
+[sub_resource type="BoxShape3D" id="Shape_small_room_trigger"]
+size = Vector3(3, 2, 3.6)
+
 [node name="TestRoom" type="Node3D"]
 script = ExtResource("1_room")
 
@@ -221,17 +374,6 @@ memory_material = SubResource("Mat_wall_memory")
 [node name="Collision" type="CollisionShape3D" parent="Geometry/WallSouth"]
 shape = SubResource("Shape_10_3_0p2_wall")
 
-[node name="WallEast" type="StaticBody3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallEast"]
-mesh = SubResource("Mesh_0p2_3_10_wall")
-script = ExtResource("6_rmat")
-memory_material = SubResource("Mat_wall_memory")
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/WallEast"]
-shape = SubResource("Shape_0p2_3_10_wall")
-
 [node name="WallWest" type="StaticBody3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 0)
 
@@ -254,6 +396,9 @@ shape = SubResource("Shape_0p6_1_0p6_prop")
 
 [node name="Crate" type="StaticBody3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 1)
+script = ExtResource("10_exam")
+prompt = "Осмотреть коробку"
+dialogue = ExtResource("d10_examine_crate")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Crate"]
 mesh = SubResource("Mesh_1_1_1_prop")
@@ -266,7 +411,7 @@ script = ExtResource("3_rvis")
 visible_in = 1
 
 [node name="Table" type="StaticBody3D" parent="Geometry/MemoryOnly"]
-transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -2.5, 0.375, -2)
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -2.5, 0.375, -2)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/Table"]
 mesh = SubResource("Mesh_table")
@@ -275,7 +420,7 @@ mesh = SubResource("Mesh_table")
 shape = SubResource("Shape_table")
 
 [node name="Chair" type="StaticBody3D" parent="Geometry/MemoryOnly"]
-transform = Transform3D(0.965926, 0, -0.258819, -0, 1, 0, 0.258819, 0, 0.965926, -2.5, 0.225, -1.2)
+transform = Transform3D(0.965926, -0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2.5, 0.225, -1.2)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/Chair"]
 mesh = SubResource("Mesh_chair")
@@ -284,19 +429,27 @@ mesh = SubResource("Mesh_chair")
 shape = SubResource("Shape_chair")
 
 [node name="Rug" type="MeshInstance3D" parent="Geometry/MemoryOnly"]
-transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -2.5, 0.01, -2)
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -2.5, 0.01, -2)
 mesh = SubResource("Mesh_rug")
 
-[node name="Drawing" type="MeshInstance3D" parent="Geometry/MemoryOnly"]
-transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -2.5, 1.6, -4.89)
+[node name="Drawing" type="StaticBody3D" parent="Geometry/MemoryOnly"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -2.5, 1.6, -4.89)
+script = ExtResource("10_exam")
+prompt = "Посмотреть на рисунок"
+dialogue = ExtResource("d11_examine_drawing")
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/Drawing"]
 mesh = SubResource("Mesh_drawing")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/MemoryOnly/Drawing"]
+shape = SubResource("Shape_drawing")
 
 [node name="RealityOnly" type="Node3D" parent="Geometry"]
 script = ExtResource("3_rvis")
 visible_in = 0
 
 [node name="DebrisBig" type="StaticBody3D" parent="Geometry/RealityOnly"]
-transform = Transform3D(0.906308, 0, -0.422618, -0, 1, 0, 0.422618, 0, 0.906308, -2.3, 0.15, -1.8)
+transform = Transform3D(0.906308, -0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -2.3, 0.15, -1.8)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/DebrisBig"]
 mesh = SubResource("Mesh_debris_big")
@@ -305,7 +458,7 @@ mesh = SubResource("Mesh_debris_big")
 shape = SubResource("Shape_debris_big")
 
 [node name="DebrisSmall" type="StaticBody3D" parent="Geometry/RealityOnly"]
-transform = Transform3D(0.766044, 0, 0.642788, -0, 1, -0, -0.642788, 0, 0.766044, -2.9, 0.1, -2.5)
+transform = Transform3D(0.766044, -0, -0.642788, 0, 1, 0, 0.642788, -0, 0.766044, -2.9, 0.1, -2.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/DebrisSmall"]
 mesh = SubResource("Mesh_debris_small")
@@ -314,7 +467,7 @@ mesh = SubResource("Mesh_debris_small")
 shape = SubResource("Shape_debris_small")
 
 [node name="Plank" type="StaticBody3D" parent="Geometry/RealityOnly"]
-transform = Transform3D(0.861281, 0.104528, -0.497261, -0.0905243, 0.994522, 0.0522642, 0.5, 0, 0.866025, -2.0, 0.12, -2.3)
+transform = Transform3D(0.861281, -0.0905243, 0.5, 0.104528, 0.994522, 0, -0.497261, 0.0522642, 0.866025, -2.0, 0.12, -2.3)
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/Plank"]
 mesh = SubResource("Mesh_plank")
@@ -325,3 +478,226 @@ shape = SubResource("Shape_plank")
 [node name="MemoryFragment" parent="." instance=ExtResource("2_fragment")]
 memory = ExtResource("7_mem")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -3)
+
+[node name="WallEastA" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, -2.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallEastA"]
+mesh = SubResource("Mesh_wall_seg")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/WallEastA"]
+shape = SubResource("Shape_wall_seg")
+
+[node name="WallEastB" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 2.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WallEastB"]
+mesh = SubResource("Mesh_wall_seg")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/WallEastB"]
+shape = SubResource("Shape_wall_seg")
+
+[node name="Lintel" type="StaticBody3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.55, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Lintel"]
+mesh = SubResource("Mesh_lintel")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_wall_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Lintel"]
+shape = SubResource("Shape_lintel")
+
+[node name="LinaRoom" type="Node3D" parent="Geometry"]
+
+[node name="Floor" type="StaticBody3D" parent="Geometry/LinaRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LinaRoom/Floor"]
+mesh = SubResource("Mesh_small_floor")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_floor_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/LinaRoom/Floor"]
+shape = SubResource("Shape_small_floor")
+
+[node name="Ceiling" type="StaticBody3D" parent="Geometry/LinaRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 3.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LinaRoom/Ceiling"]
+mesh = SubResource("Mesh_small_ceiling")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_ceiling_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/LinaRoom/Ceiling"]
+shape = SubResource("Shape_small_floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="Geometry/LinaRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.5, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LinaRoom/WallNorth"]
+mesh = SubResource("Mesh_small_wall_long")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_lina_wall_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/LinaRoom/WallNorth"]
+shape = SubResource("Shape_small_wall_long")
+
+[node name="WallSouth" type="StaticBody3D" parent="Geometry/LinaRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.5, 2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LinaRoom/WallSouth"]
+mesh = SubResource("Mesh_small_wall_long")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_lina_wall_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/LinaRoom/WallSouth"]
+shape = SubResource("Shape_small_wall_long")
+
+[node name="WallEnd" type="StaticBody3D" parent="Geometry/LinaRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LinaRoom/WallEnd"]
+mesh = SubResource("Mesh_small_wall_end")
+script = ExtResource("6_rmat")
+memory_material = SubResource("Mat_lina_wall_memory")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/LinaRoom/WallEnd"]
+shape = SubResource("Shape_small_wall_end")
+
+[node name="Nightstand" type="StaticBody3D" parent="Geometry/LinaRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LinaRoom/Nightstand"]
+mesh = SubResource("Mesh_nightstand")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/LinaRoom/Nightstand"]
+shape = SubResource("Shape_nightstand")
+
+[node name="PhotoPieceA" parent="Geometry/RealityOnly" instance=ExtResource("9_pickup")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 2.4, 1.005, 0.9)
+item_flag = &"photo_piece_a"
+display_name = "обрывок фотографии"
+pickup_dialogue = ExtResource("d7_pickup_photo_piece_a")
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RealityOnly/PhotoPieceA"]
+mesh = SubResource("Mesh_photo_piece")
+
+[node name="PhotoPieceB" parent="Geometry/MemoryOnly" instance=ExtResource("9_pickup")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -2.15, 0.755, -2.1)
+item_flag = &"photo_piece_b"
+display_name = "обрывок фотографии"
+pickup_dialogue = ExtResource("d8_pickup_photo_piece_b")
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/PhotoPieceB"]
+mesh = SubResource("Mesh_photo_piece")
+
+[node name="KeySpot" type="Node3D" parent="Geometry/MemoryOnly"]
+script = ExtResource("12_flagvis")
+flag = &"photo_restored"
+
+[node name="LinaKey" parent="Geometry/MemoryOnly/KeySpot" instance=ExtResource("9_pickup")]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -1.4, 0.04, -1.25)
+item_flag = &"lina_key"
+display_name = "ключ Лины"
+pickup_dialogue = ExtResource("d9_pickup_lina_key")
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/MemoryOnly/KeySpot/LinaKey"]
+mesh = SubResource("Mesh_key")
+
+[node name="PhotoFrame" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.88, 1.6, 1.0)
+script = ExtResource("13_photo")
+required_flags = Array[StringName]([&"photo_piece_a", &"photo_piece_b"])
+solved_flag = &"photo_restored"
+incomplete_dialogue = ExtResource("d3_photo_incomplete")
+partial_dialogue = ExtResource("d4_photo_partial")
+solved_dialogue = ExtResource("d5_photo_solved")
+reread_dialogue = ExtResource("d6_photo_reread")
+
+[node name="Frame" type="MeshInstance3D" parent="PhotoFrame"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("Mesh_frame")
+
+[node name="Collision" type="CollisionShape3D" parent="PhotoFrame"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+shape = SubResource("Shape_frame")
+
+[node name="TornPhoto" type="Node3D" parent="PhotoFrame"]
+
+[node name="Photo" type="MeshInstance3D" parent="PhotoFrame/TornPhoto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+mesh = SubResource("Mesh_photo")
+
+[node name="HoleA" type="MeshInstance3D" parent="PhotoFrame/TornPhoto"]
+transform = Transform3D(0.978148, -0.207912, 0, 0.207912, 0.978148, 0, 0, 0, 1, -0.17, 0.08, 0.027)
+mesh = SubResource("Mesh_photo_hole_a")
+
+[node name="HoleB" type="MeshInstance3D" parent="PhotoFrame/TornPhoto"]
+transform = Transform3D(0.990268, 0.139173, 0, -0.139173, 0.990268, 0, 0, 0, 1, 0.18, -0.1, 0.027)
+mesh = SubResource("Mesh_photo_hole_b")
+
+[node name="RestoredPhoto" type="Node3D" parent="PhotoFrame"]
+visible = false
+
+[node name="Photo" type="MeshInstance3D" parent="PhotoFrame/RestoredPhoto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+mesh = SubResource("Mesh_photo_restored")
+
+[node name="Elias" type="MeshInstance3D" parent="PhotoFrame/RestoredPhoto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, -0.06, 0.027)
+mesh = SubResource("Mesh_sil_adult")
+
+[node name="Lina" type="MeshInstance3D" parent="PhotoFrame/RestoredPhoto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, -0.11, 0.027)
+mesh = SubResource("Mesh_sil_child")
+
+[node name="Visitor" type="MeshInstance3D" parent="PhotoFrame/RestoredPhoto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.03, 0.026)
+mesh = SubResource("Mesh_sil_visitor")
+
+[node name="LinaRoomDoor" parent="." instance=ExtResource("8_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -0.5)
+door_id = &"lina_room_door"
+locked = true
+required_flag = &"lina_key"
+locked_dialogue = ExtResource("d1_door_locked")
+unlock_dialogue = ExtResource("d2_door_unlocked")
+
+[node name="LinaRoomLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.6, 0)
+light_color = Color(0.7, 0.75, 0.95, 1)
+light_energy = 0.3
+omni_range = 5.0
+script = ExtResource("5_rlight")
+reality_color = Color(0.7, 0.75, 0.95, 1)
+reality_energy = 0.3
+memory_color = Color(1, 0.75, 0.8, 1)
+memory_energy = 0.9
+
+[node name="MusicBoxFragment" parent="." instance=ExtResource("2_fragment")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.05, 0)
+memory = ExtResource("14_mem2")
+
+[node name="IntroTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+script = ExtResource("11_trigger")
+dialogue = ExtResource("d0_intro")
+played_flag = &"intro_played"
+delay = 1.0
+
+[node name="Collision" type="CollisionShape3D" parent="IntroTrigger"]
+shape = SubResource("Shape_intro_trigger")
+
+[node name="LinaRoomTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 1, 0)
+script = ExtResource("11_trigger")
+dialogue = ExtResource("d12_small_room_enter")
+played_flag = &"lina_room_entered"
+
+[node name="Collision" type="CollisionShape3D" parent="LinaRoomTrigger"]
+shape = SubResource("Shape_small_room_trigger")

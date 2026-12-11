@@ -1,0 +1,80 @@
+extends Node
+## Autoload. Сохранение и загрузка одного слота в user://savegame.json.
+## Каждая система сама отдаёт и принимает свои данные (get_save_data / apply_save_data).
+## Загрузка перезагружает сцену уровня; объекты уровня при старте сами сверяются с менеджерами.
+## load_game() возвращает результат сразу; игрок ставится на место после смены сцены.
+
+signal game_saved
+signal game_loaded
+
+const SAVE_PATH: String = "user://savegame.json"
+const SAVE_VERSION: int = 1
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+func save_game() -> bool:
+	var scene: Node = get_tree().current_scene
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if scene == null or scene.scene_file_path.is_empty() or player == null:
+		push_warning("SaveManager: nothing to save (no current scene or player)")
+		return false
+	var data: Dictionary = {
+		"version": SAVE_VERSION,
+		"scene": scene.scene_file_path,
+		"player": player.get_save_data(),
+		"reality": RealityManager.get_save_data(),
+		"memories": MemoryManager.get_save_data(),
+		"puzzles": PuzzleManager.get_save_data(),
+	}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("SaveManager: cannot write save (%s)" % error_string(FileAccess.get_open_error()))
+		return false
+	file.store_string(JSON.stringify(data, "\t"))
+	file.close()
+	print("[SaveManager] Saved to %s" % SAVE_PATH)
+	game_saved.emit()
+	return true
+
+
+func load_game() -> bool:
+	if not has_save():
+		return false
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if not parsed is Dictionary:
+		push_warning("SaveManager: save file is corrupted")
+		return false
+	var data: Dictionary = parsed
+	if int(data.get("version", 0)) != SAVE_VERSION:
+		push_warning("SaveManager: unsupported save version %s" % data.get("version"))
+		return false
+	var scene_path: String = str(data.get("scene", ""))
+	if not ResourceLoader.exists(scene_path):
+		push_warning("SaveManager: saved scene not found: %s" % scene_path)
+		return false
+
+	DialogueManager.stop()
+	RealityManager.apply_save_data(data.get("reality", {}))
+	MemoryManager.apply_save_data(data.get("memories", {}))
+	PuzzleManager.apply_save_data(data.get("puzzles", {}))
+
+	get_tree().paused = false
+	if get_tree().change_scene_to_file(scene_path) != OK:
+		push_warning("SaveManager: failed to change scene to %s" % scene_path)
+		return false
+	_finish_load(data.get("player", {}))
+	return true
+
+
+## Вторая половина загрузки: ждёт новую сцену и ставит игрока на сохранённое место.
+## Корутина живёт в Autoload, поэтому не прерывается удалением старой сцены.
+func _finish_load(player_data: Dictionary) -> void:
+	await get_tree().scene_changed
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if player != null:
+		player.apply_save_data(player_data)
+	print("[SaveManager] Loaded %s" % SAVE_PATH)
+	game_loaded.emit()

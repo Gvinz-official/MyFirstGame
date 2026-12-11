@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_etapx"]
+
+[resource]
+script = ExtResource("1_etapx")
+memory_id = &"memory_002"
+title = "Музыкальная шкатулка"
+description = "Шкатулка играет колыбельную, которую я пел ей каждый вечер. Мелодия обрывается на одной и той же ноте — там, где я всегда засыпал раньше неё."
+emotion = 4
+tags = PackedStringArray("lina", "apartment", "lullaby")
+sacrifice_cost = 2
+linked_events = Array[StringName]([&"apartment_lina_room"])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_3ltfo"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_482d5"]
+
+[sub_resource type="Resource" id="Resource_w0rut"]
+script = ExtResource("1_3ltfo")
+text = "Заперто. Не помню, чтобы мы когда-нибудь запирали эту дверь."
+
+[resource]
+script = ExtResource("2_482d5")
+dialogue_id = &"door_locked"
+lines = Array[ExtResource("1_3ltfo")]([SubResource("Resource_w0rut")])

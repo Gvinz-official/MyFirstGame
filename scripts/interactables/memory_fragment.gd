@@ -14,6 +14,8 @@ var _collected: bool = false
 func _ready() -> void:
 	if memory == null:
 		push_warning("MemoryFragment '%s' has no MemoryData assigned" % get_path())
+	elif MemoryManager.has_memory(memory.memory_id):
+		queue_free()  # Уже получено (например, после загрузки сохранения).
 
 
 func _process(delta: float) -> void:

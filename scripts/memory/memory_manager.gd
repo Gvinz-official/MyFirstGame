@@ -28,3 +28,22 @@ func has_memory(memory_id: StringName) -> bool:
 
 func get_memories() -> Array[MemoryData]:
 	return _memories.duplicate()
+
+
+## Воспоминания сохраняются как пути к их .tres ресурсам.
+func get_save_data() -> Dictionary:
+	var paths: Array[String] = []
+	for memory in _memories:
+		paths.append(memory.resource_path)
+	return {"memories": paths}
+
+
+## Заменяет список целиком, без сигналов memory_added (это не новые находки).
+func apply_save_data(data: Dictionary) -> void:
+	_memories.clear()
+	for path in data.get("memories", []):
+		var memory := load(str(path)) as MemoryData
+		if memory == null:
+			push_warning("MemoryManager: cannot load memory '%s'" % path)
+			continue
+		_memories.append(memory)

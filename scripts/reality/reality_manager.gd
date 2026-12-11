@@ -33,3 +33,12 @@ func is_memory() -> bool:
 
 func get_state_name() -> String:
 	return State.keys()[current_state]
+
+
+func get_save_data() -> Dictionary:
+	return {"state": get_state_name()}
+
+
+func apply_save_data(data: Dictionary) -> void:
+	var index: int = State.keys().find(str(data.get("state", "REALITY")))
+	set_state(State.REALITY if index < 0 else index as State)

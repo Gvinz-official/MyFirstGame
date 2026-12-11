@@ -81,6 +81,25 @@ func _update_interaction_prompt() -> void:
 		interaction_prompt_changed.emit(prompt)
 
 
+func get_save_data() -> Dictionary:
+	return {
+		"position": [global_position.x, global_position.y, global_position.z],
+		"yaw": rotation.y,
+		"pitch": _head.rotation.x,
+		"flashlight": _flashlight.visible,
+	}
+
+
+func apply_save_data(data: Dictionary) -> void:
+	var pos: Array = data.get("position", [])
+	if pos.size() == 3:
+		global_position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
+	rotation.y = float(data.get("yaw", rotation.y))
+	_head.rotation.x = float(data.get("pitch", _head.rotation.x))
+	_flashlight.visible = bool(data.get("flashlight", false))
+	velocity = Vector3.ZERO
+
+
 func _try_interact() -> void:
 	var target: Object = _get_interaction_target()
 	if target != null:

@@ -20,6 +20,9 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 RealityManager="*res://scripts/reality/reality_manager.gd"
 MemoryManager="*res://scripts/memory/memory_manager.gd"
 SettingsManager="*res://scripts/settings/settings_manager.gd"
+PuzzleManager="*res://scripts/puzzles/puzzle_manager.gd"
+DialogueManager="*res://scripts/dialogue/dialogue_manager.gd"
+SaveManager="*res://scripts/save/save_manager.gd"
 
 [display]
 

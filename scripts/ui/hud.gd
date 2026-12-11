@@ -4,6 +4,12 @@ extends Control
 
 const FLASH_COLOR_MEMORY: Color = Color(1.0, 0.88, 0.7)
 const FLASH_COLOR_REALITY: Color = Color(0.65, 0.75, 1.0)
+## Цвет имени говорящего в субтитрах.
+const SPEAKER_COLORS: Dictionary = {
+	"Лина": Color(0.62, 0.8, 1.0),
+	"Элиас": Color(0.95, 0.85, 0.65),
+}
+const DEFAULT_SPEAKER_COLOR: Color = Color(0.75, 0.75, 0.75)
 
 @export var flash_alpha: float = 0.55
 @export var flash_duration: float = 0.6
@@ -15,6 +21,7 @@ var _toast_tween: Tween
 @onready var _flash: ColorRect = $RealityFlash
 @onready var _prompt: Label = $PromptLabel
 @onready var _toast: Label = $ToastLabel
+@onready var _subtitle: RichTextLabel = $SubtitleLabel
 
 
 func _ready() -> void:
@@ -22,6 +29,9 @@ func _ready() -> void:
 	_toast.modulate.a = 0.0
 	RealityManager.reality_changed.connect(_on_reality_changed)
 	MemoryManager.memory_added.connect(_on_memory_added)
+	DialogueManager.line_started.connect(_on_dialogue_line_started)
+	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
+	_subtitle.text = ""
 
 
 func bind_player(player: Node) -> void:
@@ -43,6 +53,16 @@ func _on_memory_added(memory: MemoryData) -> void:
 	_toast_tween = create_tween()
 	_toast_tween.tween_interval(toast_duration)
 	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.6)
+
+
+func _on_dialogue_line_started(line: DialogueLine) -> void:
+	var color: Color = SPEAKER_COLORS.get(line.speaker, DEFAULT_SPEAKER_COLOR)
+	_subtitle.text = "[center][color=#%s]%s:[/color] %s[/center]" % [
+		color.to_html(false), line.speaker, line.text.replace("[", "[lb]")]
+
+
+func _on_dialogue_finished(_dialogue: DialogueData) -> void:
+	_subtitle.text = ""
 
 
 func _on_reality_changed(state: RealityManager.State) -> void:

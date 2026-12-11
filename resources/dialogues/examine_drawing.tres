@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_xcfqo"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_okshp"]
+
+[sub_resource type="Resource" id="Resource_fiqkt"]
+script = ExtResource("1_xcfqo")
+text = "Её рисунок. Она всегда рисовала меня выше, чем я есть."
+
+[resource]
+script = ExtResource("2_okshp")
+dialogue_id = &"examine_drawing"
+lines = Array[ExtResource("1_xcfqo")]([SubResource("Resource_fiqkt")])

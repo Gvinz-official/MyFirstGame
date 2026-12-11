@@ -1,4 +1,4 @@
-# The Last One Who Remembers — Prototype 0.2
+# The Last One Who Remembers — Prototype 0.3
 
 Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, GDScript, Compatibility renderer.
 
@@ -17,7 +17,13 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 | F | Фонарик вкл/выкл |
 | Q | Переключить REALITY / MEMORY |
 | Tab | Журнал воспоминаний (пауза) |
-| Esc | Меню паузы: продолжить, чувствительность мыши, выход |
+| Esc | Меню паузы: продолжить, сохранить, загрузить, чувствительность мыши, выход |
+
+## Прохождение тестовой комнаты (Prototype 0.3)
+
+Дверь в комнату Лины заперта (The Locked Room). Порванная фотография на западной стене (Broken Photograph):
+один обрывок лежит на коробке только в REALITY, второй — на столе только в MEMORY. Сложенная фотография
+даёт подсказку, после которой в MEMORY у ковра появляется ключ Лины. Ключ отпирает дверь; внутри второе воспоминание.
 
 ## Структура
 
@@ -30,9 +36,18 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 - `scripts/memory/memory_data.gd` — ресурс `MemoryData`; экземпляры в `resources/memories/*.tres`.
 - `scripts/memory/memory_manager.gd` — Autoload `MemoryManager`, полученные воспоминания.
 - `scripts/settings/settings_manager.gd` — Autoload `SettingsManager`, настройки (`user://settings.cfg`).
+- `scripts/puzzles/puzzle_manager.gd` — Autoload `PuzzleManager`, флаги прогресса (предметы, решённые головоломки, двери, события).
+- `scripts/dialogue/` — Autoload `DialogueManager` и ресурсы `DialogueData` / `DialogueLine` (`resources/dialogues/*.tres`), субтитры.
+- `scripts/save/save_manager.gd` — Autoload `SaveManager`, один слот в `user://savegame.json`.
+- `scenes/interactables/door.tscn`, `pickup_item.tscn`; компоненты `examinable.gd`, `dialogue_trigger.gd`, `flag_visibility.gd`, `photo_frame_puzzle.gd`.
 - `scenes/ui/game_ui.tscn` — HUD, журнал, пауза; `GameUI` — единственный владелец паузы и курсора.
 
 ## Новое воспоминание
 
 1. ПКМ по `resources/memories/` → New Resource → `MemoryData`, заполнить поля в Inspector.
 2. Перетащить `scenes/interactables/memory_fragment.tscn` в уровень и назначить ресурс в поле `memory`.
+
+## Сохранения
+
+Каждая система отдаёт и принимает свои данные (`get_save_data()` / `apply_save_data()`). Загрузка перезагружает
+сцену уровня; подбираемые объекты, двери и триггеры при старте сами сверяются с менеджерами.

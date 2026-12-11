@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_utexs"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_lj4ut"]
+
+[sub_resource type="Resource" id="Resource_ajh5u"]
+script = ExtResource("1_utexs")
+text = "Наша фотография. Кто-то вырвал из неё куски."
+
+[sub_resource type="Resource" id="Resource_50fi1"]
+script = ExtResource("1_utexs")
+text = "Если найду обрывки, смогу сложить её снова."
+
+[resource]
+script = ExtResource("2_lj4ut")
+dialogue_id = &"photo_incomplete"
+lines = Array[ExtResource("1_utexs")]([SubResource("Resource_ajh5u"), SubResource("Resource_50fi1")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_36oxk"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_orj04"]
+
+[sub_resource type="Resource" id="Resource_hbav3"]
+script = ExtResource("1_36oxk")
+text = "Одного куска всё ещё не хватает."
+
+[sub_resource type="Resource" id="Resource_0ae0x"]
+script = ExtResource("1_36oxk")
+text = "Может, он остался там, где этот дом ещё целый."
+
+[resource]
+script = ExtResource("2_orj04")
+dialogue_id = &"photo_partial"
+lines = Array[ExtResource("1_36oxk")]([SubResource("Resource_hbav3"), SubResource("Resource_0ae0x")])
