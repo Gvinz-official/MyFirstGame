@@ -124,6 +124,7 @@ func _make_player(stream: AudioStream) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
 	player.volume_db = SILENT_DB
+	player.bus = &"SFX"
 	add_child(player)
 	return player
 

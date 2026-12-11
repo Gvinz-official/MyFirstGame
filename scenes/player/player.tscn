@@ -1,8 +1,14 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/footsteps.gd" id="2_steps"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep.wav" id="3_step_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_01.wav" id="3_step_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_02.wav" id="4_step_02"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_03.wav" id="4_step_03"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_04.wav" id="4_step_04"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_05.wav" id="4_step_05"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_06.wav" id="4_step_06"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_07.wav" id="4_step_07"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -37,5 +43,7 @@ spot_angle = 28.0
 
 [node name="Footsteps" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_step_sound")
-volume_db = -10.0
+volume_db = -9.0
+bus = &"SFX"
 script = ExtResource("2_steps")
+step_streams = Array[AudioStream]([ExtResource("3_step_sound"), ExtResource("4_step_02"), ExtResource("4_step_03"), ExtResource("4_step_04"), ExtResource("4_step_05"), ExtResource("4_step_06"), ExtResource("4_step_07")])

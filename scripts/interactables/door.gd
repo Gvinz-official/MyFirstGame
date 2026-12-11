@@ -74,6 +74,23 @@ func set_open(value: bool) -> void:
 		closed.emit()
 
 
+## Дверь захлопывается сама (аномалия): быстро и с отдельным звуком вместо скрипа.
+func slam(sound: AudioStream = null) -> void:
+	if not _is_open:
+		return
+	_is_open = false
+	if _tween:
+		_tween.kill()
+	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_tween.tween_property(self, "rotation:y", _closed_yaw, 0.35) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if sound != null:
+		var sound_position: Vector3 = global_position + Vector3(0, 1.2, 0)
+		SoundManager.play_3d(sound, sound_position, 0.0)
+		SoundManager.report_sound(&"door_slam", sound, sound_position, self)
+	closed.emit()
+
+
 func is_open() -> bool:
 	return _is_open
 

@@ -1,35 +1,34 @@
 extends Control
-## Меню паузы: продолжить, чувствительность мыши, выход из игры.
+## Меню паузы: продолжить, сохранить/загрузить, настройки, выход в главное меню или из игры.
 
 signal resume_requested
+
+const MAIN_MENU_SCENE: String = "res://scenes/main/main_menu.tscn"
 
 @onready var _resume_button: Button = %ResumeButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _save_button: Button = %SaveButton
 @onready var _load_button: Button = %LoadButton
+@onready var _settings_button: Button = %SettingsButton
+@onready var _main_menu_button: Button = %MainMenuButton
 @onready var _status: Label = %StatusLabel
-@onready var _sensitivity_slider: HSlider = %SensitivitySlider
-@onready var _sensitivity_value: Label = %SensitivityValue
+@onready var _settings_panel: Control = %SettingsPanel
 
 
 func _ready() -> void:
-	_sensitivity_slider.min_value = SettingsManager.MIN_MOUSE_SENSITIVITY
-	_sensitivity_slider.max_value = SettingsManager.MAX_MOUSE_SENSITIVITY
-	_sensitivity_slider.step = 0.05
-	_sensitivity_slider.set_value_no_signal(SettingsManager.mouse_sensitivity)
-	_update_sensitivity_label()
-	_sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
 	_resume_button.pressed.connect(resume_requested.emit)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_save_button.pressed.connect(_on_save_pressed)
 	_load_button.pressed.connect(_on_load_pressed)
+	_settings_button.pressed.connect(_open_settings)
+	_main_menu_button.pressed.connect(_on_main_menu_pressed)
+	_settings_panel.back_requested.connect(_close_settings)
 	visibility_changed.connect(_on_visibility_changed)
 
 
 func _on_visibility_changed() -> void:
 	if visible:
-		_sensitivity_slider.set_value_no_signal(SettingsManager.mouse_sensitivity)
-		_update_sensitivity_label()
+		_settings_panel.visible = false
 		_status.text = ""
 		_load_button.disabled = not SaveManager.has_save()
 		_save_button.disabled = HorrorDirector.is_event_active()
@@ -37,13 +36,26 @@ func _on_visibility_changed() -> void:
 		_resume_button.grab_focus()
 
 
-func _on_sensitivity_changed(value: float) -> void:
-	SettingsManager.set_mouse_sensitivity(value)
-	_update_sensitivity_label()
+## Esc при открытых настройках закрывает только их. Возвращает true, если нажатие обработано.
+func handle_back() -> bool:
+	if _settings_panel.visible:
+		_close_settings()
+		return true
+	return false
 
 
-func _update_sensitivity_label() -> void:
-	_sensitivity_value.text = "%.2f" % SettingsManager.mouse_sensitivity
+func is_settings_open() -> bool:
+	return _settings_panel.visible
+
+
+func _open_settings() -> void:
+	_settings_panel.visible = true
+
+
+func _close_settings() -> void:
+	SettingsManager.save_settings()
+	_settings_panel.visible = false
+	_settings_button.grab_focus()
 
 
 func _on_save_pressed() -> void:
@@ -56,6 +68,11 @@ func _on_load_pressed() -> void:
 	SettingsManager.save_settings()
 	if not SaveManager.load_game():
 		_status.text = "Не удалось загрузить"
+
+
+func _on_main_menu_pressed() -> void:
+	SettingsManager.save_settings()
+	SaveManager.go_to_scene(MAIN_MENU_SCENE)
 
 
 func _on_quit_pressed() -> void:

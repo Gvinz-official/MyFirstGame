@@ -1,13 +1,25 @@
 extends AudioStreamPlayer
 ## Шаги игрока. Звучат каждые stride метров по полу и сообщаются в SoundManager
 ## (The Hollow запоминает их и потом копирует).
+## Каждый шаг — случайный звук из step_streams, без повтора одного и того же подряд.
 
-@export var stride: float = 0.7
+## Варианты шага. Пусто — используется stream самого плеера.
+@export var step_streams: Array[AudioStream] = []
+@export var stride: float = 0.75
 @export var min_speed: float = 0.6
+## Разброс высоты тона и громкости, чтобы шаги не звучали одинаково.
+@export var pitch_variation: float = 0.05
+@export var volume_variation_db: float = 2.0
 
 var _distance: float = 0.0
+var _last_index: int = -1
+var _base_volume_db: float = 0.0
 
 @onready var _body: CharacterBody3D = get_parent() as CharacterBody3D
+
+
+func _ready() -> void:
+	_base_volume_db = volume_db
 
 
 func _physics_process(delta: float) -> void:
@@ -23,6 +35,19 @@ func _physics_process(delta: float) -> void:
 
 
 func _step() -> void:
-	pitch_scale = randf_range(0.9, 1.1)
+	if not step_streams.is_empty():
+		stream = step_streams[_pick_index()]
+	pitch_scale = randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
+	volume_db = _base_volume_db + randf_range(-volume_variation_db, 0.0)
 	play()
 	SoundManager.report_sound(&"elias_footstep", stream, _body.global_position, _body)
+
+
+func _pick_index() -> int:
+	if step_streams.size() == 1:
+		return 0
+	var index: int = randi() % step_streams.size()
+	if index == _last_index:
+		index = (index + 1) % step_streams.size()
+	_last_index = index
+	return index

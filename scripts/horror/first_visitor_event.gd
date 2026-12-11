@@ -4,6 +4,7 @@ extends Node3D
 ## Спасение: спрятаться в укрытии (hiding_spot) или продержаться pursuit_duration секунд.
 ## Если поймал: HorrorDirector перезапускает с чекпоинта, сделанного в начале сцены, и сцена начинается заново.
 ## Дочерние маркеры: SpawnPoint, DoorwayOuter, DoorwayInner, MusicBoxPoint.
+## Комната с укрытием — сторона проёма, где стоит DoorwayInner; The Hollow входит в неё только через проём.
 
 const EVENT_ID: StringName = &"first_visitor"
 
@@ -15,6 +16,13 @@ const EVENT_ID: StringName = &"first_visitor"
 @export var hiding_spot: Node3D
 @export var room_light: Light3D
 @export var main_light: Light3D
+## Невидимая стена в проёме, включается на время сцены: игрок не может убежать из комнаты,
+## а The Hollow (не физическое тело) проходит. Необязательно.
+@export var player_barrier: CollisionObject3D
+## Дверь в комнату (door.gd): The Hollow открывает её сам, если игрок её закрыл. Необязательно.
+@export var room_door: Node
+## Дополнительные лампы, которые мигают и гаснут вместе с room_light и main_light.
+@export var extra_lights: Array[Light3D] = []
 
 @export_group("Content")
 @export var music_box_sound: AudioStream = preload("res://assets/audio/sfx/music_box.wav")
@@ -23,8 +31,6 @@ const EVENT_ID: StringName = &"first_visitor"
 @export var after_dialogue: DialogueData
 
 @export_group("Tuning")
-## Координата X стены между комнатами: по ней The Hollow понимает, что нужно идти через проём.
-@export var wall_x: float = 5.0
 @export var approach_speed: float = 1.3
 @export var pursuit_speed: float = 2.5
 @export var pursuit_duration: float = 14.0
@@ -45,6 +51,7 @@ var _light_energy: Dictionary = {}  # Light3D -> float
 
 func _ready() -> void:
 	set_physics_process(false)
+	_set_barrier(false)
 	if PuzzleManager.has_flag(done_flag):
 		return
 	MemoryManager.memory_added.connect(_on_memory_added)
@@ -67,6 +74,7 @@ func _start() -> void:
 	_running = true
 	SaveManager.save_checkpoint()
 	HorrorDirector.begin_event(EVENT_ID)
+	_set_barrier(true)
 	hollow.global_position = _spawn.global_position
 	hollow.visible = false
 
@@ -89,6 +97,10 @@ func _start() -> void:
 	var approach: Array[Vector3] = [_doorway_outer.global_position]
 	hollow.walk_path(approach, approach_speed)
 	await hollow.arrived
+
+	if room_door != null and room_door.has_method("is_open") and not room_door.is_open():
+		room_door.set_open(true)  # «Открыло дверь, которую открывал только я».
+		await _wait(0.9)
 
 	# Manifestation + Observation.
 	HorrorDirector.set_tension(0.7, 0.5)
@@ -133,14 +145,32 @@ func _pursuit_goal() -> Vector3:
 		return hollow.global_position
 	var target: Vector3 = hiding_spot.get_front_position() if player.is_hidden() else player.global_position
 	var here: Vector3 = hollow.global_position
-	var here_inside: bool = here.x > wall_x
-	if here_inside == (target.x > wall_x):
+	var here_inside: bool = _is_inside(here)
+	if here_inside == _is_inside(target):
 		return target
 	var near: Vector3 = (_doorway_inner if here_inside else _doorway_outer).global_position
 	var far: Vector3 = (_doorway_outer if here_inside else _doorway_inner).global_position
-	if absf(here.z - near.z) < 0.3 and absf(here.x - wall_x) <= absf(near.x - wall_x) + 0.05:
+	# Уже на линии проёма между ближним маркером и проёмом — дальше идти сквозь проём к дальнему.
+	var lateral: float = absf(_doorway_offset(here).x)
+	if lateral < 0.3 and absf(_doorway_offset(here).y) <= absf(_doorway_offset(near).y) + 0.05:
 		return far
 	return near
+
+
+## По какую сторону проёма точка: внутри комнаты с укрытием (со стороны DoorwayInner) или снаружи.
+func _is_inside(point: Vector3) -> bool:
+	return _doorway_offset(point).y > 0.0
+
+
+## Положение точки относительно середины проёма: x — вбок вдоль стены, y — поперёк стены
+## (положительно со стороны DoorwayInner). Высота не учитывается.
+func _doorway_offset(point: Vector3) -> Vector2:
+	var outer: Vector3 = _doorway_outer.global_position
+	var inner: Vector3 = _doorway_inner.global_position
+	var normal := Vector2(inner.x - outer.x, inner.z - outer.z).normalized()
+	var side := Vector2(-normal.y, normal.x)
+	var from_middle := Vector2(point.x - (outer.x + inner.x) * 0.5, point.z - (outer.z + inner.z) * 0.5)
+	return Vector2(from_middle.dot(side), from_middle.dot(normal))
 
 
 ## The Hollow стоит перед укрытием. Если игрок не выйдет — исчезает.
@@ -171,6 +201,7 @@ func _finish() -> void:
 	_lingering = false
 	set_physics_process(false)
 	await hollow.vanish()
+	_set_barrier(false)
 	PuzzleManager.set_flag(done_flag)
 	HorrorDirector.end_event(EVENT_ID)
 	_restore_lights(2.5)
@@ -212,9 +243,15 @@ func _restore_lights(duration: float) -> void:
 		tween.tween_property(light, "light_energy", _light_energy.get(light, light.light_energy), duration)
 
 
+func _set_barrier(enabled: bool) -> void:
+	if player_barrier == null:
+		return
+	player_barrier.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
+
+
 func _lights() -> Array[Light3D]:
 	var result: Array[Light3D] = []
-	for light in [room_light, main_light]:
+	for light in [room_light, main_light] + extra_lights:
 		if light != null:
 			result.append(light)
 	return result

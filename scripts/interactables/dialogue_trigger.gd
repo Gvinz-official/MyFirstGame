@@ -8,6 +8,9 @@ extends Area3D
 
 
 func _ready() -> void:
+	# Зона только следит за игроком (маска), но сама не стоит на слое 1: иначе луч взаимодействия
+	# упирается в невидимую зону и не видит предметы за ней.
+	collision_layer = 0
 	if played_flag != &"" and PuzzleManager.has_flag(played_flag):
 		queue_free()
 		return

@@ -13,6 +13,28 @@ const CHECKPOINT_PATH: String = "user://checkpoint.json"
 const SAVE_VERSION: int = 1
 
 
+## Новая игра: сбрасывает прогресс всех систем и загружает сцену уровня с начала.
+func new_game(scene_path: String) -> bool:
+	DialogueManager.stop()
+	HorrorDirector.reset()
+	RealityManager.locked = false
+	RealityManager.set_state(RealityManager.State.REALITY)
+	MemoryManager.apply_save_data({})
+	PuzzleManager.apply_save_data({})
+	return go_to_scene(scene_path)
+
+
+## Переход на другую сцену (меню, уровень) без загрузки сохранения.
+func go_to_scene(scene_path: String) -> bool:
+	DialogueManager.stop()
+	HorrorDirector.reset()
+	get_tree().paused = false
+	if get_tree().change_scene_to_file(scene_path) != OK:
+		push_warning("SaveManager: failed to change scene to %s" % scene_path)
+		return false
+	return true
+
+
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 

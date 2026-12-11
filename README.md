@@ -1,10 +1,11 @@
-# The Last One Who Remembers — Horror Prototype (этап 4)
+# The Last One Who Remembers — Vertical Slice (этап 5)
 
 Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, GDScript, Compatibility renderer.
 
 ## Запуск
 
-Откройте папку в Godot 4.8 (Import → `project.godot`) и нажмите F5. Главная сцена: `scenes/main/main.tscn`.
+Откройте папку в Godot 4.8 (Import → `project.godot`) и нажмите F5. Открывается главное меню
+(`scenes/main/main_menu.tscn`): «Новая игра» запускает квартиру, «Тестовая комната» — старый полигон прототипов.
 
 ## Управление
 
@@ -17,7 +18,35 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 | F | Фонарик вкл/выкл |
 | Q | Переключить REALITY / MEMORY |
 | Tab | Журнал воспоминаний (пауза) |
-| Esc | Меню паузы: продолжить, сохранить, загрузить, чувствительность мыши, выход |
+| Esc | Меню паузы: продолжить, сохранить, загрузить, настройки, главное меню, выход |
+
+## Уровень «Квартира» (Vertical Slice)
+
+Элиас просыпается в своей квартире в 03:17. Света нет, все часы стоят. Порядок событий:
+
+1. Спальня: обучение (движение, фонарик, взаимодействие), будильник, первый обрывок фотографии.
+2. Коридор: радио в гостиной включается само — голос Лины. Входная дверь заперта.
+3. Гостиная: рисунок Лины (первое воспоминание) открывает переключение реальности (Q).
+   Семейная фотография порвана — головоломка «Broken Photograph»: три обрывка в спальне (REALITY),
+   на кухне (REALITY) и в ванной (только MEMORY).
+4. Собранная фотография подсказывает, где ключ: в кошке-копилке на кухне. Копилка цела только в MEMORY —
+   ключ берётся в прошлом и остаётся в настоящем («The Locked Room»).
+5. Аномалии: дверь спальни захлопывается, на зеркале появляется надпись, после ключа — шаги в пустом коридоре
+   и тёмная фигура на фотографии.
+6. Комната Лины: музыкальная шкатулка запускает «The First Visitor». Выйти из комнаты нельзя — нужно спрятаться
+   в шкаф. После встречи фигура исчезает с фотографии, входная дверь открывается сама.
+7. Выход на лестничную площадку — финальная карточка демо.
+
+Автосохранение: после первого воспоминания, фотографии, ключа, комнаты Лины и встречи с The Hollow.
+Главное меню → «Продолжить» загружает последнее сохранение.
+
+## Настройки
+
+Чувствительность мыши; громкость (общая, звуки, окружение, голоса — аудиошины в `default_bus_layout.tres`);
+полный экран; VSync; масштаб 3D-рендера 50–100 %; динамическое разрешение с целью 30 или 60 FPS.
+В Compatibility (Godot 4.8) масштаб 3D работает только в режиме Bilinear (FSR — только в Forward+), поэтому
+динамическое разрешение — простой регулятор: при FPS ниже цели масштаб снижается шагами до 50 %, при запасе
+возвращается к выбранному. Интерфейс всегда рисуется в полном разрешении.
 
 ## Прохождение тестовой комнаты (Prototype 0.3)
 
@@ -34,7 +63,13 @@ The Hollow приходит из главной комнаты, копируя �
 
 ## Структура
 
-- `scenes/main/main.tscn` — точка входа: тестовая комната + игрок.
+- `scenes/main/main_menu.tscn` — главное меню (точка входа); `scenes/main/game.tscn` — квартира + игрок + интерфейс;
+  `scenes/main/main.tscn` — тестовая комната + игрок.
+- `scenes/levels/apartment.tscn`, `scripts/levels/apartment.gd` — уровень «Квартира» и его сюжетный порядок.
+  Черновая геометрия собрана скриптом `tools/build_apartment.py` (одноразово; после правок в редакторе не запускать).
+- `scripts/interactables/anomaly_trigger.gd` — постановочная аномалия в зоне (звук, захлопнуть дверь, диалог);
+  `hint_trigger.gd` — подсказка обучения; `scripts/reality/reality_ambience.gd` — фоновый звук REALITY/MEMORY.
+- `scenes/ui/settings_panel.tscn` — настройки (меню и пауза); `scenes/ui/demo_end_screen.tscn` — финальная карточка.
 - `scenes/player/player.tscn`, `scripts/player/player_controller.gd` — игрок от первого лица.
 - `scenes/levels/test_room.tscn`, `scripts/levels/test_room.gd` — тестовая комната.
 - `scenes/interactables/memory_fragment.tscn`, `scripts/interactables/memory_fragment.gd` — фрагмент памяти.
@@ -51,7 +86,7 @@ The Hollow приходит из главной комнаты, копируя �
 - `scripts/audio/sound_manager.gd` — Autoload `SoundManager`: 3D-звуки и `sound_reported` (что «слышит» мир).
 - `scenes/horror/hollow.tscn` — The Hollow; `scripts/horror/first_visitor_event.gd` — постановка сцены.
 - `scenes/interactables/wardrobe.tscn` (`hiding_spot.gd`) — укрытие; `scripts/player/footsteps.gd` — шаги игрока.
-- `assets/audio/sfx/` — звуки, сгенерированные в ElevenLabs (источник и лицензия — `assets/audio/CREDITS.md`). Синтетические заглушки можно вернуть: `python3 tools/generate_audio.py`.
+- `assets/audio/sfx/`, `assets/audio/ambience/` — звуки, сгенерированные в ElevenLabs (источник и лицензия — `assets/audio/CREDITS.md`). Синтетические заглушки можно вернуть: `python3 tools/generate_audio.py`.
 - `scenes/ui/game_ui.tscn` — HUD, журнал, пауза; `GameUI` — единственный владелец паузы и курсора.
 
 ## Новое воспоминание

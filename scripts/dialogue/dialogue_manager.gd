@@ -4,6 +4,8 @@ extends Node
 
 signal line_started(line: DialogueLine)
 signal dialogue_finished(dialogue: DialogueData)
+## Подсказка управления (обучение). Показывается отдельно от субтитров и не прерывает их.
+signal hint_requested(text: String, duration: float)
 
 var _current: DialogueData
 var _run_id: int = 0
@@ -25,6 +27,12 @@ func play(dialogue: DialogueData) -> void:
 			return  # Прерван другим диалогом или stop().
 	_current = null
 	dialogue_finished.emit(dialogue)
+
+
+## text может содержать имена действий в фигурных скобках, например «{toggle_flashlight} — фонарик»:
+## HUD подставит клавиши из Input Map.
+func show_hint(text: String, duration: float = 5.0) -> void:
+	hint_requested.emit(text, duration)
 
 
 func stop() -> void:

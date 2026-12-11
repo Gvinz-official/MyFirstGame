@@ -17,11 +17,15 @@ const DEFAULT_SPEAKER_COLOR: Color = Color(0.75, 0.75, 0.75)
 
 var _flash_tween: Tween
 var _toast_tween: Tween
+var _hint_tween: Tween
+var _saved_tween: Tween
 
 @onready var _flash: ColorRect = $RealityFlash
 @onready var _prompt: Label = $PromptLabel
 @onready var _toast: Label = $ToastLabel
 @onready var _subtitle: RichTextLabel = $SubtitleLabel
+@onready var _hint: Label = $HintLabel
+@onready var _saved: Label = $SavedLabel
 
 
 func _ready() -> void:
@@ -32,6 +36,10 @@ func _ready() -> void:
 	DialogueManager.line_started.connect(_on_dialogue_line_started)
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 	_subtitle.text = ""
+	_hint.modulate.a = 0.0
+	_saved.modulate.a = 0.0
+	DialogueManager.hint_requested.connect(_on_hint_requested)
+	SaveManager.game_saved.connect(_on_game_saved)
 
 
 func bind_player(player: Node) -> void:
@@ -57,8 +65,12 @@ func _on_memory_added(memory: MemoryData) -> void:
 
 func _on_dialogue_line_started(line: DialogueLine) -> void:
 	var color: Color = SPEAKER_COLORS.get(line.speaker, DEFAULT_SPEAKER_COLOR)
-	_subtitle.text = "[center][color=#%s]%s:[/color] %s[/center]" % [
-		color.to_html(false), line.speaker, line.text.replace("[", "[lb]")]
+	var text: String = line.text.replace("[", "[lb]")
+	if line.speaker.is_empty():
+		# Реплика без говорящего — звук, надпись или голос «ниоткуда».
+		_subtitle.text = "[center][i][color=#b8bcc8]%s[/color][/i][/center]" % text
+	else:
+		_subtitle.text = "[center][color=#%s]%s:[/color] %s[/center]" % [color.to_html(false), line.speaker, text]
 
 
 func _on_dialogue_finished(_dialogue: DialogueData) -> void:
@@ -73,6 +85,29 @@ func _on_reality_changed(state: RealityManager.State) -> void:
 		_flash_tween.kill()
 	_flash_tween = create_tween()
 	_flash_tween.tween_property(_flash, "color:a", 0.0, flash_duration)
+
+
+func _on_hint_requested(text: String, duration: float) -> void:
+	for action in InputMap.get_actions():
+		var placeholder: String = "{%s}" % action
+		if text.contains(placeholder):
+			text = text.replace(placeholder, "[%s]" % _action_key_text(action))
+	_hint.text = text
+	if _hint_tween:
+		_hint_tween.kill()
+	_hint.modulate.a = 1.0
+	_hint_tween = create_tween()
+	_hint_tween.tween_interval(duration)
+	_hint_tween.tween_property(_hint, "modulate:a", 0.0, 0.8)
+
+
+func _on_game_saved() -> void:
+	if _saved_tween:
+		_saved_tween.kill()
+	_saved.modulate.a = 1.0
+	_saved_tween = create_tween()
+	_saved_tween.tween_interval(1.5)
+	_saved_tween.tween_property(_saved, "modulate:a", 0.0, 0.8)
 
 
 ## Название клавиши первого клавиатурного события действия, например "E".

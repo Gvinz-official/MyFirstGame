@@ -17,7 +17,13 @@ signal solved
 
 
 func _ready() -> void:
+	PuzzleManager.flag_changed.connect(_on_flag_changed)
 	_apply_visuals()
+
+
+func _on_flag_changed(flag: StringName, _value: bool) -> void:
+	if flag == solved_flag:
+		_apply_visuals()
 
 
 func get_interaction_prompt() -> String:

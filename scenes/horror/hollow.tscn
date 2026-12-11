@@ -56,6 +56,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.5, 0)
 mesh = SubResource("Mesh_leg")
 
 [node name="Voice" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 unit_size = 4.0
 max_distance = 30.0

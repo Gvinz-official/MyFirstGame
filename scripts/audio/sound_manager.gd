@@ -7,7 +7,7 @@ signal sound_reported(tag: StringName, stream: AudioStream, position: Vector3, s
 
 
 ## Одноразовый позиционный звук. Узел живёт в текущей сцене и удаляется после проигрывания.
-func play_3d(stream: AudioStream, position: Vector3, volume_db: float = 0.0, pitch: float = 1.0) -> AudioStreamPlayer3D:
+func play_3d(stream: AudioStream, position: Vector3, volume_db: float = 0.0, pitch: float = 1.0, bus: StringName = &"SFX") -> AudioStreamPlayer3D:
 	var scene: Node = get_tree().current_scene
 	if stream == null or scene == null:
 		return null
@@ -15,6 +15,7 @@ func play_3d(stream: AudioStream, position: Vector3, volume_db: float = 0.0, pit
 	player.stream = stream
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
+	player.bus = bus
 	player.unit_size = 4.0
 	player.max_distance = 30.0
 	scene.add_child(player)

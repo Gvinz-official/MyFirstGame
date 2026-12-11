@@ -1,6 +1,6 @@
 extends Node
 ## Autoload. Хранит логическое состояние мира (REALITY / MEMORY) и сообщает о переключении.
-## В Prototype 0.1 переключение только логическое: визуальная смена появится в 0.2.
+## Визуально мир меняют компоненты reality_* в уровнях, подписанные на reality_changed.
 
 signal reality_changed(new_state: State)
 
@@ -13,6 +13,9 @@ var locked: bool = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_reality"):
+		# Переключать реальность можно только в игре (есть игрок), а не в меню.
+		if get_tree().get_first_node_in_group("player") == null:
+			return
 		toggle()
 		get_viewport().set_input_as_handled()
 
