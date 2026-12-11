@@ -87,6 +87,12 @@ The Hollow приходит из главной комнаты, копируя �
 - `scenes/horror/hollow.tscn` — The Hollow; `scripts/horror/first_visitor_event.gd` — постановка сцены.
 - `scenes/interactables/wardrobe.tscn` (`hiding_spot.gd`) — укрытие; `scripts/player/footsteps.gd` — шаги игрока.
 - `assets/textures/` — текстуры Poly Haven (CC0), источники в `assets/textures/CREDITS.md`.
+- `assets/materials/` — общие материалы (`.tres`) квартиры и моделей; их пишет `tools/build_apartment.py`.
+- `assets/models/furniture/` — модели мебели, дверей и шкафа-укрытия (`.glb`), созданные скриптом Blender `tools/blender/build_furniture.py`; сторонних ассетов в них нет. Пересборка:
+  1. `pip install bpy` (модуль Blender для Python; проверено на Blender 5.3 и Python 3.13);
+  2. `python3 tools/build_apartment.py` — материалы и сцена квартиры;
+  3. `python3 tools/blender/build_furniture.py` — модели (можно перечислить имена, например `chair sofa`);
+  4. открыть проект в Godot (импорт), затем `python3 tools/blender/set_external_materials.py` и ещё раз открыть проект: модели получат материалы из `assets/materials/`.
 - `assets/audio/sfx/`, `assets/audio/ambience/` — звуки, сгенерированные в ElevenLabs (источник и лицензия — `assets/audio/CREDITS.md`). Синтетические заглушки можно вернуть: `python3 tools/generate_audio.py`.
 - `scenes/ui/game_ui.tscn` — HUD, журнал, пауза; `GameUI` — единственный владелец паузы и курсора.
 

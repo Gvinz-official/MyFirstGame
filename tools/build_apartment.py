@@ -146,23 +146,28 @@ TEXTURES = {
 }
 
 
-def tex(name, kind):
-    return S.ext_res("Texture2D", f"res://assets/textures/{name}/{name}_{kind}_1k.jpg")
+MAT_DIR = os.path.join(ROOT, "assets", "materials")
 
 
-def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None):
-    """texture — набор из TEXTURES. Наложение мировое трипланарное: у коробок нет своей UV-развёртки,
-    а так узор идёт непрерывно через соседние сегменты стен и не растягивается. rgb для текстурного
+def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None, world=True):
+    """Пишет материал в assets/materials/<name>.tres и возвращает ссылку на него.
+    Общие файлы нужны, чтобы модели из Blender (tools/blender/) использовали те же материалы.
+    texture — набор из TEXTURES. Наложение мировое трипланарное: у коробок нет своей UV-развёртки,
+    а так узор идёт непрерывно через соседние сегменты и не растягивается. rgb для текстурного
     материала — оттенок (REALITY холоднее и темнее, MEMORY теплее)."""
+    ext = []
     props = {"albedo_color": color(*rgb), "roughness": f(rough)}
     if texture:
+        def t(kind):
+            ext.append(f"res://assets/textures/{texture}/{texture}_{kind}_1k.jpg")
+            return f'ExtResource("{len(ext)}")'
         scale = 1.0 / TEXTURES[texture]
         props.update({
-            "albedo_texture": tex(texture, "diff"),
-            "roughness": "1.0", "roughness_texture": tex(texture, "rough"),
-            "normal_enabled": "true", "normal_texture": tex(texture, "nor_gl"),
+            "albedo_texture": t("diff"),
+            "roughness": "1.0", "roughness_texture": t("rough"),
+            "normal_enabled": "true", "normal_texture": t("nor_gl"),
             "uv1_scale": vec3(scale, scale, scale),
-            "uv1_triplanar": "true", "uv1_world_triplanar": "true",
+            "uv1_triplanar": "true", "uv1_world_triplanar": "true" if world else "false",
         })
     if metal:
         props["metallic"] = f(metal)
@@ -172,7 +177,13 @@ def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=Fa
         props["emission_energy_multiplier"] = f(energy)
     if unshaded:
         props["shading_mode"] = "0"
-    return S.sub("StandardMaterial3D", props, key=("mat", name))
+    lines = [f'[gd_resource type="StandardMaterial3D" load_steps={len(ext) + 1} format=3]', ""]
+    lines += [f'[ext_resource type="Texture2D" path="{p}" id="{i + 1}"]' for i, p in enumerate(ext)]
+    lines += ["", "[resource]", f'resource_name = "{name}"'] + [f"{k} = {v}" for k, v in props.items()]
+    os.makedirs(MAT_DIR, exist_ok=True)
+    with open(os.path.join(MAT_DIR, f"{name}.tres"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return S.ext_res("Material", f"res://assets/materials/{name}.tres")
 
 
 M = {
@@ -213,6 +224,11 @@ M = {
     "rug": mat("rug", (0.5, 0.2, 0.15), 1.0),
     "landing": mat("landing", (0.22, 0.22, 0.24), texture="white_plaster_02"),
     "dark_void": mat("dark_void", (0.0, 0.0, 0.0), 1.0, unshaded=True),
+    # Только для моделей из tools/blender/: двери двигаются, поэтому у них узор в координатах объекта.
+    "wood_door": mat("wood_door", (0.55, 0.47, 0.42), texture="dark_wood", world=False),
+    "chrome": mat("chrome", (0.78, 0.79, 0.8), 0.18, metal=0.9),
+    "book_green": mat("book_green", (0.2, 0.32, 0.22), 0.8),
+    "book_beige": mat("book_beige", (0.7, 0.62, 0.48), 0.85),
 }
 
 
@@ -257,22 +273,31 @@ def solid(parent, name, center, size, material, reality=None, yaw=0.0, script=No
     return path
 
 
-def prop(parent, name, pos, parts, yaw=0.0, collide=True, script=None, extra=None):
-    """Предмет мебели из нескольких коробок: parts = [(offset, size, material), ...]."""
-    props = {"transform": tf(pos, yaw)}
+def MODEL(name):
+    """Модель из tools/blender/build_furniture.py."""
+    return S.ext_res("PackedScene", f"res://assets/models/furniture/{name}.glb")
+
+
+def prop(parent, name, pos, parts, yaw=0.0, collide=True, script=None, extra=None, model=None, pitch=0.0):
+    """Предмет мебели: parts = [(offset, size, material), ...].
+    Без model части рисуются коробками. С model рисуется модель, а parts задают только коллизию."""
+    props = {"transform": tf(pos, yaw, pitch)}
     if script:
         props["script"] = script
     props.update(extra or {})
     path = S.node(name, "StaticBody3D" if collide else "Node3D", parent, props)
+    if model:
+        S.node("Model", None, path, instance=MODEL(model))
     for i, (off, size, material) in enumerate(parts):
-        mesh(path, f"Part{i}", off, size, material)
+        if not model:
+            mesh(path, f"Part{i}", off, size, material)
         if collide:
             S.node(f"Shape{i}", "CollisionShape3D", path, {"transform": tf(off), "shape": box_shape(size)})
     return path
 
 
-def examinable(parent, name, pos, parts, dialogue, prompt="Осмотреть", yaw=0.0):
-    return prop(parent, name, pos, parts, yaw=yaw, script=EXAMINE,
+def examinable(parent, name, pos, parts, dialogue, prompt="Осмотреть", yaw=0.0, model=None):
+    return prop(parent, name, pos, parts, yaw=yaw, script=EXAMINE, model=model,
                 extra={"prompt": f'"{prompt}"', "dialogue": DLG(dialogue)})
 
 
@@ -501,15 +526,14 @@ examinable(FURN, "Bed", (0.95, 0, 1.4), [
     ((0, 0.56, -0.8), (0.9, 0.12, 0.35), M["white"]),
     ((0, 0.56, 0.35), (1.42, 0.06, 1.3), M["fabric_blue"]),
     ((0, 0.55, -1.02), (1.5, 0.9, 0.06), M["wood_dark"]),
-], "apt_bed", "Осмотреть кровать")
-prop(FURN, "Nightstand", (2.15, 0, 0.45), [((0, 0.28, 0), (0.5, 0.56, 0.4), M["wood_dark"])])
+], "apt_bed", "Осмотреть кровать", model="bed_double")
+prop(FURN, "Nightstand", (2.15, 0, 0.45), [((0, 0.28, 0), (0.5, 0.56, 0.4), M["wood_dark"])], model="nightstand")
 alarm = examinable(FURN, "AlarmClock", (2.15, 0.56, 0.42), [
     ((0, 0.07, 0), (0.22, 0.14, 0.09), M["clock_face"])], "apt_alarm_clock", "Посмотреть на будильник")
 label(alarm, "Digits", (0, 0.075, 0.047), "03:17", size=40, pixel=0.0022)
-prop(FURN, "BedroomWardrobe", (3.35, 0, 1.6), [((0, 1.0, 0), (0.8, 2.0, 1.4), M["wood_dark"])])
-prop(FURN, "Chair", (3.35, 0, 2.75), [((0, 0.23, 0), (0.42, 0.04, 0.42), M["wood_light"]),
-                                     ((0, 0.55, -0.19), (0.42, 0.6, 0.04), M["wood_light"]),
-                                     ((0, 0.11, 0), (0.38, 0.22, 0.38), M["wood_light"])], yaw=250)
+prop(FURN, "BedroomWardrobe", (3.35, 0, 1.6), [((0, 1.0, 0), (0.8, 2.0, 1.4), M["wood_dark"])], model="wardrobe_tall")
+CHAIR_SHAPE = [((0, 0.235, 0), (0.42, 0.47, 0.42), None), ((0, 0.7, -0.19), (0.42, 0.46, 0.04), None)]
+prop(FURN, "Chair", (3.35, 0, 2.75), CHAIR_SHAPE, yaw=250, model="chair")
 examine_zone(FURN, "BedroomWindowLook", (2.5, 1.5, -0.1), (1.2, 1.2, 0.1), "apt_window", "Посмотреть в окно")
 # Обрывок C: в REALITY на полу у шкафа.
 piece_c = S.node("PhotoPieceC", None, REAL, {"transform": tf((3.0, 0.03, 2.5), 25), "item_flag": '&"photo_piece_c"',
@@ -530,8 +554,8 @@ area(".", "HintInteract", (2.6, 1.0, 3.9), (1.6, 2.0, 0.6), HINT_TRIGGER, {
 # ================================================================================================
 examinable(FURN, "CoatRack", (10.3, 0, 4.8), [
     ((0, 0.9, 0), (0.06, 1.8, 0.06), M["wood_dark"]),
-    ((0, 1.35, 0.06), (0.45, 0.8, 0.15), M["fabric_blue"])], "apt_coat", "Осмотреть пальто")
-prop(FURN, "ShoeShelf", (9.6, 0, 5.85), [((0, 0.2, 0), (0.8, 0.4, 0.25), M["wood_light"])])
+    ((0, 1.35, 0.06), (0.45, 0.8, 0.15), M["fabric_blue"])], "apt_coat", "Осмотреть пальто", model="coat_rack")
+prop(FURN, "ShoeShelf", (9.6, 0, 5.85), [((0, 0.2, 0), (0.8, 0.4, 0.25), M["wood_light"])], model="shoe_shelf")
 corridor_clock = prop(FURN, "CorridorClock", (6.0, 1.9, 4.63), [((0, 0, 0.02), (0.36, 0.36, 0.04), M["clock_face"])],
                       collide=False)
 label(corridor_clock, "Digits", (0, 0, 0.045), "03:17", size=44, pixel=0.003)
@@ -550,19 +574,20 @@ prop(FURN, "Sofa", (2.6, 0, 10.45), [
     ((0, 0.22, 0), (2.2, 0.44, 0.9), M["fabric_red"]),
     ((0, 0.6, 0.35), (2.2, 0.5, 0.2), M["fabric_red"]),
     ((-1.0, 0.45, 0), (0.2, 0.3, 0.9), M["fabric_red"]),
-    ((1.0, 0.45, 0), (0.2, 0.3, 0.9), M["fabric_red"])])
+    ((1.0, 0.45, 0), (0.2, 0.3, 0.9), M["fabric_red"])], model="sofa")
 prop(FURN, "CoffeeTable", (2.6, 0, 9.1), [((0, 0.42, 0), (1.2, 0.05, 0.7), M["wood_light"]),
-                                         ((0, 0.2, 0), (1.0, 0.4, 0.5), M["wood_dark"])])
+                                         ((0, 0.2, 0), (1.0, 0.4, 0.5), M["wood_dark"])], model="coffee_table")
 prop(FURN, "TvStand", (0.3, 0, 8.6), [((0, 0.25, 0), (0.5, 0.5, 1.6), M["wood_dark"]),
-                                      ((0.0, 0.8, 0), (0.12, 0.55, 0.95), M["black"])])
-prop(FURN, "Bookshelf", (5.9, 0, 10.75), [((0, 0.95, 0), (0.9, 1.9, 0.4), M["wood_dark"])])
-radio_stand = prop(FURN, "Sideboard", (6.05, 0, 7.1), [((0, 0.4, 0), (0.6, 0.8, 1.0), M["wood_dark"])])
+                                      ((0.0, 0.96, 0), (0.1, 0.6, 0.98), M["black"])], model="tv_stand")
+prop(FURN, "Bookshelf", (5.9, 0, 10.75), [((0, 0.95, 0), (0.9, 1.9, 0.4), M["wood_dark"])], model="bookshelf")
+radio_stand = prop(FURN, "Sideboard", (6.05, 0, 7.1), [((0, 0.4, 0), (0.6, 0.8, 1.0), M["wood_dark"])],
+                   model="sideboard")
 examinable(REAL, "Radio", (6.05, 0.8, 7.1), [((0, 0.12, 0), (0.3, 0.24, 0.5), M["wood_light"]),
                                              ((-0.16, 0.12, 0), (0.02, 0.16, 0.36), M["metal"])],
-           "apt_radio", "Осмотреть радио")
+           "apt_radio", "Осмотреть радио", model="radio")
 examinable(MEM, "RadioMemory", (6.05, 0.8, 7.1), [((0, 0.12, 0), (0.3, 0.24, 0.5), M["wood_light"]),
                                                   ((-0.16, 0.12, 0), (0.02, 0.16, 0.36), M["metal"])],
-           "apt_radio_memory", "Осмотреть радио")
+           "apt_radio_memory", "Осмотреть радио", model="radio")
 RADIO_POINT = S.node("RadioPoint", "Marker3D", ".", {"transform": tf((6.0, 1.0, 7.1))})
 
 # Часы: в REALITY 03:17, в MEMORY — вечер.
@@ -623,20 +648,20 @@ area(".", "RadioAnomaly", (3.0, 1.0, 5.3), (1.8, 2.0, 1.2), ANOMALY, {
 # ================================================================================================
 prop(FURN, "Counters", (10.7, 0, 8.8), [((0, 0.45, 0), (0.6, 0.9, 3.4), M["white"]),
                                        ((0, 0.92, 0), (0.64, 0.04, 3.44), M["wood_light"]),
-                                       ((-0.1, 1.75, 0), (0.4, 0.7, 3.4), M["white"])])
+                                       ((-0.1, 1.75, 0), (0.4, 0.7, 3.4), M["white"])], model="kitchen_counters")
 examinable(FURN, "Fridge", (10.65, 0, 6.75), [((0, 0.9, 0), (0.65, 1.8, 0.65), M["ceramic"])],
-           "apt_fridge", "Открыть холодильник")
+           "apt_fridge", "Открыть холодильник", model="fridge")
 prop(FURN, "KitchenTable", (8.8, 0, 8.9), [((0, 0.74, 0), (1.2, 0.04, 0.9), M["wood_light"]),
                                           ((-0.55, 0.36, -0.4), (0.05, 0.72, 0.05), M["wood_dark"]),
                                           ((0.55, 0.36, -0.4), (0.05, 0.72, 0.05), M["wood_dark"]),
                                           ((-0.55, 0.36, 0.4), (0.05, 0.72, 0.05), M["wood_dark"]),
-                                          ((0.55, 0.36, 0.4), (0.05, 0.72, 0.05), M["wood_dark"])])
-for i, (x, z, yaw) in enumerate([(8.8, 8.15, 180), (8.8, 9.65, 0)]):
-    prop(MEM, f"KitchenChair{i}", (x, 0, z), [((0, 0.45, 0), (0.42, 0.04, 0.42), M["wood_light"]),
-                                              ((0, 0.75, 0.19), (0.42, 0.6, 0.04), M["wood_light"])], yaw=yaw)
+                                          ((0.55, 0.36, 0.4), (0.05, 0.72, 0.05), M["wood_dark"])],
+     model="kitchen_table")
+for i, (x, z, yaw) in enumerate([(8.8, 8.15, 0), (8.8, 9.65, 180)]):
+    prop(MEM, f"KitchenChair{i}", (x, 0, z), CHAIR_SHAPE, yaw=yaw, model="chair")
 # REALITY: один стул опрокинут.
-prop(REAL, "KitchenChairFallen", (7.7, 0, 9.4), [((0, 0.21, 0), (0.42, 0.42, 0.04), M["wood_light"]),
-                                                ((0, 0.02, 0.3), (0.42, 0.04, 0.6), M["wood_light"])], yaw=70)
+prop(REAL, "KitchenChairFallen", (7.7, 0, 9.4), [((0, 0.22, 0), (0.42, 0.44, 0.9), None)], yaw=70,
+     model="chair_fallen")
 kitchen_clock = examinable(REAL, "KitchenClock", (6.63, 1.9, 10.0), [((0.02, 0, 0), (0.04, 0.34, 0.34), M["clock_face"])],
                            "apt_kitchen_clock", "Посмотреть на часы")
 label(kitchen_clock, "Digits", (0.045, 0, 0), "03:17", yaw=90, size=44, pixel=0.003)
@@ -648,18 +673,19 @@ piece_a = S.node("PhotoPieceA", None, REAL, {"transform": tf((7.95, 0.03, 9.05),
 mesh(piece_a, "Mesh", (0, 0, 0), (0.13, 0.006, 0.1), M["paper"])
 
 # Полка с копилкой на южной стене.
-prop(FURN, "PiggyShelf", (8.0, 1.35, 10.85), [((0, 0, 0), (0.8, 0.04, 0.3), M["wood_dark"])], collide=False)
+prop(FURN, "PiggyShelf", (8.0, 1.35, 10.85), [((0, 0, 0), (0.8, 0.04, 0.3), M["wood_dark"])], collide=False,
+     model="wall_shelf")
 piggy_mem = S.node("PiggyMemory", "Node3D", MEM)
 before = flag_group(piggy_mem, "BeforePhoto", "photo_restored", when_set=False)
 examinable(before, "PiggyBank", (8.0, 1.37, 10.85), [
     ((0, 0.08, 0), (0.2, 0.15, 0.12), M["piggy"]), ((0.11, 0.13, 0), (0.06, 0.06, 0.06), M["piggy"])],
-    "apt_piggy_early", "Осмотреть копилку", yaw=180)
+    "apt_piggy_early", "Осмотреть копилку", yaw=180, model="piggy_bank")
 after = flag_group(piggy_mem, "AfterPhoto", "photo_restored", when_set=True)
 key = S.node("PiggyKey", None, after, {"transform": tf((8.0, 1.45, 10.85)), "item_flag": '&"lina_key"',
                                        "display_name": '"ключ — разбить копилку"',
                                        "pickup_dialogue": DLG("apt_piggy_key")}, instance=PICKUP)
-mesh(key, "Body", (0, 0, 0), (0.2, 0.15, 0.12), M["piggy"], yaw=180)
-mesh(key, "Head", (-0.11, 0.05, 0), (0.06, 0.06, 0.06), M["piggy"])
+S.node("Model", "Node3D", key, {"transform": tf((0, -0.08, 0), 180)})
+S.node("Mesh", None, f"{key}/Model", instance=MODEL("piggy_bank"))
 examinable(REAL, "PiggyShards", (8.0, 0, 10.7), [((0, 0.02, 0), (0.25, 0.03, 0.2), M["piggy"]),
                                                   ((0.2, 0.015, -0.1), (0.08, 0.02, 0.06), M["piggy"])],
            "apt_piggy_shards", "Осмотреть осколки")
@@ -673,13 +699,13 @@ area(".", "DoorSlamAnomaly", (8.8, 1.0, 7.2), (3.0, 2.0, 1.6), ANOMALY, {
 # Ванная (x 4.0..6.2, z 0..4.4): обрывок B (MEMORY), надпись на зеркале.
 # ================================================================================================
 examinable(FURN, "Bathtub", (5.1, 0, 0.5), [((0, 0.28, 0), (2.0, 0.56, 0.8), M["ceramic"])],
-           "apt_bathtub", "Осмотреть ванну")
+           "apt_bathtub", "Осмотреть ванну", model="bathtub")
 prop(FURN, "Sink", (5.95, 0, 2.5), [((0, 0.8, 0), (0.45, 0.15, 0.55), M["ceramic"]),
-                                    ((0.1, 0.4, 0), (0.15, 0.8, 0.15), M["ceramic"])])
+                                    ((0.1, 0.4, 0), (0.15, 0.8, 0.15), M["ceramic"])], model="sink_pedestal")
 prop(FURN, "Toilet", (4.35, 0, 3.4), [((0, 0.22, 0), (0.4, 0.44, 0.6), M["ceramic"]),
-                                      ((-0.12, 0.6, 0), (0.15, 0.4, 0.5), M["ceramic"])])
+                                      ((-0.12, 0.6, 0), (0.15, 0.4, 0.5), M["ceramic"])], model="toilet")
 mirror = examinable(FURN, "Mirror", (6.17, 1.6, 2.5), [((0, 0, 0), (0.03, 0.6, 0.5), M["mirror"])],
-                    "apt_mirror", "Посмотреть в зеркало")
+                    "apt_mirror", "Посмотреть в зеркало", model="mirror")
 msg_flag = flag_group(".", "MirrorMessage", "photo_restored", when_set=True)
 msg_real = reality_group(msg_flag, "RealityOnly", REALITY)
 label(msg_real, "Text", (6.14, 1.62, 2.5), "ТЫ ОПЯТЬ ЗАБЫЛ", yaw=-90, size=36, pixel=0.0018, rgb=(0.8, 0.85, 0.9))
@@ -697,16 +723,18 @@ mesh(MEM, "Towel", (4.05, 1.3, 1.6), (0.04, 0.6, 0.4), M["fabric_blue"])
 # ================================================================================================
 prop(FURN, "LinaBed", (10.3, 0, 1.2), [((0, 0.18, 0), (1.1, 0.36, 1.9), M["wood_light"]),
                                       ((0, 0.42, 0.1), (1.0, 0.12, 1.7), M["fabric_pink"]),
-                                      ((0, 0.5, -0.75), (0.6, 0.1, 0.3), M["white"])])
-prop(FURN, "LinaNightstand", (9.35, 0, 0.45), [((0, 0.25, 0), (0.45, 0.5, 0.4), M["wood_light"])])
-examinable(FURN, "LinaDesk", (6.8, 0, 1.6), [((0, 0.6, 0), (0.6, 0.04, 1.2), M["wood_light"]),
-                                             ((0, 0.3, 0), (0.55, 0.6, 0.1), M["wood_light"]),
-                                             ((0.05, 0.625, 0.1), (0.3, 0.01, 0.4), M["paper"])],
-           "apt_drawings", "Посмотреть рисунки")
+                                      ((0, 0.5, -0.75), (0.6, 0.1, 0.3), M["white"])], model="bed_single_kid")
+prop(FURN, "LinaNightstand", (9.35, 0, 0.45), [((0, 0.25, 0), (0.45, 0.5, 0.4), M["wood_light"])],
+     model="nightstand_small")
+desk = examinable(FURN, "LinaDesk", (6.8, 0, 1.6), [((0, 0.6, 0), (0.6, 0.04, 1.2), M["wood_light"]),
+                                                    ((-0.25, 0.3, 0), (0.1, 0.6, 1.2), M["wood_light"])],
+                  "apt_drawings", "Посмотреть рисунки", model="kid_desk")
+mesh(desk, "Drawings", (0.05, 0.625, 0.1), (0.3, 0.008, 0.4), M["paper"], yaw=8)
+mesh(desk, "Drawings2", (0.1, 0.63, -0.2), (0.28, 0.006, 0.38), M["paper"], yaw=-14)
 examinable(FURN, "Toys", (10.2, 0, 3.6), [((0, 0.15, 0), (0.3, 0.3, 0.3), M["toy_blue"]),
                                           ((0.35, 0.1, 0.05), (0.2, 0.2, 0.2), M["toy_yellow"]),
                                           ((-0.3, 0.18, 0), (0.22, 0.36, 0.18), M["teddy"])],
-           "apt_toys", "Осмотреть игрушки")
+           "apt_toys", "Осмотреть игрушки", model="toys")
 mesh(MEM, "LinaRug", (8.6, 0.005, 2.4), (2.0, 0.01, 1.4), M["fabric_pink"])
 mesh(REAL, "LinaDebris", (8.0, 0.03, 3.0), (0.4, 0.06, 0.3), M["paper"], yaw=60)
 S.node("MusicBoxFragment", None, ".", {"transform": tf((9.35, 0.72, 0.45)),
