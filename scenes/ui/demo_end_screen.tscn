@@ -62,7 +62,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.6, 0.66, 1)
 theme_override_fonts/font = SubResource("SerifItalic")
 theme_override_font_sizes/font_size = 20
-text = "Продолжение следует: Архив памяти"
+text = "Продолжение следует: Финал"
 horizontal_alignment = 1
 
 [node name="Final" type="Control" parent="."]

@@ -1,7 +1,9 @@
 extends Node3D
 ## Уровень «Центральная площадь». Сюжетный порядок событий, не привязанных к одной зоне:
 ## прибытие, автосохранения, ответ города на решённые часы (колокол, ратуша открывается, Смотритель),
-## финал демо у дверей ратуши (дальше — Memory Archive).
+## вход в ратушу у её дверей — переход в Архив памяти (scenes/main/archive_game.tscn).
+
+const NEXT_LEVEL_SCENE: String = "res://scenes/main/archive_game.tscn"
 
 const AUTOSAVE_FLAGS: Array[StringName] = [
 	&"square_caretaker_met", &"square_minute_hand", &"square_hour_hand", &"square_hands_installed",
@@ -62,22 +64,20 @@ func _on_clock_solved() -> void:
 	DialogueManager.queue(clock_solved_dialogue)
 
 
-## Вызывается зоной ExitTrigger в дверях ратуши.
+## Вызывается зоной ExitTrigger в дверях ратуши: финальная реплика площади и спуск в архив.
 func finish_demo() -> void:
 	if _ending:
 		return
 	_ending = true
 	PuzzleManager.set_flag(&"square_done")
-	PuzzleManager.set_flag(&"demo_finished")
 	DialogueManager.play(final_dialogue)
 	await _wait(1.0)
 	var waited: float = 0.0
 	while DialogueManager.is_playing() and waited < 15.0:
 		await _wait(0.2)
 		waited += 0.2
-	await _wait(1.0)
-	if game_ui != null and game_ui.has_method("show_demo_end"):
-		game_ui.show_demo_end()
+	await _wait(0.5)
+	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 
 func _on_exit_trigger_body_entered(body: Node3D) -> void:

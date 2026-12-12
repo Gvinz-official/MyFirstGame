@@ -104,3 +104,10 @@ Voice: 13 key lines (`voice/sq_*.ogg`) with Eleven v4. New character voice:
 **Caretaker (Смотритель)** — Fuad (library voice). Elias and Lina use the same voices as above.
 
 Same Free-plan license: non-commercial use only, attribution to ElevenLabs.
+
+## Memory Archive (synthesized, project's own)
+
+Generated with numpy by `tools/generate_archive_audio.py`, no third-party samples:
+`sfx/glass_crunch_01..04.wav` (steps on broken glass), `sfx/tray_crash.wav` (falling instrument tray),
+`ambience/ambience_archive_reality.ogg` (ventilation hum, drips, distant metal, 40 s loop),
+`ambience/ambience_archive_memory.ogg` (clean lab hum, soft instrument beeps, 40 s loop).

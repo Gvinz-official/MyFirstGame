@@ -54,6 +54,7 @@ Materials use world triplanar mapping (`tools/build_apartment.py`), so box geome
 | `class_photo_full.jpg`, `class_photo_missing.jpg` | Generated with ElevenLabs Image (model gpt-image-2.5-sunburst), source `tools/source_images/class_photo.png`; sign rewritten in Russian, Lina removed on the "missing" version by `tools/prepare_photos.py` | Same as above |
 | `drawing_*.png` | Drawn procedurally by `tools/generate_drawings.py` (Pillow). Captions use DejaVu Sans Bold (Bitstream Vera / DejaVu license, permissive) | Project's own asset |
 | `sq_*.png` (signs, posters, timetable, clock face, lit windows) | Drawn procedurally by `tools/generate_square_textures.py` (Pillow, DejaVu fonts) | Project's own asset |
+| `ar_*.png` (Memory Archive signs, logo, birthday card, Anna's notes, patient board, screens) | Drawn procedurally by `tools/generate_archive_textures.py` (Pillow, DejaVu fonts) | Project's own asset |
 
 The people in the generated photos are fictional.
 

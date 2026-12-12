@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""Процедурные модели Архива памяти (MEMORY FOUNDATION): Blender (bpy) -> assets/models/furniture/ar_*.glb.
+
+Те же правила, что в build_furniture.py (общий класс Model): координаты Godot, начало модели —
+центр следа на полу, лицевая сторона на +Z, имена материалов = файлы assets/materials/<имя>.tres
+(их пишет tools/build_archive.py).
+
+Запуск: python3 tools/blender/build_archive_props.py [имя ...]
+Затем: импорт Godot -> python3 tools/blender/set_external_materials.py -> импорт ещё раз.
+Лицензия: модели создаются этим скриптом и принадлежат проекту.
+"""
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_furniture as BF  # noqa: E402  (подключает bpy, bmesh)
+from build_furniture import Model, _tube, model  # noqa: E402
+import build_square_props as SQP  # noqa: E402,F401  (материалы превью площади; его модели не нужны)
+
+import bpy  # noqa: E402
+
+BF.PREVIEW.update({
+    "lab_metal": (0.62, 0.64, 0.66), "lab_white": (0.85, 0.86, 0.85), "rack_black": (0.05, 0.055, 0.06),
+    "led_green": (0.2, 1.0, 0.4), "led_red": (1.0, 0.15, 0.1), "capsule_glass": (0.5, 0.8, 0.9),
+    "memory_glow": (0.5, 0.9, 1.0), "screen_glow": (0.3, 0.5, 0.8), "lab_coat": (0.9, 0.9, 0.88),
+    "cake_cream": (0.95, 0.88, 0.8), "candle": (0.9, 0.6, 0.7), "gift_red": (0.7, 0.1, 0.12),
+    "ribbon_gold": (0.9, 0.7, 0.2), "rubber": (0.03, 0.03, 0.03), "balloon_red": (0.8, 0.1, 0.1),
+    "balloon_blue": (0.2, 0.35, 0.85), "balloon_yellow": (0.95, 0.8, 0.2), "lamp_tube": (1.0, 1.0, 0.95),
+    "raincoat_yellow": (0.95, 0.78, 0.15), "core_ring": (0.3, 0.32, 0.36),
+})
+
+# Модели архива собираются отдельно.
+BF.MODELS.clear()
+
+_SLICE_STEP = {"ar_core": 0.6, "ar_server_rack": 0.7, "ar_capsule": 0.35, "ar_capsule_broken": 0.35,
+               "ar_debris": 0.5, "ar_console": 0.3, "ar_turnstile": 0.3, "ar_locker_tall": 0.3,
+               "ar_hospital_bed": 0.25, "ar_staff": 0.5, "ar_glass_shards": 5.0, "ar_ceiling_lamp": 0.5,
+               "ar_balloons": 5.0}
+_current = [BF.STEP]
+_orig_slice = SQP._orig_slice
+
+
+def _slice(part, dims, step=None, axes=(0, 1, 2)):
+    _orig_slice(part, dims, _current[0], axes)
+
+
+BF._slice = _slice
+
+
+# ================================================================================================
+# Вестибюль
+# ================================================================================================
+@model
+def ar_turnstile(m: Model):
+    """Турникет-трипод: тумба 0.3 x 1.0 x 0.9 (по Z), три штанги вращаются через проход на +X,
+    считыватель пропуска на тумбе. Начало — центр тумбы."""
+    m.box((0, 0.5, 0), (0.3, 1.0, 0.9), "lab_metal", bevel=0.03)
+    m.box((0, 1.01, 0), (0.34, 0.04, 0.94), "chrome", bevel=0.01)
+    m.box((0.155, 0.6, 0), (0.01, 0.6, 0.7), "rack_black", bevel=0.003)          # тёмная вставка
+    # Считыватель: наклонная панель с красным и зелёным огоньком.
+    m.box((0, 1.08, 0.25), (0.22, 0.06, 0.2), "rack_black", bevel=0.01, rot=(-20, 0, 0))
+    m.box((-0.05, 1.12, 0.27), (0.03, 0.01, 0.03), "led_red", bevel=0.003)
+    m.box((0.05, 1.12, 0.27), (0.03, 0.01, 0.03), "led_green", bevel=0.003)
+    # Ступица и три штанги (одна поперёк прохода).
+    hub = (0.17, 0.82, 0)
+    m.cyl(hub, 0.07, 0.08, "chrome", seg=16, rot=(0, 0, 90))
+    for end in ((0.72, 0.85, 0.0), (0.4, 0.42, 0.3), (0.4, 0.42, -0.3)):
+        _tube(m, hub, end, 0.018, "chrome", seg=10)
+        m.ellipsoid(end, (0.022, 0.022, 0.022), "chrome", seg=8)
+    m.box((0, 0.02, 0), (0.36, 0.04, 0.96), "rubber", bevel=0.008)
+
+
+@model
+def ar_badge(m: Model):
+    """Пропуск сотрудника: пластиковая карточка с клипсой (лежит плашмя)."""
+    m.floor_shadow = False
+    m.box((0, 0.002, 0), (0.054, 0.004, 0.086), "lab_white", bevel=0.002)
+    m.box((0, 0.0045, -0.015), (0.04, 0.001, 0.035), "screen_glow", bevel=0.0005)
+    m.box((0, 0.0045, 0.03), (0.046, 0.001, 0.008), "gift_red", bevel=0.0005)
+    m.box((0, 0.004, -0.05), (0.014, 0.004, 0.016), "chrome", bevel=0.001)
+
+
+@model
+def ar_keypad(m: Model):
+    """Кодовый замок на стене (лицом на +Z): корпус, экранчик, 12 кнопок."""
+    m.floor_shadow = False
+    m.box((0, 0, 0.015), (0.16, 0.24, 0.03), "lab_metal", bevel=0.006)
+    m.box((0, 0.075, 0.031), (0.12, 0.04, 0.004), "screen_glow", bevel=0.001)
+    for r in range(4):
+        for c in range(3):
+            m.box((-0.04 + c * 0.04, 0.025 - r * 0.035, 0.034), (0.03, 0.026, 0.008), "chrome", bevel=0.003)
+    m.box((0.065, 0.1, 0.032), (0.012, 0.012, 0.004), "led_red", bevel=0.002)
+
+
+# ================================================================================================
+# Лаборатории и кабинеты
+# ================================================================================================
+@model
+def ar_lab_desk(m: Model):
+    """Лабораторный стол 1.6 x 0.8 (верх на 0.76): металлические ножки-рама, тумба слева, монитор
+    и клавиатура. Под столом можно спрятаться (справа свободно)."""
+    W, D = 1.6, 0.8
+    m.box((0, 0.76, 0), (W, 0.03, D), "lab_white", bevel=0.006)
+    for x in (-W / 2 + 0.04, W / 2 - 0.04):
+        m.box((x, 0.37, 0), (0.04, 0.74, D - 0.08), "lab_metal", bevel=0.006)
+        m.box((x, 0.03, 0), (0.06, 0.06, D - 0.02), "lab_metal", bevel=0.01)
+    m.box((0, 0.5, -D / 2 + 0.03), (W - 0.1, 0.4, 0.02), "lab_metal", bevel=0.004)      # задняя панель
+    # Тумба с ящиками.
+    m.box((-0.5, 0.38, 0.02), (0.45, 0.68, 0.68), "lab_metal", bevel=0.008)
+    for k in range(3):
+        y = 0.6 - k * 0.21
+        m.box((-0.5, y, 0.365), (0.41, 0.18, 0.012), "lab_white", bevel=0.003)
+        m.box((-0.5, y + 0.05, 0.375), (0.12, 0.015, 0.012), "chrome", bevel=0.003)
+    # Монитор, клавиатура, бумаги, кружка.
+    m.box((0.1, 0.78, -0.2), (0.22, 0.02, 0.16), "rack_black", bevel=0.005)
+    m.box((0.1, 0.86, -0.2), (0.04, 0.15, 0.03), "rack_black", bevel=0.005)
+    m.box((0.1, 1.06, -0.18), (0.56, 0.34, 0.04), "rack_black", bevel=0.01)
+    m.box((0.1, 1.06, -0.159), (0.52, 0.3, 0.003), "screen_glow", bevel=0.001)
+    m.box((0.1, 0.785, 0.12), (0.44, 0.02, 0.15), "rack_black", bevel=0.004)
+    m.box((0.5, 0.779, 0.05), (0.22, 0.006, 0.3), "paper", bevel=0.001, rot=(0, 12, 0))
+    m.cyl((-0.55, 0.82, -0.15), 0.04, 0.1, "lab_white", seg=14)
+
+
+@model
+def ar_office_chair(m: Model):
+    """Офисное кресло: пятилучевая крестовина на колёсиках, газлифт, сиденье и спинка (спинка на -Z)."""
+    for k in range(5):
+        a = k / 5 * math.tau
+        end = (math.sin(a) * 0.3, 0.07, math.cos(a) * 0.3)
+        _tube(m, (0, 0.1, 0), end, 0.02, "rack_black", seg=8)
+        m.ellipsoid((end[0], 0.035, end[2]), (0.03, 0.035, 0.03), "rubber", seg=10)
+    m.cyl((0, 0.28, 0), 0.025, 0.36, "chrome", seg=12)
+    m.cushion((0, 0.48, 0), (0.48, 0.08, 0.46), "rack_black", soft=0.4)
+    m.box((0, 0.5, -0.24), (0.06, 0.25, 0.03), "rack_black", bevel=0.01, rot=(-10, 0, 0))
+    m.cushion((0, 0.82, -0.27), (0.44, 0.5, 0.07), "rack_black", soft=0.45, rot=(-8, 0, 0))
+
+
+@model
+def ar_file_cabinet(m: Model):
+    """Картотечный шкаф 0.5 x 1.3 x 0.65, четыре ящика с табличками (фасад на +Z)."""
+    m.box((0, 0.65, 0), (0.5, 1.3, 0.65), "lab_metal", bevel=0.008)
+    for k in range(4):
+        y = 1.12 - k * 0.3
+        m.box((0, y, 0.327), (0.45, 0.27, 0.012), "lab_metal", bevel=0.004)
+        m.box((0, y + 0.07, 0.336), (0.12, 0.04, 0.006), "paper", bevel=0.001)
+        m.box((0, y - 0.03, 0.338), (0.14, 0.022, 0.016), "chrome", bevel=0.005)
+    # Один ящик выдвинут, внутри папки.
+    m.box((0, 0.52, 0.45), (0.44, 0.24, 0.26), "lab_metal", bevel=0.004)
+    for k in range(6):
+        m.box((-0.15 + k * 0.06, 0.6, 0.45), (0.01, 0.2, 0.24), "book_beige", bevel=0.002)
+
+
+@model
+def ar_console(m: Model):
+    """Пульт записи памяти 2.2 x 1.0: наклонная панель с экранами, тумблерами и лампочками (оператор на +Z)."""
+    m.box((0, 0.42, -0.1), (2.2, 0.84, 0.8), "lab_metal", bevel=0.01)
+    m.box((0, 0.88, 0.1), (2.24, 0.06, 0.5), "lab_white", bevel=0.01, rot=(18, 0, 0))
+    for k, x in enumerate((-0.7, 0.0, 0.7)):
+        m.box((x, 1.25, -0.33), (0.56, 0.42, 0.12), "rack_black", bevel=0.015, rot=(-8, 0, 0))
+        m.box((x, 1.25, -0.265), (0.5, 0.36, 0.005), "screen_glow", bevel=0.001, rot=(-8, 0, 0))
+    rnd = random.Random(4)
+    for k in range(22):
+        x = -1.0 + k * 0.095
+        mat = rnd.choice(["led_green", "led_red", "chrome", "chrome"])
+        m.box((x, 0.93, 0.18 + (k % 2) * 0.12), (0.035, 0.03, 0.035), mat, bevel=0.006, rot=(18, 0, 0))
+    m.box((0, 0.07, -0.1), (2.16, 0.14, 0.76), "rack_black", bevel=0.004)
+
+
+@model
+def ar_recorder(m: Model):
+    """Катушечный магнитофон Анны: корпус, две катушки, кнопки, микрофон на подставке."""
+    m.floor_shadow = False
+    m.box((0, 0.06, 0), (0.42, 0.12, 0.3), "lab_metal", bevel=0.01)
+    m.box((0, 0.121, 0.0), (0.4, 0.002, 0.28), "rack_black", bevel=0.001)
+    for x in (-0.1, 0.1):
+        m.cyl((x, 0.13, -0.03), 0.075, 0.012, "chrome", seg=24)
+        m.cyl((x, 0.14, -0.03), 0.055, 0.012, "rack_black", seg=24)
+        m.cyl((x, 0.15, -0.03), 0.012, 0.02, "chrome", seg=10)
+    for k in range(5):
+        m.box((-0.12 + k * 0.06, 0.125, 0.11), (0.04, 0.012, 0.03), "lab_white", bevel=0.003)
+    m.box((0.17, 0.125, 0.11), (0.02, 0.006, 0.02), "led_red", bevel=0.002)
+    m.cyl((0.3, 0.01, 0.05), 0.04, 0.02, "rack_black", seg=14)
+    _tube(m, (0.3, 0.02, 0.05), (0.3, 0.16, 0.02), 0.006, "chrome", seg=8)
+    m.ellipsoid((0.3, 0.19, 0.02), (0.025, 0.04, 0.025), "rack_black", seg=12)
+
+
+@model
+def ar_tray_cart(m: Model):
+    """Тележка с подносом инструментов (0.6 x 0.9 x 0.4) — то, что падает и шумит."""
+    for x in (-0.27, 0.27):
+        for z in (-0.17, 0.17):
+            m.cyl((x, 0.45, z), 0.012, 0.86, "chrome", seg=8)
+            m.ellipsoid((x, 0.03, z), (0.03, 0.03, 0.03), "rubber", seg=10)
+    m.box((0, 0.88, 0), (0.6, 0.015, 0.4), "chrome", bevel=0.004)
+    m.box((0, 0.35, 0), (0.58, 0.012, 0.38), "chrome", bevel=0.004)
+    for k in range(5):
+        m.box((-0.2 + k * 0.1, 0.895, 0.02), (0.012, 0.006, 0.18), "chrome", bevel=0.002, rot=(0, 8 * k, 0))
+
+
+@model
+def ar_tray_fallen(m: Model):
+    """Поднос и инструменты, рассыпанные на полу (после падения)."""
+    m.floor_shadow = False
+    m.box((0.1, 0.008, 0.05), (0.6, 0.015, 0.4), "chrome", bevel=0.004, rot=(0, 25, 0))
+    rnd = random.Random(7)
+    for k in range(9):
+        m.box((rnd.uniform(-0.6, 0.7), 0.006, rnd.uniform(-0.5, 0.5)), (0.012, 0.008, 0.18), "chrome",
+              bevel=0.002, rot=(0, rnd.uniform(0, 180), 0))
+
+
+# ================================================================================================
+# Серверный зал: стойки, капсулы памяти, стекло
+# ================================================================================================
+@model
+def ar_server_rack(m: Model):
+    """Серверная стойка 0.8 (X) x 2.2 x 1.1 (Z), двери-решётки с двух сторон (±Z), огоньки, кабели сверху."""
+    W, H, D = 0.8, 2.2, 1.1
+    m.box((0, H / 2, 0), (W, H, D), "rack_black", bevel=0.01)
+    rnd = random.Random(11)
+    for side in (-1, 1):
+        z = side * (D / 2 + 0.006)
+        # Решётка двери и юниты за ней.
+        m.box((0, H / 2, z), (W - 0.06, H - 0.1, 0.01), "rack_black", bevel=0.003)
+        for k in range(9):
+            y = 0.25 + k * 0.205
+            m.box((0, y, z + side * 0.006), (W - 0.14, 0.17, 0.004), "lab_metal", bevel=0.0)
+            for j in range(2):
+                mat = rnd.choice(["led_green", "led_green", "led_red"])
+                m.box((-0.3 + j * 0.035, y + 0.04, z + side * 0.01), (0.014, 0.014, 0.004), mat, bevel=0.0)
+        m.box((W / 2 - 0.06, H * 0.55, z + side * 0.015), (0.02, 0.2, 0.02), "chrome", bevel=0.006)
+    m.box((0, H + 0.02, 0), (W + 0.02, 0.04, D + 0.02), "lab_metal", bevel=0.006)
+    m.box((0, 0.04, 0), (W - 0.04, 0.08, D - 0.04), "rubber", bevel=0.004)
+    for k in range(4):                                                   # пучок кабелей уходит вверх
+        _tube(m, (-0.25 + k * 0.15, H + 0.02, 0.0), (-0.25 + k * 0.15, H + 0.35, -0.2), 0.02, "rubber", seg=8)
+
+
+def _capsule(m: Model, broken: bool):
+    """Капсула памяти: стальное основание с кабелями, стеклянный цилиндр r 0.42 x 1.5, крышка-кольцо.
+    Внутри — светящийся «сгусток» (memory_glow). Разбитая — осколки стекла, сгусток угас."""
+    m.cyl((0, 0.15, 0), 0.55, 0.3, "lab_metal", seg=28, bevel=0.02)
+    m.cyl((0, 0.32, 0), 0.47, 0.06, "chrome", seg=28)
+    m.torus((0, 0.33, 0), 0.47, 0.025, "rack_black", seg=28)
+    top = 1.9
+    m.cyl((0, top, 0), 0.5, 0.18, "lab_metal", seg=28, bevel=0.015)
+    m.torus((0, top - 0.09, 0), 0.47, 0.02, "chrome", seg=28)
+    for k in range(4):                                                   # стойки рамы
+        a = k / 4 * math.tau + math.pi / 4
+        m.cyl((math.cos(a) * 0.47, 1.1, math.sin(a) * 0.47), 0.025, 1.6, "chrome", seg=10)
+    for k in range(3):                                                   # кабели к полу
+        a = k / 3 * math.tau
+        _tube(m, (math.cos(a) * 0.5, 0.15, math.sin(a) * 0.5), (math.cos(a) * 0.85, 0.02, math.sin(a) * 0.85),
+              0.03, "rubber", seg=8)
+    m.box((0, 0.2, 0.55), (0.18, 0.12, 0.02), "screen_glow", bevel=0.004)
+    if not broken:
+        m.cyl((0, 1.1, 0), 0.42, 1.5, "capsule_glass", seg=28)
+        m.ellipsoid((0, 1.1, 0), (0.13, 0.22, 0.13), "memory_glow", seg=18)
+    else:
+        rnd = random.Random(23)
+        # Остатки стекла: зубчатая нижняя кромка и обломки у верха.
+        for k in range(18):
+            a = k / 18 * math.tau
+            h = rnd.uniform(0.08, 0.5)
+            m.box((math.cos(a) * 0.42, 0.36 + h / 2, math.sin(a) * 0.42), (0.15, h, 0.012), "capsule_glass",
+                  bevel=0.0, rot=(0, -math.degrees(a) + 90, rnd.uniform(-6, 6)))
+        for k in range(9):
+            a = k / 9 * math.tau + 0.2
+            h = rnd.uniform(0.06, 0.3)
+            m.box((math.cos(a) * 0.42, top - 0.1 - h / 2, math.sin(a) * 0.42), (0.15, h, 0.012), "capsule_glass",
+                  bevel=0.0, rot=(0, -math.degrees(a) + 90, rnd.uniform(-8, 8)))
+        m.ellipsoid((0, 0.4, 0), (0.08, 0.05, 0.08), "rack_black", seg=14)
+
+
+@model
+def ar_capsule(m: Model):
+    _capsule(m, broken=False)
+
+
+@model
+def ar_capsule_broken(m: Model):
+    _capsule(m, broken=True)
+
+
+@model
+def ar_glass_shards(m: Model):
+    """Россыпь битого стекла 2.4 x 2.4 м (лежит на полу; по ней хрустят шаги)."""
+    m.floor_shadow = False
+    rnd = random.Random(31)
+    for k in range(140):
+        r = rnd.uniform(0, 1.15) ** 0.8
+        a = rnd.uniform(0, math.tau)
+        s = rnd.uniform(0.02, 0.09) * (1.4 - r * 0.6)
+        m.box((math.cos(a) * r, 0.004, math.sin(a) * r), (s, 0.006, s * rnd.uniform(0.3, 0.9)), "capsule_glass",
+              bevel=0.0, rot=(rnd.uniform(-8, 8), rnd.uniform(0, 180), rnd.uniform(-8, 8)))
+
+
+# ================================================================================================
+# Укрытия
+# ================================================================================================
+@model
+def ar_locker_tall(m: Model):
+    """Двухстворчатый металлический шкаф 1.0 x 2.05 x 0.65 (дверцы на +Z, одна приоткрыта): в нём прячутся."""
+    W, H, D = 1.0, 2.05, 0.65
+    m.box((0, H / 2, -D / 2 + 0.015), (W, H, 0.03), "lab_metal", bevel=0.004)         # задняя стенка
+    for x in (-W / 2 + 0.015, W / 2 - 0.015):
+        m.box((x, H / 2, 0), (0.03, H, D), "lab_metal", bevel=0.004)
+    m.box((0, H - 0.015, 0), (W, 0.03, D), "lab_metal", bevel=0.004)
+    m.box((0, 0.06, 0), (W, 0.12, D), "lab_metal", bevel=0.004)
+    m.box((0, 1.7, -0.02), (W - 0.06, 0.02, D - 0.1), "lab_metal", bevel=0.003)        # полка
+    _tube(m, (-0.45, 1.55, -0.05), (0.45, 1.55, -0.05), 0.01, "chrome", seg=8)          # штанга
+    m.box((-0.15, 1.12, -0.05), (0.4, 0.8, 0.08), "lab_coat", bevel=0.03)                 # халат на штанге
+    # Дверцы: левая закрыта, правая приоткрыта на 25°.
+    m.box((-W / 4, H / 2 + 0.02, D / 2), (W / 2 - 0.01, H - 0.16, 0.02), "lab_metal", bevel=0.004)
+    hx = W / 2
+    a = math.radians(25)
+    cx, cz = hx - math.cos(a) * W / 4, D / 2 + math.sin(a) * W / 4
+    m.box((cx, H / 2 + 0.02, cz), (W / 2 - 0.01, H - 0.16, 0.02), "lab_metal", bevel=0.004, rot=(0, 25, 0))
+    for k in range(6):                                                     # вентиляционные прорези
+        m.box((-W / 4, 1.72 - k * 0.035, D / 2 + 0.011), (0.3, 0.012, 0.003), "rack_black", bevel=0.001)
+    m.box((-0.04, 1.0, D / 2 + 0.02), (0.015, 0.16, 0.025), "chrome", bevel=0.005)
+    m.box((0, H / 2, D / 2 - 0.12), (0.006, H - 0.2, 0.006), "rack_black", bevel=0.0)   # щель видна изнутри
+
+
+# ================================================================================================
+# Палата Лины
+# ================================================================================================
+@model
+def ar_hospital_bed(m: Model):
+    """Детская больничная кровать 0.95 x 2.0 (изголовье на -Z): трубчатая рама, колёса, бортики,
+    матрас, подушка, одеяло с жёлтым зайцем-подушкой."""
+    W, L = 0.95, 2.0
+    for x in (-W / 2, W / 2):
+        for z in (-L / 2 + 0.06, L / 2 - 0.06):
+            m.cyl((x, 0.3, z), 0.02, 0.5, "lab_white", seg=10)
+            m.ellipsoid((x, 0.05, z), (0.04, 0.05, 0.04), "rubber", seg=10)
+    m.box((0, 0.48, 0), (W, 0.06, L), "lab_white", bevel=0.01)
+    # Изголовье и изножье: трубы.
+    for z, h in ((-L / 2, 1.05), (L / 2, 0.8)):
+        _tube(m, (-W / 2, 0.5, z), (-W / 2, h, z), 0.022, "lab_white", seg=10)
+        _tube(m, (W / 2, 0.5, z), (W / 2, h, z), 0.022, "lab_white", seg=10)
+        _tube(m, (-W / 2, h, z), (W / 2, h, z), 0.022, "lab_white", seg=10)
+        m.box((0, (0.5 + h) / 2 + 0.05, z), (W - 0.08, h - 0.6, 0.02), "lab_white", bevel=0.004)
+    for x in (-W / 2 - 0.02, W / 2 + 0.02):                                # бортики
+        _tube(m, (x, 0.72, -0.6), (x, 0.72, 0.3), 0.015, "chrome", seg=8)
+        for z in (-0.55, -0.15, 0.25):
+            _tube(m, (x, 0.5, z), (x, 0.72, z), 0.012, "chrome", seg=8)
+    m.cushion((0, 0.58, 0), (W - 0.06, 0.16, L - 0.08), "linen", soft=0.4)
+    m.pillow((0, 0.72, -L / 2 + 0.28), (0.6, 0.14, 0.36), "linen", puff=0.7, seed=5)
+    m.drape((0, 0.67, 0.25), (W - 0.02, 1.3), "fabric_pink", drop=(0.18, 0.18, 0.0, 0.12))
+
+
+@model
+def ar_nightlight(m: Model):
+    """Ночник «звёздное небо»: шар с вырезанными звёздами на подставке (светится изнутри)."""
+    m.floor_shadow = False
+    m.cyl((0, 0.02, 0), 0.07, 0.04, "lab_white", seg=20)
+    m.ellipsoid((0, 0.13, 0), (0.09, 0.09, 0.09), "memory_glow", seg=20)
+    rnd = random.Random(9)
+    for k in range(16):
+        a, b = rnd.uniform(0, math.tau), rnd.uniform(-0.8, 1.2)
+        p = (math.cos(a) * math.cos(b) * 0.092, 0.13 + math.sin(b) * 0.092, math.sin(a) * math.cos(b) * 0.092)
+        m.ellipsoid(p, (0.012, 0.012, 0.012), "balloon_yellow", seg=6)
+
+
+@model
+def ar_ward_hook(m: Model):
+    """Вешалка-крючок на стене (лицом на +Z): планка с тремя крючками."""
+    m.floor_shadow = False
+    m.box((0, 0, 0.012), (0.5, 0.08, 0.024), "wood_light", bevel=0.006)
+    for x in (-0.16, 0.0, 0.16):
+        _tube(m, (x, 0.0, 0.024), (x, -0.02, 0.09), 0.008, "chrome", seg=8)
+        m.ellipsoid((x, -0.015, 0.095), (0.012, 0.012, 0.012), "chrome", seg=8)
+
+
+# ================================================================================================
+# День рождения
+# ================================================================================================
+@model
+def ar_cake(m: Model):
+    """Праздничный торт в два яруса на блюде, восемь свечей (их огоньки — memory_glow)."""
+    m.floor_shadow = False
+    m.cyl((0, 0.01, 0), 0.2, 0.02, "lab_white", seg=28)
+    m.cyl((0, 0.07, 0), 0.16, 0.1, "cake_cream", seg=28, bevel=0.01)
+    m.cyl((0, 0.155, 0), 0.11, 0.07, "cake_cream", seg=28, bevel=0.01)
+    m.torus((0, 0.12, 0), 0.155, 0.012, "balloon_red", seg=28)
+    for k in range(8):
+        a = k / 8 * math.tau
+        p = (math.cos(a) * 0.07, 0.21, math.sin(a) * 0.07)
+        m.cyl(p, 0.006, 0.05, "candle", seg=8)
+        m.ellipsoid((p[0], 0.245, p[2]), (0.006, 0.012, 0.006), "memory_glow", seg=8)
+
+
+@model
+def ar_gift(m: Model):
+    """Подарок: коробка в красной бумаге с золотой лентой и бантом (0.3 x 0.2 x 0.25)."""
+    m.box((0, 0.1, 0), (0.3, 0.2, 0.25), "gift_red", bevel=0.006)
+    m.box((0, 0.1, 0), (0.04, 0.205, 0.255), "ribbon_gold", bevel=0.002)
+    m.box((0, 0.1, 0), (0.305, 0.205, 0.04), "ribbon_gold", bevel=0.002)
+    for s in (-1, 1):
+        m.torus((s * 0.04, 0.22, 0), 0.035, 0.012, "ribbon_gold", seg=14, rot=(0, 0, s * 30))
+    m.ellipsoid((0, 0.21, 0), (0.02, 0.015, 0.02), "ribbon_gold", seg=10)
+
+
+@model
+def ar_candles(m: Model):
+    """Коробочка праздничных свечей (8 штук), крышка открыта."""
+    m.floor_shadow = False
+    m.box((0, 0.015, 0), (0.12, 0.03, 0.07), "lab_white", bevel=0.003)
+    for k in range(8):
+        m.cyl((-0.045 + (k % 4) * 0.03, 0.035, -0.015 + (k // 4) * 0.03), 0.005, 0.05, "candle", seg=8,
+              rot=(90, 0, 0))
+    m.box((0, 0.05, -0.05), (0.12, 0.004, 0.07), "balloon_blue", bevel=0.002, rot=(70, 0, 0))
+
+
+@model
+def ar_balloons(m: Model):
+    """Связка из пяти воздушных шаров на ленточках (привязана к стулу/полу)."""
+    m.floor_shadow = False
+    rnd = random.Random(5)
+    for k, mat in enumerate(["balloon_red", "balloon_blue", "balloon_yellow", "balloon_red", "balloon_blue"]):
+        p = (rnd.uniform(-0.3, 0.3), 1.5 + rnd.uniform(0, 0.4), rnd.uniform(-0.3, 0.3))
+        m.ellipsoid(p, (0.14, 0.17, 0.14), mat, seg=16)
+        _tube(m, (0, 0.0, 0), (p[0], p[1] - 0.17, p[2]), 0.003, "lab_white", seg=4)
+
+
+# ================================================================================================
+# Ядро THE RECALL, люди, мусор, светильники
+# ================================================================================================
+@model
+def ar_core(m: Model):
+    """THE RECALL: ядро системы. Постамент r 2.6, центральная стеклянная колонна r 0.9 x 4.2 со светящимся
+    «облаком» памяти, три кольца-ускорителя, пучки кабелей, кресло для подключения на +Z."""
+    m.cyl((0, 0.2, 0), 2.6, 0.4, "lab_metal", seg=40, bevel=0.03)
+    m.cyl((0, 0.45, 0), 2.2, 0.1, "chrome", seg=40)
+    m.cyl((0, 0.65, 0), 1.2, 0.3, "core_ring", seg=36, bevel=0.02)
+    m.cyl((0, 2.9, 0), 0.9, 4.2, "capsule_glass", seg=36)
+    for y, r in ((1.4, 0.55), (2.6, 0.7), (3.8, 0.5)):
+        m.ellipsoid((0, y, 0), (r, r * 0.6, r), "memory_glow", seg=20)
+    for y in (1.2, 2.9, 4.6):
+        m.torus((0, y, 0), 1.35, 0.14, "core_ring", seg=40, seg_minor=10)
+        for k in range(8):
+            a = k / 8 * math.tau
+            m.box((math.cos(a) * 1.35, y, math.sin(a) * 1.35), (0.18, 0.34, 0.18), "lab_metal", bevel=0.02,
+                  rot=(0, -math.degrees(a), 0))
+    m.cyl((0, 5.15, 0), 1.2, 0.3, "lab_metal", seg=36, bevel=0.02)
+    for k in range(6):                                                   # кабели к потолку и полу
+        a = k / 6 * math.tau + 0.3
+        _tube(m, (math.cos(a) * 1.0, 5.3, math.sin(a) * 1.0), (math.cos(a) * 1.6, 7.5, math.sin(a) * 1.6), 0.08,
+              "rubber", seg=10)
+        _tube(m, (math.cos(a) * 2.4, 0.25, math.sin(a) * 2.4), (math.cos(a) * 3.6, 0.06, math.sin(a) * 3.6),
+              0.07, "rubber", seg=10)
+    # Кресло подключения.
+    z = 2.0
+    m.box((0, 0.75, z), (0.7, 0.12, 0.6), "rack_black", bevel=0.03)
+    m.box((0, 1.15, z + 0.3), (0.7, 0.8, 0.12), "rack_black", bevel=0.03, rot=(-15, 0, 0))
+    m.cyl((0, 0.55, z), 0.12, 0.3, "chrome", seg=14)
+    m.torus((0, 1.75, z + 0.4), 0.17, 0.035, "chrome", seg=20, rot=(75, 0, 0))   # обруч для головы
+    _tube(m, (0, 1.75, z + 0.4), (0, 2.4, 0.8), 0.03, "rubber", seg=8)
+
+
+@model
+def ar_staff(m: Model):
+    """Сотрудник лаборатории в халате (силуэт в воспоминании, без лица), смотрит на +Z, папка в руках."""
+    SQP._figure(m, "lab_coat", "crowd_grey", 1.78, coat_len=0.72, arms="reach", collar=True)
+    m.box((0, 1.18, 0.42), (0.24, 0.32, 0.02), "lab_metal", bevel=0.005, rot=(-60, 0, 0))
+
+
+@model
+def ar_staff_walk(m: Model):
+    SQP._figure(m, "lab_coat", "crowd_grey", 1.7, coat_len=0.7, step=1.0)
+
+
+@model
+def ar_debris(m: Model):
+    """Обвал: упавшие потолочные панели, перекрученная труба, кабели (около 3 x 1.2 x 2.5)."""
+    rnd = random.Random(41)
+    for k in range(9):
+        m.box((rnd.uniform(-1.3, 1.3), 0.05 + k * 0.04, rnd.uniform(-1.0, 1.0)), (0.6, 0.025, 0.6), "lab_white",
+              bevel=0.004, rot=(rnd.uniform(-25, 25), rnd.uniform(0, 90), rnd.uniform(-25, 25)))
+    _tube(m, (-1.4, 0.1, -0.6), (1.2, 1.1, 0.4), 0.09, "lab_metal", seg=14)
+    _tube(m, (1.2, 1.1, 0.4), (1.5, 2.6, 0.5), 0.09, "lab_metal", seg=14)
+    for k in range(5):
+        _tube(m, (rnd.uniform(-1, 1), 2.8, rnd.uniform(-1, 1)), (rnd.uniform(-1.4, 1.4), 0.03, rnd.uniform(-1, 1)),
+              0.018, "rubber", seg=6)
+    m.box((0.3, 0.35, 0.2), (1.2, 0.7, 0.5), "lab_metal", bevel=0.02, rot=(0, 30, 12))
+
+
+@model
+def ar_ceiling_lamp(m: Model):
+    """Потолочный светильник 1.2 x 0.3 с двумя трубками (подвешен; начало — точка крепления, низ на -0.12)."""
+    m.floor_shadow = False
+    m.box((0, -0.04, 0), (1.22, 0.06, 0.3), "lab_metal", bevel=0.008)
+    for z in (-0.07, 0.07):
+        m.cyl((0, -0.09, z), 0.02, 1.12, "lamp_tube", seg=10, rot=(0, 0, 90))
+
+
+if __name__ == "__main__":
+    os.makedirs(BF.OUT_DIR, exist_ok=True)
+    only = set(sys.argv[1:])
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    BF.setup_bake()
+    total = 0
+    for name, fn in BF.MODELS.items():
+        if only and name not in only:
+            continue
+        _current[0] = _SLICE_STEP.get(name, BF.STEP)
+        m = Model(name)
+        fn(m)
+        m.name = name
+        total += m.export()
+    print(f"done: {total} tris")

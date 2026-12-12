@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+
+[resource]
+resource_name = "ar_stripe_m"
+albedo_color = Color(0.25, 0.55, 0.75, 1)
+roughness = 0.6
+vertex_color_use_as_albedo = true

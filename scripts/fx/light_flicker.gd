@@ -26,8 +26,12 @@ func _burst() -> void:
 	if buzz != null and is_visible_in_tree():
 		SoundManager.play_3d(buzz, global_position, -16.0)
 	for i in randi_range(3, 7):
+		if not is_inside_tree():
+			return  # уровень выгрузили посреди мигания
 		light_energy = _base * randf_range(0.0, 0.5)
 		await get_tree().create_timer(randf_range(0.03, 0.09)).timeout
+		if not is_inside_tree():
+			return
 		light_energy = _base
 		await get_tree().create_timer(randf_range(0.03, 0.12)).timeout
 	light_energy = _base

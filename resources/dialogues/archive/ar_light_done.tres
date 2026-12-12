@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Ночник. По стенам поплыли звёзды."
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_line")
+speaker = "Лина"
+text = "Теперь я не потеряюсь."
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"ar_light_done"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0"), SubResource("Line_1")])
