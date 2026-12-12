@@ -165,6 +165,8 @@ func _action_key_text(action: StringName) -> String:
 
 ## Начало уровня: картинка проявляется из черноты, а не появляется резко.
 func _fade_in_from_black() -> void:
+	if SceneTransition.is_busy():
+		return    # проявление уже делает SceneTransition
 	_fade = ColorRect.new()
 	_fade.color = Color.BLACK
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE

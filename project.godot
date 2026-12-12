@@ -26,6 +26,7 @@ SaveManager="*res://scripts/save/save_manager.gd"
 SoundManager="*res://scripts/audio/sound_manager.gd"
 HorrorDirector="*res://scripts/horror/horror_director.gd"
 HintManager="*res://scripts/hints/hint_manager.gd"
+SceneTransition="*res://scripts/ui/scene_transition.gd"
 
 [display]
 

@@ -415,6 +415,38 @@ S.node("MusicBoxPoint", "Marker3D", ev, {"transform": tf((9.35, 0.8, 0.45))})
 end = S.node("EndTrigger", "Area3D", ".", {"transform": tf((12.2, 1.0, 5.3)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", end, {"shape": box_shape((1.2, 2.0, 1.2))})
 
+# ================================================================================================
+# Декорации: модели Poly Haven (CC0, assets/models/polyhaven/CREDITS.md). Следы жизни в квартире.
+# ================================================================================================
+DECO = S.node("Decor", "Node3D")
+# Спальня: очки и фото на тумбочке, коробка на шкафу.
+deco(DECO, "Spectacles", "round_spectacles", (1.98, 0.56 + 0.023, 0.55), yaw=200)
+deco(DECO, "BedsideFrame", "standing_picture_frame_01", (2.32, 0.56, 0.34), yaw=-153)   # лицом к кровати
+deco(DECO, "WardrobeBox", "cardboard_box_01", (3.35, 2.0, 1.45), yaw=88)
+deco(DECO, "BedroomBox", "cardboard_box_01", (0.32, 0, 3.95), yaw=12, scale=0.9, collide=(0.4, 0.32, 0.5))
+# Гостиная: подушки на диване, ваза на серванте рядом с радио.
+deco(DECO, "SofaPillows", "throw_pillows_01", (2.6, 0.44, 10.5), yaw=180)
+deco(DECO, "SideboardVase", "ceramic_vase_01", (6.05, 0.8, 7.5), scale=0.75)
+deco(MEM, "LivingFrame", "standing_picture_frame_02", (6.05, 0.8, 6.75), yaw=180)   # лицом в комнату
+# Кухня: на столешнице чайник, кастрюля, консервы, средство; на столе — разное в двух реальностях.
+deco(DECO, "Kettle", "vintage_electric_kettle", (10.72, 0.9, 9.7), yaw=-90, scale=0.85)
+deco(DECO, "EnamelPot", "pot_enamel_01", (10.7, 0.9, 8.45), yaw=-75)
+deco(DECO, "FoodCans", "russian_food_cans_01", (10.78, 0.9, 10.25), yaw=-100)
+deco(DECO, "CleanerKitchen", "multi_cleaner_bottle", (10.85, 0.9, 7.35), yaw=-120)
+deco(MEM, "TeaSet", "tea_set_01", (8.8, 0.77, 8.9), yaw=8, scale=0.75)
+deco(REAL, "TableJug", "jug_01", (8.45, 0.76, 8.7), yaw=40)
+deco(REAL, "StaleCroissant", "croissant", (9.15, 0.76, 9.15), yaw=-30)
+deco(REAL, "DryLemon", "lemon", (9.0, 0.76 + 0.052, 8.6), pitch=80)
+deco(REAL, "KitchenTrash", "trashbag", (7.0, 0, 10.55), yaw=25, collide=(0.5, 0.55, 0.45))
+# Ванная: уточка на бортике ванны, бутылка у унитаза.
+deco(DECO, "RubberDuck", "rubber_duck_toy", (5.85, 0.56, 0.5), yaw=-40, scale=0.45)
+deco(DECO, "CleanerBath", "multi_cleaner_bottle", (4.15, 0, 4.15), yaw=30)
+# Комната Лины: кассетный плеер на тумбочке, канцелярия на столе.
+deco(DECO, "CassettePlayer", "portable_cassette_player", (9.35, 0.5 + 0.056, 0.5), yaw=200)
+deco(DECO, "Stationery", "stationery_supplies", (6.72, 0.62 + 0.074, 2.0), yaw=90)
+# Коридор: резиновые сапоги у обувной полки.
+deco(DECO, "Boots", "rubber_boots", (8.75, 0, 5.78), yaw=180, scale=0.75)
+
 # Подключения сигналов.
 S.nodes.append('[connection signal="body_entered" from="EndTrigger" to="." method="_on_end_trigger_body_entered"]')
 

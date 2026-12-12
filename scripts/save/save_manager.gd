@@ -15,23 +15,25 @@ const SAVE_VERSION: int = 1
 
 ## Новая игра: сбрасывает прогресс всех систем и загружает сцену уровня с начала.
 func new_game(scene_path: String) -> bool:
-	DialogueManager.stop()
-	HorrorDirector.reset()
-	RealityManager.locked = false
-	RealityManager.set_state(RealityManager.State.REALITY)
-	MemoryManager.apply_save_data({})
-	PuzzleManager.apply_save_data({})
-	return go_to_scene(scene_path)
+	return go_to_scene(scene_path, func() -> void:
+		RealityManager.locked = false
+		RealityManager.set_state(RealityManager.State.REALITY)
+		MemoryManager.apply_save_data({})
+		PuzzleManager.apply_save_data({}))
 
 
 ## Переход на другую сцену (меню, уровень) без загрузки сохранения.
-func go_to_scene(scene_path: String) -> bool:
-	DialogueManager.stop()
-	HorrorDirector.reset()
-	get_tree().paused = false
-	if get_tree().change_scene_to_file(scene_path) != OK:
-		push_warning("SaveManager: failed to change scene to %s" % scene_path)
+## Смена идёт через SceneTransition (затемнение, карточка локации, фоновая загрузка);
+## before_change выполняется в полной темноте, до смены сцены.
+func go_to_scene(scene_path: String, before_change: Callable = Callable()) -> bool:
+	if not ResourceLoader.exists(scene_path):
+		push_warning("SaveManager: scene not found: %s" % scene_path)
 		return false
+	DialogueManager.stop()
+	SceneTransition.change_scene(scene_path, func() -> void:
+		HorrorDirector.reset()
+		if before_change.is_valid():
+			before_change.call())
 	return true
 
 
@@ -89,15 +91,10 @@ func load_game(path: String = SAVE_PATH) -> bool:
 		push_warning("SaveManager: saved scene not found: %s" % scene_path)
 		return false
 
-	DialogueManager.stop()
-	HorrorDirector.reset()
-	RealityManager.apply_save_data(data.get("reality", {}))
-	MemoryManager.apply_save_data(data.get("memories", {}))
-	PuzzleManager.apply_save_data(data.get("puzzles", {}))
-
-	get_tree().paused = false
-	if get_tree().change_scene_to_file(scene_path) != OK:
-		push_warning("SaveManager: failed to change scene to %s" % scene_path)
+	if not go_to_scene(scene_path, func() -> void:
+			RealityManager.apply_save_data(data.get("reality", {}))
+			MemoryManager.apply_save_data(data.get("memories", {}))
+			PuzzleManager.apply_save_data(data.get("puzzles", {}))):
 		return false
 	_finish_load(data.get("player", {}), path)
 	return true

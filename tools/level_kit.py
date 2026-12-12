@@ -305,6 +305,24 @@ def solid(parent, name, center, size, material, reality=None, yaw=0.0, script=No
     return path
 
 
+def PH_MODEL(asset_id):
+    """Модель Poly Haven (CC0), скачанная tools/fetch_polyhaven.py."""
+    return S.ext_res("PackedScene", f"res://assets/models/polyhaven/{asset_id}/{asset_id}_1k.gltf")
+
+
+def deco(parent, name, asset_id, pos, yaw=0.0, scale=1.0, pitch=0.0, collide=None):
+    """Декорация Poly Haven: pos — точка, где стоит низ модели. collide — размер коробки коллизии
+    (центр на половине высоты) для предметов на полу, иначе без коллизии."""
+    path = S.node(name, "StaticBody3D" if collide else "Node3D", parent, {"transform": tf(pos, yaw, pitch)})
+    model_props = {} if scale == 1.0 else {
+        "transform": f"Transform3D({f(scale)}, 0, 0, 0, {f(scale)}, 0, 0, 0, {f(scale)}, 0, 0, 0)"}
+    S.node("Model", None, path, model_props, instance=PH_MODEL(asset_id))
+    if collide:
+        S.node("Collision", "CollisionShape3D", path, {"transform": tf((0, collide[1] / 2, 0)),
+                                                         "shape": box_shape(collide)})
+    return path
+
+
 def MODEL(name):
     """Модель из tools/blender/build_furniture.py."""
     return S.ext_res("PackedScene", f"res://assets/models/furniture/{name}.glb")

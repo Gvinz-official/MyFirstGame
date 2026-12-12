@@ -1,4 +1,4 @@
-[gd_scene load_steps=423 format=3]
+[gd_scene load_steps=444 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -148,6 +148,25 @@
 [ext_resource type="Resource" path="res://resources/dialogues/apartment/apt_lina_room_enter.tres" id="146_apt_lina_room_en"]
 [ext_resource type="Resource" path="res://resources/dialogues/visitor_warning.tres" id="147_visitor_warning"]
 [ext_resource type="Resource" path="res://resources/dialogues/visitor_after.tres" id="148_visitor_after"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/round_spectacles/round_spectacles_1k.gltf" id="149_round_spectacles"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf" id="150_standing_picture"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="151_cardboard_box_01"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/throw_pillows_01/throw_pillows_01_1k.gltf" id="152_throw_pillows_01"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf" id="153_ceramic_vase_01_"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_02/standing_picture_frame_02_1k.gltf" id="154_standing_picture"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf" id="155_vintage_electric"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/pot_enamel_01/pot_enamel_01_1k.gltf" id="156_pot_enamel_01_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/russian_food_cans_01/russian_food_cans_01_1k.gltf" id="157_russian_food_can"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/multi_cleaner_bottle/multi_cleaner_bottle_1k.gltf" id="158_multi_cleaner_bo"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/tea_set_01/tea_set_01_1k.gltf" id="159_tea_set_01_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/jug_01/jug_01_1k.gltf" id="160_jug_01_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/croissant/croissant_1k.gltf" id="161_croissant_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/lemon/lemon_1k.gltf" id="162_lemon_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/trashbag/trashbag_1k.gltf" id="163_trashbag_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rubber_duck_toy/rubber_duck_toy_1k.gltf" id="164_rubber_duck_toy_"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/portable_cassette_player/portable_cassette_player_1k.gltf" id="165_portable_cassett"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf" id="166_stationery_suppl"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rubber_boots/rubber_boots_1k.gltf" id="167_rubber_boots_1k"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1155,6 +1174,12 @@ size = Vector3(1, 2.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_274"]
 size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_275"]
+size = Vector3(0.4, 0.32, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_276"]
+size = Vector3(0.5, 0.55, 0.45)
 
 [node name="Apartment" type="Node3D" node_paths=PackedStringArray("front_door", "corridor_steps")]
 script = ExtResource("69_apartment")
@@ -3891,5 +3916,126 @@ collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="EndTrigger"]
 shape = SubResource("BoxShape3D_274")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Spectacles" type="Node3D" parent="Decor"]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.98, 0.583, 0.55)
+
+[node name="Model" parent="Decor/Spectacles" instance=ExtResource("149_round_spectacles")]
+
+[node name="BedsideFrame" type="Node3D" parent="Decor"]
+transform = Transform3D(-0.891, 0, -0.454, 0, 1, 0, 0.454, 0, -0.891, 2.32, 0.56, 0.34)
+
+[node name="Model" parent="Decor/BedsideFrame" instance=ExtResource("150_standing_picture")]
+
+[node name="WardrobeBox" type="Node3D" parent="Decor"]
+transform = Transform3D(0.0349, 0, 0.9994, 0, 1, 0, -0.9994, 0, 0.0349, 3.35, 2, 1.45)
+
+[node name="Model" parent="Decor/WardrobeBox" instance=ExtResource("151_cardboard_box_01")]
+
+[node name="BedroomBox" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 0.32, 0, 3.95)
+
+[node name="Model" parent="Decor/BedroomBox" instance=ExtResource("151_cardboard_box_01")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/BedroomBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+shape = SubResource("BoxShape3D_275")
+
+[node name="SofaPillows" type="Node3D" parent="Decor"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 0.44, 10.5)
+
+[node name="Model" parent="Decor/SofaPillows" instance=ExtResource("152_throw_pillows_01")]
+
+[node name="SideboardVase" type="Node3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.8, 7.5)
+
+[node name="Model" parent="Decor/SideboardVase" instance=ExtResource("153_ceramic_vase_01_")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+
+[node name="LivingFrame" type="Node3D" parent="MemoryOnly"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.05, 0.8, 6.75)
+
+[node name="Model" parent="MemoryOnly/LivingFrame" instance=ExtResource("154_standing_picture")]
+
+[node name="Kettle" type="Node3D" parent="Decor"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.72, 0.9, 9.7)
+
+[node name="Model" parent="Decor/Kettle" instance=ExtResource("155_vintage_electric")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
+
+[node name="EnamelPot" type="Node3D" parent="Decor"]
+transform = Transform3D(0.2588, 0, -0.9659, 0, 1, 0, 0.9659, 0, 0.2588, 10.7, 0.9, 8.45)
+
+[node name="Model" parent="Decor/EnamelPot" instance=ExtResource("156_pot_enamel_01_1k")]
+
+[node name="FoodCans" type="Node3D" parent="Decor"]
+transform = Transform3D(-0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, -0.1736, 10.78, 0.9, 10.25)
+
+[node name="Model" parent="Decor/FoodCans" instance=ExtResource("157_russian_food_can")]
+
+[node name="CleanerKitchen" type="Node3D" parent="Decor"]
+transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, 10.85, 0.9, 7.35)
+
+[node name="Model" parent="Decor/CleanerKitchen" instance=ExtResource("158_multi_cleaner_bo")]
+
+[node name="TeaSet" type="Node3D" parent="MemoryOnly"]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 8.8, 0.77, 8.9)
+
+[node name="Model" parent="MemoryOnly/TeaSet" instance=ExtResource("159_tea_set_01_1k")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+
+[node name="TableJug" type="Node3D" parent="RealityOnly"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 8.45, 0.76, 8.7)
+
+[node name="Model" parent="RealityOnly/TableJug" instance=ExtResource("160_jug_01_1k")]
+
+[node name="StaleCroissant" type="Node3D" parent="RealityOnly"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 9.15, 0.76, 9.15)
+
+[node name="Model" parent="RealityOnly/StaleCroissant" instance=ExtResource("161_croissant_1k")]
+
+[node name="DryLemon" type="Node3D" parent="RealityOnly"]
+transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 9, 0.812, 8.6)
+
+[node name="Model" parent="RealityOnly/DryLemon" instance=ExtResource("162_lemon_1k")]
+
+[node name="KitchenTrash" type="StaticBody3D" parent="RealityOnly"]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 7, 0, 10.55)
+
+[node name="Model" parent="RealityOnly/KitchenTrash" instance=ExtResource("163_trashbag_1k")]
+
+[node name="Collision" type="CollisionShape3D" parent="RealityOnly/KitchenTrash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_276")
+
+[node name="RubberDuck" type="Node3D" parent="Decor"]
+transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 5.85, 0.56, 0.5)
+
+[node name="Model" parent="Decor/RubberDuck" instance=ExtResource("164_rubber_duck_toy_")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
+
+[node name="CleanerBath" type="Node3D" parent="Decor"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 4.15, 0, 4.15)
+
+[node name="Model" parent="Decor/CleanerBath" instance=ExtResource("158_multi_cleaner_bo")]
+
+[node name="CassettePlayer" type="Node3D" parent="Decor"]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 9.35, 0.556, 0.5)
+
+[node name="Model" parent="Decor/CassettePlayer" instance=ExtResource("165_portable_cassett")]
+
+[node name="Stationery" type="Node3D" parent="Decor"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.72, 0.694, 2)
+
+[node name="Model" parent="Decor/Stationery" instance=ExtResource("166_stationery_suppl")]
+
+[node name="Boots" type="Node3D" parent="Decor"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.75, 0, 5.78)
+
+[node name="Model" parent="Decor/Boots" instance=ExtResource("167_rubber_boots_1k")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 
 [connection signal="body_entered" from="EndTrigger" to="." method="_on_end_trigger_body_entered"]
