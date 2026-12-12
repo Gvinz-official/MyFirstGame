@@ -157,8 +157,8 @@ env_m = S.sub("Environment", {
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
     "environment": env_r, "script": R_ENV, "reality_environment": env_r, "memory_environment": env_m})
 S.node("Ambience", "Node", ".", {
-    "script": R_AMB, "reality_stream": SND("ambience/ambience_reality.ogg"),
-    "memory_stream": SND("ambience/ambience_memory.ogg"), "volume_db": "-6.0"})
+    "script": R_AMB, "reality_stream": SND("ambience/ambience_school_night.ogg"),
+    "memory_stream": SND("ambience/ambience_school_memory.ogg"), "volume_db": "-6.0"})
 
 # ================================================================================================
 # Геометрия
@@ -211,7 +211,8 @@ wz(43, 43.2, 22, 36.2, [door_gap(33.0)])
 def room(name, x0, x1, z0, z1, floor):
     x0e, x1e, z0e, z1e = x0 - 0.1, x1 + 0.1, z0 - 0.1, z1 + 0.1
     size = (x1e - x0e, 0.1, z1e - z0e)
-    solid(FLOORS, f"{name}Floor", ((x0e + x1e) / 2, -0.05, (z0e + z1e) / 2), size, floor[0], reality=floor)
+    extra = {"metadata/surface": '&"school"'} if floor is S_CORR else None   # звук шагов (footsteps.gd)
+    solid(FLOORS, f"{name}Floor", ((x0e + x1e) / 2, -0.05, (z0e + z1e) / 2), size, floor[0], reality=floor, extra=extra)
     solid(FLOORS, f"{name}Ceiling", ((x0e + x1e) / 2, H + 0.05, (z0e + z1e) / 2), size, S_CEIL[0], reality=S_CEIL)
 
 
@@ -225,7 +226,7 @@ room("F3", 37, 47, 11, 14, S_CORR)
 room("F4", 37, 40, 14, 22.1, S_CORR)
 room("TeacherRoom", 34, 43, 22.1, 30.1, S_WOOD)
 room("Archive", 34, 43, 30.1, 36, S_WOOD)
-solid(FLOORS, "YardFloor", (45.0, -0.05, 33.0), (4.0, 0.1, 4.0), M["landing"])
+solid(FLOORS, "YardFloor", (45.0, -0.05, 33.0), (4.0, 0.1, 4.0), M["landing"], extra={"metadata/surface": '&"concrete"'})
 mesh(FLOORS, "YardFog", (47.1, 1.6, 33.0), (0.1, 3.2, 4.0), SM["fog"])
 mesh(FLOORS, "YardFogN", (45.0, 1.6, 30.9), (4.0, 3.2, 0.1), SM["fog"])
 mesh(FLOORS, "YardFogS", (45.0, 1.6, 35.1), (4.0, 3.2, 0.1), SM["fog"])
@@ -370,6 +371,9 @@ S.node("Collision", "CollisionShape3D", f"{restored_photo}/PhotoRestoredLook", {
 examinable(FURN, "WallClock", (5.0, 2.6, 9.96), [((0, 0, 0), (0.4, 0.4, 0.04), M["clock_face"])],
            DLG_S["arrival"], "Посмотреть на часы", yaw=180)
 label(FURN, "ClockDigits", (5.0, 2.6, 9.93), "03:17", yaw=180, size=44, pixel=0.003)
+S.node("ClockTick", "AudioStreamPlayer3D", FURN, {"transform": tf((5.0, 2.6, 9.9)), "script": R_SOUND,
+                                                   "stream": SND("sfx/clock_tick_loop.ogg"), "volume_db": "-12.0",
+                                                   "unit_size": "2.0", "bus": '&"SFX"'})
 mesh(REAL, "LobbyDebris1", (3.2, 0.04, 6.5), (0.5, 0.08, 0.35), M["debris"], yaw=25)
 mesh(REAL, "LobbyPapers", (6.4, 0.01, 6.0), (0.6, 0.01, 0.4), M["paper"], yaw=-20)
 

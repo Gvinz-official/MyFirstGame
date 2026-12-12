@@ -29,6 +29,7 @@ var _ending: bool = false
 
 
 func _ready() -> void:
+	HintManager.set_steps(_hint_steps())
 	PuzzleManager.flag_changed.connect(_on_flag_changed)
 	MemoryManager.memory_added.connect(_on_memory_added)
 	if not PuzzleManager.has_flag(&"apt_intro_done"):
@@ -126,3 +127,33 @@ func _wait(seconds: float) -> void:
 	timer.start(seconds)
 	await timer.timeout
 	timer.queue_free()
+
+
+func _exit_tree() -> void:
+	HintManager.clear()
+
+
+## Шаги для подсказки «Я застрял» (HintManager): намёк, затем прямая подсказка.
+func _hint_steps() -> Array[HintStep]:
+	return [
+		HintStep.make([], ["memory_001"],
+			"Голос по радио звучал из гостиной. Осмотрите её внимательнее.",
+			"Рисунок Лины лежит на журнальном столике в гостиной. Подойдите и нажмите {interact}."),
+		HintStep.make(["photo_restored"], [],
+			"Семейная фотография над диваном порвана. Обрывки разбросаны по квартире — и не все в настоящем.",
+			"Соберите обрывки и вставьте их в рамку над диваном.",
+			{"photo_piece_c": "Первый обрывок — на полу спальни, у шкафа (настоящее).",
+			 "photo_piece_a": "Обрывок на кухне — на полу у стола (настоящее).",
+			 "photo_piece_b": "Последний обрывок есть только в прошлом: нажмите {toggle_reality} и осмотрите раковину в ванной.",
+			 "photo_restored": "Все обрывки у вас. Вставьте их в рамку над диваном в гостиной."}),
+		HintStep.make(["lina_key"], [],
+			"Собранная фотография подсказывает, где искать. В прошлом некоторые вещи ещё целы.",
+			"Нажмите {toggle_reality}: на кухонной полке у окна стоит целая кошка-копилка. Ключ внутри."),
+		HintStep.make(["first_visitor_done"], [],
+			"Ключ от комнаты, в которую я давно не заходил.",
+			"Откройте ключом дверь комнаты Лины в коридоре. Если стало страшно — шкаф в её комнате можно использовать как укрытие ({interact})."),
+		HintStep.make(["apartment_done"], [],
+			"В квартире стало тихо. Кажется, что-то открылось.",
+			"Входная дверь в конце коридора больше не заперта. Выйдите на лестничную площадку."),
+	]
+

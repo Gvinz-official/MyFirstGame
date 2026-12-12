@@ -2,6 +2,21 @@ extends AudioStreamPlayer
 ## Шаги игрока. Звучат каждые stride метров по полу и сообщаются в SoundManager
 ## (The Hollow запоминает их и потом копирует).
 ## Каждый шаг — случайный звук из step_streams, без повтора одного и того же подряд.
+## Поверхность пола берётся из метаданных "surface" тела под ногами (tile, school, concrete);
+## без метки — дерево (step_streams).
+
+const SURFACE_STREAMS: Dictionary = {
+	&"tile": [preload("res://assets/audio/sfx/steps/tile_01.wav"), preload("res://assets/audio/sfx/steps/tile_02.wav"),
+		preload("res://assets/audio/sfx/steps/tile_03.wav"), preload("res://assets/audio/sfx/steps/tile_04.wav"),
+		preload("res://assets/audio/sfx/steps/tile_05.wav"), preload("res://assets/audio/sfx/steps/tile_06.wav")],
+	&"school": [preload("res://assets/audio/sfx/steps/school_01.wav"), preload("res://assets/audio/sfx/steps/school_02.wav"),
+		preload("res://assets/audio/sfx/steps/school_03.wav"), preload("res://assets/audio/sfx/steps/school_04.wav"),
+		preload("res://assets/audio/sfx/steps/school_05.wav"), preload("res://assets/audio/sfx/steps/school_06.wav")],
+	&"concrete": [preload("res://assets/audio/sfx/steps/concrete_01.wav"),
+		preload("res://assets/audio/sfx/steps/concrete_02.wav"), preload("res://assets/audio/sfx/steps/concrete_03.wav"),
+		preload("res://assets/audio/sfx/steps/concrete_04.wav"), preload("res://assets/audio/sfx/steps/concrete_05.wav"),
+		preload("res://assets/audio/sfx/steps/concrete_06.wav")],
+}
 
 ## Варианты шага. Пусто — используется stream самого плеера.
 @export var step_streams: Array[AudioStream] = []
@@ -35,19 +50,29 @@ func _physics_process(delta: float) -> void:
 
 
 func _step() -> void:
-	if not step_streams.is_empty():
-		stream = step_streams[_pick_index()]
+	var streams: Array = SURFACE_STREAMS.get(get_surface(), step_streams)
+	if not streams.is_empty():
+		stream = streams[_pick_index(streams.size())]
 	pitch_scale = randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
 	volume_db = _base_volume_db + randf_range(-volume_variation_db, 0.0)
 	play()
 	SoundManager.report_sound(&"elias_footstep", stream, _body.global_position, _body)
 
 
-func _pick_index() -> int:
-	if step_streams.size() == 1:
+## Метка поверхности пола под игроком (пустая — дерево по умолчанию).
+func get_surface() -> StringName:
+	for i in _body.get_slide_collision_count():
+		var collision: KinematicCollision3D = _body.get_slide_collision(i)
+		if collision.get_normal().y > 0.7 and collision.get_collider() != null:
+			return StringName(collision.get_collider().get_meta(&"surface", &""))
+	return &""
+
+
+func _pick_index(count: int) -> int:
+	if count == 1:
 		return 0
-	var index: int = randi() % step_streams.size()
+	var index: int = randi() % count
 	if index == _last_index:
-		index = (index + 1) % step_streams.size()
+		index = (index + 1) % count
 	_last_index = index
 	return index

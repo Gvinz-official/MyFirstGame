@@ -28,6 +28,7 @@ var vsync: bool = true
 ## Максимальный масштаб 3D-рендера, выбранный игроком.
 var render_scale: float = 1.0
 var dynamic_resolution: bool = false
+var hints_enabled: bool = true      # подсказка «Я застрял» (HintManager)
 var target_fps: int = 60
 
 ## Текущий масштаб, который выставил регулятор (не сохраняется).
@@ -99,6 +100,11 @@ func set_dynamic_resolution(value: bool) -> void:
 	settings_changed.emit()
 
 
+func set_hints_enabled(value: bool) -> void:
+	hints_enabled = value
+	settings_changed.emit()
+
+
 func set_target_fps(value: int) -> void:
 	target_fps = value if value in TARGET_FPS_OPTIONS else 60
 	settings_changed.emit()
@@ -129,6 +135,7 @@ func load_settings() -> void:
 			MIN_RENDER_SCALE, MAX_RENDER_SCALE)
 		dynamic_resolution = bool(config.get_value("display", "dynamic_resolution", dynamic_resolution))
 		set_target_fps(int(config.get_value("display", "target_fps", target_fps)))
+		hints_enabled = bool(config.get_value("gameplay", "hints_enabled", hints_enabled))
 	# Первый запуск: файла ещё нет, применяются значения по умолчанию.
 	apply_all()
 	settings_changed.emit()
@@ -144,6 +151,7 @@ func save_settings() -> void:
 	config.set_value("display", "render_scale", render_scale)
 	config.set_value("display", "dynamic_resolution", dynamic_resolution)
 	config.set_value("display", "target_fps", target_fps)
+	config.set_value("gameplay", "hints_enabled", hints_enabled)
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
 		push_warning("SettingsManager: failed to save settings (%s)" % error_string(error))

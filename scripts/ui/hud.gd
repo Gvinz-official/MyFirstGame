@@ -26,6 +26,7 @@ var _saved_tween: Tween
 @onready var _subtitle: RichTextLabel = $SubtitleLabel
 @onready var _hint: Label = $HintLabel
 @onready var _saved: Label = $SavedLabel
+var _stuck: Label
 
 
 func _ready() -> void:
@@ -40,6 +41,36 @@ func _ready() -> void:
 	_saved.modulate.a = 0.0
 	DialogueManager.hint_requested.connect(_on_hint_requested)
 	SaveManager.game_saved.connect(_on_game_saved)
+	_create_stuck_label()
+	HintManager.availability_changed.connect(_on_hint_availability_changed)
+	_on_hint_availability_changed(HintManager.get_level())
+
+
+## Надпись «[H] — подсказка» в левом нижнем углу: видна, только когда HintManager открыл подсказку.
+func _create_stuck_label() -> void:
+	_stuck = Label.new()
+	_stuck.name = "StuckLabel"
+	_stuck.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_stuck.offset_left = 24.0
+	_stuck.offset_top = -48.0
+	_stuck.offset_right = 420.0
+	_stuck.offset_bottom = -20.0
+	_stuck.add_theme_color_override("font_color", Color(0.75, 0.78, 0.85, 0.85))
+	_stuck.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	_stuck.add_theme_font_size_override("font_size", 16)
+	_stuck.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_stuck)
+
+
+func _on_hint_availability_changed(level: int) -> void:
+	var key: String = "[%s]" % _action_key_text(&"hint")
+	match level:
+		1:
+			_stuck.text = "%s — подсказка" % key
+		2:
+			_stuck.text = "%s — подробная подсказка" % key
+		_:
+			_stuck.text = ""
 
 
 func bind_player(player: Node) -> void:

@@ -26,6 +26,25 @@ peak-normalized and (footstep) trimmed with ffmpeg.
 | radio_static.wav | old radio switching on by itself, static and interference | mono WAV, peak -3 dB |
 | door_slam.wav | interior door swinging and shutting by itself | mono WAV, peak -3 dB |
 
+## Third batch (sound update), 2026-12-11
+
+| File | Description | Processing |
+|---|---|---|
+| steps/tile_01..06.wav | footsteps on ceramic tile floor (kitchen, bathroom) | sliced into 6 steps, 0.38 s, normalized |
+| steps/school_01..06.wav | footsteps on school linoleum / terrazzo corridor | sliced into 6 steps, 0.38 s, normalized |
+| steps/concrete_01..06.wav | footsteps on a concrete stairwell landing | sliced into 6 steps, 0.38 s, normalized |
+| reality_shift.wav | reality-shift whoosh with reversed shimmer | mono WAV |
+| memory_pickup.wav | soft glassy chime when a memory is found | mono WAV |
+| journal_open.wav | old notebook opened, paper pages | mono WAV |
+| memory_sacrifice.wav | memory dissolving, fading choir and glass crackle | mono WAV |
+| school_bell.wav | distant old school bell ringing in an empty building | mono WAV |
+| hollow_manifest.wav | distorted low impact as a presence appears | mono WAV |
+| hollow_whisper.wav | unintelligible breathy whisper | mono WAV |
+| hollow_breath_loop.ogg | slow raspy breathing, seamless loop (8 s) | Ogg Vorbis, loop |
+| clock_tick_loop.ogg | old wall clock ticking, seamless loop | Ogg Vorbis, loop |
+| ambience/ambience_school_night.ogg | empty school at night, fluorescent hum, wind in corridors (loop, 12 s) | Ogg Vorbis, loop |
+| ambience/ambience_school_memory.ogg | school daytime, distant children's voices echoing (loop, 12 s) | Ogg Vorbis, loop |
+
 `footstep.wav` (heavier step) is now used only as The Hollow's default footstep.
 
 **License:** generated on the ElevenLabs **Free** plan. Free-plan output is for

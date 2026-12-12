@@ -89,9 +89,11 @@ for name, (x0, x1, z0, z1, floor_mats) in ROOMS.items():
     if name == "Corridor":
         x1e = x1 + T  # под порогом входной двери
     size_f = (x1e - x0e, 0.1, z1e - z0e)
-    solid(FLOORS, f"{name}Floor", ((x0e + x1e) / 2, -0.05, (z0e + z1e) / 2), size_f, floor_mats[0], reality=floor_mats)
+    surface = {"tile": '&"tile"'} if floor_mats is TILE_R else {}       # звук шагов (footsteps.gd)
+    solid(FLOORS, f"{name}Floor", ((x0e + x1e) / 2, -0.05, (z0e + z1e) / 2), size_f, floor_mats[0], reality=floor_mats,
+          extra={"metadata/surface": surface["tile"]} if surface else None)
     solid(FLOORS, f"{name}Ceiling", ((x0e + x1e) / 2, H + 0.05, (z0e + z1e) / 2), size_f, CEIL_R[0], reality=CEIL_R)
-solid(FLOORS, "LandingFloor", (12.1, -0.05, 5.3), (1.8, 0.1, 1.6), M["landing"])
+solid(FLOORS, "LandingFloor", (12.1, -0.05, 5.3), (1.8, 0.1, 1.6), M["landing"], extra={"metadata/surface": '&"concrete"'})
 solid(FLOORS, "LandingCeiling", (12.1, H + 0.05, 5.3), (1.8, 0.1, 1.6), M["landing_wall"])
 # Тёмный пролёт лестницы вниз: чёрная «пустота», в которую уходит площадка.
 mesh(FLOORS, "StairVoid", (12.6, 0.006, 5.3), (0.7, 0.02, 1.2), M["dark_void"])
@@ -240,6 +242,9 @@ r_digits = reality_group(living_clock, "RealityDigits", REALITY)
 label(r_digits, "Digits", (0.045, 0, 0), "03:17", yaw=90, size=48, pixel=0.003)
 m_digits = reality_group(living_clock, "MemoryDigits", MEMORY)
 label(m_digits, "Digits", (0.045, 0, 0), "21:40", yaw=90, size=48, pixel=0.003, rgb=(1.0, 0.85, 0.5))
+S.node("LivingClockTick", "AudioStreamPlayer3D", FURN, {"transform": tf((0.1, 1.9, 7.4)), "script": R_SOUND,
+                                                         "stream": SND("sfx/clock_tick_loop.ogg"), "volume_db": "-14.0",
+                                                         "unit_size": "2.0", "bus": '&"SFX"'})
 examinable(MEM, "LivingClockMemory", (0.08, 1.9, 7.4), [((0, 0, 0), (0.04, 0.4, 0.4), M["clock_face"])],
            "apt_living_clock_memory", "Посмотреть на часы")
 

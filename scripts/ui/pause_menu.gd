@@ -13,6 +13,7 @@ const MAIN_MENU_SCENE: String = "res://scenes/main/main_menu.tscn"
 @onready var _main_menu_button: Button = %MainMenuButton
 @onready var _status: Label = %StatusLabel
 @onready var _settings_panel: Control = %SettingsPanel
+var _hint_button: Button
 
 
 func _ready() -> void:
@@ -24,6 +25,13 @@ func _ready() -> void:
 	_main_menu_button.pressed.connect(_on_main_menu_pressed)
 	_settings_panel.back_requested.connect(_close_settings)
 	visibility_changed.connect(_on_visibility_changed)
+	_hint_button = Button.new()
+	_hint_button.name = "HintButton"
+	_hint_button.text = "Я застрял"
+	_load_button.add_sibling(_hint_button)
+	_hint_button.pressed.connect(_on_hint_pressed)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size.x = 360.0
 
 
 func _on_visibility_changed() -> void:
@@ -33,7 +41,30 @@ func _on_visibility_changed() -> void:
 		_load_button.disabled = not SaveManager.has_save()
 		_save_button.disabled = HorrorDirector.is_event_active()
 		_save_button.tooltip_text = "Сейчас нельзя сохраниться" if _save_button.disabled else ""
+		_update_hint_button()
 		_resume_button.grab_focus()
+
+
+func _update_hint_button() -> void:
+	var level: int = HintManager.get_level()
+	_hint_button.disabled = level == 0
+	if not SettingsManager.hints_enabled:
+		_hint_button.tooltip_text = "Подсказки выключены в настройках"
+	elif level == 0:
+		var minutes: int = ceili(HintManager.get_time_to_next() / 60.0)
+		_hint_button.tooltip_text = "Подсказка откроется, если вы застрянете (примерно через %d мин)" % maxi(minutes, 1)
+	else:
+		_hint_button.tooltip_text = ""
+
+
+func _on_hint_pressed() -> void:
+	var text: String = HintManager.request_hint(false)
+	for action in InputMap.get_actions():
+		var placeholder: String = "{%s}" % action
+		if text.contains(placeholder):
+			text = text.replace(placeholder, "[%s]" % _action_key_text(action))
+	_status.text = text
+	_update_hint_button()
 
 
 ## Esc при открытых настройках закрывает только их. Возвращает true, если нажатие обработано.
@@ -78,3 +109,11 @@ func _on_main_menu_pressed() -> void:
 func _on_quit_pressed() -> void:
 	SettingsManager.save_settings()
 	get_tree().quit()
+
+
+func _action_key_text(action: StringName) -> String:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			return (event as InputEventKey).as_text_physical_keycode()
+	return "?"
+

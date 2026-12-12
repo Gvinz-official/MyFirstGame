@@ -37,6 +37,7 @@ var _music_player: AudioStreamPlayer3D
 
 
 func _ready() -> void:
+	HintManager.set_steps(_hint_steps())
 	PuzzleManager.flag_changed.connect(_on_flag_changed)
 	MemoryManager.memory_added.connect(_on_memory_added)
 	if not PuzzleManager.has_flag(&"school_arrived"):
@@ -121,6 +122,7 @@ func _final_dialogue() -> DialogueData:
 
 func _arrive() -> void:
 	await _wait(1.0)
+	SoundManager.play_ui(preload("res://assets/audio/sfx/school_bell.wav"), -10.0, &"Ambience")
 	DialogueManager.queue(arrival_dialogue)
 	_autosave.call_deferred()
 
@@ -192,3 +194,37 @@ func _wait(seconds: float) -> void:
 	timer.start(seconds)
 	await timer.timeout
 	timer.queue_free()
+
+
+func _exit_tree() -> void:
+	HintManager.clear()
+
+
+## Шаги для подсказки «Я застрял» (HintManager): намёк, затем прямая подсказка.
+func _hint_steps() -> Array[HintStep]:
+	return [
+		HintStep.make(["school_trace_name_tag", "school_trace_drawing"], [],
+			"Школа забыла Лину. Ищите её следы: там, где дети оставляли вещи, и там, где играет музыка.",
+			"",
+			{"school_trace_name_tag": "Бирка с именем Лины лежит на полу в гардеробе холла (в настоящем).",
+			 "school_trace_drawing": "В настоящем слышна музыкальная шкатулка — идите на звук в класс 1А. Рисунок Лины у шкафа."}),
+		HintStep.make([], ["memory_003"],
+			"Дверь старого крыла открыта. В классе 2 «Б» не все воспоминания — её.",
+			"Нажмите {toggle_reality}: в прошлом в классе 2 «Б» у окна стоит парта Лины. Воспоминание лежит на ней."),
+		HintStep.make(["school_following_done"], [],
+			"Учительская — в конце старого крыла.",
+			"Идите по коридору старого крыла до конца, к учительской. Не возвращайтесь назад."),
+		HintStep.make(["school_name_restored"], [],
+			"Классный журнал помнит не всех. Может, ему нужно ваше воспоминание.",
+			"Откройте классный журнал на столе в учительской и выберите «Парта у окна». Чужое воспоминание не подойдёт."),
+		HintStep.make(["school_archive_open"], [],
+			"Стекло у двери архива чего-то ждёт.",
+			"Коснитесь светящегося стекла у двери архива ({interact}) и отдайте одно из своих настоящих воспоминаний."),
+		HintStep.make([], [String(final_memory_id)],
+			"В архиве кто-то оставил записку.",
+			"Возьмите записку на столе в архиве."),
+		HintStep.make(["demo_finished"], [],
+			"Пора уходить отсюда.",
+			"Дверь во двор в архиве теперь открыта. Выйдите через неё."),
+	]
+

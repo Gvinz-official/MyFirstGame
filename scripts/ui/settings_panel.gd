@@ -37,6 +37,8 @@ func _ready() -> void:
 	_add_check("Динамическое разрешение", func() -> bool: return SettingsManager.dynamic_resolution,
 		SettingsManager.set_dynamic_resolution)
 	_add_fps_option()
+	_add_check("Подсказки «Я застрял»", func() -> bool: return SettingsManager.hints_enabled,
+		SettingsManager.set_hints_enabled)
 	_back_button.pressed.connect(_on_back_pressed)
 	visibility_changed.connect(_on_visibility_changed)
 	_scale_note.text = "Масштаб уменьшает только 3D-картинку (интерфейс остаётся чётким). " \

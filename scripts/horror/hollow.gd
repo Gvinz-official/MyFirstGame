@@ -8,6 +8,9 @@ signal arrived
 enum Mode { IDLE, WALK, PURSUE }
 
 @export var default_footstep: AudioStream = preload("res://assets/audio/sfx/footstep.wav")
+@export var manifest_sound: AudioStream = preload("res://assets/audio/sfx/hollow_manifest.wav")
+@export var whisper_sound: AudioStream = preload("res://assets/audio/sfx/hollow_whisper.wav")
+@export var breath_loop: AudioStream = preload("res://assets/audio/sfx/hollow_breath_loop.ogg")
 @export var stride: float = 0.75
 ## Множитель скорости во время «рывка»: компенсирует паузы, чтобы средняя скорость была близка к заданной.
 @export var burst_multiplier: float = 1.6
@@ -24,11 +27,21 @@ var _flicker_id: int = 0  # новое мерцание отменяет нач�
 
 @onready var _visual: Node3D = $Visual
 @onready var _voice: AudioStreamPlayer3D = $Voice
+var _breath: AudioStreamPlayer3D
 
 
 func _ready() -> void:
 	visible = false
 	SoundManager.sound_reported.connect(_on_sound_reported)
+	_breath = AudioStreamPlayer3D.new()
+	_breath.name = "Breath"
+	_breath.stream = breath_loop
+	_breath.bus = &"SFX"
+	_breath.volume_db = -10.0
+	_breath.unit_size = 2.5
+	_breath.max_distance = 14.0
+	_breath.position = Vector3(0, 1.6, 0)
+	add_child(_breath)
 
 
 func _physics_process(delta: float) -> void:
@@ -66,12 +79,17 @@ func stop() -> void:
 
 ## Manifestation: появиться, мерцая.
 func manifest() -> void:
+	SoundManager.play_3d(manifest_sound, global_position + Vector3.UP * 1.5, -4.0)
+	SoundManager.play_3d(whisper_sound, global_position + Vector3.UP * 1.6, -6.0, randf_range(0.92, 1.0))
+	if _breath.stream != null and not _breath.playing:
+		_breath.play()
 	await _flicker(true)
 
 
 ## Disappearance: исчезнуть, мерцая, и остановиться.
 func vanish() -> void:
 	stop()
+	_breath.stop()
 	await _flicker(false)
 
 

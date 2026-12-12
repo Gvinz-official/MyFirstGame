@@ -40,6 +40,10 @@ func _input(event: InputEvent) -> void:
 		else:
 			_set_menu(Menu.PAUSE if _menu == Menu.NONE else Menu.NONE)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("hint"):
+		if _menu == Menu.NONE:
+			HintManager.request_hint()
+			get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("open_journal"):
 		if _menu == Menu.NONE:
 			_set_menu(Menu.JOURNAL)
@@ -89,5 +93,6 @@ func _set_menu(menu: Menu) -> void:
 	_sacrifice.visible = menu == Menu.SACRIFICE
 	if menu == Menu.JOURNAL:
 		_journal.refresh()
+		SoundManager.play_ui(SoundManager.JOURNAL_OPEN, -6.0)
 	get_tree().paused = menu != Menu.NONE
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if menu == Menu.NONE else Input.MOUSE_MODE_VISIBLE
