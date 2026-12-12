@@ -19,6 +19,9 @@ signal closed
 
 var _is_open: bool = false
 var _closed_yaw: float = 0.0
+## Текущий угол открытия от закрытого положения (радианы). Анимируется именно он, а не rotation.y:
+## rotation.y хранится в [-180°, 180°], и твин от «нормализованного» угла крутил бы дверь длинным путём сквозь стену.
+var _open_angle: float = 0.0
 var _tween: Tween
 
 
@@ -58,11 +61,11 @@ func set_open(value: bool) -> void:
 	if value == _is_open or (value and locked):
 		return
 	_is_open = value
-	var target: float = _closed_yaw + (deg_to_rad(open_angle_degrees) if value else 0.0)
+	var target: float = deg_to_rad(open_angle_degrees) if value else 0.0
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_tween.tween_property(self, "rotation:y", target, open_duration) \
+	_tween.tween_method(_set_open_angle, _open_angle, target, open_duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if creak_sound != null:
 		var sound_position: Vector3 = global_position + Vector3(0, 1.2, 0)
@@ -82,13 +85,18 @@ func slam(sound: AudioStream = null) -> void:
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_tween.tween_property(self, "rotation:y", _closed_yaw, 0.35) \
+	_tween.tween_method(_set_open_angle, _open_angle, 0.0, 0.35) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	if sound != null:
 		var sound_position: Vector3 = global_position + Vector3(0, 1.2, 0)
 		SoundManager.play_3d(sound, sound_position, 0.0)
 		SoundManager.report_sound(&"door_slam", sound, sound_position, self)
 	closed.emit()
+
+
+func _set_open_angle(angle: float) -> void:
+	_open_angle = angle
+	rotation.y = _closed_yaw + angle
 
 
 func is_open() -> bool:

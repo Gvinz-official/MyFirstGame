@@ -58,3 +58,22 @@ Credit line for the game's credits: *Sound effects generated with ElevenLabs (el
 
 `tools/generate_audio.py` still builds the original synthetic placeholder sounds
 (no license restrictions). Running it overwrites the files above.
+
+## Voice-over (`voice/`)
+
+131 spoken dialogue lines, generated with **ElevenLabs Text to Speech (Eleven v4)**,
+Russian, one take per line.
+
+| Character | ElevenLabs voice | Lines |
+|---|---|---|
+| Elias | Deniel (library voice) | 117 |
+| Lina | Klara (library voice) | 14 |
+
+Files are named `<dialogue_id>_<line index>.ogg` (DialogueManager finds them by this
+name). Processing: leading/trailing silence trimmed, loudness normalized to -18 LUFS,
+mono 44.1 kHz Ogg Vorbis. Remark lines without a speaker are not voiced.
+
+**License:** generated on the ElevenLabs **Free** plan: non-commercial use only, with
+attribution. Regenerate on a paid plan before any commercial release.
+
+Credit line: *Voices generated with ElevenLabs (elevenlabs.io).*
