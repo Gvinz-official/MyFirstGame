@@ -38,7 +38,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Items" type="VBoxContainer" parent="Content"]
-custom_minimum_size = Vector2(720, 0)
+custom_minimum_size = Vector2(860, 0)
 layout_mode = 2
 theme_override_constants/separation = 20
 
@@ -49,6 +49,7 @@ theme_override_fonts/font = SubResource("SerifItalic")
 theme_override_font_sizes/font_size = 26
 text = "«Папа, ты всё равно придёшь за мной?»"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Title" type="Label" parent="Content/Items"]
 layout_mode = 2
@@ -56,14 +57,16 @@ theme_override_colors/font_color = Color(0.88, 0.88, 0.9, 1)
 theme_override_font_sizes/font_size = 46
 text = "Конец демо"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Next" type="Label" parent="Content/Items"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.6, 0.66, 1)
 theme_override_fonts/font = SubResource("SerifItalic")
 theme_override_font_sizes/font_size = 20
-text = "Продолжение следует: Финал"
+text = "Продолжение следует"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Final" type="Control" parent="."]
 unique_name_in_owner = true

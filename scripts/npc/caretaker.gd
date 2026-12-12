@@ -29,9 +29,15 @@ func get_interaction_prompt() -> String:
 func interact(_interactor: Node) -> void:
 	if _station == null:
 		return
+	# Не перебивать уже звучащую реплику (иначе приветствие обрывается).
+	if DialogueManager.is_playing():
+		return
 	PuzzleManager.set_flag(met_flag)
+	# Если игрок заговорил раньше, чем Смотритель успел поздороваться, —
+	# сначала приветствие, иначе оно потеряется навсегда.
+	var key: String = "talk" if _greeted.has(_station.name) else "greet"
 	_greeted[_station.name] = true
-	DialogueManager.play(_station.get_meta("talk") as DialogueData)
+	DialogueManager.play(_station.get_meta(key) as DialogueData)
 
 
 func _physics_process(delta: float) -> void:

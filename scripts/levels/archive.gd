@@ -5,6 +5,7 @@ extends Node3D
 ## «Пустая комната» (палата Лины восстанавливается воспоминаниями; под кроватью — её настоящее последнее
 ## сообщение, ключ к скрытой концовке) -> погоня -> дверь ядра (жертва воспоминанием) -> ядро THE RECALL.
 
+const NEXT_LEVEL_SCENE := "res://scenes/main/ending_game.tscn"
 const LINA_ROOM_MEMORIES: Array[StringName] = [&"memory_009", &"memory_010", &"memory_011"]
 const ROOM_FLAGS: Array[StringName] = [&"archive_room_coat", &"archive_room_bed", &"archive_room_light"]
 const AUTOSAVE_FLAGS: Array[StringName] = [
@@ -116,7 +117,6 @@ func finish_demo() -> void:
 		return
 	_ending = true
 	PuzzleManager.set_flag(&"archive_done")
-	PuzzleManager.set_flag(&"demo_finished")
 	DialogueManager.play(final_dialogue)
 	await _wait(1.0)
 	var waited: float = 0.0
@@ -124,8 +124,7 @@ func finish_demo() -> void:
 		await _wait(0.2)
 		waited += 0.2
 	await _wait(1.0)
-	if game_ui != null and game_ui.has_method("show_demo_end"):
-		game_ui.show_demo_end()
+	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 
 func _on_core_trigger_body_entered(body: Node3D) -> void:

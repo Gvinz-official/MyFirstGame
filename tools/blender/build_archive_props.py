@@ -29,6 +29,7 @@ BF.PREVIEW.update({
     "ribbon_gold": (0.9, 0.7, 0.2), "rubber": (0.03, 0.03, 0.03), "balloon_red": (0.8, 0.1, 0.1),
     "balloon_blue": (0.2, 0.35, 0.85), "balloon_yellow": (0.95, 0.8, 0.2), "lamp_tube": (1.0, 1.0, 0.95),
     "raincoat_yellow": (0.95, 0.78, 0.15), "core_ring": (0.3, 0.32, 0.36),
+    "en_rock": (0.3, 0.29, 0.28), "skin_pale": (0.85, 0.78, 0.72), "coat_dark": (0.08, 0.08, 0.09),
 })
 
 # Модели архива собираются отдельно.
@@ -37,7 +38,7 @@ BF.MODELS.clear()
 _SLICE_STEP = {"ar_core": 0.6, "ar_server_rack": 0.7, "ar_capsule": 0.35, "ar_capsule_broken": 0.35,
                "ar_debris": 0.5, "ar_console": 0.3, "ar_turnstile": 0.3, "ar_locker_tall": 0.3,
                "ar_hospital_bed": 0.25, "ar_staff": 0.5, "ar_glass_shards": 5.0, "ar_ceiling_lamp": 0.5,
-               "ar_balloons": 5.0}
+               "ar_balloons": 5.0, "en_lina": 0.4, "en_elias_sleeper": 0.5, "en_island": 5.0}
 _current = [BF.STEP]
 _orig_slice = SQP._orig_slice
 
@@ -494,6 +495,43 @@ def ar_ceiling_lamp(m: Model):
     for z in (-0.07, 0.07):
         m.cyl((0, -0.09, z), 0.02, 1.12, "lamp_tube", seg=10, rot=(0, 0, 90))
 
+
+
+# ------------------------------------------------------------------------------------------------
+# Финал (внутри THE RECALL)
+# ------------------------------------------------------------------------------------------------
+@model
+def en_lina(m: Model):
+    """Лина, 8 лет: жёлтый дождевик с капюшоном, без лица (образ из памяти). Лицом на +Z."""
+    SQP._figure(m, "raincoat_yellow", "skin_pale", 1.22, coat_len=0.5, child=True)
+    s = 1.22 / 1.75
+    shoulder = 1.45 * s
+    hr = 0.11 * s * 1.12
+    head_y = shoulder + 0.13 * s + hr
+    m.ellipsoid((0, head_y + 0.01, -0.015), (hr * 1.08, hr * 1.1, hr * 1.08), "raincoat_yellow", seg=16)
+    m.box((0, head_y - hr * 0.2, hr * 0.92), (hr * 1.5, hr * 1.6, 0.01), "skin_pale", bevel=0.004)
+
+
+@model
+def en_elias_sleeper(m: Model):
+    """Элиас в капсуле: стоит, опустив голову, руки вдоль тела (лица не видно)."""
+    SQP._figure(m, "coat_dark", "skin_pale", 1.8, coat_len=0.55, collar=True)
+
+
+@model
+def en_island(m: Model):
+    """Парящий остров: перевёрнутый каменный конус (верх на y = 0, радиус 1) с выступами снизу.
+    В уровне масштабируется по X/Z до радиуса острова."""
+    m.floor_shadow = False
+    rnd = random.Random(7)
+    m.cyl((0, -0.35, 0), 1.0, 0.7, "en_rock", seg=24, radius_top=1.02)
+    m.cyl((0, -1.6, 0), 0.35, 1.8, "en_rock", seg=18, radius_top=1.0)
+    for k in range(10):
+        a = k / 10 * math.tau + rnd.uniform(-0.2, 0.2)
+        r = rnd.uniform(0.45, 0.8)
+        m.ellipsoid((math.cos(a) * r, -rnd.uniform(0.7, 1.6), math.sin(a) * r),
+                    (rnd.uniform(0.15, 0.3), rnd.uniform(0.3, 0.6), rnd.uniform(0.15, 0.3)), "en_rock", seg=8)
+    m.cyl((0, -2.9, 0), 0.02, 1.0, "en_rock", seg=10, radius_top=0.33)
 
 if __name__ == "__main__":
     os.makedirs(BF.OUT_DIR, exist_ok=True)

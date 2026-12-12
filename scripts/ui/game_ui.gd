@@ -68,6 +68,12 @@ func open_sacrifice(point: Node) -> void:
 	_sacrifice.open(point)
 
 
+## Концовка игры: та же карточка, свои тексты, затем картина «Спасибо за игру».
+func show_ending(line: String, title: String, sub: String) -> void:
+	_end_screen.set_texts(line, title, sub)
+	show_demo_end()
+
+
 ## Показать финальную карточку демо (вызывает уровень в конце).
 func show_demo_end() -> void:
 	_set_menu(Menu.END)

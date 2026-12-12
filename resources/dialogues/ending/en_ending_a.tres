@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Прости меня, Лина. Я не пришёл тогда."
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Но я больше не буду держать тебя здесь."
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("1_line")
+speaker = ""
+text = "(Свет гаснет — остров за островом.)"
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Тишина. Холодный свет лаборатории. Я открываю глаза."
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Её нет. Я помню её. Этого должно хватить."
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"en_ending_a"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4")])

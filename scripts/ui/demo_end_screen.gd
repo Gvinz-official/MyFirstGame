@@ -20,6 +20,14 @@ func _ready() -> void:
 	_menu_button.modulate.a = 0.0
 
 
+## Тексты карточки (цитата, заголовок, подзаголовок) — например, для концовки игры.
+func set_texts(line: String, title: String, sub: String) -> void:
+	var items := _content.get_node("Items")
+	(items.get_node("Line") as Label).text = line
+	(items.get_node("Title") as Label).text = title
+	(items.get_node("Next") as Label).text = sub
+
+
 func play() -> void:
 	visible = true
 	modulate.a = 0.0
