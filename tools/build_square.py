@@ -504,7 +504,7 @@ S.node("ClockLight", "OmniLight3D", HALL, {"transform": tf((0, 17.0, -19.5)), "l
                                            "light_energy": "0.9", "omni_range": "7.0"})
 BELL = S.node("BellPoint", "Marker3D", HALL, {"transform": tf((0, 22, -26))})
 # Часовой механизм в нише у подножия башни.
-mesh(HALL, "Niche", (-4.3, 1.6, -21.98), (1.6, 2.6, 0.06), SQ["void"])
+mesh(HALL, "Niche", (-4.3, 1.35, -21.98), (1.6, 2.1, 0.06), SQ["void"])   # верх прячется за карнизом механизма
 clock = S.node("ClockMechanism", "StaticBody3D", HALL, {
     "transform": tf((-4.3, 0.3, -21.65)), "script": CLOCK, "prompt": '"Часовой механизм"',
     "hour_hand": 'NodePath("../Hands/HourHand")', "minute_hand": 'NodePath("../Hands/MinuteHand")',

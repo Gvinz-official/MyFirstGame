@@ -1,4 +1,4 @@
-[gd_scene load_steps=233 format=3]
+[gd_scene load_steps=237 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -145,17 +145,18 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_papa_lina.png" id="143_drawing_papa_lin"]
 [ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_lina_house.png" id="144_drawing_lina_hou"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/en_lina.glb" id="145_en_lina"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule.glb" id="146_ar_capsule"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/en_elias_sleeper.glb" id="147_en_elias_sleeper"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_console.glb" id="148_ar_console"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_screen_core.png" id="149_ar_screen_core"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_server_rack.glb" id="150_ar_server_rack"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tram_stop.glb" id="151_sq_tram_stop"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_file_cabinet.glb" id="152_ar_file_cabinet"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/chair.glb" id="153_chair"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_clock_gear_2.glb" id="154_sq_clock_gear_2"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_planter.glb" id="155_sq_planter"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule_broken.glb" id="156_ar_capsule_broke"]
+[ext_resource type="Material" path="res://assets/materials/fx/nightlight_star.tres" id="146_nightlight_star"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule.glb" id="147_ar_capsule"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/en_elias_sleeper.glb" id="148_en_elias_sleeper"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_console.glb" id="149_ar_console"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_screen_core.png" id="150_ar_screen_core"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_server_rack.glb" id="151_ar_server_rack"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tram_stop.glb" id="152_sq_tram_stop"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_file_cabinet.glb" id="153_ar_file_cabinet"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/chair.glb" id="154_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_clock_gear_2.glb" id="155_sq_clock_gear_2"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_planter.glb" id="156_sq_planter"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule_broken.glb" id="157_ar_capsule_broke"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -366,17 +367,17 @@ size = Vector3(0.3, 3, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_49"]
 material = ExtResource("87_en_wall_r")
-size = Vector3(10.5, 2.8, 0.2)
+size = Vector3(11.1, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_50"]
-size = Vector3(10.5, 2.8, 0.2)
+size = Vector3(11.1, 3, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_51"]
 material = ExtResource("87_en_wall_r")
-size = Vector3(0.2, 2.8, 9.7)
+size = Vector3(0.2, 3, 9.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_52"]
-size = Vector3(0.2, 2.8, 9.7)
+size = Vector3(0.2, 3, 9.7)
 
 [sub_resource type="BoxMesh" id="BoxMesh_53"]
 material = ExtResource("95_en_rug_m")
@@ -418,56 +419,68 @@ radius = 0.28
 height = 1.24
 
 [sub_resource type="QuadMesh" id="QuadMesh_64"]
-material = ExtResource("92_en_glow_r")
-size = Vector2(0.0693, 0.0693)
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1508, 0.1508)
 
 [sub_resource type="QuadMesh" id="QuadMesh_65"]
-material = ExtResource("92_en_glow_r")
-size = Vector2(0.0853, 0.0853)
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1765, 0.1765)
 
 [sub_resource type="QuadMesh" id="QuadMesh_66"]
-material = ExtResource("92_en_glow_r")
-size = Vector2(0.0533, 0.0533)
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1877, 0.1877)
 
 [sub_resource type="QuadMesh" id="QuadMesh_67"]
-material = ExtResource("92_en_glow_r")
-size = Vector2(0.0797, 0.0797)
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1253, 0.1253)
 
 [sub_resource type="QuadMesh" id="QuadMesh_68"]
-material = ExtResource("92_en_glow_r")
-size = Vector2(0.0625, 0.0625)
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1217, 0.1217)
 
 [sub_resource type="QuadMesh" id="QuadMesh_69"]
-material = ExtResource("92_en_glow_r")
-size = Vector2(0.0951, 0.0951)
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1676, 0.1676)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_70"]
+[sub_resource type="QuadMesh" id="QuadMesh_70"]
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1401, 0.1401)
+
+[sub_resource type="QuadMesh" id="QuadMesh_71"]
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_72"]
+material = ExtResource("146_nightlight_star")
+size = Vector2(0.1612, 0.1612)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_73"]
 size = Vector3(1.1, 2, 1.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_71"]
+[sub_resource type="BoxMesh" id="BoxMesh_74"]
 material = ExtResource("94_en_cable")
 size = Vector3(0.06, 0.05, 4.5177)
 
-[sub_resource type="BoxMesh" id="BoxMesh_72"]
+[sub_resource type="BoxMesh" id="BoxMesh_75"]
 material = ExtResource("94_en_cable")
 size = Vector3(0.06, 0.05, 5.7306)
 
-[sub_resource type="BoxMesh" id="BoxMesh_73"]
+[sub_resource type="BoxMesh" id="BoxMesh_76"]
 material = ExtResource("94_en_cable")
 size = Vector3(0.06, 0.05, 3.1048)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_74"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_77"]
 size = Vector3(1.4, 1.2, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75"]
-albedo_texture = ExtResource("149_ar_screen_core")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_78"]
+albedo_texture = ExtResource("150_ar_screen_core")
 roughness = 0.75
 emission_enabled = true
-emission_texture = ExtResource("149_ar_screen_core")
+emission_texture = ExtResource("150_ar_screen_core")
 emission_energy_multiplier = 1.2
 
-[sub_resource type="QuadMesh" id="QuadMesh_76"]
-material = SubResource("StandardMaterial3D_75")
+[sub_resource type="QuadMesh" id="QuadMesh_79"]
+material = SubResource("StandardMaterial3D_78")
 size = Vector2(0.6, 0.38)
 
 [node name="Ending" type="Node3D" node_paths=PackedStringArray("game_ui", "hollow", "lina_choice", "console_choice", "islands", "core_lights", "night_light")]
@@ -1688,7 +1701,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_48")
 
 [node name="W01" type="StaticBody3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.4, -34.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.4, -34.3)
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/W01"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1817,11 +1830,11 @@ mesh = SubResource("QuadMesh_64")
 
 [node name="Star3" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.5616, -29.505)
-mesh = SubResource("QuadMesh_65")
+mesh = SubResource("QuadMesh_66")
 
 [node name="Star4" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2375, 2.481, -34.18)
-mesh = SubResource("QuadMesh_66")
+mesh = SubResource("QuadMesh_67")
 
 [node name="Star5" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.9013, -27.5271)
@@ -1829,7 +1842,7 @@ mesh = SubResource("QuadMesh_64")
 
 [node name="Star6" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8892, 1.4753, -34.18)
-mesh = SubResource("QuadMesh_66")
+mesh = SubResource("QuadMesh_68")
 
 [node name="Star7" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.5526, -27.1845)
@@ -1837,31 +1850,31 @@ mesh = SubResource("QuadMesh_65")
 
 [node name="Star8" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.249, 2.4124, -34.18)
-mesh = SubResource("QuadMesh_66")
+mesh = SubResource("QuadMesh_67")
 
 [node name="Star9" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.2507, -32.3815)
-mesh = SubResource("QuadMesh_67")
+mesh = SubResource("QuadMesh_69")
 
 [node name="Star10" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5014, 2.353, -34.18)
-mesh = SubResource("QuadMesh_68")
+mesh = SubResource("QuadMesh_70")
 
 [node name="Star11" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.3421, -30.7742)
-mesh = SubResource("QuadMesh_68")
+mesh = SubResource("QuadMesh_70")
 
 [node name="Star12" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3816, 1.3139, -34.18)
-mesh = SubResource("QuadMesh_69")
+mesh = SubResource("QuadMesh_66")
 
 [node name="Star13" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.6995, -25.5781)
-mesh = SubResource("QuadMesh_68")
+mesh = SubResource("QuadMesh_70")
 
 [node name="Star14" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5358, 1.8661, -34.18)
-mesh = SubResource("QuadMesh_65")
+mesh = SubResource("QuadMesh_66")
 
 [node name="Star15" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.3621, -25.9636)
@@ -1873,7 +1886,7 @@ mesh = SubResource("QuadMesh_65")
 
 [node name="Star17" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.3706, -25.1861)
-mesh = SubResource("QuadMesh_69")
+mesh = SubResource("QuadMesh_71")
 
 [node name="Star18" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3537, 2.1706, -34.18)
@@ -1881,47 +1894,47 @@ mesh = SubResource("QuadMesh_65")
 
 [node name="Star19" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 1.482, -31.957)
-mesh = SubResource("QuadMesh_65")
+mesh = SubResource("QuadMesh_66")
 
 [node name="Star20" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5989, 2.0579, -34.18)
-mesh = SubResource("QuadMesh_68")
+mesh = SubResource("QuadMesh_67")
 
 [node name="Star21" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.5353, -33.7756)
-mesh = SubResource("QuadMesh_67")
+mesh = SubResource("QuadMesh_72")
 
 [node name="Star22" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5574, 1.7785, -34.18)
-mesh = SubResource("QuadMesh_68")
+mesh = SubResource("QuadMesh_70")
 
 [node name="Star23" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.5882, -25.6034)
-mesh = SubResource("QuadMesh_68")
+mesh = SubResource("QuadMesh_70")
 
 [node name="Star24" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6776, 1.9201, -34.18)
-mesh = SubResource("QuadMesh_66")
+mesh = SubResource("QuadMesh_67")
 
 [node name="Star25" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.1006, -33.3951)
-mesh = SubResource("QuadMesh_64")
+mesh = SubResource("QuadMesh_72")
 
 [node name="Star26" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5846, 1.2979, -34.18)
-mesh = SubResource("QuadMesh_65")
+mesh = SubResource("QuadMesh_66")
 
 [node name="Star27" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.4457, -30.7182)
-mesh = SubResource("QuadMesh_64")
+mesh = SubResource("QuadMesh_72")
 
 [node name="Star28" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8084, 2.2997, -34.18)
-mesh = SubResource("QuadMesh_64")
+mesh = SubResource("QuadMesh_70")
 
 [node name="Star29" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.38, 2.1395, -30.2625)
-mesh = SubResource("QuadMesh_69")
+mesh = SubResource("QuadMesh_71")
 
 [node name="Capsule" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.6, 0, -30.5)
@@ -1929,26 +1942,26 @@ script = ExtResource("8_examinable")
 prompt = "Осмотреть капсулу"
 dialogue = ExtResource("118_en_capsule")
 
-[node name="Model" parent="RealityOnly/Capsule" instance=ExtResource("146_ar_capsule")]
+[node name="Model" parent="RealityOnly/Capsule" instance=ExtResource("147_ar_capsule")]
 
 [node name="Shape0" type="CollisionShape3D" parent="RealityOnly/Capsule"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_70")
+shape = SubResource("BoxShape3D_73")
 
-[node name="Sleeper" parent="RealityOnly" instance=ExtResource("147_en_elias_sleeper")]
+[node name="Sleeper" parent="RealityOnly" instance=ExtResource("148_en_elias_sleeper")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.6, 0.12, -30.5)
 
 [node name="Cable0" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(0.4648, 0, -0.8854, 0, 1, 0, 0.8854, 0, 0.4648, -5, 0.03, -31.95)
-mesh = SubResource("BoxMesh_71")
+mesh = SubResource("BoxMesh_74")
 
 [node name="Cable1" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(0.4886, 0, -0.8725, 0, 1, 0, 0.8725, 0, 0.4886, -4.5, 0.03, -31.6)
-mesh = SubResource("BoxMesh_72")
+mesh = SubResource("BoxMesh_75")
 
 [node name="Cable2" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -8.6, 0.03, -32.5)
-mesh = SubResource("BoxMesh_73")
+mesh = SubResource("BoxMesh_76")
 
 [node name="Console" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -33.4)
@@ -1963,15 +1976,15 @@ locked_dialogue = ExtResource("115_en_console_locke")
 ask_dialogue = ExtResource("116_en_console_ask")
 wrong_state_dialogue = ExtResource("117_en_console_wrong")
 
-[node name="Model" parent="RealityOnly/Console" instance=ExtResource("148_ar_console")]
+[node name="Model" parent="RealityOnly/Console" instance=ExtResource("149_ar_console")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/Console"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-shape = SubResource("BoxShape3D_74")
+shape = SubResource("BoxShape3D_77")
 
 [node name="CoreScreen" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.55, -33.75)
-mesh = SubResource("QuadMesh_76")
+mesh = SubResource("QuadMesh_79")
 
 [node name="Light5" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.6, -28.5)
@@ -2033,14 +2046,14 @@ transform = Transform3D(0.95, -0.0851, 0.3005, 0, 0.9622, 0.2725, -0.3123, -0.25
 script = ExtResource("73_drift")
 seed = 0
 
-[node name="Model" parent="Debris/Drift0" instance=ExtResource("150_ar_server_rack")]
+[node name="Model" parent="Debris/Drift0" instance=ExtResource("151_ar_server_rack")]
 
 [node name="Drift1" type="Node3D" parent="Debris"]
 transform = Transform3D(0.9229, 0.1048, -0.3706, 0, 0.9623, 0.2722, 0.3851, -0.2512, 0.888, 24, -1.5, -6)
 script = ExtResource("73_drift")
 seed = 1
 
-[node name="Model" parent="Debris/Drift1" instance=ExtResource("151_sq_tram_stop")]
+[node name="Model" parent="Debris/Drift1" instance=ExtResource("152_sq_tram_stop")]
 
 [node name="Drift2" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.5088, 0.0775, 0.8574, 0, 0.9959, -0.09, -0.8609, -0.0458, -0.5067, 24, 1.5, -22)
@@ -2061,21 +2074,21 @@ transform = Transform3D(0.2555, 0.2626, -0.9304, 0, 0.9624, 0.2717, 0.9668, -0.0
 script = ExtResource("73_drift")
 seed = 4
 
-[node name="Model" parent="Debris/Drift4" instance=ExtResource("152_ar_file_cabinet")]
+[node name="Model" parent="Debris/Drift4" instance=ExtResource("153_ar_file_cabinet")]
 
 [node name="Drift5" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.178, -0.1416, 0.9738, 0, 0.9896, 0.1439, -0.984, 0.0256, -0.1761, -14, 2.5, -36)
 script = ExtResource("73_drift")
 seed = 5
 
-[node name="Model" parent="Debris/Drift5" instance=ExtResource("153_chair")]
+[node name="Model" parent="Debris/Drift5" instance=ExtResource("154_chair")]
 
 [node name="Drift6" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.895, 0.071, -0.4404, 0, 0.9873, 0.1591, 0.446, 0.1424, -0.8836, 26, 3, -34)
 script = ExtResource("73_drift")
 seed = 6
 
-[node name="Model" parent="Debris/Drift6" instance=ExtResource("154_sq_clock_gear_2")]
+[node name="Model" parent="Debris/Drift6" instance=ExtResource("155_sq_clock_gear_2")]
 
 [node name="Drift7" type="Node3D" parent="Debris"]
 transform = Transform3D(0.7678, -0.0114, 0.6405, 0, 0.9998, 0.0178, -0.6406, -0.0137, 0.7677, 8, -3, 6)
@@ -2089,11 +2102,11 @@ transform = Transform3D(-0.8909, -0.1877, -0.4137, 0, 0.9107, -0.4131, 0.4543, -
 script = ExtResource("73_drift")
 seed = 8
 
-[node name="Model" parent="Debris/Drift8" instance=ExtResource("155_sq_planter")]
+[node name="Model" parent="Debris/Drift8" instance=ExtResource("156_sq_planter")]
 
 [node name="Drift9" type="Node3D" parent="Debris"]
 transform = Transform3D(0.9005, 0.086, -0.4262, 0, 0.9803, 0.1977, 0.4348, -0.178, 0.8827, 22, -3.5, -40)
 script = ExtResource("73_drift")
 seed = 9
 
-[node name="Model" parent="Debris/Drift9" instance=ExtResource("156_ar_capsule_broke")]
+[node name="Model" parent="Debris/Drift9" instance=ExtResource("157_ar_capsule_broke")]

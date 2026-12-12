@@ -15,6 +15,7 @@ H = 2.7          # высота потолка
 T = 0.2          # толщина стен
 DOOR_W = 1.0     # ширина дверного проёма
 DOOR_H = 2.15    # высота дверного проёма
+WALL_OVERLAP = 0.1  # насколько стены заходят в пол и потолок
 
 
 def f(v):
@@ -421,8 +422,12 @@ def wall_box(parent, x0, x1, y0, y1, z0, z1, reality=WALL_R):
         return
     _wall_n[0] += 1
     n = _wall_n[0]
-    center = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
-    size = (x1 - x0, y1 - y0, z1 - z0)
+    # Стена заходит на 10 см в пол и в потолок: иначе на стыке (край к краю) на части видеокарт
+    # видна тонкая щель, а за ней — фон уровня (светлые «светящиеся» линии в MEMORY).
+    gy0 = y0 - WALL_OVERLAP if y0 <= 0.001 else y0
+    gy1 = y1 + WALL_OVERLAP if abs(y1 - H) < 0.001 else y1
+    center = ((x0 + x1) / 2, (gy0 + gy1) / 2, (z0 + z1) / 2)
+    size = (x1 - x0, gy1 - gy0, z1 - z0)
     solid(parent, f"W{n:02d}", center, size, reality[0], reality=reality)
     if not TRIM or min(x1 - x0, z1 - z0) > 0.4:
         return

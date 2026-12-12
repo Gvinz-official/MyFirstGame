@@ -920,7 +920,7 @@ size = Vector3(4.2, 4.2, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_155"]
 material = ExtResource("111_square_void")
-size = Vector3(1.6, 2.6, 0.06)
+size = Vector3(1.6, 2.1, 0.06)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_156"]
 size = Vector3(1.45, 2.4, 0.62)
@@ -4999,7 +4999,7 @@ omni_range = 7.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, -26)
 
 [node name="Niche" type="MeshInstance3D" parent="Static/TownHall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.6, -21.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.35, -21.98)
 mesh = SubResource("BoxMesh_155")
 
 [node name="ClockMechanism" type="StaticBody3D" parent="Static/TownHall" node_paths=PackedStringArray("hour_hand", "minute_hand", "bell_point", "gears", "pendulum")]

@@ -353,7 +353,7 @@ prop(PROPS, "SquareLamp", (16.6, 0, -26.5), [((0, 1.5, 0), (0.3, 3.0, 0.3), None
 # Комната: MEMORY — комната Лины, REALITY — капсула Элиаса и пульт ядра
 # ================================================================================================
 ROOM_WALL = (EN["wall_r"], EN["wall_m"])
-wall_x(STATIC, -34.4, -34.2, -9.0, 1.5, (), ROOM_WALL)        # задняя стена
+wall_x(STATIC, -34.4, -34.2, -9.6, 1.5, (), ROOM_WALL)        # задняя стена (до угла, без щели)
 wall_z(STATIC, -9.6, -9.4, -34.2, -24.5, (), ROOM_WALL)        # западная стена
 mem_room = MEM
 S.node("Rug", "MeshInstance3D", mem_room, {"transform": tf((-4.5, 0.01, -29.0)),
@@ -379,15 +379,16 @@ night = S.node("NightLight", "OmniLight3D", LIGHTS, {
     "transform": tf((-8.9, 0.9, -32.3)), "light_color": color(0.55, 0.8, 1.0), "light_energy": "1.2",
     "omni_range": "5.0", "script": R_LIGHT, "reality_color": color(0.55, 0.8, 1.0), "reality_energy": "0.0",
     "memory_color": color(0.55, 0.8, 1.0), "memory_energy": "1.2"})
+STAR_MAT = S.ext_res("Material", "res://assets/materials/fx/nightlight_star.tres")
 for k in range(30):                                            # звёзды ночника на стенах
     on_back = k % 2 == 0
     if on_back:
         pos, yaw = (RNG.uniform(-8.8, 1.0), RNG.uniform(1.2, 2.6), -34.18), 0
     else:
         pos, yaw = (-9.38, RNG.uniform(1.2, 2.6), RNG.uniform(-33.8, -25.0)), 90
-    s = RNG.uniform(0.05, 0.1)
+    s = RNG.uniform(0.12, 0.2)
     S.node(f"Star{k}", "MeshInstance3D", mem_room, {"transform": tf(pos, yaw), "mesh": S.sub(
-        "QuadMesh", {"material": EN["glow_r"], "size": f"Vector2({f(s)}, {f(s)})"}, key=("star", round(s, 2)))})
+        "QuadMesh", {"material": STAR_MAT, "size": f"Vector2({f(s)}, {f(s)})"}, key=("star", round(s, 2)))})
 
 real_room = REAL
 examinable(real_room, "Capsule", (-7.6, 0, -30.5), [((0, 1.0, 0), (1.1, 2.0, 1.1), None)], DQ["capsule"],

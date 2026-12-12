@@ -521,16 +521,17 @@ def sq_clock_mechanism(m: Model):
             m.box((x, yk, 0.14), (0.012, 0.03, 0.006 if k % 2 else 0.018), "metal", bevel=0.0)
         m.cyl((x, low - 0.12, 0.14), 0.05, 0.24, "cast_iron", seg=14, bevel=0.006)
         m.cyl((x, low + 0.005, 0.14), 0.015, 0.03, "brass", seg=8)
-    # Малый циферблат над рамой: гнёзда для двух стрелок.
-    m.box((0, 2.0, D / 2 - 0.02), (0.5, 0.36, 0.04), "wood_dark", bevel=0.01)
-    m.cyl((0, 2.0, D / 2 + 0.005), 0.15, 0.02, "paper", seg=32, rot=(90, 0, 0))
-    m.torus((0, 2.0, D / 2 + 0.016), 0.155, 0.012, "brass", seg=32, seg_minor=6, rot=(90, 0, 0))
+    # Малый циферблат под карнизом (не задевает его): гнёзда для двух стрелок.
+    DY = 1.78                                                                   # верх рамки 1.94 < низ карниза 1.97
+    m.box((0, DY, D / 2 - 0.02), (0.46, 0.32, 0.04), "wood_dark", bevel=0.01)
+    m.cyl((0, DY, D / 2 + 0.005), 0.15, 0.02, "paper", seg=32, rot=(90, 0, 0))
+    m.torus((0, DY, D / 2 + 0.016), 0.155, 0.012, "brass", seg=32, seg_minor=6, rot=(90, 0, 0))
     for k in range(12):
         a = k / 12 * math.tau
-        m.box((math.sin(a) * 0.12, 2.0 + math.cos(a) * 0.12, D / 2 + 0.017), (0.012, 0.03 if k % 3 else 0.045, 0.004),
+        m.box((math.sin(a) * 0.12, DY + math.cos(a) * 0.12, D / 2 + 0.017), (0.012, 0.03 if k % 3 else 0.045, 0.004),
               "black", bevel=0.0, rot=(0, 0, -math.degrees(a)))
     for k, rr in enumerate((0.03, 0.02)):                                          # два гнезда
-        m.cyl((0, 2.0, D / 2 + 0.02 + k * 0.01), rr, 0.012, "brass" if k == 0 else "metal", seg=12, rot=(90, 0, 0))
+        m.cyl((0, DY, D / 2 + 0.02 + k * 0.01), rr, 0.012, "brass" if k == 0 else "metal", seg=12, rot=(90, 0, 0))
     # Заводная рукоять справа.
     _tube(m, (W / 2 + 0.01, 1.3, 0.05), (W / 2 + 0.12, 1.3, 0.05), 0.018, "metal", seg=8)
     _tube(m, (W / 2 + 0.12, 1.3, 0.05), (W / 2 + 0.12, 1.08, 0.12), 0.016, "metal", seg=8)

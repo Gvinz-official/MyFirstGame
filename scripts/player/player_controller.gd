@@ -114,6 +114,7 @@ func _get_interaction_target() -> Object:
 func _update_interaction_prompt() -> void:
 	var prompt: String = ""
 	var target: Object = null if is_hidden() else _get_interaction_target()
+	_set_highlight(target as Node)
 	if is_hidden():
 		prompt = "Выйти из укрытия"
 	elif target != null:
@@ -200,3 +201,32 @@ func _tween_fov(target_fov: float, duration: float) -> void:
 		_zoom_tween.kill()
 	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_zoom_tween.tween_property(_camera, "fov", target_fov, duration)
+
+
+# --- Контур предмета под прицелом ---------------------------------------------------------------
+const OUTLINE_SHADER: Shader = preload("res://assets/materials/interact_outline.gdshader")
+var _outline_material: ShaderMaterial
+var _highlighted: Node
+var _outlined: Array[GeometryInstance3D] = []
+
+
+func _set_highlight(target: Node) -> void:
+	if target == _highlighted and (target == null or is_instance_valid(target)):
+		return
+	for g in _outlined:
+		if is_instance_valid(g) and g.material_overlay == _outline_material:
+			g.material_overlay = null
+	_outlined.clear()
+	_highlighted = target
+	if target == null or not SettingsManager.interact_outline:
+		return
+	if _outline_material == null:
+		_outline_material = ShaderMaterial.new()
+		_outline_material.shader = OUTLINE_SHADER
+	for g in target.find_children("*", "GeometryInstance3D", true, false):
+		var gi := g as GeometryInstance3D
+		# Только видимые меши и без своего наложения; подписи (Label3D) и частицы не обводим.
+		if gi is MeshInstance3D and gi.is_visible_in_tree() and gi.material_overlay == null:
+			gi.material_overlay = _outline_material
+			_outlined.append(gi)
+

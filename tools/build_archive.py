@@ -420,9 +420,9 @@ def _stripe_runs(x, z0, z1, doors, half=0.6):
 
 for k, (c, s) in enumerate(_stripe_runs(-1.99, -22.0, 20.0, (-6.0, 4.0, 14.5)) +
                            _stripe_runs(1.99, -22.0, 20.0, (-16.0,)) + [
-                            ((47, 0.15, -45.99), (22, 0.3, 0.02)), ((47, 0.15, -42.01), (22, 0.3, 0.02)),
+                            ((45, 0.15, -45.99), (18, 0.3, 0.02)), ((47, 0.15, -42.01), (22, 0.3, 0.02)),
                             ((54.01, 0.15, -61), (0.02, 0.3, 30)), ((57.99, 0.15, -61), (0.02, 0.3, 34)),
-                            ((49, 0.15, -76.01), (18, 0.3, 0.02)), ((49, 0.15, -79.99), (18, 0.3, 0.02))]):
+                            ((47, 0.15, -76.01), (14, 0.3, 0.02)), ((49, 0.15, -79.99), (18, 0.3, 0.02))]):
     mesh(STATIC, f"Stripe{k}", c, s, STRIPE[0], reality=STRIPE)
 # Трубы под потолком коридоров.
 for k, (c, s) in enumerate([((-1.6, 2.95, -1.0), (0.14, 0.14, 42)), ((-1.3, 3.0, -1.0), (0.08, 0.08, 42)),
@@ -849,9 +849,10 @@ for k in range(40):
         pos, yaw, pitch = (26.02, p[1], p[2]), 90, 0
     else:
         pos, yaw, pitch = (p[0], p[1], -49.98), 0, 0
-    s = RNG.uniform(0.05, 0.11)
+    s = RNG.uniform(0.12, 0.22)
     S.node(f"Star{k}", "MeshInstance3D", lamp, {
-        "transform": tf(pos, yaw, pitch), "mesh": S.sub("QuadMesh", {"material": AR["balloon_yellow"],
+        "transform": tf(pos, yaw, pitch), "mesh": S.sub("QuadMesh", {"material": S.ext_res(
+            "Material", "res://assets/materials/fx/nightlight_star.tres"),
                                                                      "size": f"Vector2({f(s)}, {f(s)})"},
                                                         key=("star", round(s, 2)))})
 restored = flag_group(WARD_N, "Restored", "archive_room_restored")
@@ -867,7 +868,7 @@ examinable(PROPS, "Debris", (56.6, 0, -57.0), [((0.2, 0.9, 0), (2.2, 1.8, 2.4), 
 prop(PROPS, "DebrisB", (44.0, 0, -77.0), [((0, 0.4, 0), (1.2, 0.8, 1.2), None)], yaw=40, model="ar_debris")
 CHASE_SPOTS = [hiding_spot("HideLocker3", (46.0, 0, -45.62), 0, "locker"),
                hiding_spot("HideLocker4", (57.62, 0, -66.0), -90, "locker"),
-               hiding_spot("HideLocker5", (50.0, 0, -79.62), 180, "locker")]
+               hiding_spot("HideLocker5", (50.0, 0, -79.62), 0, "locker")]
 for k, (x, z, yaw) in enumerate(((52.0, -45.6, 0), (54.4, -70.0, 90))):
     prop(PROPS, f"ChaseCab{k}", (x, 0, z), [((0, 0.65, 0), (0.65, 1.3, 0.5), None)], yaw=yaw, model="ar_file_cabinet")
 WP = S.node("ChaseWaypoints", "Node3D", ".")
