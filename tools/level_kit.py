@@ -340,6 +340,23 @@ def examine_zone(parent, name, center, size, dialogue, prompt="Осмотрет�
     return path
 
 
+def picture_mat(image, rough=0.75, emission=0.0):
+    """Материал картинки (рисунок, фото): своя UV, без трипланарного наложения."""
+    props = {"albedo_texture": S.ext_res("Texture2D", f"res://assets/textures/pictures/{image}"),
+             "roughness": f(rough)}
+    if emission:
+        props.update({"emission_enabled": "true", "emission_texture": props["albedo_texture"],
+                      "emission_energy_multiplier": f(emission)})
+    return S.sub("StandardMaterial3D", props, key=("pic", image, rough, emission))
+
+
+def picture(parent, name, pos, size, image, yaw=0.0, pitch=0.0, emission=0.0):
+    """Плоская картинка (QuadMesh, лицом к +Z узла). pitch=-90 — лежит на столе лицом вверх."""
+    mesh_res = S.sub("QuadMesh", {"material": picture_mat(image, emission=emission), "size": f"Vector2({f(size[0])}, {f(size[1])})"},
+                     key=("quad", size, image, emission))
+    return S.node(name, "MeshInstance3D", parent, {"transform": tf(pos, yaw, pitch), "mesh": mesh_res})
+
+
 def label(parent, name, pos, text, yaw=0.0, size=48, rgb=(1, 0.2, 0.15), pixel=0.004, outline=0):
     return S.node(name, "Label3D", parent, {
         "transform": tf(pos, yaw), "pixel_size": f(pixel), "modulate": color(*rgb),

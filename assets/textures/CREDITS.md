@@ -35,3 +35,13 @@ JPG (re-saved at quality 82–90; 2K roughness maps downscaled to 1K): color (`_
 
 Import settings: VRAM compressed, mipmaps on, normal maps flagged as normal maps.
 Materials use world triplanar mapping (`tools/build_apartment.py`), so box geometry needs no UVs.
+
+## Pictures (`pictures/`)
+
+| File | Source | License |
+|---|---|---|
+| `family_photo_restored.jpg`, `family_photo_torn.jpg` | Generated with ElevenLabs Image (model gpt-image-2.5-sunburst), source `tools/source_images/family_photo.png`; aged and torn by `tools/prepare_photos.py` | ElevenLabs free plan: non-commercial use, attribution to ElevenLabs required. Regenerate on a paid plan before a commercial release. |
+| `class_photo_full.jpg`, `class_photo_missing.jpg` | Generated with ElevenLabs Image (model gpt-image-2.5-sunburst), source `tools/source_images/class_photo.png`; sign rewritten in Russian, Lina removed on the "missing" version by `tools/prepare_photos.py` | Same as above |
+| `drawing_*.png` | Drawn procedurally by `tools/generate_drawings.py` (Pillow). Captions use DejaVu Sans Bold (Bitstream Vera / DejaVu license, permissive) | Project's own asset |
+
+The people in the generated photos are fictional.

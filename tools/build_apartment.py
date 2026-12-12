@@ -266,15 +266,10 @@ photo = S.node("PhotoFrame", "StaticBody3D", ".", {
 mesh(photo, "Frame", (0, 0, 0), (0.7, 0.54, 0.04), M["wood_dark"])
 S.node("Collision", "CollisionShape3D", photo, {"shape": box_shape((0.7, 0.54, 0.06))})
 torn = S.node("TornPhoto", "Node3D", photo)
-mesh(torn, "Photo", (0, 0, 0.022), (0.6, 0.44, 0.004), M["photo"])
-mesh(torn, "HoleA", (-0.17, 0.08, 0.025), (0.16, 0.18, 0.003), M["photo_dark"], yaw=0)
-mesh(torn, "HoleB", (0.16, -0.08, 0.025), (0.18, 0.14, 0.003), M["photo_dark"])
-mesh(torn, "HoleC", (0.02, 0.12, 0.025), (0.12, 0.14, 0.003), M["photo_dark"])
+# Снимок с тремя дырами там, где не хватает обрывков (tools/prepare_photos.py).
+picture(torn, "Photo", (0, 0, 0.022), (0.6, 0.44), "family_photo_torn.jpg")
 restored = S.node("RestoredPhoto", "Node3D", photo, {"visible": "false"})
-mesh(restored, "Photo", (0, 0, 0.022), (0.6, 0.44, 0.004), M["photo"])
-mesh(restored, "Elias", (-0.08, -0.04, 0.026), (0.11, 0.3, 0.003), M["sil_adult"])
-mesh(restored, "Lina", (0.05, -0.09, 0.026), (0.08, 0.2, 0.003), M["sil_child"])
-mesh(restored, "PiggyBank", (0.05, -0.08, 0.028), (0.04, 0.035, 0.003), M["piggy"])
+picture(restored, "Photo", (0, 0, 0.022), (0.6, 0.44), "family_photo_restored.jpg")
 # The First Visitor: после ключа на снимке появляется тёмная фигура; после встречи она исчезает со снимка.
 vis_a = flag_group(restored, "UntilVisited", "first_visitor_done", when_set=False)
 vis_b = flag_group(vis_a, "AfterKey", "lina_key", when_set=True)
@@ -381,8 +376,8 @@ prop(FURN, "LinaNightstand", (9.35, 0, 0.45), [((0, 0.25, 0), (0.45, 0.5, 0.4), 
 desk = examinable(FURN, "LinaDesk", (6.8, 0, 1.6), [((0, 0.6, 0), (0.6, 0.04, 1.2), M["wood_light"]),
                                                     ((-0.25, 0.3, 0), (0.1, 0.6, 1.2), M["wood_light"])],
                   "apt_drawings", "Посмотреть рисунки", model="kid_desk")
-mesh(desk, "Drawings", (0.05, 0.625, 0.1), (0.3, 0.008, 0.4), M["paper"], yaw=8)
-mesh(desk, "Drawings2", (0.1, 0.63, -0.2), (0.28, 0.006, 0.38), M["paper"], yaw=-14)
+picture(desk, "Drawings", (0.05, 0.625, 0.1), (0.4, 0.3), "drawing_papa_lina.png", yaw=98, pitch=-90)
+picture(desk, "Drawings2", (0.1, 0.629, -0.2), (0.38, 0.285), "drawing_lina_house.png", yaw=76, pitch=-90)
 examinable(FURN, "Toys", (10.2, 0, 3.6), [((0, 0.15, 0), (0.3, 0.3, 0.3), M["toy_blue"]),
                                           ((0.35, 0.1, 0.05), (0.2, 0.2, 0.2), M["toy_yellow"]),
                                           ((-0.3, 0.18, 0), (0.22, 0.36, 0.18), M["teddy"])],

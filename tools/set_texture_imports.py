@@ -13,7 +13,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 
 def main():
-    for imp in sorted(glob.glob(os.path.join(ROOT, "assets", "textures", "*", "*.jpg.import"))):
+    for imp in sorted(glob.glob(os.path.join(ROOT, "assets", "textures", "*", "*.jpg.import"))
+                      + glob.glob(os.path.join(ROOT, "assets", "textures", "*", "*.png.import"))):
         text = open(imp, encoding="utf-8").read()
         new = re.sub(r"^compress/mode=\d+", "compress/mode=2", text, flags=re.M)
         new = re.sub(r"^mipmaps/generate=\w+", "mipmaps/generate=true", new, flags=re.M)

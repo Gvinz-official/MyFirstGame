@@ -357,17 +357,12 @@ board = S.node("ClassPhotoBoard", "StaticBody3D", ".", {"transform": tf((7.8, 1.
                                                         "dialogue": DLG_S["photo_missing"]})
 S.node("Collision", "CollisionShape3D", board, {"shape": box_shape((1.4, 1.0, 0.06))})
 mesh(board, "Frame", (0, 0, 0), (1.4, 1.0, 0.04), M["wood_light"])
-mesh(board, "Photo", (0, -0.05, 0.022), (1.2, 0.75, 0.004), M["photo"])
-for r_i, row in enumerate([0.15, -0.05, -0.25]):
-    for c in range(8):
-        x = -0.48 + c * 0.137
-        if r_i == 1 and c == 1:
-            mesh(board, "Gap", (x, row, 0.026), (0.09, 0.15, 0.003), M["photo_dark"])
-            continue
-        mesh(board, f"Kid{r_i}{c}", (x, row, 0.026), (0.07, 0.15, 0.003), M["sil_adult"] if r_i == 2 else M["sil_child"])
+# Фото класса: пока имя Лины не вернули, на её месте выцветшее пятно (tools/prepare_photos.py).
+missing_photo = flag_group(board, "Missing", "school_name_restored", when_set=False)
+picture(missing_photo, "Photo", (0, -0.05, 0.022), (1.2, 0.75), "class_photo_missing.jpg")
 label(board, "Title", (0, 0.42, 0.03), "2 «Б» класс", size=30, pixel=0.0025, rgb=(0.1, 0.1, 0.1))
 restored_photo = flag_group(board, "Restored", "school_name_restored")
-mesh(restored_photo, "Lina", (-0.48 + 0.137, -0.05, 0.028), (0.07, 0.15, 0.003), SM["raincoat"])
+picture(restored_photo, "Photo", (0, -0.05, 0.022), (1.2, 0.75), "class_photo_full.jpg")
 # После восстановления имени фото осматривается другим диалогом.
 S.node("PhotoRestoredLook", "StaticBody3D", restored_photo, {
     "transform": tf((0, 0, 0.05)), "script": EXAMINE, "prompt": '"Посмотреть фотографию класса"',
@@ -407,10 +402,11 @@ MUSIC_POINT = S.node("MusicPoint", "Marker3D", ".", {"transform": tf((8.8, 1.2, 
 drawing = S.node("LinaDrawing", None, REAL, {"transform": tf((8.85, 1.05, -10.0), 80),
                                               "item_flag": '&"school_trace_drawing"', "display_name": '"рисунок Лины"',
                                               "pickup_dialogue": DLG_S["drawing"]}, instance=PICKUP)
-mesh(drawing, "Mesh", (0, 0, 0), (0.3, 0.006, 0.21), M["paper"])
+picture(drawing, "Mesh", (0, 0.004, 0), (0.3, 0.225), "drawing_school_car.png", pitch=-90)
 prop(FURN, "Chalkboard1A", (12.4, 1.6, -11.387), [], collide=False, model="chalkboard")
 for i in range(5):
-    mesh(MEM, f"KidsDrawing1A_{i}", ((9.0, 10.4, 13.6, 15.0, 16.3)[i], 1.8, -3.405), (0.4, 0.3, 0.01), M["paper"])
+    picture(MEM, f"KidsDrawing1A_{i}", ((9.0, 10.4, 13.6, 15.0, 16.3)[i], 1.8, -3.402), (0.4, 0.3),
+            f"drawing_kids_1a_{i}.png", yaw=180)
 
 # ================================================================================================
 # Класс 2Б: ложное воспоминание (REALITY, стол учителя), настоящее — парта Лины у окна (MEMORY).
@@ -440,7 +436,8 @@ examinable(MEM, "Chalkboard2BMemory", (21.5, 1.6, -11.387), [((0, 0, 0), (3.0, 1
 label(MEM, "BoardTextMemory", (21.5, 1.65, -11.347), "Тема урока: МОЯ СЕМЬЯ", size=34, pixel=0.003,
       rgb=(0.95, 0.95, 0.9))
 for i in range(6):
-    mesh(MEM, f"FamilyDrawing{i}", ((17.8, 19.2, 20.4, 22.6, 23.8, 25.2)[i], 1.8, -3.405), (0.45, 0.32, 0.01), M["paper"])
+    picture(MEM, f"FamilyDrawing{i}", ((17.8, 19.2, 20.4, 22.6, 23.8, 25.2)[i], 1.8, -3.402), (0.44, 0.33),
+            f"drawing_family_2b_{i}.png", yaw=180)
 
 # ================================================================================================
 # Старое крыло: «Someone Is Following You».
