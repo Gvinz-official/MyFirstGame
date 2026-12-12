@@ -152,6 +152,11 @@ TEXTURES = {
     "velour_velvet": (0.28, "1k"), "rough_linen": (0.27, "1k"), "cotton_jersey": (0.26, "1k"),
     "caban": (0.27, "1k"), "wool_boucle": (0.35, "1k"), "poly_wool_herringbone": (0.27, "1k"),
     "brown_leather": (0.4, "1k"), "painted_metal_shutter": (2.0, "1k"),
+    # Центральная площадь.
+    "cobblestone_pavement": (2.5, "2k"), "patterned_paving": (2.0, "2k"), "plaster_brick_01": (2.7, "2k"),
+    "painted_plaster_wall": (2.0, "2k"), "asphalt_02": (3.0, "1k"), "dark_brick_wall": (1.05, "1k"),
+    "granite_tile": (2.3, "1k"), "rusty_metal_02": (1.0, "1k"), "green_metal_rust": (1.0, "1k"),
+    "grey_roof_tiles": (3.0, "1k"),
 }
 
 

@@ -87,3 +87,20 @@ Credit line: *Voices generated with ElevenLabs (elevenlabs.io).*
 | ui/ui_click.wav | dull page-turn snap with a hollow thud (button press) | Sound Effects v3 |
 
 Same Free-plan license as above: non-commercial use, attribution to ElevenLabs.
+
+## Central Square
+
+| File | Description | Model |
+|---|---|---|
+| sfx/tower_bell.wav | single deep church tower bell strike with long decay | Sound Effects v3 |
+| sfx/clock_mechanism.wav | heavy clockwork gear ratchet turning one step | Sound Effects v3 |
+| sfx/water_splash.wav | bucket dipped into fountain water | Sound Effects v3 |
+| sfx/fire_hiss.wav | water thrown on fire, steam hiss | Sound Effects v3 |
+| sfx/fountain_loop.ogg | gentle fountain trickle, seamless loop | Sound Effects v3 |
+| ambience/ambience_square_night.ogg | night square, drizzle on stone, distant wind, 22 s loop | Sound Effects v3 |
+| ambience/ambience_square_memory.ogg | warm evening square, muffled crowd murmur, distant tram bell, loop | Sound Effects v3 |
+
+Voice: 13 key lines (`voice/sq_*.ogg`) with Eleven v4. New character voice:
+**Caretaker (Смотритель)** — Fuad (library voice). Elias and Lina use the same voices as above.
+
+Same Free-plan license: non-commercial use only, attribution to ElevenLabs.

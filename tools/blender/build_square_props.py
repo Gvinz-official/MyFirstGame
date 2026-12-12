@@ -1,0 +1,577 @@
+#!/usr/bin/env python3
+"""Процедурные модели Центральной площади: Blender (bpy) -> assets/models/furniture/sq_*.glb.
+
+Те же правила, что в build_furniture.py (общий класс Model): координаты Godot, начало модели —
+центр следа на полу, имена материалов = файлы assets/materials/<имя>.tres (их пишет tools/build_square.py).
+
+Запуск: python3 tools/blender/build_square_props.py [имя ...]
+Затем: импорт Godot -> python3 tools/blender/set_external_materials.py -> импорт ещё раз.
+Лицензия: модели создаются этим скриптом и принадлежат проекту.
+"""
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_furniture as BF  # noqa: E402  (подключает bpy, bmesh)
+from build_furniture import Model, _tube, model  # noqa: E402
+
+import bpy  # noqa: E402
+
+BF.PREVIEW.update({
+    "cast_iron": (0.05, 0.05, 0.055), "lamp_glass": (1.0, 0.8, 0.5), "bench_wood": (0.35, 0.22, 0.14),
+    "stone_granite": (0.5, 0.5, 0.5), "tram_paint": (0.55, 0.12, 0.1), "tram_trim": (0.85, 0.8, 0.65),
+    "glass_dark": (0.1, 0.12, 0.14), "kiosk_paint": (0.2, 0.35, 0.3), "charred": (0.04, 0.035, 0.03),
+    "fire_frozen": (1.0, 0.5, 0.1), "crowd_grey": (0.6, 0.62, 0.66), "coat_dark": (0.06, 0.06, 0.07),
+    "skin_pale": (0.7, 0.66, 0.62), "bark": (0.2, 0.16, 0.13), "awning": (0.45, 0.1, 0.1),
+    "window_frame": (0.8, 0.78, 0.72), "zinc": (0.6, 0.62, 0.64),
+})
+
+# Модели площади собираются отдельно от мебели квартиры.
+BF.MODELS.clear()
+
+# Нарезка плоских граней (нужна для запекания AO в вершины): у крупных моделей шаг больше,
+# иначе трамвай или фонтан набирают сотни тысяч треугольников.
+_SLICE_STEP = {"sq_tram": 0.6, "sq_fountain": 0.5, "sq_spire": 0.8, "sq_column": 0.6, "sq_kiosk": 0.35,
+               "sq_kiosk_burnt": 0.35, "sq_window": 5.0, "sq_tram_stop": 0.4, "sq_awning": 0.5}
+_current = [BF.STEP]
+_orig_slice = BF._slice
+
+
+def _slice(part, dims, step=None, axes=(0, 1, 2)):
+    _orig_slice(part, dims, _current[0], axes)
+
+
+BF._slice = _slice
+
+
+# ================================================================================================
+# Уличная мебель
+# ================================================================================================
+@model
+def sq_street_lamp(m: Model):
+    """Чугунный фонарь 4.3 м: фигурное основание, каннелированный столб, фонарь-«домик» со стеклом."""
+    m.cyl((0, 0.12, 0), 0.26, 0.24, "cast_iron", seg=8, radius_top=0.22, bevel=0.02)
+    m.cyl((0, 0.36, 0), 0.2, 0.24, "cast_iron", seg=8, radius_top=0.13, bevel=0.015)
+    m.torus((0, 0.5, 0), 0.12, 0.03, "cast_iron", seg=16)
+    m.cyl((0, 1.0, 0), 0.11, 1.0, "cast_iron", seg=16, radius_top=0.085)
+    for k in range(8):                                                     # каннелюры
+        a = k / 8 * math.tau
+        m.box((math.cos(a) * 0.1, 1.0, math.sin(a) * 0.1), (0.025, 0.9, 0.025), "cast_iron", bevel=0.008,
+              rot=(0, -math.degrees(a), 0))
+    m.torus((0, 1.52, 0), 0.09, 0.025, "cast_iron", seg=16)
+    m.cyl((0, 2.6, 0), 0.07, 2.1, "cast_iron", seg=14, radius_top=0.055)
+    m.torus((0, 3.62, 0), 0.075, 0.022, "cast_iron", seg=16)
+    # Перекладина под лестницу фонарщика и завитки.
+    m.box((0, 3.4, 0), (0.6, 0.035, 0.035), "cast_iron", bevel=0.01)
+    for s in (-1, 1):
+        m.ellipsoid((s * 0.3, 3.4, 0), (0.035, 0.035, 0.035), "cast_iron", seg=10)
+        _tube(m, (s * 0.06, 3.65, 0), (s * 0.16, 3.52, 0), 0.015, "cast_iron", seg=8)
+    # Фонарь: дно, стекло, рёбра, крыша, шишка.
+    m.cyl((0, 3.72, 0), 0.12, 0.08, "cast_iron", seg=6, radius_top=0.17)
+    m.cyl((0, 3.98, 0), 0.17, 0.44, "lamp_glass", seg=6, radius_top=0.22)
+    for k in range(6):
+        a = k / 6 * math.tau + math.pi / 6
+        _tube(m, (math.cos(a) * 0.17, 3.76, math.sin(a) * 0.17), (math.cos(a) * 0.22, 4.2, math.sin(a) * 0.22),
+              0.012, "cast_iron", seg=6)
+    m.cyl((0, 4.25, 0), 0.25, 0.1, "cast_iron", seg=6, radius_top=0.08)
+    m.cyl((0, 4.34, 0), 0.08, 0.08, "cast_iron", seg=6, radius_top=0.03)
+    m.ellipsoid((0, 4.42, 0), (0.035, 0.05, 0.035), "cast_iron", seg=10)
+
+
+@model
+def sq_bench(m: Model):
+    """Парковая скамья 1.8 м: чугунные боковины с подлокотниками, деревянные рейки сиденья и спинки (спинка на -Z)."""
+    for x in (-0.82, 0.82):
+        _tube(m, (x, 0.0, 0.25), (x, 0.42, 0.18), 0.03, "cast_iron", seg=8)       # передняя ножка
+        _tube(m, (x, 0.0, -0.22), (x, 0.42, -0.18), 0.03, "cast_iron", seg=8)     # задняя
+        _tube(m, (x, 0.42, -0.2), (x, 0.88, -0.32), 0.028, "cast_iron", seg=8)    # стойка спинки
+        _tube(m, (x, 0.42, 0.22), (x, 0.42, -0.2), 0.025, "cast_iron", seg=8)
+        _tube(m, (x, 0.6, 0.24), (x, 0.6, -0.24), 0.022, "cast_iron", seg=8)      # подлокотник
+        _tube(m, (x, 0.42, 0.2), (x, 0.6, 0.24), 0.022, "cast_iron", seg=8)
+        m.ellipsoid((x, 0.6, 0.26), (0.035, 0.035, 0.035), "cast_iron", seg=10)
+        m.cyl((x, 0.015, 0.25), 0.05, 0.03, "cast_iron", seg=10)
+        m.cyl((x, 0.015, -0.22), 0.05, 0.03, "cast_iron", seg=10)
+    for k in range(5):
+        m.box((0, 0.44, 0.19 - k * 0.095), (1.86, 0.03, 0.075), "bench_wood", bevel=0.008)
+    for k in range(4):
+        y = 0.55 + k * 0.095
+        m.box((0, y, -0.21 - (y - 0.55) * 0.26), (1.86, 0.075, 0.028), "bench_wood", bevel=0.008, rot=(-15, 0, 0))
+
+
+@model
+def sq_bin(m: Model):
+    """Урна: чугунная корзина на ножках."""
+    m.cyl((0, 0.45, 0), 0.24, 0.6, "cast_iron", seg=18, radius_top=0.27)
+    m.torus((0, 0.76, 0), 0.27, 0.025, "cast_iron", seg=20)
+    m.torus((0, 0.16, 0), 0.24, 0.02, "cast_iron", seg=20)
+    for k in range(3):
+        a = k / 3 * math.tau
+        _tube(m, (math.cos(a) * 0.2, 0.0, math.sin(a) * 0.2), (math.cos(a) * 0.22, 0.2, math.sin(a) * 0.22),
+              0.025, "cast_iron", seg=8)
+    m.cyl((0, 0.74, 0), 0.23, 0.02, "black", seg=18)
+
+
+@model
+def sq_bollard(m: Model):
+    m.cyl((0, 0.4, 0), 0.11, 0.8, "cast_iron", seg=14, radius_top=0.09, bevel=0.01)
+    m.ellipsoid((0, 0.82, 0), (0.1, 0.07, 0.1), "cast_iron", seg=14)
+    m.torus((0, 0.6, 0), 0.1, 0.018, "cast_iron", seg=16)
+
+
+@model
+def sq_barrier(m: Model):
+    """Дорожное заграждение 2.4 м: бело-красные доски на опорах (перекрыта улица)."""
+    for x in (-1.1, 1.1):
+        _tube(m, (x - 0.3, 0.0, 0.25), (x, 1.05, 0), 0.025, "metal", seg=8)
+        _tube(m, (x + 0.3, 0.0, -0.25), (x, 1.05, 0), 0.025, "metal", seg=8)
+    for k in range(6):
+        mat = "fabric_red" if k % 2 == 0 else "white"
+        m.box((-1.2 + 0.2 + k * 0.4, 0.95, 0.03), (0.4, 0.22, 0.03), mat, bevel=0.003)
+    m.box((0, 0.6, 0.03), (2.4, 0.08, 0.025), "white", bevel=0.003)
+
+
+# ================================================================================================
+# Фонтан
+# ================================================================================================
+@model
+def sq_fountain(m: Model):
+    """Круглый фонтан r = 3.4: гранитный бортик из блоков, две чаши на постаменте, навершие.
+    Поверхность воды/льда — отдельный меш в сцене (меняется по реальности)."""
+    R, seg = 3.4, 28
+    for k in range(seg):
+        a = (k + 0.5) / seg * math.tau
+        w = 2 * R * math.sin(math.pi / seg) + 0.02
+        m.box((math.cos(a) * R, 0.28, math.sin(a) * R), (w, 0.56, 0.42), "stone_granite", bevel=0.02,
+              rot=(0, -math.degrees(a) + 90, 0))
+        m.box((math.cos(a) * R, 0.6, math.sin(a) * R), (w + 0.02, 0.08, 0.56), "stone_granite", bevel=0.025,
+              rot=(0, -math.degrees(a) + 90, 0))
+    m.cyl((0, 0.06, 0), R - 0.18, 0.12, "stone_dark", seg=seg)                       # дно чаши
+    m.cyl((0, 0.55, 0), 0.55, 1.0, "stone_granite", seg=8, radius_top=0.42, bevel=0.03)   # постамент
+    m.cyl((0, 1.1, 0), 0.5, 0.12, "stone_granite", seg=16, bevel=0.03)
+    m.cyl((0, 1.32, 0), 0.3, 0.35, "stone_granite", seg=16, radius_top=1.6, bevel=0.02)  # нижняя чаша
+    m.cyl((0, 1.52, 0), 1.6, 0.08, "stone_granite", seg=28, bevel=0.02)
+    m.torus((0, 1.55, 0), 1.6, 0.05, "stone_granite", seg=32)
+    m.cyl((0, 1.95, 0), 0.2, 0.8, "stone_granite", seg=12, radius_top=0.16)
+    m.cyl((0, 2.4, 0), 0.15, 0.2, "stone_granite", seg=16, radius_top=0.85)          # верхняя чаша
+    m.cyl((0, 2.52, 0), 0.85, 0.06, "stone_granite", seg=24)
+    m.torus((0, 2.54, 0), 0.85, 0.04, "stone_granite", seg=28)
+    m.cyl((0, 2.75, 0), 0.08, 0.4, "stone_granite", seg=10, radius_top=0.05)
+    m.ellipsoid((0, 3.0, 0), (0.14, 0.16, 0.14), "stone_granite", seg=14)
+    for k in range(4):                                                               # рожки-львиные носики
+        a = k / 4 * math.tau
+        m.box((math.cos(a) * 0.5, 0.95, math.sin(a) * 0.5), (0.1, 0.1, 0.18), "cast_iron", bevel=0.02,
+              rot=(0, -math.degrees(a) + 90, 0))
+
+
+# ================================================================================================
+# Трамвай
+# ================================================================================================
+@model
+def sq_tram(m: Model):
+    """Старый трамвай 11.5 x 2.5 x 3.1 м вдоль оси X: окна, двери, бампер, фары, пантограф, тележки, салон."""
+    L, W, H0 = 11.5, 2.5, 0.55
+    m.box((0, H0 + 0.6, 0), (L, 1.2, W), "tram_paint", bevel=0.08)                 # нижний пояс
+    m.box((0, H0 + 1.95, 0), (L, 1.5, W - 0.04), "tram_trim", bevel=0.06)          # оконный пояс
+    m.box((0, H0 + 2.82, 0), (L - 0.1, 0.25, W - 0.06), "tram_paint", bevel=0.08)  # крыша
+    m.box((0, H0 + 2.98, 0), (L - 1.2, 0.08, W - 0.6), "tram_trim", bevel=0.03)
+    m.box((0, H0 + 1.24, 0), (L + 0.02, 0.06, W + 0.02), "tram_trim", bevel=0.01)  # молдинг
+    # Окна (тёмное стекло) и стойки.
+    for side in (-1, 1):
+        z = side * (W / 2 - 0.005)
+        for k in range(9):
+            x = -L / 2 + 1.0 + k * 1.15
+            if k in (2, 6):
+                continue                                                           # место дверей
+            m.box((x, H0 + 2.0, z), (0.95, 1.0, 0.03), "glass_dark", bevel=0.01)
+        for dx in (-L / 2 + 3.3, L / 2 - 3.3):                                    # двери
+            m.box((dx, H0 + 1.3, z), (1.0, 2.4, 0.04), "tram_paint", bevel=0.01)
+            for s in (-0.25, 0.25):
+                m.box((dx + s, H0 + 1.75, z + side * 0.01), (0.4, 1.1, 0.03), "glass_dark", bevel=0.01)
+            m.box((dx, H0 + 0.1, z + side * 0.25), (1.0, 0.06, 0.5), "metal", bevel=0.01)   # ступенька
+    # Лобовые части: большие стёкла, фары, номер маршрута.
+    for sx in (-1, 1):
+        x = sx * (L / 2 + 0.01)
+        m.box((x, H0 + 2.05, 0), (0.04, 1.1, W - 0.4), "glass_dark", bevel=0.01)
+        for z in (-0.8, 0.8):
+            m.cyl((x + sx * 0.02, H0 + 0.75, z), 0.12, 0.08, "lamp_glass", seg=14, rot=(0, 0, 90))
+        m.box((x + sx * 0.03, H0 + 2.78, 0), (0.05, 0.3, 0.9), "lamp_glass", bevel=0.01)  # табло маршрута
+        m.box((x + sx * 0.08, H0 + 0.25, 0), (0.16, 0.16, W - 0.1), "cast_iron", bevel=0.03)  # бампер
+    # Тележки и колёса.
+    for bx in (-3.6, 3.6):
+        m.box((bx, 0.42, 0), (2.4, 0.3, W - 0.5), "cast_iron", bevel=0.04)
+        for wx in (-0.7, 0.7):
+            for z in (-0.72, 0.72):
+                m.cyl((bx + wx, 0.35, z), 0.35, 0.1, "cast_iron", seg=20, rot=(90, 0, 0))
+                m.cyl((bx + wx, 0.35, z * 1.06), 0.12, 0.06, "metal", seg=12, rot=(90, 0, 0))
+    # Пантограф.
+    m.box((0, H0 + 3.06, 0), (1.2, 0.08, 0.8), "cast_iron", bevel=0.02)
+    _tube(m, (-0.5, H0 + 3.1, 0), (0.2, H0 + 3.8, 0), 0.03, "cast_iron", seg=8)
+    _tube(m, (0.2, H0 + 3.8, 0), (-0.2, H0 + 4.3, 0), 0.025, "cast_iron", seg=8)
+    m.box((-0.2, H0 + 4.32, 0), (0.08, 0.05, 1.4), "metal", bevel=0.01)
+    # Салон: ряды сидений, поручни.
+    for k in range(7):
+        x = -L / 2 + 1.6 + k * 1.3
+        if k in (2, 5):
+            continue
+        for z in (-0.75, 0.75):
+            m.box((x, H0 + 0.75, z), (0.5, 0.08, 0.85), "bench_wood", bevel=0.02)
+            m.box((x - 0.24, H0 + 1.1, z), (0.06, 0.7, 0.85), "bench_wood", bevel=0.02)
+    _tube(m, (-L / 2 + 0.8, H0 + 2.25, 0.3), (L / 2 - 0.8, H0 + 2.25, 0.3), 0.015, "chrome", seg=8)
+    _tube(m, (-L / 2 + 0.8, H0 + 2.25, -0.3), (L / 2 - 0.8, H0 + 2.25, -0.3), 0.015, "chrome", seg=8)
+
+
+# ================================================================================================
+# Киоск, замёрзший огонь
+# ================================================================================================
+def _kiosk(m: Model, burnt: bool):
+    paint = "charred" if burnt else "kiosk_paint"
+    rnd = random.Random(5)
+    m.box((0, 0.45, 0), (2.6, 0.9, 2.6), paint, bevel=0.02)                        # цоколь
+    for x in (-1.27, 1.27):
+        for z in (-1.27, 1.27):
+            m.box((x, 1.45, z), (0.08, 1.9, 0.08), paint, bevel=0.01)
+    m.box((0, 1.45, -1.28), (2.5, 1.9, 0.05), paint, bevel=0.01)                   # задняя стена
+    for side in (-1, 1):
+        m.box((side * 1.28, 1.45, 0), (0.05, 1.9, 2.5), paint, bevel=0.01)
+    if not burnt:
+        m.box((0, 1.6, 1.28), (2.4, 1.2, 0.03), "glass_dark", bevel=0.005)          # витрина
+        for x in (-0.6, 0.0, 0.6):
+            m.box((x, 1.6, 1.29), (0.04, 1.2, 0.04), paint, bevel=0.005)
+        for k in range(10):                                                         # газеты и журналы
+            m.box((-1.0 + k * 0.22, 1.25 + rnd.uniform(0, 0.4), 1.2), (0.2, 0.28, 0.01),
+                  rnd.choice(["paper", "fabric_red", "toy_blue", "paper", "toy_yellow"]), bevel=0.0,
+                  rot=(rnd.uniform(-8, 8), 0, rnd.uniform(-6, 6)))
+    m.box((0, 0.96, 1.42), (2.6, 0.05, 0.36), paint, bevel=0.01)                  # прилавок
+    m.box((0, 2.48, 0), (3.0, 0.16, 3.0), paint, bevel=0.03, rot=(0, 0, -4 if burnt else 0))   # крыша
+    m.box((0, 2.75, 1.25), (2.4, 0.4, 0.08), "charred" if burnt else "paper", bevel=0.01)       # вывеска
+    if burnt:
+        for k in range(6):                                                          # обломки
+            m.box((rnd.uniform(-1.4, 1.4), 0.05, rnd.uniform(1.4, 2.2)), (rnd.uniform(0.2, 0.6), 0.06, 0.15),
+                  "charred", bevel=0.01, rot=(0, rnd.uniform(0, 180), 0))
+
+
+@model
+def sq_kiosk(m: Model):
+    """Газетный киоск 2.6 x 2.6 x 2.8: витрина с газетами, прилавок, вывеска (фасад на +Z)."""
+    _kiosk(m, False)
+
+
+@model
+def sq_kiosk_burnt(m: Model):
+    """Тот же киоск после пожара: обугленный, без стекла, крыша просела."""
+    _kiosk(m, True)
+
+
+@model
+def sq_frozen_fire(m: Model):
+    """Застывшее пламя: языки огня, остановленные в движении (фасад киоска, +Z)."""
+    m.floor_shadow = False
+    rnd = random.Random(11)
+    for k in range(16):
+        x = rnd.uniform(-1.3, 1.3)
+        h = rnd.uniform(0.6, 1.8)
+        y0 = rnd.uniform(0.9, 1.4)
+        z = 1.3 + rnd.uniform(-0.1, 0.25)
+        # Язык: цепочка эллипсоидов, сужается и изгибается кверху.
+        bend = rnd.uniform(-0.25, 0.25)
+        for j in range(6):
+            t = j / 5
+            r = 0.16 * (1 - t * 0.85) + 0.02
+            m.ellipsoid((x + bend * t * t, y0 + h * t, z + 0.08 * math.sin(t * 3 + k)), (r, h / 6 + 0.04, r * 0.7),
+                        "fire_frozen", seg=10, rot=(0, 0, -bend * 40 * t))
+
+
+@model
+def sq_bucket(m: Model):
+    m.cyl((0, 0.15, 0), 0.12, 0.3, "zinc", seg=18, radius_top=0.15)
+    m.torus((0, 0.3, 0), 0.15, 0.008, "zinc", seg=20)
+    for s in (-1, 1):
+        m.cyl((s * 0.15, 0.27, 0), 0.012, 0.02, "zinc", seg=8, rot=(0, 0, 90))
+    for k in range(9):                                                             # дужка
+        a = k / 8 * math.pi
+        b = (k + 1) / 8 * math.pi
+        _tube(m, (math.cos(a) * 0.155, 0.27 + math.sin(a) * 0.14, 0), (math.cos(b) * 0.155, 0.27 + math.sin(b) * 0.14, 0),
+              0.004, "metal", seg=6)
+
+
+# ================================================================================================
+# Остановка, афишная тумба, деревья
+# ================================================================================================
+@model
+def sq_tram_stop(m: Model):
+    """Трамвайная остановка 3.2 м: навес на стойках, скамья, табличка (лицом на +Z)."""
+    for x in (-1.5, 1.5):
+        _tube(m, (x, 0, -0.55), (x, 2.5, -0.55), 0.04, "cast_iron", seg=10)
+        _tube(m, (x, 2.45, -0.55), (x, 2.55, 0.5), 0.035, "cast_iron", seg=8)
+    m.box((0, 2.58, -0.02), (3.4, 0.06, 1.3), "cast_iron", bevel=0.02, rot=(5, 0, 0))
+    m.box((0, 1.4, -0.58), (3.0, 2.0, 0.02), "glass_dark", bevel=0.005)
+    m.box((0, 0.45, -0.35), (2.6, 0.05, 0.36), "bench_wood", bevel=0.01)
+    for x in (-1.1, 1.1):
+        m.box((x, 0.22, -0.35), (0.06, 0.44, 0.3), "cast_iron", bevel=0.01)
+    _tube(m, (1.75, 0, 0.3), (1.75, 2.4, 0.3), 0.03, "cast_iron", seg=8)
+    m.cyl((1.75, 2.55, 0.3), 0.22, 0.04, "paper", seg=20, rot=(90, 0, 0))        # круглая табличка «Т»
+
+
+@model
+def sq_ad_column(m: Model):
+    """Афишная тумба: цилиндр, обклеенный афишами, карниз и купол."""
+    m.cyl((0, 0.15, 0), 0.6, 0.3, "cast_iron", seg=24, bevel=0.02)
+    m.cyl((0, 1.55, 0), 0.52, 2.5, "paper", seg=24)
+    m.cyl((0, 2.86, 0), 0.62, 0.12, "cast_iron", seg=24, bevel=0.02)
+    m.cyl((0, 3.05, 0), 0.6, 0.3, "cast_iron", seg=24, radius_top=0.2)
+    m.ellipsoid((0, 3.25, 0), (0.12, 0.12, 0.12), "cast_iron", seg=12)
+
+
+def _branch(m, rnd, start, direction, length, radius, depth):
+    end = [start[i] + direction[i] * length for i in range(3)]
+    _tube(m, start, end, radius, "bark", seg=7 if depth < 2 else 5)
+    if depth >= 4 or radius < 0.012:
+        return
+    for _ in range(rnd.choice((2, 2, 3))):
+        yaw = rnd.uniform(0, math.tau)
+        tilt = rnd.uniform(0.35, 0.85)
+        d = [direction[0] * 0.5 + math.cos(yaw) * tilt, direction[1] * 0.6 + 0.4, direction[2] * 0.5 + math.sin(yaw) * tilt]
+        n = math.sqrt(sum(c * c for c in d))
+        d = [c / n for c in d]
+        _branch(m, rnd, end, d, length * rnd.uniform(0.55, 0.75), radius * 0.62, depth + 1)
+
+
+@model
+def sq_tree_bare(m: Model):
+    """Голое дерево 7 м: ствол с корневыми наплывами и ветвление в четыре порядка."""
+    rnd = random.Random(23)
+    m.cyl((0, 0.15, 0), 0.32, 0.3, "bark", seg=10, radius_top=0.2)
+    for k in range(5):
+        a = k / 5 * math.tau
+        _tube(m, (0, 0.25, 0), (math.cos(a) * 0.45, 0.0, math.sin(a) * 0.45), 0.08, "bark", seg=6)
+    _tube(m, (0, 0.2, 0), (0.08, 2.6, 0.05), 0.17, "bark", seg=10)
+    for k in range(4):
+        a = k / 4 * math.tau + 0.4
+        d = [math.cos(a) * 0.55, 0.8, math.sin(a) * 0.55]
+        n = math.sqrt(sum(c * c for c in d))
+        _branch(m, rnd, (0.08, 2.5, 0.05), [c / n for c in d], 1.7, 0.1, 1)
+    # Решётка приствольного круга.
+    for k in range(12):
+        a = k / 12 * math.tau
+        m.box((math.cos(a) * 0.7, 0.02, math.sin(a) * 0.7), (0.4, 0.03, 0.05), "cast_iron", bevel=0.005,
+              rot=(0, -math.degrees(a) + 90, 0))
+
+
+@model
+def sq_planter(m: Model):
+    m.box((0, 0.35, 0), (1.2, 0.7, 1.2), "stone_granite", bevel=0.04)
+    m.box((0, 0.68, 0), (1.05, 0.05, 1.05), "charred", bevel=0.01)
+    rnd = random.Random(3)
+    for _ in range(7):                                                             # сухие стебли
+        x, z = rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4)
+        _tube(m, (x, 0.7, z), (x + rnd.uniform(-0.15, 0.15), 1.0 + rnd.uniform(0, 0.3), z + rnd.uniform(-0.15, 0.15)),
+              0.008, "bark", seg=5)
+
+
+# ================================================================================================
+# Кафе
+# ================================================================================================
+@model
+def sq_cafe_table(m: Model):
+    """Столик бистро: круглая столешница, чугунная нога, и два стула."""
+    m.cyl((0, 0.74, 0), 0.36, 0.03, "stone_granite", seg=24, bevel=0.01)
+    m.cyl((0, 0.37, 0), 0.03, 0.72, "cast_iron", seg=10)
+    m.cyl((0, 0.03, 0), 0.25, 0.04, "cast_iron", seg=16, radius_top=0.2)
+    for s in (-1, 1):
+        x = s * 0.62
+        m.cyl((x, 0.46, 0), 0.2, 0.03, "bench_wood", seg=18)
+        for k in range(4):
+            a = k / 4 * math.tau + math.pi / 4
+            _tube(m, (x + math.cos(a) * 0.14, 0.0, math.sin(a) * 0.14), (x + math.cos(a) * 0.13, 0.45, math.sin(a) * 0.13),
+                  0.012, "cast_iron", seg=6)
+        _tube(m, (x + s * 0.15, 0.46, -0.1), (x + s * 0.2, 0.85, -0.12), 0.012, "cast_iron", seg=6)
+        _tube(m, (x + s * 0.15, 0.46, 0.1), (x + s * 0.2, 0.85, 0.12), 0.012, "cast_iron", seg=6)
+        m.box((x + s * 0.2, 0.82, 0), (0.03, 0.1, 0.3), "bench_wood", bevel=0.008)
+
+
+@model
+def sq_awning(m: Model):
+    """Маркиза кафе 6 м: наклонное полотнище с фестонами, кронштейны (стена на -Z, свес на +Z)."""
+    m.floor_shadow = False
+    m.box((0, 0, 0.6), (6.0, 0.03, 1.3), "awning", bevel=0.01, rot=(18, 0, 0))
+    for k in range(15):
+        m.box((-2.8 + k * 0.4, -0.32, 1.22), (0.36, 0.22, 0.02), "awning", bevel=0.05, rot=(18, 0, 0))
+    for x in (-2.9, 0.0, 2.9):
+        _tube(m, (x, 0.05, -0.02), (x, -0.4, 1.2), 0.02, "cast_iron", seg=6)
+    m.box((0, 0.05, -0.02), (6.1, 0.12, 0.08), "cast_iron", bevel=0.01)
+
+
+# ================================================================================================
+# Фасад: окно-модуль, колонна, шпиль, часовые стрелки
+# ================================================================================================
+@model
+def sq_window(m: Model):
+    """Оконный модуль фасада 1.2 x 1.8 (центр проёма на y = 0, стекло в плоскости z = 0, наружу +Z):
+    наличник, импост, форточка, подоконник с кронштейнами, сандрик сверху."""
+    m.floor_shadow = False
+    W, Hh = 1.2, 1.8
+    m.box((0, 0, -0.06), (W, Hh, 0.04), "glass_dark", bevel=0.0, seg=1)
+    for x in (-W / 2 - 0.06, W / 2 + 0.06):
+        m.box((x, 0, 0.02), (0.12, Hh + 0.24, 0.08), "window_frame", bevel=0.015, seg=1)
+    m.box((0, Hh / 2 + 0.06, 0.02), (W + 0.24, 0.12, 0.08), "window_frame", bevel=0.015, seg=1)
+    m.box((0, 0.2, -0.03), (W, 0.05, 0.05), "window_frame", bevel=0.008, seg=1)          # импост
+    m.box((0, -0.25, -0.03), (0.05, Hh - 0.05, 0.05), "window_frame", bevel=0.008, seg=1)
+    m.box((0, -Hh / 2 - 0.05, 0.08), (W + 0.3, 0.07, 0.24), "window_frame", bevel=0.02, seg=1)   # подоконник
+    for x in (-0.4, 0.4):
+        m.box((x, -Hh / 2 - 0.14, 0.04), (0.06, 0.12, 0.12), "window_frame", bevel=0.02, seg=1)
+    m.box((0, Hh / 2 + 0.22, 0.06), (W + 0.5, 0.08, 0.2), "window_frame", bevel=0.02, seg=1)  # сандрик
+    m.box((0, Hh / 2 + 0.3, 0.04), (W + 0.3, 0.06, 0.14), "window_frame", bevel=0.02, seg=1)
+
+
+@model
+def sq_column(m: Model):
+    """Полуколонна ратуши 4.5 м с базой и капителью (у стены на -Z)."""
+    m.box((0, 0.2, 0), (0.75, 0.4, 0.75), "stone_granite", bevel=0.03)
+    m.cyl((0, 0.48, 0), 0.32, 0.16, "stone_granite", seg=20, bevel=0.03)
+    m.cyl((0, 2.45, 0), 0.27, 3.8, "stone_granite", seg=20, radius_top=0.24)
+    for k in range(16):
+        a = k / 16 * math.tau
+        m.box((math.cos(a) * 0.255, 2.45, math.sin(a) * 0.255), (0.035, 3.6, 0.035), "stone_granite", bevel=0.01,
+              rot=(0, -math.degrees(a), 0))
+    m.cyl((0, 4.4, 0), 0.25, 0.14, "stone_granite", seg=20, radius_top=0.34)
+    m.box((0, 4.55, 0), (0.78, 0.14, 0.78), "stone_granite", bevel=0.02)
+
+
+@model
+def sq_spire(m: Model):
+    """Шпиль часовой башни: восьмигранная крыша 6 м, слуховые окна, яблоко и флюгер."""
+    m.floor_shadow = False
+    m.box((0, 0.15, 0), (6.4, 0.3, 6.4), "stone_granite", bevel=0.05)
+    m.cyl((0, 2.6, 0), 3.2, 4.6, "roof_metal", seg=8, radius_top=0.5)
+    m.cyl((0, 6.0, 0), 0.5, 2.2, "roof_metal", seg=8, radius_top=0.08)
+    m.ellipsoid((0, 7.2, 0), (0.22, 0.22, 0.22), "brass", seg=14)
+    _tube(m, (0, 7.3, 0), (0, 8.6, 0), 0.03, "cast_iron", seg=6)
+    m.box((0.25, 8.3, 0), (0.5, 0.25, 0.02), "cast_iron", bevel=0.005)             # флажок флюгера
+    for k in range(4):                                                             # слуховые окна
+        a = k / 4 * math.tau
+        x, z = math.cos(a) * 2.4, math.sin(a) * 2.4
+        m.box((x, 1.6, z), (0.8, 1.1, 0.8), "roof_metal", bevel=0.03, rot=(0, -math.degrees(a), 0))
+        m.box((x * 1.17, 1.6, z * 1.17), (0.04, 0.7, 0.5), "glass_dark", bevel=0.0, rot=(0, -math.degrees(a), 0))
+
+
+def _hand(m: Model, length, width):
+    m.floor_shadow = False
+    m.cyl((0, 0, 0.02), width * 1.2, 0.04, "cast_iron", seg=16, rot=(90, 0, 0))   # втулка
+    m.box((0, length * 0.42, 0.03), (width * 0.35, length * 0.8, 0.025), "cast_iron", bevel=0.005)
+    m.box((0, -length * 0.12, 0.03), (width * 0.5, length * 0.25, 0.025), "cast_iron", bevel=0.005)   # хвост
+    m.ellipsoid((0, -length * 0.25, 0.03), (width * 0.6, width * 0.6, 0.015), "cast_iron", seg=12)
+    m.ellipsoid((0, length * 0.6, 0.03), (width * 0.55, width * 0.9, 0.015), "cast_iron", seg=12)    # «лопатка»
+    m.box((0, length * 0.92, 0.03), (width * 0.3, length * 0.16, 0.02), "cast_iron", bevel=0.004,
+          rot=(0, 0, 45))
+
+
+@model
+def sq_clock_hand_hour(m: Model):
+    """Часовая стрелка башенных часов: ось в начале координат, указывает на +Y (12), лицом на +Z."""
+    _hand(m, 0.95, 0.16)
+
+
+@model
+def sq_clock_hand_minute(m: Model):
+    _hand(m, 1.3, 0.12)
+
+
+# ================================================================================================
+# Люди: застывшая толпа и Смотритель
+# ================================================================================================
+def _figure(m: Model, coat, skin, height=1.75, coat_len=0.55, hat=False, umbrella=False, child=False,
+            step=0.0, arms="down", collar=False, bag=False):
+    """Человек без лица: ноги, пальто-колокол, руки, голова. step — шаг (0 — стоит), arms — поза рук."""
+    s = height / 1.75
+    hip = 0.88 * s
+    for side in (-1, 1):
+        f = step * side
+        m.cyl((side * 0.09 * s, hip / 2, f * 0.15), 0.065 * s, hip, coat if coat_len > 0.8 else "coat_dark", seg=10,
+              radius_top=0.075 * s, rot=(f * 18, 0, 0))
+        m.box((side * 0.09 * s, 0.04, f * 0.3 + 0.05 * s), (0.1 * s, 0.08, 0.26 * s), "black", bevel=0.03)
+    shoulder = 1.45 * s
+    bottom = shoulder - coat_len * height
+    m.cyl((0, (shoulder + bottom) / 2, 0), 0.25 * s, shoulder - bottom, coat, seg=18, radius_top=0.2 * s)
+    m.ellipsoid((0, shoulder, 0), (0.22 * s, 0.07 * s, 0.13 * s), coat, seg=14)
+    if collar:
+        m.cyl((0, shoulder + 0.07 * s, 0), 0.1 * s, 0.16 * s, coat, seg=12, radius_top=0.12 * s)
+    # Руки.
+    for side in (-1, 1):
+        sh = (side * 0.21 * s, shoulder - 0.04 * s, 0)
+        if arms == "pockets":
+            el = (side * 0.25 * s, shoulder - 0.32 * s, 0.04 * s)
+            hand = (side * 0.16 * s, shoulder - 0.52 * s, 0.1 * s)
+        elif arms == "umbrella" and side == 1:
+            el = (0.24 * s, shoulder - 0.28 * s, 0.18 * s)
+            hand = (0.12 * s, shoulder - 0.05 * s, 0.3 * s)
+        elif arms == "reach":
+            el = (side * 0.22 * s, shoulder - 0.15 * s, 0.25 * s)
+            hand = (side * 0.18 * s, shoulder - 0.1 * s, 0.55 * s)
+        else:
+            sw = step * side * -0.1
+            el = (side * 0.25 * s, shoulder - 0.3 * s, sw)
+            hand = (side * 0.26 * s, shoulder - 0.6 * s, sw * 1.8)
+        _tube(m, sh, el, 0.06 * s, coat, seg=8)
+        _tube(m, el, hand, 0.05 * s, coat, seg=8)
+        m.ellipsoid(hand, (0.045 * s, 0.06 * s, 0.035 * s), skin, seg=8)
+    if umbrella:
+        top = (0.12 * s, shoulder + 0.75 * s, 0.3 * s)
+        _tube(m, (0.12 * s, shoulder - 0.05 * s, 0.3 * s), top, 0.012, "black", seg=6)
+        m.cyl((top[0], top[1] - 0.08, top[2]), 0.55 * s, 0.25 * s, "coat_dark", seg=10, radius_top=0.02)
+    # Шея и голова — гладкая, без черт лица.
+    m.cyl((0, shoulder + 0.07 * s, 0), 0.05 * s, 0.12 * s, skin, seg=10)
+    hr = 0.11 * s * (1.12 if child else 1.0)
+    m.ellipsoid((0, shoulder + 0.13 * s + hr, 0.01), (hr * 0.85, hr, hr * 0.95), skin, seg=16)
+    if hat:
+        ht = shoulder + 0.13 * s + hr * 1.6
+        m.cyl((0, ht, 0.01), 0.19 * s, 0.015, coat, seg=18)
+        m.cyl((0, ht + 0.07 * s, 0.01), 0.1 * s, 0.13 * s, coat, seg=14, radius_top=0.09 * s)
+        m.box((0, ht + 0.02 * s, 0.01), (0.2 * s, 0.025 * s, 0.2 * s), "black", bevel=0.01)
+    if bag:
+        m.box((-0.28 * s, shoulder - 0.62 * s, 0.05), (0.08 * s, 0.25 * s, 0.32 * s), "black", bevel=0.02)
+
+
+@model
+def sq_person_coat(m: Model):
+    """Застывший прохожий в пальто (лицом на +Z)."""
+    _figure(m, "crowd_grey", "crowd_grey", 1.78, coat_len=0.62, hat=True, collar=True, bag=True)
+
+
+@model
+def sq_person_walk(m: Model):
+    _figure(m, "crowd_grey", "crowd_grey", 1.72, coat_len=0.5, step=1.0)
+
+
+@model
+def sq_person_umbrella(m: Model):
+    _figure(m, "crowd_grey", "crowd_grey", 1.68, coat_len=0.58, umbrella=True, arms="umbrella")
+
+
+@model
+def sq_person_child(m: Model):
+    _figure(m, "crowd_grey", "crowd_grey", 1.2, coat_len=0.45, child=True, arms="reach")
+
+
+@model
+def sq_caretaker(m: Model):
+    """Смотритель: высокий мужчина в длинном тёмном пальто, шляпа, руки в карманах, поднятый воротник."""
+    _figure(m, "coat_dark", "skin_pale", 1.86, coat_len=0.78, hat=True, arms="pockets", collar=True)
+
+
+if __name__ == "__main__":
+    os.makedirs(BF.OUT_DIR, exist_ok=True)
+    only = set(sys.argv[1:])
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    BF.setup_bake()
+    total = 0
+    for name, fn in BF.MODELS.items():
+        if only and name not in only:
+            continue
+        _current[0] = _SLICE_STEP.get(name, BF.STEP)
+        m = Model(name)
+        fn(m)
+        m.name = name
+        total += m.export()
+    print(f"done: {total} tris")

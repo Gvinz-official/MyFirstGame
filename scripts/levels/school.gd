@@ -2,13 +2,14 @@ extends Node3D
 ## Уровень «Школа». Сюжетный порядок событий, не привязанных к одной зоне:
 ## прибытие и автосохранение, дверь в западное крыло открывается сама, когда найдены оба следа Лины,
 ## искажение после ложного воспоминания, финальный голос Лины (зависит от того, чем пожертвовал игрок)
-## и финальная карточка демо у выхода во двор.
+## и переход на Центральную площадь через двор.
 
 const AUTOSAVE_FLAGS: Array[StringName] = [
 	&"school_trace_name_tag", &"school_trace_drawing", &"school_wing_open", &"school_following_done",
 	&"school_name_restored", &"school_archive_open",
 ]
 const TRACE_FLAGS: Array[StringName] = [&"school_trace_name_tag", &"school_trace_drawing"]
+const NEXT_LEVEL_SCENE: String = "res://scenes/main/square_game.tscn"
 
 @export var game_ui: Node
 @export var wing_door: Node
@@ -98,13 +99,12 @@ func finish_demo() -> void:
 	if _ending:
 		return
 	_ending = true
-	PuzzleManager.set_flag(&"demo_finished")
+	PuzzleManager.set_flag(&"school_done")
 	DialogueManager.play(_final_dialogue())
 	await _wait(1.0)
 	await _wait_dialogue_end()
-	await _wait(1.0)
-	if game_ui != null and game_ui.has_method("show_demo_end"):
-		game_ui.show_demo_end()
+	await _wait(0.5)
+	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 
 func _on_exit_trigger_body_entered(body: Node3D) -> void:
@@ -223,7 +223,7 @@ func _hint_steps() -> Array[HintStep]:
 		HintStep.make([], [String(final_memory_id)],
 			"В архиве кто-то оставил записку.",
 			"Возьмите записку на столе в архиве."),
-		HintStep.make(["demo_finished"], [],
+		HintStep.make(["school_done"], [],
 			"Пора уходить отсюда.",
 			"Дверь во двор в архиве теперь открыта. Выйдите через неё."),
 	]
