@@ -2,8 +2,8 @@ shader_type spatial;
 // Кожа The Hollow: почти чёрная, влажная, с затенением из запечённого AO (цвет вершин),
 // холодный ободок по силуэту (фигура читается в темноте) и редкие резкие «подёргивания» поверхности.
 
-uniform vec3 skin_color : source_color = vec3(0.25, 0.255, 0.285);
-uniform vec3 vein_color : source_color = vec3(0.16, 0.15, 0.17);
+uniform vec3 skin_color : source_color = vec3(0.2, 0.185, 0.175);
+uniform vec3 vein_color : source_color = vec3(0.08, 0.065, 0.06);
 uniform vec3 rim_color : source_color = vec3(0.55, 0.62, 0.75);
 uniform float rim_strength : hint_range(0.0, 2.0) = 0.25;
 uniform float twitch_strength : hint_range(0.0, 0.05) = 0.012;
@@ -40,6 +40,9 @@ void fragment() {
 	// Тёмные потёки и пятна, светлее на выступах.
 	float blotch = noise3(local_pos * 6.0);
 	base *= mix(0.7, 1.12, smoothstep(0.2, 0.8, blotch));
+	// Волокнистая высохшая плоть: вытянутые по вертикали тяжи.
+	float fib = noise3(local_pos * vec3(90.0, 7.0, 90.0));
+	base *= mix(0.62, 1.18, fib);
 	ALBEDO = base * COLOR.rgb * COLOR.rgb;
 	// Сухая пепельная кожа с влажными пятнами.
 	float wet = smoothstep(0.55, 0.75, noise3(local_pos * 12.0));

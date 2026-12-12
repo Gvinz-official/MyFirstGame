@@ -20,6 +20,7 @@ import random
 import bpy
 import bmesh  # noqa: E402 — доступен только после импорта bpy
 from mathutils import Euler, Vector
+from mathutils.kdtree import KDTree
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "assets", "models", "creatures",
                                     "hollow.glb"))
@@ -331,9 +332,9 @@ def strand(bm, a, b, sag, segs=16, radius=0.0016):
 def build_cloth():
     bm = bmesh.new()
     # Пояс: юбка из лоскутов до колен.
-    for i in range(22):
-        a = (i / 22.0) * math.tau + RNG.uniform(-0.1, 0.1)
-        r = 0.11 + RNG.uniform(0, 0.02)
+    for i in range(14):
+        a = (i / 14.0) * math.tau + RNG.uniform(-0.1, 0.1)
+        r = 0.155 + RNG.uniform(0, 0.02)
         top = Vector((math.sin(a) * r, math.cos(a) * r * 0.9 + 0.005, 1.3 + RNG.uniform(-0.03, 0.03)))
         out = Vector((math.sin(a), math.cos(a), 0)).normalized()
         down = (Vector((0, 0, -1)) + out * 0.12).normalized()
@@ -369,6 +370,124 @@ def build_cloth():
 
 
 # ------------------------------------------------------------------------------------------------
+# Туника, жилы, сетка волокон на капюшоне
+# ------------------------------------------------------------------------------------------------
+def build_tunic():
+    """Длинная рваная туника от подмышек до колен: глубокий вырез на груди (видны рёбра),
+    ниже пояса распадается на полосы, рваный подол, дыры. UV.y = 0 выше пояса, к подолу растёт до 1."""
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    cols, z_top, z_bot, step = 44, 1.86, 0.5, 0.04
+    rows = int((z_top - z_bot) / step) + 1
+    hem = [0.62 + 0.18 * (0.5 + 0.5 * math.sin(c * 0.9) * math.sin(c * 0.37 + 1.0)) + RNG.uniform(0, 0.08)
+           for c in range(cols)]
+    slit = [RNG.random() < 0.3 for c in range(cols)]
+    grid = []
+    for k in range(rows):
+        z = z_top - k * step
+        if z >= 1.25:
+            y, rad = spine_at(z)
+            rad = rad * 1.18 + 0.012
+        else:
+            t = (1.25 - z) / 0.75
+            y, rad = 0.1 + 0.02 * t, 0.13 + 0.06 * t
+        row = []
+        for c in range(cols):
+            a = c / cols * math.tau
+            fold = 1.0 + 0.07 * math.sin(a * 9.0 + z * 4.0) * (min(1.0, (1.4 - z) * 2.0) if z < 1.4 else 0.15)
+            row.append(bm.verts.new((math.sin(a) * rad * 1.08 * fold, y + math.cos(a) * rad * fold, z)))
+        grid.append((row, z))
+    for k in range(rows - 1):
+        (r0, z0), (r1, z1) = grid[k], grid[k + 1]
+        for c in range(cols):
+            a = c / cols * math.tau
+            if z1 > 1.42 and math.cos(a) > 0.93 - (z1 - 1.42) * 0.9:     # V-вырез на груди
+                continue
+            if z1 < hem[c] or (z1 < 1.12 and slit[c]) or RNG.random() < 0.05:   # подол, разрезы, дыры
+                continue
+            c1 = (c + 1) % cols
+            fc = bm.faces.new((r0[c], r0[c1], r1[c1], r1[c]))
+            v0, v1 = (max(0.0, min(1.0, (1.3 - zz) / 0.7)) for zz in (z0, z1))
+            for loop, (u, v) in zip(fc.loops, ((c / cols, v0), ((c + 1) / cols, v0), ((c + 1) / cols, v1),
+                                               (c / cols, v1))):
+                loop[uv].uv = (u, v)
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    mesh = bpy.data.meshes.new("Tunic")
+    bm.to_mesh(mesh)
+    bm.free()
+    tunic = bpy.data.objects.new("Tunic", mesh)
+    bpy.context.scene.collection.objects.link(tunic)
+    sol = tunic.modifiers.new("Solid", "SOLIDIFY")
+    sol.thickness = 0.003
+    apply_all(tunic)
+    displace(tunic, 0.008, 0.05, 5)
+    return tunic
+
+
+def sinew(bm, a, b, out, bulge, segs=6, radius=0.0025):
+    """Жила: тонкая трубка между двумя точками поверхности, слегка выгнутая наружу."""
+    uv = bm.loops.layers.uv.verify()
+    pts = [(a.lerp(b, k / segs) + out * (bulge * 4 * (k / segs) * (1 - k / segs)), k / segs)
+           for k in range(segs + 1)]
+    rings = []
+    for k, (p, t) in enumerate(pts):
+        d = (pts[min(k + 1, segs)][0] - pts[max(k - 1, 0)][0]).normalized()
+        n1 = d.cross(out)
+        if n1.length < 1e-4:
+            n1 = d.orthogonal()
+        n1.normalize()
+        n2 = d.cross(n1).normalized()
+        rr = radius * (0.5 + 0.5 * math.sin(math.pi * t))
+        rings.append(([bm.verts.new(p + (n1 * math.cos(j * math.tau / 4) + n2 * math.sin(j * math.tau / 4)) * rr)
+                       for j in range(4)], t))
+    for (r0, t0), (r1, t1) in zip(rings, rings[1:]):
+        for j in range(4):
+            fc = bm.faces.new((r0[j], r0[(j + 1) % 4], r1[(j + 1) % 4], r1[j]))
+            for loop in fc.loops:
+                loop[uv].uv = (0.5, 0.0)
+
+
+def surface_strands(obj, count, down, length, offset, bulge, radius, outward_from=None, seed=0):
+    """Волокна по поверхности: от случайной вершины к соседней примерно в направлении down
+    (или в случайном, если down = None)."""
+    rng = random.Random(seed)
+    verts = obj.data.vertices
+    kd = KDTree(len(verts))
+    for i, v in enumerate(verts):
+        kd.insert(v.co, i)
+    kd.balance()
+    bm = bmesh.new()
+    made, tries = 0, 0
+    while made < count and tries < count * 30:
+        tries += 1
+        v = verts[rng.randrange(len(verts))]
+        n = v.normal.copy()
+        if outward_from is not None and n.dot(v.co - outward_from) < 0:
+            continue
+        ln = rng.uniform(*length)
+        d = down if down is not None else Vector((rng.uniform(-1, 1), rng.uniform(-1, 1),
+                                                  rng.uniform(-1, 1))).normalized()
+        co, idx, dist = kd.find(v.co + d * ln)
+        if dist > ln * 0.35 or (v.co - co).length < ln * 0.5:
+            continue
+        w = verts[idx]
+        if w.normal.dot(n) < 0.3:
+            continue
+        out = (n + w.normal).normalized()
+        sinew(bm, v.co + n * offset, w.co + w.normal * offset, out, bulge * rng.uniform(0.5, 1.5),
+              radius=radius * rng.uniform(0.7, 1.3))
+        made += 1
+    mesh = bpy.data.meshes.new(obj.name + "Strands")
+    bm.to_mesh(mesh)
+    bm.free()
+    o = bpy.data.objects.new(obj.name + "Strands", mesh)
+    bpy.context.scene.collection.objects.link(o)
+    print(f"{o.name}: {made} strands")
+    return o
+
+
+# ------------------------------------------------------------------------------------------------
 def bake_ao(obj):
     select_only(obj)
     attr = obj.data.color_attributes.new("AO", "BYTE_COLOR", "POINT")
@@ -387,6 +506,9 @@ def main():
     head = build_head()
     hood = build_hood()
     bones = build_bones(body)
+    tunic = build_tunic()
+    sinews = surface_strands(body, 320, Vector((0, 0, -1)), (0.07, 0.22), 0.002, 0.006, 0.0028, seed=11)
+    hood_net = surface_strands(hood, 160, None, (0.04, 0.09), 0.003, 0.004, 0.0018, outward_from=HEAD_POS, seed=12)
     cloth_mesh = bpy.data.meshes.new("Cloth")
     bm = build_cloth()
     bm.to_mesh(cloth_mesh)
@@ -398,12 +520,12 @@ def main():
     skin_mat = bpy.data.materials.new("hollow_skin")
     cloth_mat = bpy.data.materials.new("hollow_cloth")
     void_fill = build_void_fill()
-    parts = [body, head, hood, cloth, void_fill] + bones
+    parts = [body, head, hood, cloth, void_fill, tunic, sinews, hood_net] + bones
     for o in parts:
         if not o.data.uv_layers:
             o.data.uv_layers.new(name="UVMap")
         o.data.materials.clear()
-        o.data.materials.append(cloth_mat if o in (hood, cloth, void_fill) else skin_mat)
+        o.data.materials.append(cloth_mat if o in (hood, cloth, void_fill, tunic, hood_net) else skin_mat)
     for o in bpy.context.scene.objects:
         o.select_set(o in parts)
     bpy.context.view_layer.objects.active = body
