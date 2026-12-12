@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" path="res://assets/ui/menu_button_brush.png" id="4_brush"]
 
 [sub_resource type="StyleBoxTexture" id="Paper"]
-content_margin_left = 70.0
+content_margin_left = 80.0
 content_margin_top = 46.0
-content_margin_right = 70.0
+content_margin_right = 80.0
 content_margin_bottom = 40.0
 texture = ExtResource("3_paper")
 texture_margin_left = 60.0
@@ -86,7 +86,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(1120, 640)
+custom_minimum_size = Vector2(1180, 640)
 layout_mode = 2
 theme_override_styles/panel = SubResource("Paper")
 
@@ -123,11 +123,11 @@ theme_override_styles/panel = SubResource("Rule")
 [node name="Body" type="HBoxContainer" parent="Center/Panel/Margin/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 70
+theme_override_constants/separation = 180
 
 [node name="MemoryList" type="ItemList" parent="Center/Panel/Margin/Layout/Body"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.79, 0.67, 1)
 theme_override_colors/font_hovered_color = Color(0.96, 0.9, 0.78, 1)
@@ -190,7 +190,7 @@ theme_override_styles/normal = SubResource("Stamp")
 
 [node name="DescriptionLabel" type="Label" parent="Center/Panel/Margin/Layout/Body/Details"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(440, 0)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.82, 0.72, 1)
 theme_override_constants/line_spacing = 6
