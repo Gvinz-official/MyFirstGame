@@ -2,8 +2,8 @@ shader_type spatial;
 // Кожа The Hollow: почти чёрная, влажная, с затенением из запечённого AO (цвет вершин),
 // холодный ободок по силуэту (фигура читается в темноте) и редкие резкие «подёргивания» поверхности.
 
-uniform vec3 skin_color : source_color = vec3(0.15, 0.14, 0.13);
-uniform vec3 vein_color : source_color = vec3(0.07, 0.05, 0.06);
+uniform vec3 skin_color : source_color = vec3(0.25, 0.255, 0.285);
+uniform vec3 vein_color : source_color = vec3(0.16, 0.15, 0.17);
 uniform vec3 rim_color : source_color = vec3(0.55, 0.62, 0.75);
 uniform float rim_strength : hint_range(0.0, 2.0) = 0.25;
 uniform float twitch_strength : hint_range(0.0, 0.05) = 0.012;
@@ -34,16 +34,17 @@ void vertex() {
 }
 
 void fragment() {
-	float veins = smoothstep(0.62, 0.7, noise3(local_pos * 40.0)) * 0.6;
+	// Тонкие прожилки: узкие гребни шума вместо пятен.
+	float veins = (1.0 - smoothstep(0.0, 0.035, abs(noise3(local_pos * 22.0) - 0.5))) * 0.55;
 	vec3 base = mix(skin_color, vein_color, veins);
 	// Тёмные потёки и пятна, светлее на выступах.
 	float blotch = noise3(local_pos * 6.0);
-	base *= mix(0.55, 1.15, blotch);
+	base *= mix(0.7, 1.12, smoothstep(0.2, 0.8, blotch));
 	ALBEDO = base * COLOR.rgb * COLOR.rgb;
 	// Сухая пепельная кожа с влажными пятнами.
 	float wet = smoothstep(0.55, 0.75, noise3(local_pos * 12.0));
-	ROUGHNESS = mix(0.82, 0.38, wet);
-	SPECULAR = mix(0.25, 0.5, wet);
+	ROUGHNESS = mix(0.9, 0.62, wet);
+	SPECULAR = mix(0.2, 0.35, wet);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION = rim_color * rim * rim_strength * COLOR.r;
 }
