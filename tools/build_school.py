@@ -258,10 +258,8 @@ def light(name, pos, rng, reality_energy, memory_energy, memory_rgb=(1.0, 0.95, 
     path = S.node(name, "OmniLight3D", LIGHTS, {
         "transform": tf(pos), "light_color": color(0.62, 0.75, 0.8), "light_energy": f(reality_energy),
         "omni_range": f(rng), "script": R_LIGHT,
-        # Настоящие тени от потолочных ламп; дальние лампы гасят тень (и затем свет) для производительности.
+        # Настоящие тени от потолочных ламп (без затухания по расстоянию: оно давало засветку на части видеокарт).
         "shadow_enabled": "true", "shadow_bias": "0.06", "shadow_normal_bias": "1.2", "shadow_blur": "1.5",
-        "distance_fade_enabled": "true", "distance_fade_begin": "18.0", "distance_fade_shadow": "11.0",
-        "distance_fade_length": "6.0",
         "reality_color": color(0.62, 0.75, 0.8), "reality_energy": f(reality_energy),
         "memory_color": color(*memory_rgb), "memory_energy": f(memory_energy)})
     # Плафон-«таблетка»: в MEMORY светится.

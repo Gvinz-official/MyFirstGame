@@ -19,21 +19,35 @@ signal interaction_prompt_changed(prompt: String)
 ## Насколько можно повернуть голову влево/вправо, сидя в укрытии.
 @export_range(10.0, 90.0) var hiding_yaw_limit_degrees: float = 50.0
 
+## Приближение при осмотре: FOV сужается, пока Элиас рассматривает предмет.
+@export_group("Examine zoom")
+@export_range(0.4, 1.0) var examine_zoom: float = 0.68
+@export var examine_zoom_time: float = 0.45
+
+const EXAMINABLE_SCRIPT: Script = preload("res://scripts/interactables/examinable.gd")
+
 ## false — игрок не двигается и не взаимодействует (постановочные моменты, затемнение).
 var controls_enabled: bool = true
 
 var _current_prompt: String = ""
 var _hiding_spot: Node3D
 var _hiding_yaw: float = 0.0
+var _base_fov: float = 75.0
+var _zoom_tween: Tween
+var _zooming: bool = false
+var _zoom_origin: Vector3
 
 @onready var _head: Node3D = $Head
 @onready var _interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 @onready var _flashlight: SpotLight3D = $Head/Camera3D/Flashlight
 @onready var _collision: CollisionShape3D = $CollisionShape3D
+@onready var _camera: Camera3D = $Head/Camera3D
 
 
 func _ready() -> void:
 	_interaction_ray.add_exception(self)
+	_base_fov = _camera.fov
+	DialogueManager.dialogue_finished.connect(func(_d: DialogueData) -> void: _end_examine_zoom())
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -50,6 +64,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _zooming and global_position.distance_to(_zoom_origin) > 0.6:
+		_end_examine_zoom()
 	if is_hidden():
 		velocity = Vector3.ZERO
 		_update_interaction_prompt()
@@ -161,3 +177,26 @@ func _try_interact() -> void:
 	var target: Object = _get_interaction_target()
 	if target != null:
 		target.interact(self)
+		# После interact(): новая реплика уже запущена, а «конец» прежней не сбросит приближение.
+		if target.get_script() == EXAMINABLE_SCRIPT and DialogueManager.is_playing():
+			_start_examine_zoom()
+
+
+func _start_examine_zoom() -> void:
+	_zooming = true
+	_zoom_origin = global_position
+	_tween_fov(_base_fov * examine_zoom, examine_zoom_time)
+
+
+func _end_examine_zoom() -> void:
+	if not _zooming:
+		return
+	_zooming = false
+	_tween_fov(_base_fov, examine_zoom_time * 1.2)
+
+
+func _tween_fov(target_fov: float, duration: float) -> void:
+	if _zoom_tween:
+		_zoom_tween.kill()
+	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_zoom_tween.tween_property(_camera, "fov", target_fov, duration)

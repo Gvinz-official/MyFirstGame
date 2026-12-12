@@ -83,6 +83,9 @@ func _on_stage_entered(body: Node3D, index: int) -> void:
 
 func _start() -> void:
 	_running = true
+	# Сцена всегда идёт в настоящем: тёмный коридор, холодный свет. Воспоминание закрыто до конца.
+	if RealityManager.current_state != RealityManager.State.REALITY:
+		RealityManager.set_state(RealityManager.State.REALITY)
 	for light in lights:
 		_energy[light] = light.light_energy
 	HorrorDirector.begin_event(EVENT_ID)

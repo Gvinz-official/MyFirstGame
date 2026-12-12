@@ -16,6 +16,8 @@ const DEFAULT_SPEAKER_COLOR: Color = Color(0.75, 0.75, 0.75)
 @export var toast_duration: float = 3.0
 
 var _flash_tween: Tween
+var _fade: ColorRect
+const REALITY_SHIFT_SHADER: Shader = preload("res://assets/shaders/reality_shift.gdshader")
 var _toast_tween: Tween
 var _hint_tween: Tween
 var _saved_tween: Tween
@@ -33,6 +35,8 @@ func _ready() -> void:
 	_prompt.text = ""
 	_toast.modulate.a = 0.0
 	RealityManager.reality_changed.connect(_on_reality_changed)
+	_flash.visible = false
+	_fade_in_from_black()
 	MemoryManager.memory_added.connect(_on_memory_added)
 	DialogueManager.line_started.connect(_on_dialogue_line_started)
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
@@ -109,13 +113,23 @@ func _on_dialogue_finished(_dialogue: DialogueData) -> void:
 
 
 func _on_reality_changed(state: RealityManager.State) -> void:
+	# Плавный переход: волна и расслоение цвета, которые затухают (шейдер reality_shift).
 	var color: Color = FLASH_COLOR_MEMORY if state == RealityManager.State.MEMORY else FLASH_COLOR_REALITY
-	color.a = flash_alpha
-	_flash.color = color
+	var mat := _flash.material as ShaderMaterial
+	if mat == null:
+		mat = ShaderMaterial.new()
+		mat.shader = REALITY_SHIFT_SHADER
+		_flash.material = mat
+	color.a = 1.0
+	mat.set_shader_parameter("tint", color)
+	_flash.color = Color.WHITE
+	_flash.visible = true
 	if _flash_tween:
 		_flash_tween.kill()
 	_flash_tween = create_tween()
-	_flash_tween.tween_property(_flash, "color:a", 0.0, flash_duration)
+	_flash_tween.tween_method(func(v: float) -> void: mat.set_shader_parameter("strength", v),
+		flash_alpha * 1.6, 0.0, flash_duration * 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_flash_tween.tween_callback(func() -> void: _flash.visible = false)
 
 
 func _on_hint_requested(text: String, duration: float) -> void:
@@ -147,3 +161,16 @@ func _action_key_text(action: StringName) -> String:
 		if event is InputEventKey:
 			return (event as InputEventKey).as_text_physical_keycode()
 	return "?"
+
+
+## Начало уровня: картинка проявляется из черноты, а не появляется резко.
+func _fade_in_from_black() -> void:
+	_fade = ColorRect.new()
+	_fade.color = Color.BLACK
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_fade)
+	var tw := create_tween()
+	tw.tween_interval(0.15)
+	tw.tween_property(_fade, "color:a", 0.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(_fade.queue_free)

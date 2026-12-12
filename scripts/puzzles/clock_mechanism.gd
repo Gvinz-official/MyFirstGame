@@ -22,6 +22,11 @@ signal solved
 @export var bell_point: Node3D
 @export var bell_sound: AudioStream
 @export var turn_sound: AudioStream
+## Шестерни механизма (вращаются вокруг локальной Z). Метаданные "speed" — во сколько раз и в какую
+## сторону шестерня крутится относительно большой (знак — направление, по модулю — отношение радиусов).
+@export var gears: Array[Node3D] = []
+## Маятник (качается вокруг локальной Z): идёт, пока часы снова ходят.
+@export var pendulum: Node3D
 
 @export_group("Dialogues")
 @export var no_hands_dialogue: DialogueData
@@ -36,6 +41,8 @@ var _t: float = 3.0 + 17.0 / 60.0
 var _idle: float = -1.0
 var _tolling: bool = false
 var _wrong_said: bool = false
+var _swing_t: float = 0.0
+var _tick_acc: float = 0.0
 
 
 func _ready() -> void:
@@ -62,6 +69,7 @@ func interact(_interactor: Node) -> void:
 		if _has_both():
 			PuzzleManager.set_flag(installed_flag)
 			_apply_hands(true)
+			_turn_gears(TAU / 10.0, 0.9)
 			_play(turn_sound)
 			DialogueManager.play(installed_dialogue)
 		elif PuzzleManager.has_flag(hour_flag) or PuzzleManager.has_flag(minute_flag):
@@ -74,6 +82,7 @@ func interact(_interactor: Node) -> void:
 	# Час назад; минутная стрелка встаёт на 12 (с 03:17 — сразу на 02:00).
 	_t = floor(_t) - 1.0 if _t - floor(_t) > 0.001 else _t - 1.0
 	_play(turn_sound)
+	_turn_gears(-TAU / 6.0, 0.6)
 	_apply_hands(false)
 	_idle = 0.0
 
@@ -83,6 +92,7 @@ func current_hour() -> int:
 
 
 func _process(delta: float) -> void:
+	_animate_running(delta)
 	if _idle < 0.0 or _tolling:
 		return
 	_idle += delta
@@ -142,3 +152,27 @@ func _wait(seconds: float) -> void:
 	timer.start(seconds)
 	await timer.timeout
 	timer.queue_free()
+
+
+## Поворот всех шестерён «в зацеплении»: большая — на angle, остальные — по своему отношению.
+func _turn_gears(angle: float, duration: float) -> void:
+	if gears.is_empty():
+		return
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	for gear in gears:
+		if gear != null:
+			var speed: float = float(gear.get_meta("speed", 1.0))
+			tw.tween_property(gear, "rotation:z", gear.rotation.z + angle * speed, duration)
+
+
+## Когда часы снова идут: маятник качается, шестерни делают шаг на каждый «тик».
+func _animate_running(delta: float) -> void:
+	if not PuzzleManager.has_flag(solved_flag):
+		return
+	_swing_t += delta
+	if pendulum != null:
+		pendulum.rotation.z = sin(_swing_t * TAU / 1.6) * 0.22
+	_tick_acc += delta
+	if _tick_acc >= 0.8:
+		_tick_acc = 0.0
+		_turn_gears(-TAU / 60.0, 0.12)

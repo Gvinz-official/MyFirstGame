@@ -338,7 +338,7 @@ def window(side, plane, u, y, lit_r=None, lit_m=None, scale=1.0):
 
 
 def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(), name=None, floors=None,
-          bands=True):
+          bands=True, skip_windows=()):
     """Дом шириной a..b вдоль фасада на линии plane. door=(u, ширина, высота) — проём в стене.
     lit_r / lit_m — индексы окон (по порядку), которые светятся в REALITY / MEMORY."""
     name = name or f"House{side}{int(a)}"
@@ -379,6 +379,9 @@ def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(),
     for y in floors:
         for i in range(count):
             u = a + (i + 0.5) * step
+            if n in skip_windows:                      # место под вывеску
+                n += 1
+                continue
             window(side, plane, u, y, LIT_R[n % len(LIT_R)] if n in lit_r else None,
                    LIT_M[(n + side_seed(side)) % len(LIT_M)] if n in lit_m else None)
             n += 1
@@ -421,7 +424,7 @@ for k, (z0, z1, h, st) in enumerate([(-22, -13, 14.5, 0), (-13, -5, 12.5, 3), (-
 for k, (z0, z1, h, st) in enumerate([(-22, -10, 13.0, 5), (-10, 2, 12.5, 2), (2, 12, 14.5, 0), (12, 22, 13.0, 3)]):
     door = (-4.0, 1.5, 2.5) if k == 1 else None
     house("E", 22, z0, z1, h, st, door=door, shop=k != 1, lit_r=(1,) if k == 2 else (),
-          lit_m=(0, 1, 3, 4, 6, 7))
+          lit_m=(0, 1, 3, 4, 6, 7), skip_windows=(1,) if k == 1 else ())
 # Юг (на север): улица к школе x -5..5.
 house("S", 22, -22, -5, 13.0, 1, lit_r=(6,), lit_m=(0, 1, 2, 4, 5, 8, 9))
 house("S", 22, 5, 22, 14.0, 4, lit_m=(1, 2, 3, 5, 6, 7, 9))
@@ -509,10 +512,20 @@ clock = S.node("ClockMechanism", "StaticBody3D", HALL, {
     "turn_sound": SND("sfx/clock_mechanism.wav"),
     "no_hands_dialogue": DLG_Q["clock_none"], "one_hand_dialogue": DLG_Q["clock_one"],
     "installed_dialogue": DLG_Q["clock_installed"], "wrong_hour_dialogue": DLG_Q["clock_wrong"],
-    "solved_dialogue": DLG_Q["clock_solved"], "after_dialogue": DLG_Q["clock_after"]},
-    node_paths=["hour_hand", "minute_hand", "bell_point"])
+    "solved_dialogue": DLG_Q["clock_solved"], "after_dialogue": DLG_Q["clock_after"],
+    "gears": "[" + ", ".join(f'NodePath("Gear{k}")' for k in range(6)) + "]",
+    "pendulum": 'NodePath("Pendulum")'},
+    node_paths=["hour_hand", "minute_hand", "bell_point", "gears", "pendulum"])
 S.node("Collision", "CollisionShape3D", clock, {"transform": tf((0, 1.2, 0)), "shape": box_shape((1.45, 2.4, 0.62))})
 S.node("Model", None, clock, {}, instance=MODEL("sq_clock_mechanism"))
+# Шестерни и маятник — отдельно, чтобы скрипт мог их вращать (центры и радиусы — как в build_square_props.py).
+for k, ((gx, gy, gz), gr) in enumerate([((-0.2, 1.42, 0.06), 0.27), ((0.2, 1.17, 0.1), 0.16), ((0.27, 1.6, 0.03), 0.13),
+                                        ((-0.28, 1.02, 0.12), 0.12), ((0.0, 1.72, 0.12), 0.09),
+                                        ((0.33, 0.96, 0.03), 0.08)]):
+    S.node(f"Gear{k}", None, clock, {"transform": tf((gx, gy, gz)),
+                                     "metadata/speed": f((1 if k % 2 == 0 else -1) * 0.27 / gr)},
+           instance=MODEL(f"sq_clock_gear_{k}"))
+S.node("Pendulum", None, clock, {"transform": tf((0.0, 0.98, 0.17))}, instance=MODEL("sq_clock_pendulum"))
 label(clock, "Plate", (0, 0.42, 0.277), "ЧАСОВОЙ МЕХАНИЗМ", size=20, pixel=0.0018, rgb=(0.22, 0.14, 0.06))
 S.node("MechLight", "OmniLight3D", HALL, {"transform": tf((-4.3, 2.4, -20.8)), "light_color": color(0.9, 0.8, 0.6),
                                           "light_energy": "0.5", "omni_range": "3.5"})
@@ -674,7 +687,7 @@ S.node("CafeLight", "OmniLight3D", CAFE, {
 area(".", "CafeEnter", (23.0, 1.0, -4.0), (1.2, 2.0, 1.6), DLG_TRIGGER, {
     "dialogue": DLG_Q["cafe_enter"], "played_flag": '&"sq_cafe_entered"'})
 S.node("Awning", None, CAFE, {"transform": tf((21.95, 3.0, -4.0), -90)}, instance=MODEL("sq_awning"))
-picture(CAFE, "Sign", (21.94, 4.25, -4.0), (3.0, 0.75), "sq_cafe_sign.png", yaw=-90, emission=0.35)
+picture(CAFE, "Sign", (21.985, 4.25, -4.0), (3.0, 0.75), "sq_cafe_sign.png", yaw=-90, emission=0.35)
 for k, z in enumerate((-7.5, -0.6)):
     prop(PROPS, f"CafeTableOut{k}", (19.4, 0, z), [((0, 0.4, 0), (1.6, 0.8, 1.0), None)], yaw=90,
          model="sq_cafe_table")
@@ -748,7 +761,7 @@ rain_mesh = S.sub("QuadMesh", {"material": S.sub("StandardMaterial3D", {
     "transparency": "1", "shading_mode": "0", "albedo_color": color(0.7, 0.75, 0.85, 0.35),
     "billboard_mode": "2"}), "size": "Vector2(0.015, 0.45)"})
 S.node("Rain", "CPUParticles3D", REAL, {
-    "script": RAIN, "amount": "1400", "lifetime": "0.9", "preprocess": "1.0", "local_coords": "false",
+    "script": RAIN, "indoor_boxes": "Array[AABB]([AABB(22, -1, -10, 8.5, 6, 12), AABB(-1.4, -1, -25.3, 2.8, 6, 3.4), AABB(-15.8, -1, 12.75, 11.6, 5, 2.5)])", "amount": "1400", "lifetime": "0.9", "preprocess": "1.0", "local_coords": "false",
     "mesh": rain_mesh, "emission_shape": "3", "emission_box_extents": vec3(13, 0.5, 13),
     "direction": vec3(0.08, -1, 0.04), "spread": "3.0", "initial_velocity_min": "11.0",
     "initial_velocity_max": "14.0", "gravity": vec3(0, -9.8, 0)})

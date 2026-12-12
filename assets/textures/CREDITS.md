@@ -56,3 +56,10 @@ Materials use world triplanar mapping (`tools/build_apartment.py`), so box geome
 | `sq_*.png` (signs, posters, timetable, clock face, lit windows) | Drawn procedurally by `tools/generate_square_textures.py` (Pillow, DejaVu fonts) | Project's own asset |
 
 The people in the generated photos are fictional.
+
+## UI art (`assets/ui/`)
+
+| File | Source | License |
+|---|---|---|
+| `end_thanks.webp` | Final "Спасибо за игру!" artwork, provided by the project author | Project's own asset (check the terms of the tool it was made with before a commercial release) |
+| `journal_paper.png` | Drawn procedurally by `tools/generate_ui_journal.py` (Pillow) | Project's own asset |

@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/demo_end_screen.gd" id="1_end"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/end_thanks.webp" id="3_thanks"]
+
+[sub_resource type="SystemFont" id="SerifItalic"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif")
+font_italic = true
+antialiasing = 1
 
 [node name="DemoEndScreen" type="Control"]
 layout_mode = 3
@@ -9,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_end")
 
 [node name="Black" type="ColorRect" parent="."]
@@ -30,41 +38,84 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Items" type="VBoxContainer" parent="Content"]
-custom_minimum_size = Vector2(640, 0)
+custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 20
 
 [node name="Line" type="Label" parent="Content/Items"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.8, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7, 0.8, 0.95, 1)
+theme_override_fonts/font = SubResource("SerifItalic")
+theme_override_font_sizes/font_size = 26
 text = "«Папа, ты всё равно придёшь за мной?»"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="Content/Items"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.88, 0.92, 1)
-theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.88, 0.88, 0.9, 1)
+theme_override_font_sizes/font_size = 46
 text = "Конец демо"
 horizontal_alignment = 1
 
 [node name="Next" type="Label" parent="Content/Items"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.6, 0.7, 1)
-theme_override_font_sizes/font_size = 18
-text = "Продолжение следует: School"
+theme_override_colors/font_color = Color(0.58, 0.6, 0.66, 1)
+theme_override_fonts/font = SubResource("SerifItalic")
+theme_override_font_sizes/font_size = 20
+text = "Продолжение следует: Архив памяти"
 horizontal_alignment = 1
 
-[node name="Thanks" type="Label" parent="Content/Items"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.48, 0.55, 1)
-theme_override_font_sizes/font_size = 15
-text = "Спасибо, что играли. Звуки: ElevenLabs."
-horizontal_alignment = 1
-
-[node name="MainMenuButton" type="Button" parent="Content/Items"]
+[node name="Final" type="Control" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 44)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Thanks" type="TextureRect" parent="Final"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+mouse_filter = 2
+texture = ExtResource("3_thanks")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Bottom" type="VBoxContainer" parent="Final"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -100.0
+offset_right = -36.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="MainMenuButton" type="Button" parent="Final/Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 46)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 24
 text = "В главное меню"
+
+[node name="Credits" type="Label" parent="Final/Bottom"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.7, 0.75)
+theme_override_fonts/font = SubResource("SerifItalic")
+theme_override_font_sizes/font_size = 14
+text = "Голоса, звуки и музыка: ElevenLabs · Текстуры: Poly Haven"
+horizontal_alignment = 2
