@@ -31,6 +31,8 @@ func _ready() -> void:
 			func(value: float) -> void: SettingsManager.set_volume(bus, value / 100.0), "%d %%")
 	_add_check("Полный экран", func() -> bool: return SettingsManager.fullscreen, SettingsManager.set_fullscreen)
 	_add_check("Вертикальная синхронизация", func() -> bool: return SettingsManager.vsync, SettingsManager.set_vsync)
+	_add_fps_limit_option()
+	_add_check("Показывать FPS", func() -> bool: return SettingsManager.show_fps, SettingsManager.set_show_fps)
 	_add_slider("Масштаб 3D-рендера", SettingsManager.MIN_RENDER_SCALE * 100.0,
 		SettingsManager.MAX_RENDER_SCALE * 100.0, 5.0,
 		func() -> float: return SettingsManager.render_scale * 100.0,
@@ -43,7 +45,8 @@ func _ready() -> void:
 	_back_button.pressed.connect(_on_back_pressed)
 	visibility_changed.connect(_on_visibility_changed)
 	_scale_note.text = "Масштаб уменьшает только 3D-картинку (интерфейс остаётся чётким). " \
-		+ "Динамическое разрешение снижает масштаб, когда FPS ниже цели."
+		+ "Динамическое разрешение снижает масштаб, когда FPS ниже цели.\n" \
+		+ "С включённой синхронизацией FPS не поднимется выше частоты монитора (60 Гц — 60 кадров)."
 
 
 func _on_visibility_changed() -> void:
@@ -118,5 +121,19 @@ func _add_fps_option() -> void:
 		option.select(SettingsManager.TARGET_FPS_OPTIONS.find(SettingsManager.target_fps))
 	option.item_selected.connect(func(index: int) -> void:
 		SettingsManager.set_target_fps(option.get_item_id(index)))
+	_refreshers.append(refresh)
+	refresh.call()
+
+
+func _add_fps_limit_option() -> void:
+	_add_label("Ограничение FPS")
+	var option := OptionButton.new()
+	for fps in SettingsManager.FPS_LIMIT_OPTIONS:
+		option.add_item("Без ограничения" if fps == 0 else "%d" % fps, fps)
+	_grid.add_child(option)
+	var refresh := func() -> void:
+		option.select(SettingsManager.FPS_LIMIT_OPTIONS.find(SettingsManager.fps_limit))
+	option.item_selected.connect(func(index: int) -> void:
+		SettingsManager.set_fps_limit(option.get_item_id(index)))
 	_refreshers.append(refresh)
 	refresh.call()

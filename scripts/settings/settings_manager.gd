@@ -15,7 +15,9 @@ const MIN_RENDER_SCALE: float = 0.5
 const MAX_RENDER_SCALE: float = 1.0
 ## Шины громкости, которыми управляет игрок (линейная громкость 0..1).
 const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience", &"Voice"]
-const TARGET_FPS_OPTIONS: Array[int] = [30, 60]
+const TARGET_FPS_OPTIONS: Array[int] = [30, 60, 120]
+## Ограничение кадров в секунду (0 — без ограничения). При включённой VSync FPS не выше частоты монитора.
+const FPS_LIMIT_OPTIONS: Array[int] = [30, 60, 120, 144, 0]
 ## Как часто регулятор динамического разрешения пересчитывает FPS и на сколько меняет масштаб.
 const _MEASURE_SECONDS: float = 1.0
 const _SCALE_STEP: float = 0.05
@@ -30,19 +32,26 @@ var render_scale: float = 1.0
 var dynamic_resolution: bool = false
 var hints_enabled: bool = true      # подсказка «Я застрял» (HintManager)
 var target_fps: int = 60
+var fps_limit: int = 120
+var show_fps: bool = false
 
 ## Текущий масштаб, который выставил регулятор (не сохраняется).
 var _current_scale: float = 1.0
 var _frame_time_sum: float = 0.0
 var _frame_count: int = 0
+var _fps_layer: CanvasLayer
+var _fps_label: Label
+var _fps_timer: float = 0.0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_create_fps_counter()
 	load_settings()
 
 
 func _process(delta: float) -> void:
+	_update_fps_counter(delta)
 	if not dynamic_resolution:
 		return
 	_frame_time_sum += delta
@@ -110,6 +119,18 @@ func set_target_fps(value: int) -> void:
 	settings_changed.emit()
 
 
+func set_fps_limit(value: int) -> void:
+	fps_limit = value if value in FPS_LIMIT_OPTIONS else 120
+	_apply_fps_limit()
+	settings_changed.emit()
+
+
+func set_show_fps(value: bool) -> void:
+	show_fps = value
+	_fps_layer.visible = show_fps
+	settings_changed.emit()
+
+
 ## Масштаб, с которым сейчас рисуется 3D (с учётом регулятора).
 func get_current_render_scale() -> float:
 	return _current_scale
@@ -119,6 +140,8 @@ func apply_all() -> void:
 	for bus in VOLUME_BUSES:
 		_apply_volume(bus)
 	_apply_display()
+	_apply_fps_limit()
+	_fps_layer.visible = show_fps
 	_set_viewport_scale(render_scale)
 
 
@@ -135,6 +158,9 @@ func load_settings() -> void:
 			MIN_RENDER_SCALE, MAX_RENDER_SCALE)
 		dynamic_resolution = bool(config.get_value("display", "dynamic_resolution", dynamic_resolution))
 		set_target_fps(int(config.get_value("display", "target_fps", target_fps)))
+		var limit: int = int(config.get_value("display", "fps_limit", fps_limit))
+		fps_limit = limit if limit in FPS_LIMIT_OPTIONS else 120
+		show_fps = bool(config.get_value("display", "show_fps", show_fps))
 		hints_enabled = bool(config.get_value("gameplay", "hints_enabled", hints_enabled))
 	# Первый запуск: файла ещё нет, применяются значения по умолчанию.
 	apply_all()
@@ -151,6 +177,8 @@ func save_settings() -> void:
 	config.set_value("display", "render_scale", render_scale)
 	config.set_value("display", "dynamic_resolution", dynamic_resolution)
 	config.set_value("display", "target_fps", target_fps)
+	config.set_value("display", "fps_limit", fps_limit)
+	config.set_value("display", "show_fps", show_fps)
 	config.set_value("gameplay", "hints_enabled", hints_enabled)
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
@@ -183,3 +211,42 @@ func _set_viewport_scale(value: float) -> void:
 	var viewport: Viewport = get_viewport()
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	viewport.scaling_3d_scale = _current_scale
+
+
+func _apply_fps_limit() -> void:
+	# В headless-режиме (тесты) кадры не ограничиваем, иначе тесты идут медленнее.
+	if DisplayServer.get_name() == "headless":
+		return
+	Engine.max_fps = fps_limit
+
+
+## Счётчик FPS в правом верхнем углу (поверх всего, работает и в меню, и на паузе).
+func _create_fps_counter() -> void:
+	_fps_layer = CanvasLayer.new()
+	_fps_layer.layer = 120
+	_fps_layer.visible = false
+	add_child(_fps_layer)
+	_fps_label = Label.new()
+	_fps_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_fps_label.offset_left = -150.0
+	_fps_label.offset_right = -12.0
+	_fps_label.offset_top = 8.0
+	_fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_fps_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fps_label.add_theme_font_size_override("font_size", 20)
+	_fps_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_fps_label.add_theme_constant_override("outline_size", 6)
+	_fps_layer.add_child(_fps_label)
+
+
+func _update_fps_counter(delta: float) -> void:
+	if not show_fps:
+		return
+	_fps_timer -= delta
+	if _fps_timer > 0.0:
+		return
+	_fps_timer = 0.25
+	var fps: float = Engine.get_frames_per_second()
+	_fps_label.text = "FPS %d" % fps
+	_fps_label.modulate = Color(0.6, 1.0, 0.6) if fps >= 55.0 else (Color(1.0, 0.85, 0.4) if fps >= 30.0 \
+		else Color(1.0, 0.45, 0.4))
