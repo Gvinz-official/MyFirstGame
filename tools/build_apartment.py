@@ -124,6 +124,10 @@ def room_light(name, pos, rng, reality_energy, memory_energy, memory_rgb=(1.0, 0
     path = S.node(name, "OmniLight3D", LIGHTS, {
         "transform": tf(pos), "light_color": color(0.7, 0.76, 0.95), "light_energy": f(reality_energy),
         "omni_range": f(rng), "script": R_LIGHT,
+        # Настоящие тени от потолочных ламп; дальние лампы гасят тень (и затем свет) для производительности.
+        "shadow_enabled": "true", "shadow_bias": "0.06", "shadow_normal_bias": "1.2", "shadow_blur": "1.5",
+        "distance_fade_enabled": "true", "distance_fade_begin": "18.0", "distance_fade_shadow": "11.0",
+        "distance_fade_length": "6.0",
         "reality_color": color(0.7, 0.76, 0.95), "reality_energy": f(reality_energy),
         "memory_color": color(*memory_rgb), "memory_energy": f(memory_energy)})
     # Плафон: светится только в MEMORY.
@@ -201,7 +205,7 @@ examinable(FURN, "CoatRack", (10.3, 0, 4.8), [
     ((0, 0.9, 0), (0.06, 1.8, 0.06), M["wood_dark"]),
     ((0, 1.35, 0.06), (0.45, 0.8, 0.15), M["fabric_blue"])], "apt_coat", "Осмотреть пальто", model="coat_rack")
 prop(FURN, "ShoeShelf", (9.6, 0, 5.85), [((0, 0.2, 0), (0.8, 0.4, 0.25), M["wood_light"])], model="shoe_shelf")
-corridor_clock = prop(FURN, "CorridorClock", (6.0, 1.9, 4.63), [((0, 0, 0.02), (0.36, 0.36, 0.04), M["clock_face"])],
+corridor_clock = prop(FURN, "CorridorClock", (6.0, 1.9, 4.6), [((0, 0, 0.02), (0.36, 0.36, 0.04), M["clock_face"])],
                       collide=False)
 label(corridor_clock, "Digits", (0, 0, 0.045), "03:17", size=44, pixel=0.003)
 mesh(REAL, "CorridorDebris", (4.3, 0.04, 5.6), (0.4, 0.08, 0.3), M["debris"], yaw=40)
@@ -236,7 +240,7 @@ examinable(MEM, "RadioMemory", (6.05, 0.8, 7.1), [((0, 0.12, 0), (0.3, 0.24, 0.5
 RADIO_POINT = S.node("RadioPoint", "Marker3D", ".", {"transform": tf((6.0, 1.0, 7.1))})
 
 # Часы: в REALITY 03:17, в MEMORY — вечер.
-living_clock = prop(FURN, "LivingClock", (0.03, 1.9, 7.4), [((0.02, 0, 0), (0.04, 0.4, 0.4), M["clock_face"])],
+living_clock = prop(FURN, "LivingClock", (0.0, 1.9, 7.4), [((0.02, 0, 0), (0.04, 0.4, 0.4), M["clock_face"])],
                     collide=False)
 r_digits = reality_group(living_clock, "RealityDigits", REALITY)
 label(r_digits, "Digits", (0.045, 0, 0), "03:17", yaw=90, size=48, pixel=0.003)
@@ -245,7 +249,7 @@ label(m_digits, "Digits", (0.045, 0, 0), "21:40", yaw=90, size=48, pixel=0.003, 
 S.node("LivingClockTick", "AudioStreamPlayer3D", FURN, {"transform": tf((0.1, 1.9, 7.4)), "script": R_SOUND,
                                                          "stream": SND("sfx/clock_tick_loop.ogg"), "volume_db": "-14.0",
                                                          "unit_size": "2.0", "bus": '&"SFX"'})
-examinable(MEM, "LivingClockMemory", (0.08, 1.9, 7.4), [((0, 0, 0), (0.04, 0.4, 0.4), M["clock_face"])],
+examinable(MEM, "LivingClockMemory", (0.06, 1.9, 7.4), [((0, 0, 0), (0.04, 0.4, 0.4), M["clock_face"])],
            "apt_living_clock_memory", "Посмотреть на часы")
 
 # Рисунок Лины (воспоминание memory_001) на журнальном столике.
@@ -310,7 +314,7 @@ for i, (x, z, yaw) in enumerate([(8.8, 8.15, 0), (8.8, 9.65, 180)]):
 # REALITY: один стул опрокинут.
 prop(REAL, "KitchenChairFallen", (7.7, 0, 9.4), [((0, 0.22, 0), (0.42, 0.44, 0.9), None)], yaw=70,
      model="chair_fallen")
-kitchen_clock = examinable(REAL, "KitchenClock", (6.63, 1.9, 10.0), [((0.02, 0, 0), (0.04, 0.34, 0.34), M["clock_face"])],
+kitchen_clock = examinable(REAL, "KitchenClock", (6.6, 1.9, 10.0), [((0.02, 0, 0), (0.04, 0.34, 0.34), M["clock_face"])],
                            "apt_kitchen_clock", "Посмотреть на часы")
 label(kitchen_clock, "Digits", (0.045, 0, 0), "03:17", yaw=90, size=44, pixel=0.003)
 mesh(MEM, "TableCloth", (8.8, 0.765, 8.9), (1.25, 0.01, 0.95), M["white"])
@@ -352,7 +356,7 @@ prop(FURN, "Sink", (5.95, 0, 2.5), [((0, 0.8, 0), (0.45, 0.15, 0.55), M["ceramic
                                     ((0.1, 0.4, 0), (0.15, 0.8, 0.15), M["ceramic"])], model="sink_pedestal")
 prop(FURN, "Toilet", (4.35, 0, 3.4), [((0, 0.22, 0), (0.4, 0.44, 0.6), M["ceramic"]),
                                       ((-0.12, 0.6, 0), (0.15, 0.4, 0.5), M["ceramic"])], model="toilet")
-mirror = examinable(FURN, "Mirror", (6.17, 1.6, 2.5), [((0, 0, 0), (0.03, 0.6, 0.5), M["mirror"])],
+mirror = examinable(FURN, "Mirror", (6.18, 1.6, 2.5), [((0, 0, 0), (0.03, 0.6, 0.5), M["mirror"])],
                     "apt_mirror", "Посмотреть в зеркало", model="mirror")
 msg_flag = flag_group(".", "MirrorMessage", "photo_restored", when_set=True)
 msg_real = reality_group(msg_flag, "RealityOnly", REALITY)
@@ -364,7 +368,7 @@ piece_b = S.node("PhotoPieceB", None, MEM, {"transform": tf((5.9, 0.9, 2.45), 15
                                             "display_name": '"обрывок фотографии"',
                                             "pickup_dialogue": DLG("apt_piece_b")}, instance=PICKUP)
 mesh(piece_b, "Mesh", (0, 0, 0), (0.13, 0.006, 0.1), M["paper"])
-mesh(MEM, "Towel", (4.05, 1.3, 1.6), (0.04, 0.6, 0.4), M["fabric_blue"])
+mesh(MEM, "Towel", (4.02, 1.3, 1.6), (0.04, 0.6, 0.4), M["fabric_blue"])
 
 # ================================================================================================
 # Комната Лины (x 6.4..11, z 0..4.4): музыкальная шкатулка, шкаф-укрытие, The First Visitor.

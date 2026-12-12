@@ -186,8 +186,9 @@ wz(10, 10.2, 0, 10)                                                # восто�
 wx(-3.4, -3.2, -0.2, 34.2, [door_gap(12.0), door_gap(21.5)])       # коридор A, север (двери классов)
 wz(34, 34.2, -3.2, -0.2, [door_gap(-1.7)])                         # дверь в старое крыло
 # Классы.
-wx(-11.6, -11.4, 7.8, 26.2, [window_gap(9.5, 11.5), window_gap(13, 15), window_gap(18.8, 20.8),
-                              window_gap(22.5, 24.5)])
+# Окна по бокам от досок (доска висит на глухой стене между ними, а не поверх окна).
+wx(-11.6, -11.4, 7.8, 26.2, [window_gap(8.6, 10.6), window_gap(14.4, 16.4), window_gap(17.6, 19.6),
+                              window_gap(23.5, 25.5)])
 wz(7.8, 8.0, -11.4, -3.4)
 wz(16.9, 17.1, -11.4, -3.4)
 wz(26.0, 26.2, -11.4, -3.4)
@@ -237,13 +238,14 @@ for i, (off, size) in enumerate([((2.1, 0, 0), (0.1, 3.2, 4.2)), ((0, 0, -2.1), 
 
 # Окна классов: лунный свет в REALITY, день в MEMORY.
 WINDOWS = S.node("Windows", "Node3D", G)
+CLASS_WINDOWS = [9.6, 15.4, 18.6, 24.5]
 WIN_R = (M["window_r"], mat("school_window_m", (0.75, 0.85, 0.95), 0.2, emission=(0.85, 0.92, 1.0), energy=1.0))
-for i, cx in enumerate([10.5, 14.0, 19.8, 23.5]):
+for i, cx in enumerate(CLASS_WINDOWS):
     mesh(WINDOWS, f"Glass{i}", (cx, 1.5, -11.62), (2.0, 1.2, 0.02), WIN_R[0], reality=WIN_R)
     mesh(WINDOWS, f"FrameH{i}", (cx, 1.5, -11.56), (2.0, 0.05, 0.05), M["white"])
     mesh(WINDOWS, f"FrameV{i}", (cx, 1.5, -11.56), (0.05, 1.2, 0.05), M["white"])
 
-for i, cx in enumerate([10.5, 14.0, 19.8, 23.5]):
+for i, cx in enumerate(CLASS_WINDOWS):
     prop(WINDOWS, f"Radiator{i}", (cx, 0, -11.4), [], collide=False, model="radiator")
 
 # ================================================================================================
@@ -256,6 +258,10 @@ def light(name, pos, rng, reality_energy, memory_energy, memory_rgb=(1.0, 0.95, 
     path = S.node(name, "OmniLight3D", LIGHTS, {
         "transform": tf(pos), "light_color": color(0.62, 0.75, 0.8), "light_energy": f(reality_energy),
         "omni_range": f(rng), "script": R_LIGHT,
+        # Настоящие тени от потолочных ламп; дальние лампы гасят тень (и затем свет) для производительности.
+        "shadow_enabled": "true", "shadow_bias": "0.06", "shadow_normal_bias": "1.2", "shadow_blur": "1.5",
+        "distance_fade_enabled": "true", "distance_fade_begin": "18.0", "distance_fade_shadow": "11.0",
+        "distance_fade_length": "6.0",
         "reality_color": color(0.62, 0.75, 0.8), "reality_energy": f(reality_energy),
         "memory_color": color(*memory_rgb), "memory_energy": f(memory_energy)})
     # Плафон-«таблетка»: в MEMORY светится.
@@ -317,7 +323,7 @@ def desk(parent, name, pos, yaw=0.0, collide=True):
 # ================================================================================================
 # Холл: гардероб (бирка — REALITY, дождевик — MEMORY), стенд с фотографией класса, вахта.
 # ================================================================================================
-examinable(FURN, "CoatRack", (0.25, 0, 5.0), [
+examinable(FURN, "CoatRack", (0.19, 0, 5.0), [
     ((0, 1.6, 0), (0.08, 0.06, 5.6), M["wood_dark"]), ((-0.18, 1.45, 0), (0.04, 0.55, 5.6), M["wood_light"]),
     ((0.15, 0.22, -2.7), (0.3, 0.44, 0.06), M["wood_dark"]), ((0.15, 0.22, 2.7), (0.3, 0.44, 0.06), M["wood_dark"])],
     DLG_S["hooks"], "Осмотреть крючки", model="hook_board")
@@ -333,7 +339,7 @@ for i, (z, c) in enumerate([(3.0, "coat_blue"), (3.9, "coat_red"), (5.7, "coat_b
 raincoat = examinable(MEM, "Raincoat", (0.17, 0, 5.24), [((0, 1.15, 0), (0.14, 0.62, 0.36), SM["raincoat"])],
                       DLG_S["raincoat"], "Осмотреть дождевик", model="raincoat")
 label(MEM, "LinaHookName", (0.06, 1.7, 5.24), "Лина В.", yaw=90, size=22, pixel=0.0025, rgb=(0.15, 0.15, 0.15))
-tag = S.node("NameTag", None, REAL, {"transform": tf((1.4, 0.02, 2.5), 30), "item_flag": '&"school_trace_name_tag"',
+tag = S.node("NameTag", None, REAL, {"transform": tf((1.4, 0.005, 2.5), 30), "item_flag": '&"school_trace_name_tag"',
                                       "display_name": '"бирка с именем"', "pickup_dialogue": DLG_S["name_tag"]},
              instance=PICKUP)
 mesh(tag, "Mesh", (0, 0, 0), (0.12, 0.01, 0.05), M["paper"])
@@ -368,9 +374,9 @@ S.node("PhotoRestoredLook", "StaticBody3D", restored_photo, {
     "dialogue": DLG_S["photo_restored"]})
 S.node("Collision", "CollisionShape3D", f"{restored_photo}/PhotoRestoredLook", {"shape": box_shape((1.4, 1.0, 0.04))})
 
-examinable(FURN, "WallClock", (5.0, 2.6, 9.96), [((0, 0, 0), (0.4, 0.4, 0.04), M["clock_face"])],
+examinable(FURN, "WallClock", (5.0, 2.6, 9.98), [((0, 0, 0), (0.4, 0.4, 0.04), M["clock_face"])],
            DLG_S["arrival"], "Посмотреть на часы", yaw=180)
-label(FURN, "ClockDigits", (5.0, 2.6, 9.93), "03:17", yaw=180, size=44, pixel=0.003)
+label(FURN, "ClockDigits", (5.0, 2.6, 9.95), "03:17", yaw=180, size=44, pixel=0.003)
 S.node("ClockTick", "AudioStreamPlayer3D", FURN, {"transform": tf((5.0, 2.6, 9.9)), "script": R_SOUND,
                                                    "stream": SND("sfx/clock_tick_loop.ogg"), "volume_db": "-12.0",
                                                    "unit_size": "2.0", "bus": '&"SFX"'})
@@ -402,9 +408,9 @@ drawing = S.node("LinaDrawing", None, REAL, {"transform": tf((8.85, 1.05, -10.0)
                                               "item_flag": '&"school_trace_drawing"', "display_name": '"рисунок Лины"',
                                               "pickup_dialogue": DLG_S["drawing"]}, instance=PICKUP)
 mesh(drawing, "Mesh", (0, 0, 0), (0.3, 0.006, 0.21), M["paper"])
-prop(FURN, "Chalkboard1A", (12.4, 1.6, -11.35), [], collide=False, model="chalkboard")
+prop(FURN, "Chalkboard1A", (12.4, 1.6, -11.387), [], collide=False, model="chalkboard")
 for i in range(5):
-    mesh(MEM, f"KidsDrawing1A_{i}", (9.0 + i * 1.6, 1.8, -3.45), (0.4, 0.3, 0.01), M["paper"])
+    mesh(MEM, f"KidsDrawing1A_{i}", ((9.0, 10.4, 13.6, 15.0, 16.3)[i], 1.8, -3.405), (0.4, 0.3, 0.01), M["paper"])
 
 # ================================================================================================
 # Класс 2Б: ложное воспоминание (REALITY, стол учителя), настоящее — парта Лины у окна (MEMORY).
@@ -425,16 +431,16 @@ prop(FURN, "TeacherDesk2B", (21.5, 0, -5.0), [((0, 0.75, 0), (1.4, 0.05, 0.7), M
                                               ((0, 0.37, 0.3), (1.3, 0.7, 0.05), M["wood_dark"])], model="teacher_desk")
 S.node("FalseMemory", None, REAL, {"transform": tf((21.2, 1.05, -5.0)), "memory": MEM_FALSE}, instance=FRAGMENT)
 mesh(REAL, "GreenBag", (22.3, 0.12, -4.4), (0.3, 0.24, 0.15), SM["green_bag"], yaw=20)
-board2 = examinable(REAL, "Chalkboard2B", (21.5, 1.6, -11.33), [((0, 0, 0), (3.0, 1.1, 0.05), SM["chalkboard"])],
+board2 = examinable(REAL, "Chalkboard2B", (21.5, 1.6, -11.387), [((0, 0, 0), (3.0, 1.1, 0.05), SM["chalkboard"])],
                     DLG_S["chalkboard"], "Прочитать надпись на доске", model="chalkboard")
-label(REAL, "BoardText", (21.5, 1.65, -11.29), "Не забудьте забрать детей ДО 16:00", size=34, pixel=0.003,
+label(REAL, "BoardText", (21.5, 1.65, -11.347), "Не забудьте забрать детей ДО 16:00", size=34, pixel=0.003,
       rgb=(0.9, 0.9, 0.85))
-examinable(MEM, "Chalkboard2BMemory", (21.5, 1.6, -11.33), [((0, 0, 0), (3.0, 1.1, 0.05), SM["chalkboard"])],
+examinable(MEM, "Chalkboard2BMemory", (21.5, 1.6, -11.387), [((0, 0, 0), (3.0, 1.1, 0.05), SM["chalkboard"])],
            DLG_S["chalkboard_m"], "Прочитать надпись на доске", model="chalkboard")
-label(MEM, "BoardTextMemory", (21.5, 1.65, -11.29), "Тема урока: МОЯ СЕМЬЯ", size=34, pixel=0.003,
+label(MEM, "BoardTextMemory", (21.5, 1.65, -11.347), "Тема урока: МОЯ СЕМЬЯ", size=34, pixel=0.003,
       rgb=(0.95, 0.95, 0.9))
 for i in range(6):
-    mesh(MEM, f"FamilyDrawing{i}", (18.0 + i * 1.4, 1.8, -3.45), (0.45, 0.32, 0.01), M["paper"])
+    mesh(MEM, f"FamilyDrawing{i}", ((17.8, 19.2, 20.4, 22.6, 23.8, 25.2)[i], 1.8, -3.405), (0.45, 0.32, 0.01), M["paper"])
 
 # ================================================================================================
 # Старое крыло: «Someone Is Following You».

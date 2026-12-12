@@ -46,7 +46,7 @@ def g2b(v):
 
 STEP = 0.14          # максимальная длина ребра на плоских гранях: нужна для запекания AO в цвета вершин
 AO_STRENGTH = 0.8    # 0 — без AO, 1 — полное затенение из Cycles
-SHADOW_ALPHA = 0.85  # максимальная плотность контактной тени на полу
+SHADOW_ALPHA = 0.6  # максимальная плотность контактной тени на полу
 AO_MIN = 0.42        # самый тёмный цвет вершины: без чёрных полос в местах стыка деталей
 
 
@@ -385,6 +385,7 @@ class Model:
             return None
         pad = 0.25
         x0, x1, y0, y1 = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
+        self._shadow_rect = (x0, x1, y0, y1, pad)
         nx, ny = max(2, int((x1 - x0) / 0.05)), max(2, int((y1 - y0) / 0.05))
         idx = self._mat_index("contact_shadow")
         first = len(bm.verts)
@@ -449,7 +450,12 @@ class Model:
         self.ao_info = f"AO p10/p50/p90 {raw[len(raw) // 10]:.2f}/{raw[len(raw) // 2]:.2f}/{raw[len(raw) * 9 // 10]:.2f}"
         for i, d in enumerate(attr.data):
             if i in shadow_verts:
-                d.color = (1.0, 1.0, 1.0, min(1.0, (1.0 - far[i]) * SHADOW_ALPHA * 1.4))
+                # К краю плоскости тень плавно уходит в ноль: иначе под мебелью видны тёмные квадраты.
+                co = mesh.vertices[i].co
+                x0, x1, y0, y1, pad = self._shadow_rect
+                edge = min(co.x - x0, x1 - co.x, co.y - y0, y1 - co.y) / pad
+                fade = max(0.0, min(1.0, edge)) ** 2 * (3.0 - 2.0 * max(0.0, min(1.0, edge)))
+                d.color = (1.0, 1.0, 1.0, min(1.0, (1.0 - far[i]) * SHADOW_ALPHA * 1.4) * fade)
             else:
                 c = max(AO_MIN, 1.0 - (1.0 - near[i]) * AO_STRENGTH)
                 d.color = (c, c, c, 1.0)

@@ -11,6 +11,8 @@ enum Mode { IDLE, WALK, PURSUE }
 @export var manifest_sound: AudioStream = preload("res://assets/audio/sfx/hollow_manifest.wav")
 @export var whisper_sound: AudioStream = preload("res://assets/audio/sfx/hollow_whisper.wav")
 @export var breath_loop: AudioStream = preload("res://assets/audio/sfx/hollow_breath_loop.ogg")
+@export var skin_material: Material = preload("res://assets/materials/creatures/hollow_skin.tres")
+@export var eye_material: Material = preload("res://assets/materials/creatures/hollow_eyes.tres")
 @export var stride: float = 0.75
 ## Множитель скорости во время «рывка»: компенсирует паузы, чтобы средняя скорость была близка к заданной.
 @export var burst_multiplier: float = 1.6
@@ -32,6 +34,7 @@ var _breath: AudioStreamPlayer3D
 
 func _ready() -> void:
 	visible = false
+	_apply_materials()
 	SoundManager.sound_reported.connect(_on_sound_reported)
 	_breath = AudioStreamPlayer3D.new()
 	_breath.name = "Breath"
@@ -162,6 +165,17 @@ func _flicker(show: bool) -> void:
 		if id != _flicker_id:
 			return
 	visible = show
+
+
+## Материалы модели (hollow.glb): кожа с шейдером и светлые точки зрачков.
+func _apply_materials() -> void:
+	for mesh_instance in _visual.find_children("*", "MeshInstance3D", true, false):
+		var mi := mesh_instance as MeshInstance3D
+		for i in mi.mesh.get_surface_count():
+			var source: Material = mi.mesh.surface_get_material(i)
+			var is_eye: bool = source != null and source.resource_name.begins_with("hollow_eyes")
+			mi.set_surface_override_material(i, eye_material if is_eye else skin_material)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 func _on_sound_reported(tag: StringName, stream: AudioStream, _position: Vector3, _source: Node) -> void:

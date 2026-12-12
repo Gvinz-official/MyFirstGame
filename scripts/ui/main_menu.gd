@@ -7,6 +7,7 @@ const TEST_ROOM_SCENE: String = "res://scenes/main/main.tscn"
 ## Медленное «дыхание» фона: масштаб и период одного цикла, секунды.
 const BACKGROUND_ZOOM: float = 1.045
 const BACKGROUND_ZOOM_TIME: float = 28.0
+const MUSIC_FADE_IN: float = 2.5
 
 var _confirm_new_game: bool = false
 
@@ -22,6 +23,7 @@ var _confirm_new_game: bool = false
 @onready var _settings_panel: Control = %SettingsPanel
 @onready var _credits_panel: Control = %CreditsPanel
 @onready var _credits_back: Button = %CreditsBackButton
+@onready var _music: AudioStreamPlayer = %Music
 
 
 func _ready() -> void:
@@ -45,6 +47,7 @@ func _ready() -> void:
 	_background.resized.connect(_update_background_pivot)
 	_update_background_pivot()
 	_start_background_motion()
+	_start_music()
 	_show(_menu)
 
 
@@ -86,6 +89,14 @@ func _show(panel: Control) -> void:
 		(_continue_button if _continue_button.visible else _new_game_button).grab_focus()
 	elif panel == _credits_panel:
 		_credits_back.grab_focus()
+
+
+## Музыка меню: бесшовная петля, плавно появляется.
+func _start_music() -> void:
+	if _music.stream is AudioStreamOggVorbis:
+		(_music.stream as AudioStreamOggVorbis).loop = true
+	_music.play()
+	create_tween().tween_property(_music, "volume_db", 0.0, MUSIC_FADE_IN).set_trans(Tween.TRANS_SINE)
 
 
 func _update_background_pivot() -> void:

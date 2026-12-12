@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="2_settings"]
 [ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="3_theme"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu_background.webp" id="4_bg"]
 [ext_resource type="Shader" path="res://assets/ui/menu_background.gdshader" id="5_shader"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/menu_theme_loop.ogg" id="6_music"]
 
 [sub_resource type="ShaderMaterial" id="BackgroundMaterial"]
 shader = ExtResource("5_shader")
@@ -192,6 +193,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Назад"
 alignment = 0
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_music")
+volume_db = -40.0
+bus = &"Music"
 
 [node name="SettingsPanel" parent="." instance=ExtResource("2_settings")]
 unique_name_in_owner = true

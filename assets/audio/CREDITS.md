@@ -77,3 +77,13 @@ mono 44.1 kHz Ogg Vorbis. Remark lines without a speaker are not voiced.
 attribution. Regenerate on a paid plan before any commercial release.
 
 Credit line: *Voices generated with ElevenLabs (elevenlabs.io).*
+
+## Menu music and UI sounds
+
+| File | Description | Model |
+|---|---|---|
+| music/menu_theme_loop.ogg | slow dark piano lullaby over string drones and rain, 56 s seamless loop (crossfaded tail) | ElevenLabs Music v2.5, instrumental |
+| ui/ui_hover.wav | muted low piano touch with an airy breath (button hover) | Sound Effects v3 |
+| ui/ui_click.wav | dull page-turn snap with a hollow thud (button press) | Sound Effects v3 |
+
+Same Free-plan license as above: non-commercial use, attribution to ElevenLabs.

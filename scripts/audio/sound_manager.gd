@@ -9,11 +9,16 @@ const REALITY_SHIFT: AudioStream = preload("res://assets/audio/sfx/reality_shift
 const MEMORY_PICKUP: AudioStream = preload("res://assets/audio/sfx/memory_pickup.wav")
 const MEMORY_SACRIFICE: AudioStream = preload("res://assets/audio/sfx/memory_sacrifice.wav")
 const JOURNAL_OPEN: AudioStream = preload("res://assets/audio/sfx/journal_open.wav")
+const UI_HOVER: AudioStream = preload("res://assets/audio/ui/ui_hover.wav")
+const UI_CLICK: AudioStream = preload("res://assets/audio/ui/ui_click.wav")
+## Навигация с клавиатуры/геймпада: при смене фокуса этими действиями тоже звучит «наведение».
+const UI_NAV_ACTIONS: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev"]
 ## После смены сцены (загрузка, переход) события восстановления состояния не озвучиваются.
 const SCENE_QUIET_TIME: float = 0.6
 
 var _quiet: bool = false
 var _quiet_timer: SceneTreeTimer
+var _last_hover_frame: int = -100
 
 
 func _ready() -> void:
@@ -21,6 +26,8 @@ func _ready() -> void:
 	RealityManager.reality_changed.connect(func(_s: RealityManager.State) -> void: play_ui(REALITY_SHIFT, -4.0))
 	MemoryManager.memory_added.connect(func(_m: MemoryData) -> void: play_ui(MEMORY_PICKUP, -3.0))
 	MemoryManager.memory_spent.connect(_on_memory_spent)
+	# Звуки наведения и нажатия для всех кнопок интерфейса (меню, пауза, настройки, журнал).
+	get_tree().node_added.connect(_on_node_added)
 
 
 ## Звук без позиции (интерфейс, переходы). Играет и на паузе (журнал, меню).
@@ -86,3 +93,38 @@ func play_3d(stream: AudioStream, position: Vector3, volume_db: float = 0.0, pit
 
 func report_sound(tag: StringName, stream: AudioStream, position: Vector3, source: Node) -> void:
 	sound_reported.emit(tag, stream, position, source)
+
+
+func _on_node_added(node: Node) -> void:
+	if not node is BaseButton:
+		return
+	var button := node as BaseButton
+	button.mouse_entered.connect(_on_button_hovered.bind(button))
+	button.focus_entered.connect(_on_button_focused.bind(button))
+	button.pressed.connect(_on_button_pressed.bind(button))
+
+
+func _on_button_hovered(button: BaseButton) -> void:
+	if not button.disabled:
+		_play_hover()
+
+
+func _on_button_focused(button: BaseButton) -> void:
+	# Фокус, поставленный кодом при открытии меню, не озвучивается — только переход с клавиатуры.
+	for action in UI_NAV_ACTIONS:
+		if InputMap.has_action(action) and Input.is_action_pressed(action):
+			_on_button_hovered(button)
+			return
+
+
+func _on_button_pressed(_button: BaseButton) -> void:
+	play_ui(UI_CLICK, -6.0)
+
+
+func _play_hover() -> void:
+	# Мышь наводит и сразу ставит фокус: не играть дважды подряд.
+	var frame: int = Engine.get_process_frames()
+	if frame - _last_hover_frame < 3:
+		return
+	_last_hover_frame = frame
+	play_ui(UI_HOVER, -10.0)

@@ -10,6 +10,7 @@ const VOLUME_LABELS: Dictionary = {
 	&"SFX": "Звуки",
 	&"Ambience": "Окружение",
 	&"Voice": "Голоса",
+	&"Music": "Музыка",
 }
 
 var _refreshers: Array[Callable] = []

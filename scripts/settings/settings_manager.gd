@@ -14,7 +14,7 @@ const MAX_MOUSE_SENSITIVITY: float = 3.0
 const MIN_RENDER_SCALE: float = 0.5
 const MAX_RENDER_SCALE: float = 1.0
 ## Шины громкости, которыми управляет игрок (линейная громкость 0..1).
-const VOLUME_BUSES: Array[StringName] = [&"Master", &"SFX", &"Ambience", &"Voice"]
+const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience", &"Voice"]
 const TARGET_FPS_OPTIONS: Array[int] = [30, 60]
 ## Как часто регулятор динамического разрешения пересчитывает FPS и на сколько меняет масштаб.
 const _MEASURE_SECONDS: float = 1.0
@@ -22,7 +22,7 @@ const _SCALE_STEP: float = 0.05
 
 ## Множитель чувствительности мыши (1.0 = базовая).
 var mouse_sensitivity: float = 1.0
-var volumes: Dictionary = {&"Master": 0.8, &"SFX": 1.0, &"Ambience": 0.8, &"Voice": 1.0}
+var volumes: Dictionary = {&"Master": 0.8, &"Music": 0.7, &"SFX": 1.0, &"Ambience": 0.8, &"Voice": 1.0}
 var fullscreen: bool = false
 var vsync: bool = true
 ## Максимальный масштаб 3D-рендера, выбранный игроком.
