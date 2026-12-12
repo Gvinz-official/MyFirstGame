@@ -176,6 +176,48 @@ def street_plate():
     save(grime(im, 0.4, 4), "sq_street_plate")
 
 
+def ad_column_wrap():
+    """Обклейка афишной тумбы: развёртка цилиндра (окружность 3.32 м x 2.4 м, 600 px/м).
+    Старая бумага с обрывками прежних афиш и три свежие афиши; «ПРОПАЛ» — на u = 0.861
+    (так он смотрит в центр площади). Афиши берутся из уже нарисованных sq_poster_*.png."""
+    w, h = 1990, 1440
+    rnd = random.Random(31)
+    im = Image.new("RGB", (w, h), (196, 186, 160))
+    d = ImageDraw.Draw(im)
+    for _ in range(70):                                                 # обрывки старых афиш
+        x, y = rnd.randrange(-100, w), rnd.randrange(-100, h)
+        ww, hh = rnd.randint(120, 420), rnd.randint(120, 520)
+        c = rnd.choice([(170, 150, 120), (150, 160, 170), (190, 170, 130), (160, 120, 110), (210, 205, 190)])
+        pts = [(x + rnd.randint(-15, 15), y + rnd.randint(-15, 15)), (x + ww + rnd.randint(-15, 15), y),
+               (x + ww, y + hh + rnd.randint(-25, 25)), (x + rnd.randint(-15, 15), y + hh)]
+        d.polygon(pts, fill=c)
+        for _ in range(rnd.randint(2, 6)):                              # строки старого текста
+            yy = y + rnd.randint(20, max(21, hh - 20))
+            d.line([(x + 20, yy), (x + rnd.randint(40, max(41, ww - 20)), yy)], fill=tuple(v - 50 for v in c),
+                   width=rnd.randint(4, 14))
+    im = im.filter(ImageFilter.GaussianBlur(1.5))
+    names = ["sq_poster_concert", "sq_poster_missing", "sq_poster_circus"]
+    pw, ph = 372, 528
+    top = 600 - ph // 2                                                  # центр афиш — 1.0 м от верха
+    for k, name in enumerate(names):
+        u = (0.861 + (k - 1) * 0.17) % 1.0
+        cx = int(u * w)
+        img = Image.open(os.path.join(OUT, f"{name}.png")).convert("RGB").resize((pw, ph))
+        img = img.rotate(rnd.uniform(-1.5, 1.5), expand=False, fillcolor=(196, 186, 160))
+        for dx in (-w, 0, w):                                           # шов развёртки
+            im.paste(img, (cx - pw // 2 + dx, top))
+    d = ImageDraw.Draw(im)
+    for k in range(8):                                                  # мелкие объявления ниже
+        cx = int(((0.861 + (k - 4) * 0.085) % 1.0) * w)
+        y = 960 + rnd.randint(-20, 40)
+        d.rectangle((cx - 60, y, cx + 60, y + 150), fill=(232, 228, 214))
+        for j in range(5):
+            d.line([(cx - 45, y + 22 + j * 24), (cx + rnd.randint(0, 45), y + 22 + j * 24)], fill=(70, 70, 70), width=5)
+        for j in range(6):                                              # бахрома отрывных телефонов
+            d.line([(cx - 55 + j * 20, y + 150), (cx - 55 + j * 20, y + 185)], fill=(225, 222, 205), width=12)
+    save(grime(im, 0.9, 21), "sq_ad_column_wrap")
+
+
 if __name__ == "__main__":
     clock_face()
     sign("sq_cafe_sign", "Кафе «Ласточка»", "ЧАЙ · ПИРОЖНЫЕ · МОРОЖЕНОЕ", size=86, seed=1)
@@ -191,3 +233,4 @@ if __name__ == "__main__":
     tram_route()
     timetable()
     street_plate()
+    ad_column_wrap()

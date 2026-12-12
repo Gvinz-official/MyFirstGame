@@ -46,16 +46,6 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/bark.tres",
 "use_external/path": "res://assets/materials/bark.tres"
-},
-"cast_iron": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/cast_iron.tres",
-"use_external/path": "res://assets/materials/cast_iron.tres"
-},
-"contact_shadow": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
-"use_external/path": "res://assets/materials/contact_shadow.tres"
 }
 }
 }

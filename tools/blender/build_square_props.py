@@ -245,7 +245,10 @@ def _kiosk(m: Model, burnt: bool):
                   rot=(rnd.uniform(-8, 8), 0, rnd.uniform(-6, 6)))
     m.box((0, 0.96, 1.42), (2.6, 0.05, 0.36), paint, bevel=0.01)                  # прилавок
     m.box((0, 2.48, 0), (3.0, 0.16, 3.0), paint, bevel=0.03, rot=(0, 0, -4 if burnt else 0))   # крыша
-    m.box((0, 2.75, 1.25), (2.4, 0.4, 0.08), "charred" if burnt else "paper", bevel=0.01)       # вывеска
+    m.box((0, 2.77, 1.25), (2.4, 0.4, 0.08), "charred" if burnt else "paper", bevel=0.01)       # вывеска
+    for x in (-0.9, 0.9):                                                           # кронштейны вывески
+        m.box((x, 2.66, 1.12), (0.05, 0.2, 0.22), "cast_iron", bevel=0.005)
+        _tube(m, (x, 2.56, 0.95), (x, 2.9, 1.2), 0.012, "cast_iron", seg=6)
     if burnt:
         for k in range(6):                                                          # обломки
             m.box((rnd.uniform(-1.4, 1.4), 0.05, rnd.uniform(1.4, 2.2)), (rnd.uniform(0.2, 0.6), 0.06, 0.15),
@@ -262,25 +265,6 @@ def sq_kiosk(m: Model):
 def sq_kiosk_burnt(m: Model):
     """Тот же киоск после пожара: обугленный, без стекла, крыша просела."""
     _kiosk(m, True)
-
-
-@model
-def sq_frozen_fire(m: Model):
-    """Застывшее пламя: языки огня, остановленные в движении (фасад киоска, +Z)."""
-    m.floor_shadow = False
-    rnd = random.Random(11)
-    for k in range(16):
-        x = rnd.uniform(-1.3, 1.3)
-        h = rnd.uniform(0.6, 1.8)
-        y0 = rnd.uniform(0.9, 1.4)
-        z = 1.3 + rnd.uniform(-0.1, 0.25)
-        # Язык: цепочка эллипсоидов, сужается и изгибается кверху.
-        bend = rnd.uniform(-0.25, 0.25)
-        for j in range(6):
-            t = j / 5
-            r = 0.16 * (1 - t * 0.85) + 0.02
-            m.ellipsoid((x + bend * t * t, y0 + h * t, z + 0.08 * math.sin(t * 3 + k)), (r, h / 6 + 0.04, r * 0.7),
-                        "fire_frozen", seg=10, rot=(0, 0, -bend * 40 * t))
 
 
 @model
@@ -342,21 +326,17 @@ def _branch(m, rnd, start, direction, length, radius, depth):
 def sq_tree_bare(m: Model):
     """Голое дерево 7 м: ствол с корневыми наплывами и ветвление в четыре порядка."""
     rnd = random.Random(23)
-    m.cyl((0, 0.15, 0), 0.32, 0.3, "bark", seg=10, radius_top=0.2)
+    m.floor_shadow = False
+    m.cyl((0, 0.15, 0), 0.3, 0.3, "bark", seg=10, radius_top=0.2)
     for k in range(5):
         a = k / 5 * math.tau
-        _tube(m, (0, 0.25, 0), (math.cos(a) * 0.45, 0.0, math.sin(a) * 0.45), 0.08, "bark", seg=6)
+        _tube(m, (0, 0.25, 0), (math.cos(a) * 0.38, 0.02, math.sin(a) * 0.38), 0.07, "bark", seg=6)
     _tube(m, (0, 0.2, 0), (0.08, 2.6, 0.05), 0.17, "bark", seg=10)
     for k in range(4):
         a = k / 4 * math.tau + 0.4
         d = [math.cos(a) * 0.55, 0.8, math.sin(a) * 0.55]
         n = math.sqrt(sum(c * c for c in d))
         _branch(m, rnd, (0.08, 2.5, 0.05), [c / n for c in d], 1.7, 0.1, 1)
-    # Решётка приствольного круга.
-    for k in range(12):
-        a = k / 12 * math.tau
-        m.box((math.cos(a) * 0.7, 0.02, math.sin(a) * 0.7), (0.4, 0.03, 0.05), "cast_iron", bevel=0.005,
-              rot=(0, -math.degrees(a) + 90, 0))
 
 
 @model
@@ -478,6 +458,96 @@ def sq_clock_hand_minute(m: Model):
     _hand(m, 1.3, 0.12)
 
 
+def _gear(m: Model, c, radius, teeth, mat="brass", thick=0.035, spokes=4, phase=0.0):
+    """Шестерня в плоскости XY (ось — вдоль Z): обод, зубья, спицы, ступица с осью."""
+    x, y, z = c
+    rim = max(0.012, radius * 0.09)
+    m.torus((x, y, z), radius - rim, rim, mat, seg=max(16, teeth), seg_minor=6, rot=(90, 0, 0))
+    tooth = 2 * math.pi * radius / teeth * 0.5
+    for k in range(teeth):
+        a = phase + k / teeth * math.tau
+        m.box((x + math.cos(a) * (radius + rim * 0.6), y + math.sin(a) * (radius + rim * 0.6), z),
+              (rim * 2.2, tooth, thick), mat, bevel=0.002, rot=(0, 0, math.degrees(a)))
+    for k in range(spokes):
+        a = phase + k / spokes * math.pi
+        m.box((x, y, z), (radius * 2 - rim * 2, rim * 1.1, thick * 0.6), mat, bevel=0.002,
+              rot=(0, 0, math.degrees(a)))
+    m.cyl((x, y, z), radius * 0.18 + 0.01, thick * 1.6, mat, seg=14, rot=(90, 0, 0), bevel=0.003)
+    m.cyl((x, y, z - 0.08), 0.012, 0.2, "metal", seg=8, rot=(90, 0, 0))
+
+
+@model
+def sq_clock_mechanism(m: Model):
+    """Часовой механизм башни у её подножия: шкаф из чугуна и тёмного дерева, открытые шестерни,
+    анкер и маятник, малый циферблат с гнёздами стрелок, гири на цепях и заводная рукоять (фасад на +Z)."""
+    m.floor_shadow = True
+    W, H, D = 1.3, 2.05, 0.52
+    # Цоколь и карниз.
+    m.box((0, 0.08, 0), (W + 0.12, 0.16, D + 0.1), "stone_dark", bevel=0.02)
+    m.box((0, 0.2, 0), (W + 0.04, 0.08, D + 0.04), "cast_iron", bevel=0.01)
+    m.box((0, H - 0.04, 0), (W + 0.14, 0.08, D + 0.12), "cast_iron", bevel=0.015)
+    m.box((0, H + 0.04, 0), (W + 0.06, 0.08, D + 0.06), "wood_dark", bevel=0.01)
+    for k in range(9):                                                             # фронтон-ступенька
+        w = 0.9 - k * 0.09
+        m.box((0, H + 0.1 + k * 0.025, 0.02), (w, 0.025, D * 0.6), "wood_dark", bevel=0.004)
+    # Угловые колонки с базами и капителями.
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            cx, cz = sx * (W / 2 - 0.04), sz * (D / 2 - 0.04)
+            m.cyl((cx, 1.1, cz), 0.035, 1.75, "cast_iron", seg=10)
+            m.box((cx, 0.27, cz), (0.1, 0.06, 0.1), "brass", bevel=0.005)
+            m.box((cx, 1.95, cz), (0.1, 0.06, 0.1), "brass", bevel=0.005)
+    # Задняя стенка и боковины (дерево с филёнками).
+    m.box((0, 1.1, -D / 2 + 0.02), (W - 0.06, 1.75, 0.03), "wood_dark", bevel=0.005)
+    for sx in (-1, 1):
+        m.box((sx * (W / 2 - 0.02), 1.1, 0), (0.03, 1.75, D - 0.08), "wood_dark", bevel=0.005)
+        for y in (0.7, 1.5):
+            m.box((sx * (W / 2 + 0.002), y, 0), (0.012, 0.55, D - 0.2), "door_wood", bevel=0.004)
+    # Рама механизма: латунные стойки и поперечины.
+    for x in (-0.48, 0.48):
+        m.box((x, 1.35, 0.0), (0.05, 1.1, 0.04), "brass", bevel=0.004)
+    for y in (0.82, 1.88):
+        m.box((0, y, 0.0), (1.0, 0.05, 0.04), "brass", bevel=0.004)
+    m.box((0, 1.35, -0.12), (0.98, 1.08, 0.02), "cast_iron", bevel=0.004)        # задняя пластина
+    # Шестерни (передний и задний ряд, зацеплены по ободам).
+    _gear(m, (-0.2, 1.42, 0.06), 0.27, 30, phase=0.05)
+    _gear(m, (0.2, 1.17, 0.1), 0.16, 18, phase=0.1)
+    _gear(m, (0.27, 1.6, 0.03), 0.13, 14, phase=0.2, spokes=3)
+    _gear(m, (-0.28, 1.02, 0.12), 0.12, 14, phase=0.0, spokes=3)
+    _gear(m, (0.0, 1.72, 0.12), 0.09, 12, mat="metal", spokes=2)
+    _gear(m, (0.33, 0.96, 0.03), 0.08, 10, mat="metal", spokes=2)
+    # Анкер (вилка спуска) над маятником.
+    m.box((0, 1.0, 0.16), (0.36, 0.03, 0.02), "metal", bevel=0.003, rot=(0, 0, 8))
+    for sx in (-1, 1):
+        m.box((sx * 0.17, 0.96, 0.16), (0.025, 0.08, 0.02), "metal", bevel=0.003)
+    # Маятник: стержень и диск в нижнем отсеке.
+    _tube(m, (0, 0.98, 0.17), (0.04, 0.45, 0.17), 0.008, "brass", seg=6)
+    m.cyl((0.045, 0.42, 0.17), 0.09, 0.025, "brass", seg=24, rot=(90, 0, 0), bevel=0.004)
+    # Гири на цепях (по бокам маятника).
+    for x, low in ((-0.36, 0.55), (0.36, 0.7)):
+        for k in range(int((1.8 - low) / 0.035)):
+            yk = 1.8 - k * 0.035
+            m.box((x, yk, 0.14), (0.012, 0.03, 0.006 if k % 2 else 0.018), "metal", bevel=0.0)
+        m.cyl((x, low - 0.12, 0.14), 0.05, 0.24, "cast_iron", seg=14, bevel=0.006)
+        m.cyl((x, low + 0.005, 0.14), 0.015, 0.03, "brass", seg=8)
+    # Малый циферблат над рамой: гнёзда для двух стрелок.
+    m.box((0, 2.0, D / 2 - 0.02), (0.5, 0.36, 0.04), "wood_dark", bevel=0.01)
+    m.cyl((0, 2.0, D / 2 + 0.005), 0.15, 0.02, "paper", seg=32, rot=(90, 0, 0))
+    m.torus((0, 2.0, D / 2 + 0.016), 0.155, 0.012, "brass", seg=32, seg_minor=6, rot=(90, 0, 0))
+    for k in range(12):
+        a = k / 12 * math.tau
+        m.box((math.sin(a) * 0.12, 2.0 + math.cos(a) * 0.12, D / 2 + 0.017), (0.012, 0.03 if k % 3 else 0.045, 0.004),
+              "black", bevel=0.0, rot=(0, 0, -math.degrees(a)))
+    for k, rr in enumerate((0.03, 0.02)):                                          # два гнезда
+        m.cyl((0, 2.0, D / 2 + 0.02 + k * 0.01), rr, 0.012, "brass" if k == 0 else "metal", seg=12, rot=(90, 0, 0))
+    # Заводная рукоять справа.
+    _tube(m, (W / 2 + 0.01, 1.3, 0.05), (W / 2 + 0.12, 1.3, 0.05), 0.018, "metal", seg=8)
+    _tube(m, (W / 2 + 0.12, 1.3, 0.05), (W / 2 + 0.12, 1.08, 0.12), 0.016, "metal", seg=8)
+    m.cyl((W / 2 + 0.17, 1.08, 0.12), 0.025, 0.1, "wood_dark", seg=10, rot=(0, 0, 90), bevel=0.005)
+    # Латунная табличка на цоколе.
+    m.box((0, 0.42, D / 2 + 0.005), (0.6, 0.12, 0.01), "brass", bevel=0.003)
+
+
 # ================================================================================================
 # Люди: застывшая толпа и Смотритель
 # ================================================================================================
@@ -486,11 +556,18 @@ def _figure(m: Model, coat, skin, height=1.75, coat_len=0.55, hat=False, umbrell
     """Человек без лица: ноги, пальто-колокол, руки, голова. step — шаг (0 — стоит), arms — поза рук."""
     s = height / 1.75
     hip = 0.88 * s
+    trousers = coat if coat_len > 0.8 else "coat_dark"
     for side in (-1, 1):
-        f = step * side
-        m.cyl((side * 0.09 * s, hip / 2, f * 0.15), 0.065 * s, hip, coat if coat_len > 0.8 else "coat_dark", seg=10,
-              radius_top=0.075 * s, rot=(f * 18, 0, 0))
-        m.box((side * 0.09 * s, 0.04, f * 0.3 + 0.05 * s), (0.1 * s, 0.08, 0.26 * s), "black", bevel=0.03)
+        f = step * side                                  # +1 — нога впереди, -1 — сзади
+        x = side * 0.09 * s
+        hip_pt = (x, hip, 0.0)
+        ankle = (x, 0.09 * s, f * 0.2 * s)
+        knee = (x, hip * 0.5, f * 0.1 * s + 0.035 * s)   # колено чуть вперёд
+        _tube(m, hip_pt, knee, 0.072 * s, trousers, seg=10)
+        _tube(m, knee, ankle, 0.058 * s, trousers, seg=10)
+        m.ellipsoid(knee, (0.07 * s, 0.07 * s, 0.07 * s), trousers, seg=10)
+        # Ботинок стоит на земле: подошва на y = 0, носок вперёд.
+        m.box((x, 0.045 * s, ankle[2] + 0.05 * s), (0.105 * s, 0.09 * s, 0.27 * s), "black", bevel=0.03)
     shoulder = 1.45 * s
     bottom = shoulder - coat_len * height
     m.cyl((0, (shoulder + bottom) / 2, 0), 0.25 * s, shoulder - bottom, coat, seg=18, radius_top=0.2 * s)

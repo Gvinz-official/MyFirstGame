@@ -361,12 +361,16 @@ def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(),
     # Карниз, межэтажный пояс и цоколь.
     band_list = ((h - 0.2, 0.4, 0.35), (3.6, 0.25, 0.12), (0.3, 0.6, 0.06)) if bands else ((h - 0.2, 0.4, 0.35),)
     for k, (y, hh, out) in enumerate(band_list):
-        cu = (a + b) / 2
-        if side in ("N", "S"):
-            size = (b - a, hh, out * 2)
-        else:
-            size = (out * 2, hh, b - a)
-        mesh(FACADE_NODE, f"{name}Band{k}", _face_point(side, plane, cu, y, 0.0), size, TRIM_R[0], reality=TRIM_R)
+        spans = [(a, b)]
+        if door and y - hh / 2 < door[2]:                       # пояс не перекрывает дверной проём
+            spans = [(a, door[0] - door[1] / 2), (door[0] + door[1] / 2, b)]
+        for j, (u0, u1) in enumerate(spans):
+            if u1 - u0 < 0.01:
+                continue
+            cu = (u0 + u1) / 2
+            size = (u1 - u0, hh, out * 2) if side in ("N", "S") else (out * 2, hh, u1 - u0)
+            mesh(FACADE_NODE, f"{name}Band{k}{'_' + str(j) if j else ''}", _face_point(side, plane, cu, y, 0.0), size,
+                 TRIM_R[0], reality=TRIM_R)
     # Окна этажей.
     n = 0
     floors = [y for y in (floors or (5.0, 8.2, 11.4)) if y + 1.4 < h - 0.4]
@@ -384,12 +388,21 @@ def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(),
             u = a + (i + 0.5) * (b - a) / max(1, int((b - a) // 5.5))
             if door and abs(u - door[0]) < door[1] / 2 + 1.5:
                 continue
-            p = _face_point(side, plane, u, 1.55, 0.03)
-            size = (2.2, 2.0, 0.05) if side in ("N", "S") else (0.05, 2.0, 2.2)
-            mesh(FACADE_NODE, f"{name}Shop{i}", p, size, SQ["glass_dark"])
-            mesh(FACADE_NODE, f"{name}ShopBack{i}", _face_point(side, plane, u, 1.55, 0.006),
-                 (2.2, 2.0, 0.01) if side in ("N", "S") else (0.01, 2.0, 2.2), SQ["void"])
-            picture(MEM, f"{name}ShopLit{i}", _face_point(side, plane, u, 1.55, 0.012), (2.1, 1.9),
+            # Витрина: низ на 1.0 м (над цоколем), подоконник, рама и перемычка.
+            yc, sw, sh = 1.75, 2.2, 1.5
+            ns = side in ("N", "S")
+            p = _face_point(side, plane, u, yc, 0.03)
+            mesh(FACADE_NODE, f"{name}Shop{i}", p, (sw, sh, 0.05) if ns else (0.05, sh, sw), SQ["glass_dark"])
+            mesh(FACADE_NODE, f"{name}ShopBack{i}", _face_point(side, plane, u, yc, 0.006),
+                 (sw, sh, 0.01) if ns else (0.01, sh, sw), SQ["void"])
+            mesh(FACADE_NODE, f"{name}ShopSill{i}", _face_point(side, plane, u, yc - sh / 2 - 0.05, 0.08),
+                 (sw + 0.3, 0.1, 0.16) if ns else (0.16, 0.1, sw + 0.3), TRIM_R[0], reality=TRIM_R)
+            mesh(FACADE_NODE, f"{name}ShopHead{i}", _face_point(side, plane, u, yc + sh / 2 + 0.08, 0.05),
+                 (sw + 0.3, 0.16, 0.1) if ns else (0.1, 0.16, sw + 0.3), TRIM_R[0], reality=TRIM_R)
+            for e in (-1, 1):
+                mesh(FACADE_NODE, f"{name}ShopJamb{i}_{e + 1}", _face_point(side, plane, u + e * (sw / 2 + 0.06), yc, 0.05),
+                     (0.12, sh + 0.1, 0.1) if ns else (0.1, sh + 0.1, 0.12), TRIM_R[0], reality=TRIM_R)
+            picture(MEM, f"{name}ShopLit{i}", _face_point(side, plane, u, yc, 0.012), (sw - 0.1, sh - 0.1),
                     LIT_M[(i + int(a)) % len(LIT_M)], yaw=YAW[side], emission=1.0)
 
 
@@ -498,14 +511,9 @@ clock = S.node("ClockMechanism", "StaticBody3D", HALL, {
     "installed_dialogue": DLG_Q["clock_installed"], "wrong_hour_dialogue": DLG_Q["clock_wrong"],
     "solved_dialogue": DLG_Q["clock_solved"], "after_dialogue": DLG_Q["clock_after"]},
     node_paths=["hour_hand", "minute_hand", "bell_point"])
-S.node("Collision", "CollisionShape3D", clock, {"transform": tf((0, 0.9, 0)), "shape": box_shape((1.3, 1.8, 0.5))})
-mesh(clock, "Cabinet", (0, 0.9, 0), (1.3, 1.8, 0.5), SQ["cast_iron"])
-for k, (x, y, r) in enumerate([(-0.25, 1.2, 0.28), (0.22, 0.95, 0.2), (0.0, 0.55, 0.24), (0.3, 1.45, 0.14)]):
-    S.node(f"Gear{k}", "MeshInstance3D", clock, {
-        "transform": tf((x, y, 0.27), 0, 90),
-        "mesh": S.sub("CylinderMesh", {"material": SQ["gears"], "top_radius": f(r), "bottom_radius": f(r),
-                                       "height": "0.05", "radial_segments": "12"}, key=("gear", r))})
-label(clock, "Plate", (0, 1.72, 0.26), "ЧАСОВОЙ МЕХАНИЗМ", size=20, pixel=0.0025, rgb=(0.85, 0.75, 0.5))
+S.node("Collision", "CollisionShape3D", clock, {"transform": tf((0, 1.2, 0)), "shape": box_shape((1.45, 2.4, 0.62))})
+S.node("Model", None, clock, {}, instance=MODEL("sq_clock_mechanism"))
+label(clock, "Plate", (0, 0.42, 0.277), "ЧАСОВОЙ МЕХАНИЗМ", size=20, pixel=0.0018, rgb=(0.22, 0.14, 0.06))
 S.node("MechLight", "OmniLight3D", HALL, {"transform": tf((-4.3, 2.4, -20.8)), "light_color": color(0.9, 0.8, 0.6),
                                           "light_energy": "0.5", "omni_range": "3.5"})
 
@@ -554,15 +562,31 @@ kiosk = prop(MEM, "Kiosk", KIOSK_POS, KIOSK_SHAPE, yaw=KIOSK_YAW, script=FLAG_AC
     "sound": SND("sfx/fire_hiss.wav"), "missing_dialogue": DLG_Q["kiosk_missing"],
     "done_dialogue": DLG_Q["kiosk_done"], "after_dialogue": DLG_Q["kiosk_after"]})
 fire = flag_group(MEM, "FrozenFire", "square_fire_out", when_set=False)
-S.node("Model", None, fire, {"transform": tf(KIOSK_POS, KIOSK_YAW)}, instance=MODEL("sq_frozen_fire"))
+FLAME_MAT = S.ext_res("ShaderMaterial", "res://assets/materials/fx/fire_flame.tres")
+for k, (x, y0, z, w, h) in enumerate([
+        (-12.6, 0.95, -7.0, 1.0, 1.8), (-12.55, 0.95, -6.3, 1.3, 2.4), (-12.6, 0.95, -5.5, 1.1, 2.0),
+        (-12.65, 0.95, -4.85, 0.9, 1.6), (-13.4, 2.5, -6.6, 1.2, 1.6), (-14.2, 2.5, -5.6, 1.0, 1.3),
+        (-13.0, 2.5, -5.3, 0.9, 1.4), (-13.6, 0.4, -4.55, 0.9, 1.7), (-14.6, 0.5, -4.55, 0.8, 1.4),
+        (-13.8, 0.5, -7.45, 0.9, 1.6), (-12.2, 0.0, -6.1, 0.6, 0.7)]):
+    S.node(f"Flame{k}", "MeshInstance3D", fire, {
+        "transform": tf((x, y0 + h / 2, z)), "cast_shadow": "0",
+        "mesh": S.sub("QuadMesh", {"material": FLAME_MAT, "size": f"Vector2({f(w)}, {f(h)})"}, key=("flame", w, h))})
+SPARK = S.sub("QuadMesh", {"size": "Vector2(0.035, 0.035)", "material": S.sub("StandardMaterial3D", {
+    "shading_mode": "0", "billboard_mode": "1", "albedo_color": color(1.0, 0.62, 0.22)})})
+S.node("Sparks", "CPUParticles3D", fire, {
+    "transform": tf((-13.3, 1.8, -6.0)), "amount": "45", "lifetime": "2.4", "mesh": SPARK, "emission_shape": "3",
+    "emission_box_extents": "Vector3(0.7, 0.9, 1.3)", "direction": "Vector3(0, 1, 0)", "spread": "30.0",
+    "gravity": "Vector3(0, 0.45, 0)", "initial_velocity_min": "0.3", "initial_velocity_max": "1.0",
+    "scale_amount_min": "0.5", "scale_amount_max": "1.6"})
 S.node("FireLight", "OmniLight3D", fire, {"transform": tf((-12.0, 2.0, -6.0)), "light_color": color(1.0, 0.5, 0.15),
-                                          "light_energy": "2.2", "omni_range": "8.0"})
+                                          "light_energy": "2.2", "omni_range": "8.0",
+                                          "script": S.ext_res("Script", "res://scripts/fx/fire_light.gd")})
 hand_m = flag_group(MEM, "MinuteHandSpot", "square_fire_out")
 mh = S.node("MinuteHandPickup", None, hand_m, {
     "transform": tf((-12.62, 1.0, -6.1), 20, -90), "item_flag": '&"square_minute_hand"',
     "display_name": '"минутная стрелка"', "pickup_dialogue": DLG_Q["minute_hand"]}, instance=PICKUP)
 S.node("Model", None, mh, {"transform": scaled((0, 0, 0), 0.6)}, instance=MODEL("sq_clock_hand_minute"))
-picture(PROPS, "KioskSignR", (-12.22, 2.62, -6.0), (2.2, 0.4), "sq_kiosk_sign.png", yaw=90)
+picture(PROPS, "KioskSignR", (-12.70, 2.77, -6.0), (2.3, 0.38), "sq_kiosk_sign.png", yaw=90)
 
 # ================================================================================================
 # Трамвай и остановка: двери открывает чужое воспоминание (memory_006), внутри — часовая стрелка.
@@ -589,8 +613,9 @@ S.node("Model", None, hh, {"transform": scaled((0, 0, 0), 0.6)}, instance=MODEL(
 STOP = (-1.0, 0, 16.6)
 prop(PROPS, "TramStop", STOP, [((0, 0.25, 0.3), (3.2, 0.5, 0.6), None), ((-1.6, 1.4, 0), (0.15, 2.8, 0.15), None),
                                ((1.6, 1.4, 0), (0.15, 2.8, 0.15), None)], yaw=180, model="sq_tram_stop")
-picture(PROPS, "Timetable", (-2.6, 1.55, 16.76), (0.5, 0.7), "sq_timetable.png", emission=0.15)
-examine_zone(".", "TimetableLook", (-2.6, 1.55, 16.8), (0.6, 0.8, 0.1), DLG_Q["timetable"], "Прочитать расписание")
+# Расписание наклеено на заднее стекло навеса (лицом к площади).
+picture(PROPS, "Timetable", (-2.2, 1.5, 17.165), (0.5, 0.7), "sq_timetable.png", yaw=180, emission=0.15)
+examine_zone(".", "TimetableLook", (-2.2, 1.5, 17.1), (0.6, 0.8, 0.1), DLG_Q["timetable"], "Прочитать расписание")
 # Мальчик из чужого воспоминания (только в MEMORY) и его воспоминание на скамье.
 examinable(MEM, "Boy", (-0.2, 0, 16.2), [((0, 0.65, 0), (0.6, 1.3, 0.5), None)], DLG_Q["boy"], "Посмотреть на мальчика",
            yaw=180, model="sq_person_child")
@@ -659,15 +684,16 @@ for k, z in enumerate((-7.5, -0.6)):
 # ================================================================================================
 col = examinable(PROPS, "AdColumn", (12.0, 0, -10.0), [((0, 1.7, 0), (1.5, 3.4, 1.5), None)], DLG_Q["ad_column"],
                  "Посмотреть афиши", model="sq_ad_column")
-for k, (img, ang) in enumerate((("sq_poster_circus.png", 200), ("sq_poster_missing.png", 250),
-                                ("sq_poster_concert.png", 300))):
-    a = math.radians(ang)
-    picture(PROPS, f"Poster{k}", (12.0 + math.sin(a) * 0.72, 1.75, -10.0 + math.cos(a) * 0.72), (0.62, 0.88), img,
-            yaw=ang)
+# Афиши наклеены прямо на цилиндр тумбы (развёртка sq_ad_column_wrap.png).
+S.node("PosterWrap", "MeshInstance3D", PROPS, {
+    "transform": tf((12.0, 1.55, -10.0)),
+    "mesh": S.sub("CylinderMesh", {"material": picture_mat("sq_ad_column_wrap.png", rough=0.9), "top_radius": "0.528",
+                                   "bottom_radius": "0.528", "height": "2.4", "radial_segments": "40", "rings": "1",
+                                   "cap_top": "false", "cap_bottom": "false"})})
 for i, (x, z) in enumerate([(-17.5, -15), (-17.5, 4), (-17.5, 17), (17.5, -15), (17.5, 6), (17.5, 17)]):
     prop(PROPS, f"Planter{i}", (x, 0, z), [((0, 0.6, 0), (1.6, 1.2, 1.6), None)], model="sq_planter")
-    prop(PROPS, f"Tree{i}", (x, 1.15, z), [], collide=False, model="sq_tree_bare")
-    S.nodes[-1] = S.nodes[-1].replace(tf((x, 1.15, z)), tf((x, 1.15, z), RNG.uniform(0, 360)))
+    prop(PROPS, f"Tree{i}", (x, 0.7, z), [], collide=False, model="sq_tree_bare")
+    S.nodes[-1] = S.nodes[-1].replace(tf((x, 0.7, z)), tf((x, 0.7, z), RNG.uniform(0, 360)))
 for i, x in enumerate((-4.5, -2.25, 2.25, 4.5)):
     prop(PROPS, f"Bollard{i}", (x, 0, 22.6), [((0, 0.45, 0), (0.4, 0.9, 0.4), None)], model="sq_bollard")
 
@@ -683,8 +709,7 @@ for i, (x, z) in enumerate(LAMPS):
              "omni_range": "13.0", "omni_attenuation": "1.0"}
     if i in SHADOWED:
         props.update({"shadow_enabled": "true", "shadow_bias": "0.08", "shadow_normal_bias": "1.5",
-                      "shadow_blur": "1.5", "distance_fade_enabled": "true", "distance_fade_begin": "30.0",
-                      "distance_fade_shadow": "20.0", "distance_fade_length": "8.0"})
+                      "shadow_blur": "1.0"})
     if i in FLICKERING:
         props.update({"script": FLICKER, "buzz": SND("sfx/flicker_buzz.wav"), "min_gap": "2.5", "max_gap": "8.0"})
     else:
