@@ -408,7 +408,18 @@ set_height(3.2)
 # Над шлюзом зал ядра выше — над дверью стена до 8 м уже построена; потолок шлюза — свой.
 
 # Цветная полоса-плинтус вдоль коридоров (красная в настоящем, голубая в воспоминании).
-for k, (c, s) in enumerate([((-1.99, 0.15, -1.0), (0.02, 0.3, 42)), ((1.99, 0.15, -1.0), (0.02, 0.3, 42)),
+def _stripe_runs(x, z0, z1, doors, half=0.6):
+    """Полоса вдоль стены x от z0 до z1 с разрывами в дверных проёмах."""
+    cur, out = z0, []
+    for dz in sorted(doors):
+        out.append(((x, 0.15, (cur + dz - half) / 2), (0.02, 0.3, dz - half - cur)))
+        cur = dz + half
+    out.append(((x, 0.15, (cur + z1) / 2), (0.02, 0.3, z1 - cur)))
+    return out
+
+
+for k, (c, s) in enumerate(_stripe_runs(-1.99, -22.0, 20.0, (-6.0, 4.0, 14.5)) +
+                           _stripe_runs(1.99, -22.0, 20.0, (-16.0,)) + [
                             ((47, 0.15, -45.99), (22, 0.3, 0.02)), ((47, 0.15, -42.01), (22, 0.3, 0.02)),
                             ((54.01, 0.15, -61), (0.02, 0.3, 30)), ((57.99, 0.15, -61), (0.02, 0.3, 34)),
                             ((49, 0.15, -76.01), (18, 0.3, 0.02)), ((49, 0.15, -79.99), (18, 0.3, 0.02))]):
@@ -531,7 +542,7 @@ examinable(MEM, "ReceptionM", (-4.5, 0, 25.5), [((0, 0.6, 0), (2.5, 1.2, 0.75), 
 badge = S.node("Badge", None, MEM, {"transform": tf((-4.2, 1.16, 25.6), 20), "item_flag": '&"archive_pass"',
                                      "display_name": '"пропуск"', "pickup_dialogue": DQ["badge"]}, instance=PICKUP)
 S.node("Model", None, badge, {"transform": tf((0, -0.02, 0))}, instance=MODEL("ar_badge"))
-prop(PROPS, "ReceptionChair", (-4.5, 0, 24.6), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=180,
+prop(PROPS, "ReceptionChair", (-4.5, 0, 24.6), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=0,
      model="ar_office_chair")
 # Стеклянная перегородка с турникетом (z = 23).
 for k, (x0, x1) in enumerate(((-8.0, -1.0), (1.0, 8.0))):
@@ -579,7 +590,7 @@ examinable(PROPS, "LabCapsule", (-9.8, 0, 12.0), [((0, 1.0, 0), (1.1, 2.0, 1.1),
 prop(PROPS, "LabChair", (-7.0, 0, 17.4), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=200, model="ar_office_chair")
 prop(PROPS, "LabCabinet", (-11.6, 0, 18.5), [((0, 0.65, 0), (0.65, 1.3, 0.5), None)], yaw=90,
      model="ar_file_cabinet")
-prop(PROPS, "LabDesk", (-6.5, 0, 9.55), [((0, 0.4, 0), (1.6, 0.8, 0.8), None)], yaw=180, model="ar_lab_desk")
+prop(PROPS, "LabDesk", (-6.5, 0, 9.55), [((0, 0.4, 0), (1.6, 0.8, 0.8), None)], yaw=0, model="ar_lab_desk")
 examinable(MEM, "StaffLab", (-8.3, 0, 16.6), [((0, 0.9, 0), (0.55, 1.8, 0.45), None)], DQ["staff"], "Посмотреть",
            yaw=20, model="ar_staff")
 cand = S.node("Candles", None, MEM, {"transform": tf((-6.4, 0.95, 18.45), 15), "item_flag": '&"archive_candles"',
@@ -592,9 +603,9 @@ S.node("Model", None, cand, instance=MODEL("ar_candles"))
 area(".", "OfficeEnter", (-3.0, 1.0, 4.0), (1.2, 2.0, 1.4), DLG_TRIGGER, {"dialogue": DQ["office"],
                                                                           "played_flag": '&"ar_office_entered"'})
 desk = examinable(PROPS, "EliasDesk", (-8.5, 0, 4.0), [((0, 0.4, 0), (1.6, 0.8, 0.8), None)], DQ["office_desk"],
-                  "Осмотреть стол", yaw=90, model="ar_lab_desk")
-picture(PROPS, "EliasPhoto", (-8.3, 0.9, 3.35), (0.2, 0.14), "family_photo_restored.jpg", yaw=60, pitch=-12)
-prop(PROPS, "EliasChair", (-9.4, 0, 4.0), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=-90, model="ar_office_chair")
+                  "Осмотреть стол", yaw=-90, model="ar_lab_desk")
+picture(PROPS, "EliasPhoto", (-8.7, 0.9, 3.35), (0.2, 0.14), "family_photo_restored.jpg", yaw=-60, pitch=-12)
+prop(PROPS, "EliasChair", (-9.4, 0, 4.0), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=90, model="ar_office_chair")
 for k, z in enumerate((7.8, 7.0)):
     prop(PROPS, f"OfficeCab{k}", (-11.6, 0, z), [((0, 0.65, 0), (0.65, 1.3, 0.5), None)], yaw=90,
          model="ar_file_cabinet")
@@ -618,7 +629,7 @@ table = prop(PROPS, "BirthdayTable", (-7.5, 0, -6.5), [((0, 0.38, 0), (1.2, 0.76
                  "done_dialogue": DQ["table_done"], "after_dialogue": DQ["table_after"]})
 for k, (x, z, yaw) in enumerate(((-8.5, -6.5, 90), (-6.5, -6.5, -90), (-7.5, -7.6, 0))):
     prop(PROPS, f"LoungeChair{k}", (x, 0, z), [((0, 0.45, 0), (0.45, 0.9, 0.45), None)], yaw=yaw, model="chair")
-prop(PROPS, "Fridge", (-11.55, 0, -2.0), [((0, 0.9, 0), (0.7, 1.8, 0.7), None)], yaw=90, model="fridge",
+prop(PROPS, "Fridge", (-11.6, 0, -2.0), [((0, 0.9, 0), (0.7, 1.8, 0.7), None)], yaw=180, model="fridge",
      script=EXAMINE, extra={"prompt": '"Осмотреть"', "dialogue": DQ["fridge"]})
 party = flag_group(MEM, "BirthdayDone", "archive_birthday_done")
 S.node("Cake", None, party, {"transform": tf((-7.5, 0.76, -6.5))}, instance=MODEL("ar_cake"))
@@ -764,7 +775,7 @@ S.node("Stealth", "Node3D", ".", {
 area(".", "AnnaEnter", (27.2, 1.0, -30.0), (1.2, 2.0, 1.4), DLG_TRIGGER, {"dialogue": DQ["anna_office"],
                                                                           "played_flag": '&"ar_anna_entered"'})
 prop(PROPS, "AnnaDesk", (31.0, 0, -26.5), [((0, 0.4, 0), (1.6, 0.8, 0.8), None)], yaw=0, model="ar_lab_desk")
-prop(PROPS, "AnnaChair", (31.0, 0, -25.6), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=0, model="ar_office_chair")
+prop(PROPS, "AnnaChair", (31.0, 0, -25.6), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=180, model="ar_office_chair")
 rec = S.node("Recorder", "StaticBody3D", PROPS, {
     "transform": tf((30.5, 0.775, -26.65), -10), "script": FLAG_ACTION, "prompt": '"Включить запись"',
     "set_flag": '&"archive_anna_heard"', "sound": SND("sfx/radio_static.wav"), "sound_volume_db": "-12.0",
@@ -818,7 +829,8 @@ S.node("BedModel", None, bed, {"transform": tf((28.0, 0, -46.0))}, instance=MODE
 bed_body = S.node("BedBody", "StaticBody3D", bed, {"transform": tf((28.0, 0.45, -46.0))})
 S.node("Collision", "CollisionShape3D", bed_body, {"shape": box_shape((1.0, 0.9, 2.05))})
 coat = flag_group(WARD_N, "Coat", "archive_room_coat")
-S.node("Raincoat", None, coat, {"transform": tf((33.5, 1.03, -38.32), 180)}, instance=MODEL("raincoat"))
+# Модель дождевика: низ подола ~0.84 м, верх ~1.46 м над началом координат, тонкий по X, лицом на +X.
+S.node("Raincoat", None, coat, {"transform": tf((33.5, 0.17, -38.29), 90)}, instance=MODEL("raincoat"))
 lamp = flag_group(WARD_N, "NightLight", "archive_room_light")
 S.node("Stand", None, lamp, {"transform": tf((28.0, 0, -47.75))}, instance=MODEL("nightstand_small"))
 stand_body = S.node("StandBody", "StaticBody3D", lamp, {"transform": tf((28.0, 0.25, -47.75))})

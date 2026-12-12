@@ -52,10 +52,21 @@ def sign(name, title, sub="", w=1024, h=256, bg=(232, 234, 236), fg=(30, 40, 52)
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, 28, h), fill=stripe)
     d.rectangle((6, 6, w - 7, h - 7), outline=(150, 155, 160), width=4)
-    center_text(d, (40, 10, w, h * (0.66 if sub else 1.0)), title, font(SANS, int(h * 0.36)), fg)
+    center_text(d, (40, 10, w, h * (0.66 if sub else 1.0)), title, fit(d, title, SANS, int(h * 0.36), w - 110), fg)
     if sub:
-        center_text(d, (40, h * 0.58, w, h - 10), sub, font(SANS_R, int(h * 0.17)), (90, 98, 108))
-    save(aged(im, 0.25, hash(name) % 100), name)
+        center_text(d, (40, h * 0.58, w, h - 10), sub, fit(d, sub, SANS_R, int(h * 0.17), w - 110), (90, 98, 108))
+    save(aged(im, 0.25, sum(map(ord, name)) % 100), name)
+
+
+def fit(d, text, path, size, max_w):
+    """Шрифт не крупнее size, при котором текст влезает в max_w пикселей."""
+    while size > 10:
+        f = font(path, size)
+        box = d.textbbox((0, 0), text, font=f)
+        if box[2] - box[0] <= max_w:
+            return f
+        size -= 2
+    return font(path, size)
 
 
 def logo():
