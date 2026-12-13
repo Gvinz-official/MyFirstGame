@@ -433,9 +433,9 @@ solid(STAIR, "LowerLanding", (17.3, YD - 0.05, 5.2), (1.6, 0.1, 3.6), SW["step"]
 solid(STAIR, "UpperLanding", (17.3, YU - 0.1, 5.2), (1.6, 0.2, 3.6), SW["step"])
 solid(STAIR, "StairCeiling", (15.7, 4.45, 5.2), (4.8, 0.1, 3.6), SW["wall"])
 mesh(STAIR, "Pit", (14.85, -3.5, 5.2), (3.5, 0.02, 1.0), SW["pit"])
-stairs(STAIR, "FlightDown", (13.2, 0.0, 4.05), 90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"])
-stairs(STAIR, "FlightUp", (13.2, 0.0, 6.35), 90, 1.3, 11, -0.15, 0.3, SW["step"], edge=SW["edge"], collide=False)
-stairs(STAIR, "FlightBelow", (16.5, YD, 6.35), -90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"], collide=False)
+stairs(STAIR, "FlightDown", (13.2, 0.0, 4.05), 90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"], soffit=True)
+stairs(STAIR, "FlightUp", (13.2, 0.0, 6.35), 90, 1.3, 11, -0.15, 0.3, SW["step"], edge=SW["edge"], collide=False, soffit=True)
+stairs(STAIR, "FlightBelow", (16.5, YD, 6.35), -90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"], collide=False, soffit=True)
 
 
 def _beam(name, a, b, size, material):
@@ -504,16 +504,22 @@ S.node("Bulb", "MeshInstance3D", STAIR, {"transform": tf((12.2, H - 0.28, 5.2)),
     "SphereMesh", {"radius": "0.045", "height": "0.09", "material": mat("bulb", (1.0, 0.85, 0.6), 1.0,
                                                                         emission=(1.0, 0.8, 0.5), energy=3.0)})})
 S.node("LandingLight", "OmniLight3D", LIGHTS, {"transform": tf((12.2, H - 0.4, 5.2)),
-                                               "light_color": color(1.0, 0.82, 0.6), "light_energy": "0.9",
+                                               "light_color": color(1.0, 0.82, 0.6), "light_energy": "1.2",
                                                "omni_range": "6.0", "shadow_enabled": "true"})
+# Лампа на нижнем полуэтаже: марш вниз не тонет в темноте.
+mesh(STAIR, "LowerLamp", (18.1, YD + 1.35, 4.0), (0.08, 0.12, 0.25), mat("bulb_wall", (1.0, 0.85, 0.6), 1.0,
+                                                                       emission=(1.0, 0.8, 0.5), energy=2.5))
+S.node("LowerLight", "OmniLight3D", LIGHTS, {"transform": tf((17.8, YD + 1.3, 4.0)),
+                                             "light_color": color(1.0, 0.8, 0.55), "light_energy": "0.8",
+                                             "omni_range": "5.0"})
 S.node("WindowLight", "OmniLight3D", LIGHTS, {"transform": tf((17.5, -0.2, 5.2)),
                                               "light_color": color(0.6, 0.7, 0.95), "light_energy": "0.6",
                                               "omni_range": "5.5"})
 # Зоны: на площадке — последняя реплика, на марше вниз — переход (Элиас идёт дальше, экран лишь моргает).
 leave = S.node("LeaveTrigger", "Area3D", ".", {"transform": tf((12.3, 1.0, 5.2)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", leave, {"shape": box_shape((1.6, 2.0, 3.4))})
-end = S.node("EndTrigger", "Area3D", ".", {"transform": tf((16.6, -0.6, 4.05)), "collision_layer": "0"})
-S.node("Shape", "CollisionShape3D", end, {"shape": box_shape((3.0, 2.6, 1.3))})
+end = S.node("EndTrigger", "Area3D", ".", {"transform": tf((14.9, -0.3, 4.05)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", end, {"shape": box_shape((1.2, 2.6, 1.3))})
 
 # ================================================================================================
 # Декорации: модели Poly Haven (CC0, assets/models/polyhaven/CREDITS.md). Следы жизни в квартире.

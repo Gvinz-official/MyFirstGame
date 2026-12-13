@@ -277,7 +277,7 @@ def ground_tiles(name, x0, x1, z0, z1, reality, tile=5.5, y=-0.05):
 
 
 ground_tiles("Plaza", -22, 22, -22, 22, COBBLE_R)
-ground_tiles("Street", -5, 5, 22, 37, (SQ["asphalt_r"], SQ["asphalt_m"]), tile=5.0)
+ground_tiles("Street", -5, 5, 22, 44, (SQ["asphalt_r"], SQ["asphalt_m"]), tile=5.0)
 ground_tiles("Steps", -14, 14, -22, -19.4, (SQ["paving_r"], SQ["paving_m"]), tile=4.7, y=-0.04)
 # Тротуары вдоль домов (чуть выше брусчатки).
 for name, c, s in (("WalkW", (-20.9, -0.02, 0), (2.2, 0.1, 44)), ("WalkE", (20.9, -0.02, 0), (2.2, 0.1, 44)),
@@ -443,7 +443,7 @@ house("S", 22, -22, -5, 13.0, 1, lit_r=(6,), lit_m=(0, 1, 2, 4, 5, 8, 9))
 house("S", 22, 5, 22, 14.0, 4, lit_m=(1, 2, 3, 5, 6, 7, 9))
 # Улица к школе: глухие стены домов по бокам.
 for sx, side in ((-5, "W"), (5, "E")):
-    house(side, sx, 22, 37, 12.0, 0 if sx < 0 else 5, shop=False, lit_m=(1, 3), name=f"Street{side}")
+    house(side, sx, 22, 44, 12.0, 0 if sx < 0 else 5, shop=False, lit_m=(1, 3), name=f"Street{side}")
 # Север: дома по сторонам от ратуши.
 house("N", -22, -22, -14, 13.5, 3, lit_r=(2,), lit_m=(0, 1, 3, 4, 5))
 house("N", -22, 14, 22, 13.5, 0, lit_m=(0, 2, 3, 4, 5))
@@ -453,9 +453,12 @@ picture(FACADE_NODE, "StreetPlate", (-4.97, 2.8, 23.6), (0.9, 0.3), "sq_street_p
 examine_zone(".", "StreetPlateLook", (-4.93, 2.8, 23.6), (0.1, 0.4, 1.0), DLG_Q["street_plate"], "Прочитать табличку")
 for i, x in enumerate((-2.6, 2.6)):
     prop(PROPS, f"StreetBarrier{i}", (x, 0, 34.5), [((0, 0.5, 0), (3.2, 1.0, 0.4), None)], model="sq_barrier")
-for i in range(3):
-    mesh(STATIC, f"StreetFog{i}", (0, 2.5, 35.8 + i * 0.5), (10, 5, 0.05), SQ["fog"])
-solid(STATIC, "StreetEnd", (0, 3, 37.2), (10, 6, 0.4), SQ["void"])
+# Улица уходит в туман: слои тумана один за другим, без плоской «стены».
+fog_layers(STATIC, "StreetFog", (0, 7.0, 35.6), 10.0, 14.0, 180, ((0.16, 0.18, 0.22), (0.62, 0.5, 0.42)),
+           count=6, spacing=1.3, alpha=0.3)
+solid(STATIC, "StreetEnd", (0, 6, 44.2), (10, 12, 0.4), SQ["void"])
+_sb = S.node("StreetBlock", "StaticBody3D", STATIC, {"transform": tf((0, 1.5, 35.0))})
+S.node("Collision", "CollisionShape3D", _sb, {"shape": box_shape((10.0, 3.0, 0.3))})
 # Невидимые границы над крышами не нужны: стены домов сплошные. Закрываем стыки на углах.
 for i, (c, s) in enumerate([((-22.25, 6, -22.25), (0.5, 12, 0.5)), ((22.25, 6, -22.25), (0.5, 12, 0.5)),
                             ((-22.25, 6, 22.25), (0.5, 12, 0.5)), ((22.25, 6, 22.25), (0.5, 12, 0.5))]):
@@ -512,7 +515,7 @@ for k, (x0, x1, z0, z1) in enumerate([(-5.0, 5.0, -27.5, -22.4), (-5.0, -1.7, -3
 solid(FOY, "Ceiling", (0, FY + FH + 0.05, -26.7), (10.4, 0.1, 8.8), FC[0], reality=FC)
 for k, (c, sz) in enumerate([((-5.1, FY + FH / 2, -26.7), (0.2, FH, 8.8)), ((5.1, FY + FH / 2, -26.7), (0.2, FH, 8.8)),
                              ((-3.35, FY + FH / 2, -31.1), (3.3, FH, 0.2)), ((3.35, FY + FH / 2, -31.1), (3.3, FH, 0.2)),
-                             ((0, FY + FH / 2 + 0.05, -31.1), (3.4, FH - 0.1, 0.2))]):
+                             ((0, (FY + 0.6 + FY + FH) / 2, -31.1), (3.4, FH - 0.6, 0.2))]):
     solid(FOY, f"Wall{k}", c, sz, FW[0], reality=FW)
 # Деревянные панели по низу стен и карниз.
 for k, (c, sz) in enumerate([((-4.99, FY + 0.6, -26.7), (0.02, 1.2, 8.6)), ((4.99, FY + 0.6, -26.7), (0.02, 1.2, 8.6)),
@@ -527,11 +530,23 @@ YB = FY - 14 * 0.15
 solid(FOY, "LowerFloor", (0, YB - 0.05, -33.6), (3.4, 0.1, 4.0), SQ["stone_dark"])
 for k, x in enumerate((-1.8, 1.8)):
     solid(FOY, f"StairWall{k}", (x, (YB + FY) / 2 - 0.4, -30.6), (0.2, FY - YB + 0.8, 6.2), SQ["stone_dark"])
-solid(FOY, "PassageCeiling", (0, FY + 0.15, -33.5), (3.8, 0.3, 4.4), SQ["stone_dark"])
+# Проход под стеной вестибюля: потолок поднят, чтобы игрок проходил в полный рост.
+solid(FOY, "PassageCeiling", (0, FY + 0.45, -33.5), (3.8, 0.3, 4.4), SQ["stone_dark"])
+for k, x in enumerate((-1.8, 1.8)):
+    solid(FOY, f"PassageSide{k}", (x, FY + 0.3, -33.4), (0.2, 0.6, 4.6), SQ["stone_dark"])
 mesh(FOY, "PassageDark", (0, YB + 1.1, -35.55), (3.4, 2.6, 0.05), FM["dark"])
-for k, x in enumerate((-1.68, 1.68)):                     # балюстрада вокруг проёма лестницы
-    mesh(FOY, f"Balustrade{k}", (x, FY + 0.45, -29.25), (0.12, 0.9, 3.5), SQ["stone_granite"])
-    mesh(FOY, f"BalCap{k}", (x, FY + 0.93, -29.25), (0.2, 0.06, 3.6), SQ["stone_granite"])
+_pe = S.node("PassageEnd", "StaticBody3D", FOY, {"transform": tf((0, YB + 1.3, -35.6))})
+S.node("Collision", "CollisionShape3D", _pe, {"shape": box_shape((3.4, 2.6, 0.2))})
+for k, x in enumerate((-1.68, 1.68)):                     # балюстрада вокруг проёма: балясины и поручень
+    mesh(FOY, f"BalPlinth{k}", (x, FY + 0.05, -29.25), (0.22, 0.1, 3.5), SQ["stone_granite"])
+    mesh(FOY, f"BalCap{k}", (x, FY + 0.93, -29.25), (0.2, 0.07, 3.6), FM["panel"])
+    for j in range(13):
+        z = -27.7 - j * 0.26
+        S.node(f"Baluster{k}_{j}", "MeshInstance3D", FOY, {"transform": tf((x, FY + 0.5, z)), "mesh": S.sub(
+            "CylinderMesh", {"top_radius": "0.035", "bottom_radius": "0.05", "height": "0.8", "radial_segments": "8",
+                             "material": FM["panel"]})})
+    for j, z in enumerate((-27.55, -31.0)):
+        mesh(FOY, f"BalPost{k}_{j}", (x, FY + 0.5, z), (0.16, 1.0, 0.16), SQ["stone_granite"])
     b = S.node(f"BalGuard{k}", "StaticBody3D", FOY, {"transform": tf((x, FY + 0.8, -29.25))})
     S.node("Collision", "CollisionShape3D", b, {"shape": box_shape((0.2, 1.6, 3.5))})
 picture(FOY, "ArchiveSign", (0, FY + 2.75, -30.98), (2.4, 0.5), "sq_archive_sign.png", emission=0.3)
@@ -550,20 +565,29 @@ for k in range(8):
 S.node("ChandelierLight", "OmniLight3D", FOY, {"transform": tf((0, FY + FH - 1.3, -26.0)),
                                                "light_color": color(1.0, 0.78, 0.5), "light_energy": "1.6",
                                                "omni_range": "11.0", "shadow_enabled": "true"})
-S.node("StairsLight", "OmniLight3D", FOY, {"transform": tf((0, YB + 1.5, -33.0)), "light_color": color(0.55, 0.65, 0.95),
-                                           "light_energy": "0.8", "omni_range": "5.0"})
+S.node("StairsLight", "OmniLight3D", FOY, {"transform": tf((0, YB + 2.3, -34.6)), "light_color": color(1.0, 0.72, 0.42),
+                                           "light_energy": "1.1", "omni_range": "6.0"})
+# Внизу — дверь архива под тусклой лампой (до неё игрок не доходит: переход случается на ступенях).
+for k, (c, sz) in enumerate([((-0.55, YB + 1.07, -35.45), (0.12, 2.14, 0.14)), ((0.55, YB + 1.07, -35.45), (0.12, 2.14, 0.14)),
+                             ((0, YB + 2.2, -35.45), (1.22, 0.14, 0.14))]):
+    mesh(FOY, f"ArchDoorFrame{k}", c, sz, FM["panel"])
+S.node("ArchDoor", None, FOY, {"transform": tf((-0.48, YB, -35.5), 90)}, instance=MODEL("door_panel"))
+mesh(FOY, "ArchLamp", (0, YB + 2.32, -35.45), (0.3, 0.1, 0.12), FM["lamp"])
+picture(FOY, "ArchDoorSign", (0, YB + 1.75, -35.448), (0.5, 0.16), "sq_archive_sign.png", emission=0.2)
+for k, x in enumerate((-1.69, 1.69)):                    # деревянные панели вдоль спуска
+    mesh(FOY, f"StairPanel{k}", (x, YB + 0.6, -33.6), (0.02, 1.2, 4.0), FM["panel"])
 prop(FOY, "Counter", (-3.9, FY, -26.4), [((0, 0.5, 0), (2.0, 1.0, 0.8), None)], yaw=90, model="reception_desk")
 deco(FOY, "CounterLamp", "desk_lamp_arm_01", (-4.1, FY + 1.0, -25.8), yaw=120, scale=0.9)
 deco(FOY, "CounterClip", "clipboard", (-3.75, FY + 1.0, -26.6), yaw=95)
 for k, z in enumerate((-24.6, -28.4)):
     prop(FOY, f"Bench{k}", (4.4, FY, z), [((0, 0.45, 0), (2.0, 0.9, 0.7), None)], yaw=-90, model="sq_bench")
 for k, (x, z) in enumerate([(-4.4, -23.1), (4.4, -23.1), (-4.4, -30.4), (4.4, -30.4)]):
-    deco(FOY, f"Plant{k}", "pachira_aquatica_01/b", (x, FY, z), scale=1.6, collide=(0.55, 1.1, 0.55))
+    potted_plant(FOY, f"Plant{k}", (x, FY, z))
 # Стена «пропавших»: объявления, которые никто не снял (левая стена).
 for k in range(9):
     z = -23.6 - (k % 3) * 0.75 - (k // 3) * 0.08 - (2.9 if k >= 6 else 0)
-    y = FY + 1.75 + (k // 3 % 2) * 0.72 - (0.72 if k >= 6 else 0)
-    picture(FOY, f"Missing{k}", (-4.98, y, z), (0.5, 0.7), "sq_poster_missing.png", yaw=90)
+    y = FY + 1.75 + (k // 3 % 2) * 0.72
+    picture(FOY, f"Missing{k}", (-4.965, y, z), (0.5, 0.7), "sq_poster_missing.png", yaw=90)
 for k, (x, z) in enumerate([(-1.9, -27.1), (1.9, -27.1)]):
     prop(FOY, f"Stanchion{k}", (x, FY, z), [((0, 0.5, 0), (0.25, 1.0, 0.25), None)], model="sq_bollard")
 FREAL = reality_group(FOY, "FoyerReality", REALITY)
@@ -573,7 +597,7 @@ for k, (x, z, yaw) in enumerate([(-1.0, -24.2, 30), (1.6, -25.4, -50), (-2.6, -2
 hall_area = S.node("HallTrigger", "Area3D", ".", {"transform": tf((0, 1.3, -23.6)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", hall_area, {"shape": box_shape((2.6, 2.0, 1.6))})
 S.nodes.append('[connection signal="body_entered" from="HallTrigger" to="." method="_on_hall_trigger_body_entered"]')
-exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((0, -0.4, -30.4)), "collision_layer": "0"})
+exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((0, -0.3, -29.3)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((3.2, 2.4, 1.4))})
 S.nodes.append('[connection signal="body_entered" from="ExitTrigger" to="." method="_on_exit_trigger_body_entered"]')
 

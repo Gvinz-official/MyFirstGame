@@ -44,6 +44,8 @@ func _ready() -> void:
 	_hint.modulate.a = 0.0
 	_saved.modulate.a = 0.0
 	DialogueManager.hint_requested.connect(_on_hint_requested)
+	if DialogueManager.current_line != null:  # реплика, начатая в прошлом уровне
+		_on_dialogue_line_started(DialogueManager.current_line)
 	SaveManager.game_saved.connect(_on_game_saved)
 	_create_stuck_label()
 	HintManager.availability_changed.connect(_on_hint_availability_changed)

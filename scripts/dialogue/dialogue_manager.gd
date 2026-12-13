@@ -46,6 +46,10 @@ func get_line_time(dialogue: DialogueData, index: int) -> float:
 	return maxf(line.duration, voiced) if line.duration > 0.0 else voiced
 
 
+## Реплика, которая звучит сейчас (null — тишина). HUD нового уровня показывает её при появлении.
+var current_line: DialogueLine = null
+
+
 func play(dialogue: DialogueData) -> void:
 	if dialogue == null or dialogue.lines.is_empty():
 		return
@@ -61,11 +65,13 @@ func play(dialogue: DialogueData) -> void:
 		_voice.stream = get_voice(dialogue, i)
 		if _voice.stream != null:
 			_voice.play()
+		current_line = line
 		line_started.emit(line)
 		await get_tree().create_timer(get_line_time(dialogue, i), false).timeout
 		if run != _run_id:
 			return  # Прерван другим диалогом или stop().
 	_current = null
+	current_line = null
 	dialogue_finished.emit(dialogue)
 	_play_next_queued()
 
@@ -99,6 +105,7 @@ func stop() -> void:
 	var stopped: DialogueData = _current
 	_run_id += 1
 	_current = null
+	current_line = null
 	dialogue_finished.emit(stopped)
 
 

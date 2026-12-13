@@ -78,11 +78,7 @@ func finish_demo() -> void:
 	PuzzleManager.set_flag(&"apartment_done")
 	if not _left:
 		_say_leave()
-		await _wait(1.5)
-	var waited: float = 0.0
-	while DialogueManager.is_playing() and waited < 6.0:
-		await _wait(0.2)
-		waited += 0.2
+	# Переход сразу, на ходу: реплика доигрывает уже в школе.
 	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 

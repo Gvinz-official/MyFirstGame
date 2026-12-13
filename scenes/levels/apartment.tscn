@@ -1,4 +1,4 @@
-[gd_scene load_steps=583 format=3]
+[gd_scene load_steps=580 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -162,22 +162,23 @@
 [ext_resource type="PackedScene" path="res://assets/models/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf" id="160_wooden_crate_01_"]
 [ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_suitcase/vintage_suitcase_1k.gltf" id="161_vintage_suitcase"]
 [ext_resource type="Material" path="res://assets/materials/bulb.tres" id="162_bulb"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/round_spectacles/round_spectacles_1k.gltf" id="163_round_spectacles"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf" id="164_standing_picture"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/throw_pillows_01/throw_pillows_01_1k.gltf" id="165_throw_pillows_01"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf" id="166_ceramic_vase_01_"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_02/standing_picture_frame_02_1k.gltf" id="167_standing_picture"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf" id="168_vintage_electric"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/pot_enamel_01/pot_enamel_01_1k.gltf" id="169_pot_enamel_01_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/multi_cleaner_bottle/multi_cleaner_bottle_1k.gltf" id="170_multi_cleaner_bo"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/tea_set_01/tea_set_01_1k.gltf" id="171_tea_set_01_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/jug_01/jug_01_1k.gltf" id="172_jug_01_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/croissant/croissant_1k.gltf" id="173_croissant_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/lemon/lemon_1k.gltf" id="174_lemon_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rubber_duck_toy/rubber_duck_toy_1k.gltf" id="175_rubber_duck_toy_"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/portable_cassette_player/portable_cassette_player_1k.gltf" id="176_portable_cassett"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf" id="177_stationery_suppl"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rubber_boots/rubber_boots_1k.gltf" id="178_rubber_boots_1k"]
+[ext_resource type="Material" path="res://assets/materials/bulb_wall.tres" id="163_bulb_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/round_spectacles/round_spectacles_1k.gltf" id="164_round_spectacles"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf" id="165_standing_picture"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/throw_pillows_01/throw_pillows_01_1k.gltf" id="166_throw_pillows_01"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf" id="167_ceramic_vase_01_"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_02/standing_picture_frame_02_1k.gltf" id="168_standing_picture"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf" id="169_vintage_electric"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/pot_enamel_01/pot_enamel_01_1k.gltf" id="170_pot_enamel_01_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/multi_cleaner_bottle/multi_cleaner_bottle_1k.gltf" id="171_multi_cleaner_bo"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/tea_set_01/tea_set_01_1k.gltf" id="172_tea_set_01_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/jug_01/jug_01_1k.gltf" id="173_jug_01_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/croissant/croissant_1k.gltf" id="174_croissant_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/lemon/lemon_1k.gltf" id="175_lemon_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rubber_duck_toy/rubber_duck_toy_1k.gltf" id="176_rubber_duck_toy_"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/portable_cassette_player/portable_cassette_player_1k.gltf" id="177_portable_cassett"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/stationery_supplies/stationery_supplies_1k.gltf" id="178_stationery_suppl"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rubber_boots/rubber_boots_1k.gltf" id="179_rubber_boots_1k"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1276,7 +1277,7 @@ size = Vector3(3.5, 0.02, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_302"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 1.75, 0.3)
+size = Vector3(1.3, 0.12, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_303"]
 material = ExtResource("151_stair_edge")
@@ -1284,396 +1285,380 @@ size = Vector3(1.3, 0.035, 0.045)
 
 [sub_resource type="BoxMesh" id="BoxMesh_304"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 1.6, 0.3)
+size = Vector3(1.3, 0.12, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_305"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 1.45, 0.3)
+size = Vector3(1.3, 0.12, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_306"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 1.3, 0.3)
+size = Vector3(1.3, 0.12, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_307"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 1.15, 0.3)
+size = Vector3(1.3, 0.18, 3.7895)
 
-[sub_resource type="BoxMesh" id="BoxMesh_308"]
-material = ExtResource("59_landing")
-size = Vector3(1.3, 1, 0.3)
+[sub_resource type="BoxShape3D" id="BoxShape3D_308"]
+size = Vector3(1.3, 0.2, 3.9895)
 
 [sub_resource type="BoxMesh" id="BoxMesh_309"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 0.85, 0.3)
+size = Vector3(1.3, 0.27, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_310"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 0.7, 0.3)
+size = Vector3(1.3, 0.27, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_311"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 0.55, 0.3)
+size = Vector3(1.3, 0.27, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_312"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 0.4, 0.3)
+size = Vector3(1.3, 0.27, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_313"]
 material = ExtResource("59_landing")
-size = Vector3(1.3, 0.25, 0.3)
+size = Vector3(1.3, 0.27, 0.3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_314"]
-size = Vector3(1.3, 0.2, 3.9895)
-
-[sub_resource type="BoxMesh" id="BoxMesh_315"]
-material = ExtResource("59_landing")
-size = Vector3(1.3, 0.4, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_316"]
-material = ExtResource("59_landing")
-size = Vector3(1.3, 0.85, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_317"]
-material = ExtResource("59_landing")
-size = Vector3(1.3, 1.3, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_318"]
-material = ExtResource("59_landing")
-size = Vector3(1.3, 1.9, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_319"]
+[sub_resource type="BoxMesh" id="BoxMesh_314"]
 material = ExtResource("149_stair_paint")
 size = Vector3(0.01, 1.5205, 3.6895)
 
-[sub_resource type="BoxMesh" id="BoxMesh_320"]
+[sub_resource type="BoxMesh" id="BoxMesh_315"]
 material = ExtResource("28_wood_dark")
 size = Vector3(0.06, 0.05, 3.6895)
 
-[sub_resource type="BoxMesh" id="BoxMesh_321"]
+[sub_resource type="BoxMesh" id="BoxMesh_316"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.025, 0.025, 3.6895)
 
-[sub_resource type="BoxMesh" id="BoxMesh_322"]
+[sub_resource type="BoxMesh" id="BoxMesh_317"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.92, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_323"]
+[sub_resource type="BoxMesh" id="BoxMesh_318"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0012, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_324"]
+[sub_resource type="BoxMesh" id="BoxMesh_319"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9325, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_325"]
+[sub_resource type="BoxMesh" id="BoxMesh_320"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0137, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_326"]
+[sub_resource type="BoxMesh" id="BoxMesh_321"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.945, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_327"]
+[sub_resource type="BoxMesh" id="BoxMesh_322"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0263, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_328"]
+[sub_resource type="BoxMesh" id="BoxMesh_323"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9575, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_329"]
+[sub_resource type="BoxMesh" id="BoxMesh_324"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0388, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_330"]
+[sub_resource type="BoxMesh" id="BoxMesh_325"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.97, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_331"]
+[sub_resource type="BoxMesh" id="BoxMesh_326"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0513, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_332"]
+[sub_resource type="BoxMesh" id="BoxMesh_327"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9825, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_333"]
+[sub_resource type="BoxMesh" id="BoxMesh_328"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0637, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_334"]
+[sub_resource type="BoxMesh" id="BoxMesh_329"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.995, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_335"]
+[sub_resource type="BoxMesh" id="BoxMesh_330"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9263, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_336"]
+[sub_resource type="BoxMesh" id="BoxMesh_331"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0075, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_337"]
+[sub_resource type="BoxMesh" id="BoxMesh_332"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9387, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_338"]
+[sub_resource type="BoxMesh" id="BoxMesh_333"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.02, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_339"]
+[sub_resource type="BoxMesh" id="BoxMesh_334"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9513, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_340"]
+[sub_resource type="BoxMesh" id="BoxMesh_335"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0325, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_341"]
+[sub_resource type="BoxMesh" id="BoxMesh_336"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9637, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_342"]
+[sub_resource type="BoxMesh" id="BoxMesh_337"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.045, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_343"]
+[sub_resource type="BoxMesh" id="BoxMesh_338"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9763, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_344"]
+[sub_resource type="BoxMesh" id="BoxMesh_339"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0575, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_345"]
+[sub_resource type="BoxMesh" id="BoxMesh_340"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9887, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_346"]
+[sub_resource type="BoxMesh" id="BoxMesh_341"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8387, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_347"]
+[sub_resource type="BoxMesh" id="BoxMesh_342"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9075, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_348"]
+[sub_resource type="BoxMesh" id="BoxMesh_343"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8263, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_349"]
+[sub_resource type="BoxMesh" id="BoxMesh_344"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.895, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_350"]
+[sub_resource type="BoxMesh" id="BoxMesh_345"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8138, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_351"]
+[sub_resource type="BoxMesh" id="BoxMesh_346"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8825, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_352"]
+[sub_resource type="BoxMesh" id="BoxMesh_347"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8013, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_353"]
+[sub_resource type="BoxMesh" id="BoxMesh_348"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.87, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_354"]
+[sub_resource type="BoxMesh" id="BoxMesh_349"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.7887, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_355"]
+[sub_resource type="BoxMesh" id="BoxMesh_350"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8575, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_356"]
+[sub_resource type="BoxMesh" id="BoxMesh_351"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.7763, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_357"]
+[sub_resource type="BoxMesh" id="BoxMesh_352"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.845, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_358"]
+[sub_resource type="BoxMesh" id="BoxMesh_353"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9138, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_359"]
+[sub_resource type="BoxMesh" id="BoxMesh_354"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8325, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_360"]
+[sub_resource type="BoxMesh" id="BoxMesh_355"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9013, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_361"]
+[sub_resource type="BoxMesh" id="BoxMesh_356"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.82, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_362"]
+[sub_resource type="BoxMesh" id="BoxMesh_357"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8888, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_363"]
+[sub_resource type="BoxMesh" id="BoxMesh_358"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8075, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_364"]
+[sub_resource type="BoxMesh" id="BoxMesh_359"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8763, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_365"]
+[sub_resource type="BoxMesh" id="BoxMesh_360"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.795, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_366"]
+[sub_resource type="BoxMesh" id="BoxMesh_361"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8637, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_367"]
+[sub_resource type="BoxMesh" id="BoxMesh_362"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.7825, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_368"]
+[sub_resource type="BoxMesh" id="BoxMesh_363"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.8513, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_369"]
+[sub_resource type="BoxMesh" id="BoxMesh_364"]
 material = ExtResource("28_wood_dark")
 size = Vector3(0.06, 0.05, 0.96)
 
-[sub_resource type="BoxMesh" id="BoxMesh_370"]
+[sub_resource type="BoxMesh" id="BoxMesh_365"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.025, 0.025, 0.96)
 
-[sub_resource type="BoxMesh" id="BoxMesh_371"]
+[sub_resource type="BoxMesh" id="BoxMesh_366"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0012, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_372"]
+[sub_resource type="BoxMesh" id="BoxMesh_367"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9325, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_373"]
+[sub_resource type="BoxMesh" id="BoxMesh_368"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.945, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_374"]
+[sub_resource type="BoxMesh" id="BoxMesh_369"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0262, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_375"]
+[sub_resource type="BoxMesh" id="BoxMesh_370"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9575, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_376"]
+[sub_resource type="BoxMesh" id="BoxMesh_371"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0387, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_377"]
+[sub_resource type="BoxMesh" id="BoxMesh_372"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.97, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_378"]
+[sub_resource type="BoxMesh" id="BoxMesh_373"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.0637, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_379"]
+[sub_resource type="BoxMesh" id="BoxMesh_374"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.995, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_380"]
+[sub_resource type="BoxMesh" id="BoxMesh_375"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9263, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_381"]
+[sub_resource type="BoxMesh" id="BoxMesh_376"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 1.02, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_382"]
+[sub_resource type="BoxMesh" id="BoxMesh_377"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9638, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_383"]
+[sub_resource type="BoxMesh" id="BoxMesh_378"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9762, 0.018)
 
-[sub_resource type="BoxMesh" id="BoxMesh_384"]
+[sub_resource type="BoxMesh" id="BoxMesh_379"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.018, 0.9887, 0.018)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_385"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_380"]
 size = Vector3(3.4, 3.4, 0.06)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_386"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_381"]
 size = Vector3(0.06, 1.6, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_387"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_382"]
 size = Vector3(3.4, 4.8, 1.3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_388"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_383"]
 size = Vector3(0.5, 2.2, 1.3)
 
-[sub_resource type="BoxMesh" id="BoxMesh_389"]
+[sub_resource type="BoxMesh" id="BoxMesh_384"]
 material = ExtResource("46_window_r")
 size = Vector3(0.02, 1.2, 1.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_390"]
+[sub_resource type="BoxMesh" id="BoxMesh_385"]
 material = ExtResource("28_wood_dark")
 size = Vector3(0.05, 1.2, 0.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_391"]
+[sub_resource type="BoxMesh" id="BoxMesh_386"]
 material = ExtResource("28_wood_dark")
 size = Vector3(0.05, 0.05, 1.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_392"]
+[sub_resource type="BoxMesh" id="BoxMesh_387"]
 material = ExtResource("28_wood_dark")
 size = Vector3(0.06, 1.2, 0.06)
 
-[sub_resource type="BoxMesh" id="BoxMesh_393"]
+[sub_resource type="BoxMesh" id="BoxMesh_388"]
 material = ExtResource("28_wood_dark")
 size = Vector3(0.28, 0.05, 1.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_394"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_389"]
 size = Vector3(0.5, 0.5, 0.45)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_395"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_390"]
 size = Vector3(0.08, 2.1, 0.9)
 
-[sub_resource type="BoxMesh" id="BoxMesh_396"]
+[sub_resource type="BoxMesh" id="BoxMesh_391"]
 material = ExtResource("28_wood_dark")
 size = Vector3(1.1, 2.2, 0.02)
 
-[sub_resource type="BoxMesh" id="BoxMesh_397"]
+[sub_resource type="BoxMesh" id="BoxMesh_392"]
 material = ExtResource("157_door_mat")
 size = Vector3(0.8, 0.012, 0.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_398"]
+[sub_resource type="BoxMesh" id="BoxMesh_393"]
 material = ExtResource("157_door_mat")
 size = Vector3(0.5, 0.012, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_399"]
+[sub_resource type="BoxMesh" id="BoxMesh_394"]
 material = ExtResource("150_stair_rail")
 size = Vector3(0.01, 0.24, 0.01)
 
-[sub_resource type="SphereMesh" id="SphereMesh_400"]
+[sub_resource type="SphereMesh" id="SphereMesh_395"]
 radius = 0.045
 height = 0.09
 material = ExtResource("162_bulb")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_401"]
+[sub_resource type="BoxMesh" id="BoxMesh_396"]
+material = ExtResource("163_bulb_wall")
+size = Vector3(0.08, 0.12, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_397"]
 size = Vector3(1.6, 2, 3.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_402"]
-size = Vector3(3, 2.6, 1.3)
+[sub_resource type="BoxShape3D" id="BoxShape3D_398"]
+size = Vector3(1.2, 2.6, 1.3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_403"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_399"]
 size = Vector3(0.4, 0.32, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_404"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_400"]
 size = Vector3(0.5, 0.55, 0.45)
 
 [node name="Apartment" type="Node3D" node_paths=PackedStringArray("front_door", "corridor_steps")]
@@ -4590,7 +4575,7 @@ mesh = SubResource("BoxMesh_301")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.2, 0, 4.05)
 
 [node name="Step0" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.025, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0.15)
 mesh = SubResource("BoxMesh_302")
 
 [node name="Nose0" type="MeshInstance3D" parent="Stairwell/FlightDown"]
@@ -4598,7 +4583,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.165, 0.02)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step1" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0.45)
 mesh = SubResource("BoxMesh_304")
 
 [node name="Nose1" type="MeshInstance3D" parent="Stairwell/FlightDown"]
@@ -4606,105 +4591,109 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.315, 0.32)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step2" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.175, 0.75)
-mesh = SubResource("BoxMesh_305")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51, 0.75)
+mesh = SubResource("BoxMesh_304")
 
 [node name="Nose2" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.465, 0.62)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step3" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 1.05)
-mesh = SubResource("BoxMesh_306")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66, 1.05)
+mesh = SubResource("BoxMesh_304")
 
 [node name="Nose3" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.615, 0.92)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step4" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 1.35)
-mesh = SubResource("BoxMesh_307")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.81, 1.35)
+mesh = SubResource("BoxMesh_304")
 
 [node name="Nose4" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.765, 1.22)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step5" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 1.65)
-mesh = SubResource("BoxMesh_308")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.96, 1.65)
+mesh = SubResource("BoxMesh_305")
 
 [node name="Nose5" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.915, 1.52)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step6" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.475, 1.95)
-mesh = SubResource("BoxMesh_309")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.11, 1.95)
+mesh = SubResource("BoxMesh_306")
 
 [node name="Nose6" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.065, 1.82)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step7" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 2.25)
-mesh = SubResource("BoxMesh_310")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.26, 2.25)
+mesh = SubResource("BoxMesh_306")
 
 [node name="Nose7" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.215, 2.12)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step8" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.625, 2.55)
-mesh = SubResource("BoxMesh_311")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.41, 2.55)
+mesh = SubResource("BoxMesh_306")
 
 [node name="Nose8" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.365, 2.42)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step9" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 2.85)
-mesh = SubResource("BoxMesh_312")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.56, 2.85)
+mesh = SubResource("BoxMesh_305")
 
 [node name="Nose9" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.515, 2.72)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step10" type="MeshInstance3D" parent="Stairwell/FlightDown"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.775, 3.15)
-mesh = SubResource("BoxMesh_313")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.71, 3.15)
+mesh = SubResource("BoxMesh_305")
 
 [node name="Nose10" type="MeshInstance3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.665, 3.02)
 mesh = SubResource("BoxMesh_303")
+
+[node name="Soffit" type="MeshInstance3D" parent="Stairwell/FlightDown"]
+transform = Transform3D(1, 0, 0, 0, 0.8944, -0.4472, 0, 0.4472, 0.8944, 0, -0.9055, 1.6098)
+mesh = SubResource("BoxMesh_307")
 
 [node name="FlightDownRamp" type="StaticBody3D" parent="Stairwell/FlightDown"]
 transform = Transform3D(1, 0, 0, 0, 0.8944, -0.4472, 0, 0.4472, 0.8944, 0, -0.9144, 1.65)
 metadata/surface = &"concrete"
 
 [node name="Collision" type="CollisionShape3D" parent="Stairwell/FlightDown/FlightDownRamp"]
-shape = SubResource("BoxShape3D_314")
+shape = SubResource("BoxShape3D_308")
 
 [node name="FlightUp" type="Node3D" parent="Stairwell"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.2, 0, 6.35)
 
 [node name="Step0" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.15)
-mesh = SubResource("BoxMesh_315")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.15)
+mesh = SubResource("BoxMesh_309")
 
 [node name="Nose0" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, 0.02)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step1" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.45)
-mesh = SubResource("BoxMesh_311")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0.45)
+mesh = SubResource("BoxMesh_309")
 
 [node name="Nose1" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, 0.32)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step2" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.315, 0.75)
 mesh = SubResource("BoxMesh_310")
 
 [node name="Nose2" type="MeshInstance3D" parent="Stairwell/FlightUp"]
@@ -4712,74 +4701,78 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.435, 0.62)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step3" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 1.05)
-mesh = SubResource("BoxMesh_316")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 1.05)
+mesh = SubResource("BoxMesh_309")
 
 [node name="Nose3" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.585, 0.92)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step4" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 1.35)
-mesh = SubResource("BoxMesh_308")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.615, 1.35)
+mesh = SubResource("BoxMesh_309")
 
 [node name="Nose4" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.735, 1.22)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step5" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 1.65)
-mesh = SubResource("BoxMesh_307")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.765, 1.65)
+mesh = SubResource("BoxMesh_311")
 
 [node name="Nose5" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 1.52)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step6" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1.95)
-mesh = SubResource("BoxMesh_317")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 1.95)
+mesh = SubResource("BoxMesh_312")
 
 [node name="Nose6" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.035, 1.82)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step7" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 2.25)
-mesh = SubResource("BoxMesh_305")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.065, 2.25)
+mesh = SubResource("BoxMesh_311")
 
 [node name="Nose7" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.185, 2.12)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step8" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 2.55)
-mesh = SubResource("BoxMesh_304")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, 2.55)
+mesh = SubResource("BoxMesh_313")
 
 [node name="Nose8" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.335, 2.42)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step9" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 2.85)
-mesh = SubResource("BoxMesh_302")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.365, 2.85)
+mesh = SubResource("BoxMesh_309")
 
 [node name="Nose9" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.485, 2.72)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step10" type="MeshInstance3D" parent="Stairwell/FlightUp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 3.15)
-mesh = SubResource("BoxMesh_318")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, 3.15)
+mesh = SubResource("BoxMesh_309")
 
 [node name="Nose10" type="MeshInstance3D" parent="Stairwell/FlightUp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.635, 3.02)
 mesh = SubResource("BoxMesh_303")
 
+[node name="Soffit" type="MeshInstance3D" parent="Stairwell/FlightUp"]
+transform = Transform3D(1, 0, 0, 0, 0.8944, 0.4472, 0, -0.4472, 0.8944, 0, 0.7445, 1.6902)
+mesh = SubResource("BoxMesh_307")
+
 [node name="FlightBelow" type="Node3D" parent="Stairwell"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.5, -1.65, 6.35)
 
 [node name="Step0" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.025, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0.15)
 mesh = SubResource("BoxMesh_302")
 
 [node name="Nose0" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
@@ -4787,7 +4780,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.165, 0.02)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step1" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0.45)
 mesh = SubResource("BoxMesh_304")
 
 [node name="Nose1" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
@@ -4795,573 +4788,577 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.315, 0.32)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step2" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.175, 0.75)
-mesh = SubResource("BoxMesh_305")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51, 0.75)
+mesh = SubResource("BoxMesh_304")
 
 [node name="Nose2" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.465, 0.62)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step3" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 1.05)
-mesh = SubResource("BoxMesh_306")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66, 1.05)
+mesh = SubResource("BoxMesh_304")
 
 [node name="Nose3" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.615, 0.92)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step4" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 1.35)
-mesh = SubResource("BoxMesh_307")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.81, 1.35)
+mesh = SubResource("BoxMesh_304")
 
 [node name="Nose4" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.765, 1.22)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step5" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 1.65)
-mesh = SubResource("BoxMesh_308")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.96, 1.65)
+mesh = SubResource("BoxMesh_305")
 
 [node name="Nose5" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.915, 1.52)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step6" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.475, 1.95)
-mesh = SubResource("BoxMesh_309")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.11, 1.95)
+mesh = SubResource("BoxMesh_306")
 
 [node name="Nose6" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.065, 1.82)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step7" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 2.25)
-mesh = SubResource("BoxMesh_310")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.26, 2.25)
+mesh = SubResource("BoxMesh_306")
 
 [node name="Nose7" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.215, 2.12)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step8" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.625, 2.55)
-mesh = SubResource("BoxMesh_311")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.41, 2.55)
+mesh = SubResource("BoxMesh_306")
 
 [node name="Nose8" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.365, 2.42)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step9" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 2.85)
-mesh = SubResource("BoxMesh_312")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.56, 2.85)
+mesh = SubResource("BoxMesh_305")
 
 [node name="Nose9" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.515, 2.72)
 mesh = SubResource("BoxMesh_303")
 
 [node name="Step10" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.775, 3.15)
-mesh = SubResource("BoxMesh_313")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.71, 3.15)
+mesh = SubResource("BoxMesh_305")
 
 [node name="Nose10" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.665, 3.02)
 mesh = SubResource("BoxMesh_303")
 
+[node name="Soffit" type="MeshInstance3D" parent="Stairwell/FlightBelow"]
+transform = Transform3D(1, 0, 0, 0, 0.8944, -0.4472, 0, 0.4472, 0.8944, 0, -0.9055, 1.6098)
+mesh = SubResource("BoxMesh_307")
+
 [node name="PaintSlope0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, 0.4472, 0.8944, 0, 0.8944, -0.4472, -1, 0, 0, 14.85, -0.275, 3.405)
-mesh = SubResource("BoxMesh_319")
+mesh = SubResource("BoxMesh_314")
 
 [node name="PaintSlope1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, -0.4472, 0.8944, 0, 0.8944, 0.4472, -1, 0, 0, 14.85, 1.375, 6.995)
-mesh = SubResource("BoxMesh_319")
+mesh = SubResource("BoxMesh_314")
 
 [node name="Handrail0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, 0.4472, 0.8944, 0, 0.8944, -0.4472, -1, 0, 0, 14.85, 0.095, 4.72)
-mesh = SubResource("BoxMesh_320")
+mesh = SubResource("BoxMesh_315")
 
 [node name="RailBar0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, 0.4472, 0.8944, 0, 0.8944, -0.4472, -1, 0, 0, 14.85, -0.625, 4.72)
-mesh = SubResource("BoxMesh_321")
+mesh = SubResource("BoxMesh_316")
 
 [node name="Baluster0_0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0.46, 4.72)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster0_1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3375, 0.31, 4.72)
-mesh = SubResource("BoxMesh_323")
+mesh = SubResource("BoxMesh_318")
 
 [node name="Baluster0_2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.475, 0.31, 4.72)
-mesh = SubResource("BoxMesh_324")
+mesh = SubResource("BoxMesh_319")
 
 [node name="Baluster0_3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6125, 0.16, 4.72)
-mesh = SubResource("BoxMesh_325")
+mesh = SubResource("BoxMesh_320")
 
 [node name="Baluster0_4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 0.16, 4.72)
-mesh = SubResource("BoxMesh_326")
+mesh = SubResource("BoxMesh_321")
 
 [node name="Baluster0_5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8875, 0.01, 4.72)
-mesh = SubResource("BoxMesh_327")
+mesh = SubResource("BoxMesh_322")
 
 [node name="Baluster0_6" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.025, 0.01, 4.72)
-mesh = SubResource("BoxMesh_328")
+mesh = SubResource("BoxMesh_323")
 
 [node name="Baluster0_7" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1625, -0.14, 4.72)
-mesh = SubResource("BoxMesh_329")
+mesh = SubResource("BoxMesh_324")
 
 [node name="Baluster0_8" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, -0.14, 4.72)
-mesh = SubResource("BoxMesh_330")
+mesh = SubResource("BoxMesh_325")
 
 [node name="Baluster0_9" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4375, -0.29, 4.72)
-mesh = SubResource("BoxMesh_331")
+mesh = SubResource("BoxMesh_326")
 
 [node name="Baluster0_10" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.575, -0.29, 4.72)
-mesh = SubResource("BoxMesh_332")
+mesh = SubResource("BoxMesh_327")
 
 [node name="Baluster0_11" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7125, -0.44, 4.72)
-mesh = SubResource("BoxMesh_333")
+mesh = SubResource("BoxMesh_328")
 
 [node name="Baluster0_12" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, -0.44, 4.72)
-mesh = SubResource("BoxMesh_334")
+mesh = SubResource("BoxMesh_329")
 
 [node name="Baluster0_13" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9875, -0.44, 4.72)
-mesh = SubResource("BoxMesh_335")
+mesh = SubResource("BoxMesh_330")
 
 [node name="Baluster0_14" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.125, -0.59, 4.72)
-mesh = SubResource("BoxMesh_336")
+mesh = SubResource("BoxMesh_331")
 
 [node name="Baluster0_15" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2625, -0.59, 4.72)
-mesh = SubResource("BoxMesh_337")
+mesh = SubResource("BoxMesh_332")
 
 [node name="Baluster0_16" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, -0.74, 4.72)
-mesh = SubResource("BoxMesh_338")
+mesh = SubResource("BoxMesh_333")
 
 [node name="Baluster0_17" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5375, -0.74, 4.72)
-mesh = SubResource("BoxMesh_339")
+mesh = SubResource("BoxMesh_334")
 
 [node name="Baluster0_18" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.675, -0.89, 4.72)
-mesh = SubResource("BoxMesh_340")
+mesh = SubResource("BoxMesh_335")
 
 [node name="Baluster0_19" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8125, -0.89, 4.72)
-mesh = SubResource("BoxMesh_341")
+mesh = SubResource("BoxMesh_336")
 
 [node name="Baluster0_20" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, -1.04, 4.72)
-mesh = SubResource("BoxMesh_342")
+mesh = SubResource("BoxMesh_337")
 
 [node name="Baluster0_21" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0875, -1.04, 4.72)
-mesh = SubResource("BoxMesh_343")
+mesh = SubResource("BoxMesh_338")
 
 [node name="Baluster0_22" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.225, -1.19, 4.72)
-mesh = SubResource("BoxMesh_344")
+mesh = SubResource("BoxMesh_339")
 
 [node name="Baluster0_23" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3625, -1.19, 4.72)
-mesh = SubResource("BoxMesh_345")
+mesh = SubResource("BoxMesh_340")
 
 [node name="Baluster0_24" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -1.19, 4.72)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Handrail1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, -0.4472, 0.8944, 0, 0.8944, 0.4472, -1, 0, 0, 14.85, 1.745, 5.68)
-mesh = SubResource("BoxMesh_320")
+mesh = SubResource("BoxMesh_315")
 
 [node name="RailBar1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, -0.4472, 0.8944, 0, 0.8944, 0.4472, -1, 0, 0, 14.85, 1.025, 5.68)
-mesh = SubResource("BoxMesh_321")
+mesh = SubResource("BoxMesh_316")
 
 [node name="Baluster1_0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0.46, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster1_1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3375, 0.61, 5.68)
-mesh = SubResource("BoxMesh_346")
+mesh = SubResource("BoxMesh_341")
 
 [node name="Baluster1_2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.475, 0.61, 5.68)
-mesh = SubResource("BoxMesh_347")
+mesh = SubResource("BoxMesh_342")
 
 [node name="Baluster1_3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6125, 0.76, 5.68)
-mesh = SubResource("BoxMesh_348")
+mesh = SubResource("BoxMesh_343")
 
 [node name="Baluster1_4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 0.76, 5.68)
-mesh = SubResource("BoxMesh_349")
+mesh = SubResource("BoxMesh_344")
 
 [node name="Baluster1_5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8875, 0.91, 5.68)
-mesh = SubResource("BoxMesh_350")
+mesh = SubResource("BoxMesh_345")
 
 [node name="Baluster1_6" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.025, 0.91, 5.68)
-mesh = SubResource("BoxMesh_351")
+mesh = SubResource("BoxMesh_346")
 
 [node name="Baluster1_7" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1625, 1.06, 5.68)
-mesh = SubResource("BoxMesh_352")
+mesh = SubResource("BoxMesh_347")
 
 [node name="Baluster1_8" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 1.06, 5.68)
-mesh = SubResource("BoxMesh_353")
+mesh = SubResource("BoxMesh_348")
 
 [node name="Baluster1_9" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4375, 1.21, 5.68)
-mesh = SubResource("BoxMesh_354")
+mesh = SubResource("BoxMesh_349")
 
 [node name="Baluster1_10" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.575, 1.21, 5.68)
-mesh = SubResource("BoxMesh_355")
+mesh = SubResource("BoxMesh_350")
 
 [node name="Baluster1_11" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7125, 1.36, 5.68)
-mesh = SubResource("BoxMesh_356")
+mesh = SubResource("BoxMesh_351")
 
 [node name="Baluster1_12" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 1.36, 5.68)
-mesh = SubResource("BoxMesh_357")
+mesh = SubResource("BoxMesh_352")
 
 [node name="Baluster1_13" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9875, 1.36, 5.68)
-mesh = SubResource("BoxMesh_358")
+mesh = SubResource("BoxMesh_353")
 
 [node name="Baluster1_14" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.125, 1.51, 5.68)
-mesh = SubResource("BoxMesh_359")
+mesh = SubResource("BoxMesh_354")
 
 [node name="Baluster1_15" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2625, 1.51, 5.68)
-mesh = SubResource("BoxMesh_360")
+mesh = SubResource("BoxMesh_355")
 
 [node name="Baluster1_16" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 1.66, 5.68)
-mesh = SubResource("BoxMesh_361")
+mesh = SubResource("BoxMesh_356")
 
 [node name="Baluster1_17" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5375, 1.66, 5.68)
-mesh = SubResource("BoxMesh_362")
+mesh = SubResource("BoxMesh_357")
 
 [node name="Baluster1_18" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.675, 1.81, 5.68)
-mesh = SubResource("BoxMesh_363")
+mesh = SubResource("BoxMesh_358")
 
 [node name="Baluster1_19" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8125, 1.81, 5.68)
-mesh = SubResource("BoxMesh_364")
+mesh = SubResource("BoxMesh_359")
 
 [node name="Baluster1_20" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 1.96, 5.68)
-mesh = SubResource("BoxMesh_365")
+mesh = SubResource("BoxMesh_360")
 
 [node name="Baluster1_21" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0875, 1.96, 5.68)
-mesh = SubResource("BoxMesh_366")
+mesh = SubResource("BoxMesh_361")
 
 [node name="Baluster1_22" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.225, 2.11, 5.68)
-mesh = SubResource("BoxMesh_367")
+mesh = SubResource("BoxMesh_362")
 
 [node name="Baluster1_23" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3625, 2.11, 5.68)
-mesh = SubResource("BoxMesh_368")
+mesh = SubResource("BoxMesh_363")
 
 [node name="Baluster1_24" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.11, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Handrail2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.92, 5.2)
-mesh = SubResource("BoxMesh_369")
+mesh = SubResource("BoxMesh_364")
 
 [node name="RailBar2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.2, 5.2)
-mesh = SubResource("BoxMesh_370")
+mesh = SubResource("BoxMesh_365")
 
 [node name="Baluster2_0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 4.72)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster2_1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 4.88)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster2_2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 5.04)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster2_3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 5.2)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster2_4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 5.36)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster2_5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 5.52)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster2_6" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.46, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Handrail3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -0.73, 5.2)
-mesh = SubResource("BoxMesh_369")
+mesh = SubResource("BoxMesh_364")
 
 [node name="RailBar3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.45, 5.2)
-mesh = SubResource("BoxMesh_370")
+mesh = SubResource("BoxMesh_365")
 
 [node name="Baluster3_0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 4.72)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster3_1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 4.88)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster3_2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 5.04)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster3_3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 5.2)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster3_4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 5.36)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster3_5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 5.52)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster3_6" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -1.19, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Handrail4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.57, 5.2)
-mesh = SubResource("BoxMesh_369")
+mesh = SubResource("BoxMesh_364")
 
 [node name="RailBar4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 1.85, 5.2)
-mesh = SubResource("BoxMesh_370")
+mesh = SubResource("BoxMesh_365")
 
 [node name="Baluster4_0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 4.72)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster4_1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 4.88)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster4_2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 5.04)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster4_3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 5.2)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster4_4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 5.36)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster4_5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 5.52)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster4_6" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, 2.11, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Handrail5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, -0.4472, -0.8944, 0, 0.8944, -0.4472, 1, 0, 0, 14.85, -1.555, 5.68)
-mesh = SubResource("BoxMesh_320")
+mesh = SubResource("BoxMesh_315")
 
 [node name="RailBar5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(0, -0.4472, -0.8944, 0, 0.8944, -0.4472, 1, 0, 0, 14.85, -2.275, 5.68)
-mesh = SubResource("BoxMesh_321")
+mesh = SubResource("BoxMesh_316")
 
 [node name="Baluster5_0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -1.19, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Baluster5_1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3625, -1.34, 5.68)
-mesh = SubResource("BoxMesh_371")
+mesh = SubResource("BoxMesh_366")
 
 [node name="Baluster5_2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.225, -1.34, 5.68)
-mesh = SubResource("BoxMesh_372")
+mesh = SubResource("BoxMesh_367")
 
 [node name="Baluster5_3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0875, -1.49, 5.68)
-mesh = SubResource("BoxMesh_325")
+mesh = SubResource("BoxMesh_320")
 
 [node name="Baluster5_4" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, -1.49, 5.68)
-mesh = SubResource("BoxMesh_373")
+mesh = SubResource("BoxMesh_368")
 
 [node name="Baluster5_5" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8125, -1.64, 5.68)
-mesh = SubResource("BoxMesh_374")
+mesh = SubResource("BoxMesh_369")
 
 [node name="Baluster5_6" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.675, -1.64, 5.68)
-mesh = SubResource("BoxMesh_375")
+mesh = SubResource("BoxMesh_370")
 
 [node name="Baluster5_7" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5375, -1.79, 5.68)
-mesh = SubResource("BoxMesh_376")
+mesh = SubResource("BoxMesh_371")
 
 [node name="Baluster5_8" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, -1.79, 5.68)
-mesh = SubResource("BoxMesh_377")
+mesh = SubResource("BoxMesh_372")
 
 [node name="Baluster5_9" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2625, -1.94, 5.68)
-mesh = SubResource("BoxMesh_331")
+mesh = SubResource("BoxMesh_326")
 
 [node name="Baluster5_10" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.125, -1.94, 5.68)
-mesh = SubResource("BoxMesh_332")
+mesh = SubResource("BoxMesh_327")
 
 [node name="Baluster5_11" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9875, -2.09, 5.68)
-mesh = SubResource("BoxMesh_378")
+mesh = SubResource("BoxMesh_373")
 
 [node name="Baluster5_12" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, -2.09, 5.68)
-mesh = SubResource("BoxMesh_379")
+mesh = SubResource("BoxMesh_374")
 
 [node name="Baluster5_13" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7125, -2.09, 5.68)
-mesh = SubResource("BoxMesh_380")
+mesh = SubResource("BoxMesh_375")
 
 [node name="Baluster5_14" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.575, -2.24, 5.68)
-mesh = SubResource("BoxMesh_336")
+mesh = SubResource("BoxMesh_331")
 
 [node name="Baluster5_15" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4375, -2.24, 5.68)
-mesh = SubResource("BoxMesh_337")
+mesh = SubResource("BoxMesh_332")
 
 [node name="Baluster5_16" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, -2.39, 5.68)
-mesh = SubResource("BoxMesh_381")
+mesh = SubResource("BoxMesh_376")
 
 [node name="Baluster5_17" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1625, -2.39, 5.68)
-mesh = SubResource("BoxMesh_339")
+mesh = SubResource("BoxMesh_334")
 
 [node name="Baluster5_18" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.025, -2.54, 5.68)
-mesh = SubResource("BoxMesh_340")
+mesh = SubResource("BoxMesh_335")
 
 [node name="Baluster5_19" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8875, -2.54, 5.68)
-mesh = SubResource("BoxMesh_382")
+mesh = SubResource("BoxMesh_377")
 
 [node name="Baluster5_20" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, -2.69, 5.68)
-mesh = SubResource("BoxMesh_342")
+mesh = SubResource("BoxMesh_337")
 
 [node name="Baluster5_21" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6125, -2.69, 5.68)
-mesh = SubResource("BoxMesh_383")
+mesh = SubResource("BoxMesh_378")
 
 [node name="Baluster5_22" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.475, -2.84, 5.68)
-mesh = SubResource("BoxMesh_344")
+mesh = SubResource("BoxMesh_339")
 
 [node name="Baluster5_23" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3375, -2.84, 5.68)
-mesh = SubResource("BoxMesh_384")
+mesh = SubResource("BoxMesh_379")
 
 [node name="Baluster5_24" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, -2.84, 5.68)
-mesh = SubResource("BoxMesh_322")
+mesh = SubResource("BoxMesh_317")
 
 [node name="Guard0" type="StaticBody3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, -0.1, 4.71)
 
 [node name="Collision" type="CollisionShape3D" parent="Stairwell/Guard0"]
-shape = SubResource("BoxShape3D_385")
+shape = SubResource("BoxShape3D_380")
 
 [node name="Guard1" type="StaticBody3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.22, 0.8, 5.2)
 
 [node name="Collision" type="CollisionShape3D" parent="Stairwell/Guard1"]
-shape = SubResource("BoxShape3D_386")
+shape = SubResource("BoxShape3D_381")
 
 [node name="Guard2" type="StaticBody3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.48, -0.85, 5.2)
 
 [node name="Collision" type="CollisionShape3D" parent="Stairwell/Guard2"]
-shape = SubResource("BoxShape3D_386")
+shape = SubResource("BoxShape3D_381")
 
 [node name="Guard3" type="StaticBody3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, -0.85, 6.35)
 
 [node name="Collision" type="CollisionShape3D" parent="Stairwell/Guard3"]
-shape = SubResource("BoxShape3D_387")
+shape = SubResource("BoxShape3D_382")
 
 [node name="Guard4" type="StaticBody3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.45, 1.1, 6.35)
 
 [node name="Collision" type="CollisionShape3D" parent="Stairwell/Guard4"]
-shape = SubResource("BoxShape3D_388")
+shape = SubResource("BoxShape3D_383")
 
 [node name="WinGlass" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.24, -0.25, 5.2)
-mesh = SubResource("BoxMesh_389")
+mesh = SubResource("BoxMesh_384")
 script = ExtResource("2_reality_material")
 reality_material = ExtResource("46_window_r")
 memory_material = ExtResource("47_window_m")
 
 [node name="WinFrame0" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, -0.25, 5.2)
-mesh = SubResource("BoxMesh_390")
+mesh = SubResource("BoxMesh_385")
 
 [node name="WinFrame1" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, -0.25, 5.2)
-mesh = SubResource("BoxMesh_391")
+mesh = SubResource("BoxMesh_386")
 
 [node name="WinFrame2" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.12, -0.25, 4.62)
-mesh = SubResource("BoxMesh_392")
+mesh = SubResource("BoxMesh_387")
 
 [node name="WinFrame3" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.12, -0.25, 5.78)
-mesh = SubResource("BoxMesh_392")
+mesh = SubResource("BoxMesh_387")
 
 [node name="WinSill" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.98, -0.87, 5.2)
-mesh = SubResource("BoxMesh_393")
+mesh = SubResource("BoxMesh_388")
 
 [node name="Radiator" type="Node3D" parent="Stairwell"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18, -1.65, 5.2)
@@ -5387,7 +5384,7 @@ transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 17.6, -1.6
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/LowerTrash"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-shape = SubResource("BoxShape3D_394")
+shape = SubResource("BoxShape3D_389")
 
 [node name="NeighborDoor" type="StaticBody3D" parent="Stairwell"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.72, 0, 3.48)
@@ -5399,19 +5396,19 @@ dialogue = ExtResource("155_apt_neighbors")
 
 [node name="Shape0" type="CollisionShape3D" parent="Stairwell/NeighborDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.48)
-shape = SubResource("BoxShape3D_395")
+shape = SubResource("BoxShape3D_390")
 
 [node name="NeighborFrame" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 1.08, 3.41)
-mesh = SubResource("BoxMesh_396")
+mesh = SubResource("BoxMesh_391")
 
 [node name="NeighborMat" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.006, 3.85)
-mesh = SubResource("BoxMesh_397")
+mesh = SubResource("BoxMesh_392")
 
 [node name="ElbaMat" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.65, 0.006, 5.3)
-mesh = SubResource("BoxMesh_398")
+mesh = SubResource("BoxMesh_393")
 
 [node name="Panel" type="Node3D" parent="Stairwell"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.95, 1.35, 6.98)
@@ -5444,18 +5441,28 @@ transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, 11.6, 
 
 [node name="BulbWire" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 2.58, 5.2)
-mesh = SubResource("BoxMesh_399")
+mesh = SubResource("BoxMesh_394")
 
 [node name="Bulb" type="MeshInstance3D" parent="Stairwell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 2.42, 5.2)
-mesh = SubResource("SphereMesh_400")
+mesh = SubResource("SphereMesh_395")
 
 [node name="LandingLight" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 2.3, 5.2)
 light_color = Color(1, 0.82, 0.6, 1)
-light_energy = 0.9
+light_energy = 1.2
 omni_range = 6.0
 shadow_enabled = true
+
+[node name="LowerLamp" type="MeshInstance3D" parent="Stairwell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, -0.3, 4)
+mesh = SubResource("BoxMesh_396")
+
+[node name="LowerLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, -0.35, 4)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 0.8
+omni_range = 5.0
 
 [node name="WindowLight" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.2, 5.2)
@@ -5468,26 +5475,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 1, 5.2)
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="LeaveTrigger"]
-shape = SubResource("BoxShape3D_401")
+shape = SubResource("BoxShape3D_397")
 
 [node name="EndTrigger" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, -0.6, 4.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, -0.3, 4.05)
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="EndTrigger"]
-shape = SubResource("BoxShape3D_402")
+shape = SubResource("BoxShape3D_398")
 
 [node name="Decor" type="Node3D" parent="."]
 
 [node name="Spectacles" type="Node3D" parent="Decor"]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.98, 0.583, 0.55)
 
-[node name="Model" parent="Decor/Spectacles" instance=ExtResource("163_round_spectacles")]
+[node name="Model" parent="Decor/Spectacles" instance=ExtResource("164_round_spectacles")]
 
 [node name="BedsideFrame" type="Node3D" parent="Decor"]
 transform = Transform3D(-0.891, 0, -0.454, 0, 1, 0, 0.454, 0, -0.891, 2.32, 0.56, 0.34)
 
-[node name="Model" parent="Decor/BedsideFrame" instance=ExtResource("164_standing_picture")]
+[node name="Model" parent="Decor/BedsideFrame" instance=ExtResource("165_standing_picture")]
 
 [node name="WardrobeBox" type="Node3D" parent="Decor"]
 transform = Transform3D(0.0349, 0, 0.9994, 0, 1, 0, -0.9994, 0, 0.0349, 3.35, 2, 1.45)
@@ -5502,34 +5509,34 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Decor/BedroomBox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
-shape = SubResource("BoxShape3D_403")
+shape = SubResource("BoxShape3D_399")
 
 [node name="SofaPillows" type="Node3D" parent="Decor"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 0.44, 10.5)
 
-[node name="Model" parent="Decor/SofaPillows" instance=ExtResource("165_throw_pillows_01")]
+[node name="Model" parent="Decor/SofaPillows" instance=ExtResource("166_throw_pillows_01")]
 
 [node name="SideboardVase" type="Node3D" parent="Decor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.8, 7.5)
 
-[node name="Model" parent="Decor/SideboardVase" instance=ExtResource("166_ceramic_vase_01_")]
+[node name="Model" parent="Decor/SideboardVase" instance=ExtResource("167_ceramic_vase_01_")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 
 [node name="LivingFrame" type="Node3D" parent="MemoryOnly"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.05, 0.8, 6.75)
 
-[node name="Model" parent="MemoryOnly/LivingFrame" instance=ExtResource("167_standing_picture")]
+[node name="Model" parent="MemoryOnly/LivingFrame" instance=ExtResource("168_standing_picture")]
 
 [node name="Kettle" type="Node3D" parent="Decor"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.72, 0.9, 9.7)
 
-[node name="Model" parent="Decor/Kettle" instance=ExtResource("168_vintage_electric")]
+[node name="Model" parent="Decor/Kettle" instance=ExtResource("169_vintage_electric")]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
 
 [node name="EnamelPot" type="Node3D" parent="Decor"]
 transform = Transform3D(0.2588, 0, -0.9659, 0, 1, 0, 0.9659, 0, 0.2588, 10.7, 0.9, 8.45)
 
-[node name="Model" parent="Decor/EnamelPot" instance=ExtResource("169_pot_enamel_01_1k")]
+[node name="Model" parent="Decor/EnamelPot" instance=ExtResource("170_pot_enamel_01_1k")]
 
 [node name="FoodCans" type="Node3D" parent="Decor"]
 transform = Transform3D(-0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, -0.1736, 10.78, 0.9, 10.25)
@@ -5539,28 +5546,28 @@ transform = Transform3D(-0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, -0.1736, 10.78,
 [node name="CleanerKitchen" type="Node3D" parent="Decor"]
 transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, 10.85, 0.9, 7.35)
 
-[node name="Model" parent="Decor/CleanerKitchen" instance=ExtResource("170_multi_cleaner_bo")]
+[node name="Model" parent="Decor/CleanerKitchen" instance=ExtResource("171_multi_cleaner_bo")]
 
 [node name="TeaSet" type="Node3D" parent="MemoryOnly"]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 8.8, 0.77, 8.9)
 
-[node name="Model" parent="MemoryOnly/TeaSet" instance=ExtResource("171_tea_set_01_1k")]
+[node name="Model" parent="MemoryOnly/TeaSet" instance=ExtResource("172_tea_set_01_1k")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 
 [node name="TableJug" type="Node3D" parent="RealityOnly"]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 8.45, 0.76, 8.7)
 
-[node name="Model" parent="RealityOnly/TableJug" instance=ExtResource("172_jug_01_1k")]
+[node name="Model" parent="RealityOnly/TableJug" instance=ExtResource("173_jug_01_1k")]
 
 [node name="StaleCroissant" type="Node3D" parent="RealityOnly"]
 transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 9.15, 0.76, 9.15)
 
-[node name="Model" parent="RealityOnly/StaleCroissant" instance=ExtResource("173_croissant_1k")]
+[node name="Model" parent="RealityOnly/StaleCroissant" instance=ExtResource("174_croissant_1k")]
 
 [node name="DryLemon" type="Node3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 0.1736, -0.9848, 0, 0.9848, 0.1736, 9, 0.812, 8.6)
 
-[node name="Model" parent="RealityOnly/DryLemon" instance=ExtResource("174_lemon_1k")]
+[node name="Model" parent="RealityOnly/DryLemon" instance=ExtResource("175_lemon_1k")]
 
 [node name="KitchenTrash" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 7, 0, 10.55)
@@ -5569,33 +5576,33 @@ transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 7, 0, 10
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/KitchenTrash"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
-shape = SubResource("BoxShape3D_404")
+shape = SubResource("BoxShape3D_400")
 
 [node name="RubberDuck" type="Node3D" parent="Decor"]
 transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 5.85, 0.56, 0.5)
 
-[node name="Model" parent="Decor/RubberDuck" instance=ExtResource("175_rubber_duck_toy_")]
+[node name="Model" parent="Decor/RubberDuck" instance=ExtResource("176_rubber_duck_toy_")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
 
 [node name="CleanerBath" type="Node3D" parent="Decor"]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 4.15, 0, 4.15)
 
-[node name="Model" parent="Decor/CleanerBath" instance=ExtResource("170_multi_cleaner_bo")]
+[node name="Model" parent="Decor/CleanerBath" instance=ExtResource("171_multi_cleaner_bo")]
 
 [node name="CassettePlayer" type="Node3D" parent="Decor"]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 9.35, 0.556, 0.5)
 
-[node name="Model" parent="Decor/CassettePlayer" instance=ExtResource("176_portable_cassett")]
+[node name="Model" parent="Decor/CassettePlayer" instance=ExtResource("177_portable_cassett")]
 
 [node name="Stationery" type="Node3D" parent="Decor"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.72, 0.694, 2)
 
-[node name="Model" parent="Decor/Stationery" instance=ExtResource("177_stationery_suppl")]
+[node name="Model" parent="Decor/Stationery" instance=ExtResource("178_stationery_suppl")]
 
 [node name="Boots" type="Node3D" parent="Decor"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.75, 0, 5.78)
 
-[node name="Model" parent="Decor/Boots" instance=ExtResource("178_rubber_boots_1k")]
+[node name="Model" parent="Decor/Boots" instance=ExtResource("179_rubber_boots_1k")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 
 [connection signal="body_entered" from="EndTrigger" to="." method="_on_end_trigger_body_entered"]

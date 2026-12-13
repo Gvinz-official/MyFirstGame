@@ -327,6 +327,62 @@ def deco(parent, name, asset_id, pos, yaw=0.0, scale=1.0, pitch=0.0, collide=Non
     return path
 
 
+PLANT_KINDS = [  # (модель, масштаб растения, в глиняном горшке)
+    ("pachira_aquatica_01/a", 1.0, True),
+    ("anthurium_botany_01/a", 1.8, False),
+    ("pachira_aquatica_01/c", 1.0, True),
+    ("pachira_aquatica_01/b", 1.4, True),
+    ("anthurium_botany_01/c", 2.2, False),
+    ("pachira_aquatica_01/d", 0.8, True),
+]
+_plant_counter = [0]
+
+
+def potted_plant(parent, name, pos, kind=None, yaw=None, size=1.0):
+    """Комнатное растение в горшке. Без kind виды чередуются, чтобы рядом не стояли одинаковые."""
+    if kind is None:
+        kind = _plant_counter[0] % len(PLANT_KINDS)
+        _plant_counter[0] += 1
+    model, scale, in_pot = PLANT_KINDS[kind]
+    if yaw is None:
+        yaw = (_plant_counter[0] * 67) % 360
+    path = S.node(name, "StaticBody3D", parent, {"transform": tf(pos, yaw)})
+    base = 0.0
+    if in_pot:
+        ps = 2.0 * size
+        S.node("Pot", None, path, {"transform": f"Transform3D({f(ps)}, 0, 0, 0, {f(ps)}, 0, 0, 0, {f(ps)}, 0, 0, 0)"},
+               instance=PH_MODEL("planter_pot_clay"))
+        base = 0.40 * size
+    sc = scale * size
+    S.node("Model", None, path, {"transform": f"Transform3D({f(sc)}, 0, 0, 0, {f(sc)}, 0, 0, 0, {f(sc)}, 0, {f(base)}, 0)"},
+           instance=PH_MODEL(model))
+    S.node("Collision", "CollisionShape3D", path, {"transform": tf((0, 0.4, 0)), "shape": box_shape((0.55, 0.8, 0.55))})
+    return path
+
+
+def fog_layers(parent, name, center, width, height, yaw, colors, count=5, spacing=1.6, alpha=0.32):
+    """Мягкая стена тумана: несколько полупрозрачных слоёв один за другим (вдоль взгляда по yaw),
+    сверху каждый слой растворяется. colors = (цвет в REALITY, цвет в MEMORY), (r, g, b).
+    Вблизи туман не кажется плоской стеной, а вдали полностью закрывает конец уровня."""
+    root = S.node(name, "Node3D", parent, {"transform": tf(center, yaw)})
+    for state, (r, g, b) in zip((REALITY, MEMORY), colors):
+        grp = reality_group(root, ("Reality", "Memory")[state], state)
+        grad = S.sub("Gradient", {"offsets": "PackedFloat32Array(0, 0.55, 1)",
+                                  "colors": f"PackedColorArray({f(r)}, {f(g)}, {f(b)}, 0, {f(r)}, {f(g)}, {f(b)}, 1, "
+                                            f"{f(r)}, {f(g)}, {f(b)}, 1)"})
+        tex = S.sub("GradientTexture2D", {"gradient": grad, "fill_from": "Vector2(0, 0)", "fill_to": "Vector2(0, 1)",
+                                          "width": "4", "height": "64"})
+        for k in range(count):
+            a = min(1.0, alpha * (1.0 + k * 0.35))
+            m = S.sub("StandardMaterial3D", {"transparency": "1", "shading_mode": "0", "cull_mode": "2",
+                                             "albedo_color": color(1, 1, 1, a), "albedo_texture": tex,
+                                             "disable_receive_shadows": "true"})
+            S.node(f"Layer{k}", "MeshInstance3D", grp, {
+                "transform": tf((0, 0, -k * spacing)), "cast_shadow": "0",
+                "mesh": S.sub("QuadMesh", {"size": f"Vector2({f(width)}, {f(height)})", "material": m})})
+    return root
+
+
 def MODEL(name):
     """Модель из tools/blender/build_furniture.py."""
     return S.ext_res("PackedScene", f"res://assets/models/furniture/{name}.glb")
@@ -586,21 +642,33 @@ def write_memory(file_name, memory_id, title, description, emotion, owner, tags,
     return S.ext_res("Resource", f"res://resources/memories/{file_name}.tres")
 
 
-def stairs(parent, name, top, yaw, width, steps, rise, tread, material, edge=None, collide=True):
+def stairs(parent, name, top, yaw, width, steps, rise, tread, material, edge=None, collide=True, soffit=False):
     """Лестничный марш. top — середина верхнего края марша на уровне пола площадки (x, y, z);
     марш идёт по направлению yaw (локальная +Z узла: (sin yaw, 0, cos yaw)), rise > 0 — вниз, rise < 0 — вверх.
     Ступени — видимые коробки до низа марша; ходит игрок по невидимому пандусу по линии носков ступеней
-    (у CharacterBody3D нет «шага вверх», а по пандусу 27° он идёт и вниз, и вверх)."""
+    (у CharacterBody3D нет «шага вверх», а по пандусу 27° он идёт и вниз, и вверх).
+    soffit=True — ступени лежат на наклонной плите, как в настоящем подъезде (снизу гладкий скат),
+    а не стоят сплошными столбами до низа марша."""
     path = S.node(name, "Node3D", parent, {"transform": tf(top, yaw)})
     run = steps * tread
     low = min(0.0, -steps * rise) - 0.25
     for i in range(steps):
         y_top = -(i + 1) * rise if rise > 0 else -(i + 1) * rise
         y0 = low
+        if soffit:
+            y0 = min(-i * rise, -(i + 1) * rise) - 0.12
         h = y_top - y0
         mesh(path, f"Step{i}", (0, y0 + h / 2, (i + 0.5) * tread), (width, h, tread), material)
         if edge is not None:
             mesh(path, f"Nose{i}", (0, y_top - 0.015, i * tread + 0.02), (width, 0.035, 0.045), edge)
+    if soffit:
+        ln = math.hypot(run, steps * rise)
+        px, py = -rise / math.hypot(rise, tread), -tread / math.hypot(rise, tread)   # (z, y) вниз от линии
+        th = 0.18
+        S.node(f"Soffit", "MeshInstance3D", path, {
+            "transform": tf((0, -steps * rise / 2 + py * th / 2, run / 2 + px * th / 2), 0,
+                            math.degrees(math.atan2(rise, tread))),
+            "mesh": box_mesh((width, th, ln + 0.1), material)})
     if collide:
         ang = math.degrees(math.atan2(rise, tread))
         length = math.hypot(run, steps * rise) + 0.3

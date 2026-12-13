@@ -308,19 +308,14 @@ for k, (dx, dz) in enumerate([(0, 0), (0.62, 0), (1.24, -0.3), (1.24, 0.3), (1.8
         mesh(YARD_REAL, f"Hop{k}_{j}", (x + ox, 0.004, z + oz), (sx, 0.006, sz), YM["chalk"])
 deco(YARD_REAL, "YardTrash", "trashbag", (58.2, 0, 35.8), yaw=60, collide=(0.5, 0.5, 0.45))
 deco(YARD, "YardFootball", "football/deflated", (48.7, 0.0, 36.4))
-# За забором — туман и темнота: дальше города не видно.
-_fog_grad = S.sub("Gradient", {"colors": "PackedColorArray(0.32, 0.36, 0.42, 0, 0.32, 0.36, 0.42, 0.85)"})
-_fog_tex = S.sub("GradientTexture2D", {"gradient": _fog_grad, "fill_from": "Vector2(0, 0)", "fill_to": "Vector2(0, 1)",
-                                       "width": "8", "height": "128"})
-FOG_FADE = S.sub("StandardMaterial3D", {"transparency": "1", "shading_mode": "0", "cull_mode": "2",
-                                        "albedo_texture": _fog_tex})
-for k, (c, sz, yaw) in enumerate([((66.0, 4.0, 33.0), (40.0, 8.0), -90), ((51.0, 4.0, 16.0), (32.0, 8.0), 0),
-                                  ((51.0, 4.0, 50.0), (32.0, 8.0), 180)]):
-    S.node(f"YardFog{k}", "MeshInstance3D", YARD, {"transform": tf(c, yaw), "mesh": S.sub(
-        "QuadMesh", {"size": f"Vector2({f(sz[0])}, {f(sz[1])})", "material": FOG_FADE})})
-solid(YARD, "OutsideGround", (63.0, -0.06, 33.0), (8.0, 0.1, 30.0), YM["asphalt"])
-for k, (c, sz) in enumerate([((65.0, 1.5, 33.0), (0.2, 3.0, 30.0)), ((62.0, 1.5, 21.0), (6.0, 3.0, 0.2)),
-                             ((62.0, 1.5, 45.0), (6.0, 3.0, 0.2))]):
+# За забором — туман: слои один за другим, дальше города не видно.
+FOG_COLS = ((0.2, 0.23, 0.28), (0.72, 0.7, 0.64))
+fog_layers(YARD, "FogEast", (61.4, 4.0, 33.0), 24.0, 8.0, -90, FOG_COLS, count=6, spacing=0.7, alpha=0.3)
+fog_layers(YARD, "FogSouth", (56.0, 4.0, 20.6), 25.0, 8.0, 0, FOG_COLS, count=3, spacing=1.0, alpha=0.35)
+fog_layers(YARD, "FogNorth", (56.0, 4.0, 45.4), 25.0, 8.0, 180, FOG_COLS, count=3, spacing=1.0, alpha=0.35)
+solid(YARD, "OutsideGround", (62.0, -0.06, 33.0), (6.0, 0.1, 30.0), YM["asphalt"])
+for k, (c, sz) in enumerate([((62.3, 1.5, 33.0), (0.2, 3.0, 30.0)), ((61.0, 1.5, 21.0), (4.0, 3.0, 0.2)),
+                             ((61.0, 1.5, 45.0), (4.0, 3.0, 0.2))]):
     b = S.node(f"OutsideBound{k}", "StaticBody3D", YARD, {"transform": tf(c)})
     S.node("Collision", "CollisionShape3D", b, {"shape": box_shape(sz)})
 
@@ -620,7 +615,7 @@ RC_TOP = 1.14     # верх стойки вахты
 deco(FURN, "ReceptionStapler", "vintage_stapler", (8.25, RC_TOP, 3.1), yaw=-30)
 deco(FURN, "ReceptionBinder", "binder_notebook/closed", (7.6, RC_TOP, 2.95), yaw=88)
 deco(FURN, "LobbyFireAlarm", "fire_alarm", (10.0, 1.45, 7.5), yaw=-90)
-deco(FURN, "LobbyPlant", "pachira_aquatica_01/b", (9.45, 0, 9.4), scale=1.7, collide=(0.6, 1.2, 0.6))
+potted_plant(FURN, "LobbyPlant", (9.45, 0, 9.4))
 deco(MEM, "LostBasket", "wicker_basket_01", (1.75, 0, 8.7), yaw=15)
 deco(MEM, "LobbyBall", "football/inflated", (1.8, 0, 8.7))
 deco(REAL, "LobbyBallOld", "football/deflated", (3.6, 0, 8.1), yaw=40)
@@ -637,7 +632,7 @@ deco(REAL, "TeacherPapers2B", "office_notepads/a4stack", (20.75, TD_TOP, -5.15),
 # Учительская: чайник, папка, цветок.
 deco(FURN, "TeacherKettle", "vintage_electric_kettle", (36.4, KT_TOP, 25.65), yaw=-30, scale=0.85)
 deco(FURN, "TeacherClipboard", "clipboard", (36.86, KT_TOP, 25.95), yaw=90)
-deco(FURN, "TeacherPlant", "pachira_aquatica_01/b", (42.45, 0, 22.8), scale=1.5, collide=(0.6, 1.1, 0.6))
+potted_plant(FURN, "TeacherPlant", (42.45, 0, 22.8))
 deco(FURN, "TeacherFireAlarm", "fire_alarm", (34.0, 1.45, 23.6), yaw=90)
 prop(FURN, "TeacherSofa", (42.5, 0, 28.0), [((0, 0.42, 0), (2.2, 0.84, 0.9), None)], yaw=90, model="sofa")
 prop(FURN, "TeacherCoffeeTable", (41.2, 0, 28.0), [((0, 0.22, 0), (1.2, 0.45, 0.7), None)], yaw=90,
@@ -689,7 +684,7 @@ for i in range(4):
     prop(FURN, f"WingLockerF4_{i}", (37.2, 0, 15.0 + i * 0.62), [((0, 0.9, 0), (0.6, 1.8, 0.4), None)], yaw=90,
          model="locker")
 for i, (x, z) in enumerate([(49.45, -2.65), (49.45, 13.45), (37.55, 13.45), (37.55, 21.55)]):
-    deco(FURN, f"WingPlant{i}", "pachira_aquatica_01/b", (x, 0, z), scale=1.5, collide=(0.55, 1.1, 0.55))
+    potted_plant(FURN, f"WingPlant{i}", (x, 0, z))
 for i, (pos, img, yaw) in enumerate([((41.0, 1.55, -3.19), "rules", 0), ((49.99, 1.55, 11.5), "bells", -90),
                                      ((44.0, 1.55, 11.01), "news", 0)]):
     size = (1.0, 0.64) if img == "news" else (0.45, 0.6)
@@ -700,8 +695,8 @@ for i, (pos, img, yaw) in enumerate([((41.0, 1.55, -3.19), "rules", 0), ((49.99,
 deco(REAL, "WingBroom", "plastic_broom", (33.5, 0, -0.55), yaw=200)
 deco(REAL, "WingTrash", "trashbag", (49.45, 0, 10.6), yaw=30, collide=(0.5, 0.5, 0.5))
 
-exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((59.6, 1.0, 33.0)), "collision_layer": "0"})
-S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((2.0, 2.0, 3.0))})
+exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((60.5, 1.0, 33.0)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((2.4, 2.0, 8.0))})
 yard_area = S.node("YardTrigger", "Area3D", ".", {"transform": tf((45.0, 1.0, 33.0)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", yard_area, {"shape": box_shape((2.4, 2.0, 4.0))})
 S.nodes.append('[connection signal="body_entered" from="YardTrigger" to="." method="_on_yard_trigger_body_entered"]')

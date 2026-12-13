@@ -81,11 +81,7 @@ func finish_demo() -> void:
 	PuzzleManager.set_flag(&"square_done")
 	if not _said_final:
 		_say_final()
-		await _wait(1.0)
-	var waited: float = 0.0
-	while DialogueManager.is_playing() and waited < 15.0:
-		await _wait(0.2)
-		waited += 0.2
+	# Переход сразу, на ходу: реплика доигрывает уже в архиве.
 	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 

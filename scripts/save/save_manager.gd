@@ -29,7 +29,8 @@ func go_to_scene(scene_path: String, before_change: Callable = Callable()) -> bo
 	if not ResourceLoader.exists(scene_path):
 		push_warning("SaveManager: scene not found: %s" % scene_path)
 		return false
-	DialogueManager.stop()
+	if not SceneTransition.is_seamless(scene_path):
+		DialogueManager.stop()
 	SceneTransition.change_scene(scene_path, func() -> void:
 		HorrorDirector.reset()
 		if before_change.is_valid():

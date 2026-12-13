@@ -118,6 +118,13 @@ func is_busy() -> bool:
 	return _busy
 
 
+## Из уровня в уровень (не меню, не перезапуск того же уровня) — бесшовный переход на ходу.
+func is_seamless(scene_path: String) -> bool:
+	var current: Node = get_tree().current_scene
+	return current != null and current.scene_file_path != scene_path and current.scene_file_path != MENU_SCENE \
+		and scene_path != MENU_SCENE and TITLES.has(current.scene_file_path)
+
+
 func change_scene(scene_path: String, before_change: Callable = Callable()) -> void:
 	# Запрос во время другого перехода (например, ещё идёт проявление) — после него, а не теряется.
 	while _busy:
@@ -129,8 +136,7 @@ func change_scene(scene_path: String, before_change: Callable = Callable()) -> v
 	var current: Node = get_tree().current_scene
 	var same: bool = current != null and current.scene_file_path == scene_path
 	# Из уровня в уровень — бесшовно: игрок продолжает идти, пока экран моргает.
-	var seamless: bool = not same and current != null and current.scene_file_path != MENU_SCENE \
-		and scene_path != MENU_SCENE and TITLES.has(current.scene_file_path)
+	var seamless: bool = is_seamless(scene_path)
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if player != null and "controls_enabled" in player and not seamless:
 		player.controls_enabled = false
@@ -150,7 +156,8 @@ func change_scene(scene_path: String, before_change: Callable = Callable()) -> v
 	# В полной темноте старый уровень замирает (его события и реплики не доигрывают в новом),
 	# меняется состояние, показывается карточка, догружается уровень.
 	get_tree().paused = true
-	DialogueManager.stop()
+	if not seamless:
+		DialogueManager.stop()  # бесшовно реплика доигрывает в новом уровне
 	if before_change.is_valid():
 		before_change.call()
 	var info: Array = [] if same else TITLES.get(scene_path, [])

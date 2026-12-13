@@ -111,8 +111,7 @@ func finish_demo() -> void:
 	PuzzleManager.set_flag(&"school_done")
 	if not _said_goodbye:
 		_say_goodbye()
-		await _wait(1.0)
-	await _wait_dialogue_end()
+	# Переход сразу, на ходу: реплика доигрывает уже на площади.
 	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
 
 

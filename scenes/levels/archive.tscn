@@ -1,4 +1,4 @@
-[gd_scene load_steps=679 format=3]
+[gd_scene load_steps=682 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -250,43 +250,46 @@
 [ext_resource type="PackedScene" path="res://assets/models/furniture/sofa.glb" id="248_sofa"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/coffee_table.glb" id="249_coffee_table"]
 [ext_resource type="PackedScene" path="res://assets/models/polyhaven/tea_set_01/tea_set_01_1k.gltf" id="250_tea_set_01_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/pachira_aquatica_01/pachira_aquatica_01_b.gltf" id="251_pachira_aquatica"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/coat_rack.glb" id="252_coat_rack"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/wall_clock/wall_clock_1k.gltf" id="253_wall_clock_1k"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_diploma1.png" id="254_ar_diploma1"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_diploma2.png" id="255_ar_diploma2"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/clipboard/clipboard_1k.gltf" id="256_clipboard_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_chalkboard_01/standing_chalkboard_01_1k.gltf" id="257_standing_chalkbo"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_screen_core.png" id="258_ar_screen_core"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf" id="259_desk_lamp_arm_01"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/round_spectacles/round_spectacles_1k.gltf" id="260_round_spectacles"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf" id="261_standing_picture"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_stapler/vintage_stapler_1k.gltf" id="262_vintage_stapler_"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="263_cardboard_box_01"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/chair_fallen.glb" id="264_chair_fallen"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/trashbag/trashbag_1k.gltf" id="265_trashbag_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_ward_hook.glb" id="266_ar_ward_hook"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_hospital_bed.glb" id="267_ar_hospital_bed"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/raincoat.glb" id="268_raincoat"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/nightstand_small.glb" id="269_nightstand_small"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_nightlight.glb" id="270_ar_nightlight"]
-[ext_resource type="Material" path="res://assets/materials/fx/nightlight_star.tres" id="271_nightlight_star"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_papa_lina.png" id="272_drawing_papa_lin"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_debris.glb" id="273_ar_debris"]
-[ext_resource type="Material" path="res://assets/materials/ar_handrail.tres" id="274_ar_handrail"]
-[ext_resource type="Material" path="res://assets/materials/ar_vent.tres" id="275_ar_vent"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/door_panel.glb" id="276_door_panel"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/fire_alarm/fire_alarm_1k.gltf" id="277_fire_alarm_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_core.glb" id="278_ar_core"]
-[ext_resource type="Material" path="res://assets/materials/ar_cable.tres" id="279_ar_cable"]
-[ext_resource type="Material" path="res://assets/materials/ar_ring.tres" id="280_ar_ring"]
-[ext_resource type="Script" path="res://scripts/fx/drift.gd" id="281_drift"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_warning_core.png" id="282_ar_warning_core"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_core_rules.png" id="283_ar_core_rules"]
-[ext_resource type="Material" path="res://assets/materials/ar_hazard_y.tres" id="284_ar_hazard_y"]
-[ext_resource type="Material" path="res://assets/materials/ar_hazard_k.tres" id="285_ar_hazard_k"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/hollow_whisper.wav" id="286_hollow_whisper"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_caretaker.glb" id="287_sq_caretaker"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf" id="251_planter_pot_clay"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/pachira_aquatica_01/pachira_aquatica_01_a.gltf" id="252_pachira_aquatica"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/anthurium_botany_01/anthurium_botany_01_a.gltf" id="253_anthurium_botany"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/coat_rack.glb" id="254_coat_rack"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/wall_clock/wall_clock_1k.gltf" id="255_wall_clock_1k"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_diploma1.png" id="256_ar_diploma1"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_diploma2.png" id="257_ar_diploma2"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/clipboard/clipboard_1k.gltf" id="258_clipboard_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_chalkboard_01/standing_chalkboard_01_1k.gltf" id="259_standing_chalkbo"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_screen_core.png" id="260_ar_screen_core"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/pachira_aquatica_01/pachira_aquatica_01_c.gltf" id="261_pachira_aquatica"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf" id="262_desk_lamp_arm_01"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/round_spectacles/round_spectacles_1k.gltf" id="263_round_spectacles"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf" id="264_standing_picture"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_stapler/vintage_stapler_1k.gltf" id="265_vintage_stapler_"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="266_cardboard_box_01"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/chair_fallen.glb" id="267_chair_fallen"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/trashbag/trashbag_1k.gltf" id="268_trashbag_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_ward_hook.glb" id="269_ar_ward_hook"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_hospital_bed.glb" id="270_ar_hospital_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/raincoat.glb" id="271_raincoat"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/nightstand_small.glb" id="272_nightstand_small"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_nightlight.glb" id="273_ar_nightlight"]
+[ext_resource type="Material" path="res://assets/materials/fx/nightlight_star.tres" id="274_nightlight_star"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_papa_lina.png" id="275_drawing_papa_lin"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_debris.glb" id="276_ar_debris"]
+[ext_resource type="Material" path="res://assets/materials/ar_handrail.tres" id="277_ar_handrail"]
+[ext_resource type="Material" path="res://assets/materials/ar_vent.tres" id="278_ar_vent"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/door_panel.glb" id="279_door_panel"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/fire_alarm/fire_alarm_1k.gltf" id="280_fire_alarm_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_core.glb" id="281_ar_core"]
+[ext_resource type="Material" path="res://assets/materials/ar_cable.tres" id="282_ar_cable"]
+[ext_resource type="Material" path="res://assets/materials/ar_ring.tres" id="283_ar_ring"]
+[ext_resource type="Script" path="res://scripts/fx/drift.gd" id="284_drift"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_warning_core.png" id="285_ar_warning_core"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_core_rules.png" id="286_ar_core_rules"]
+[ext_resource type="Material" path="res://assets/materials/ar_hazard_y.tres" id="287_ar_hazard_y"]
+[ext_resource type="Material" path="res://assets/materials/ar_hazard_k.tres" id="288_ar_hazard_k"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hollow_whisper.wav" id="289_hollow_whisper"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_caretaker.glb" id="290_sq_caretaker"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1396,7 +1399,7 @@ size = Vector3(2.2, 0.84, 0.9)
 size = Vector3(1, 0.4, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_285"]
-size = Vector3(0.55, 1.1, 0.55)
+size = Vector3(0.55, 0.8, 0.55)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_286"]
 size = Vector3(0.5, 1.8, 0.5)
@@ -1406,7 +1409,7 @@ material = ExtResource("80_lab_metal")
 size = Vector3(0.52, 0.68, 0.02)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_288"]
-albedo_texture = ExtResource("254_ar_diploma1")
+albedo_texture = ExtResource("256_ar_diploma1")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_289"]
@@ -1414,7 +1417,7 @@ material = SubResource("StandardMaterial3D_288")
 size = Vector2(0.45, 0.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_290"]
-albedo_texture = ExtResource("255_ar_diploma2")
+albedo_texture = ExtResource("257_ar_diploma2")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_291"]
@@ -1428,7 +1431,7 @@ size = Vector3(1.6, 0.76, 0.9)
 size = Vector3(0.92, 1.5, 0.76)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_294"]
-albedo_texture = ExtResource("258_ar_screen_core")
+albedo_texture = ExtResource("260_ar_screen_core")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_295"]
@@ -1476,47 +1479,47 @@ size = Vector3(1, 0.9, 2.05)
 size = Vector3(0.45, 0.5, 0.4)
 
 [sub_resource type="QuadMesh" id="QuadMesh_308"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1756, 0.1756)
 
 [sub_resource type="QuadMesh" id="QuadMesh_309"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.211, 0.211)
 
 [sub_resource type="QuadMesh" id="QuadMesh_310"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1715, 0.1715)
 
 [sub_resource type="QuadMesh" id="QuadMesh_311"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1387, 0.1387)
 
 [sub_resource type="QuadMesh" id="QuadMesh_312"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1318, 0.1318)
 
 [sub_resource type="QuadMesh" id="QuadMesh_313"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1489, 0.1489)
 
 [sub_resource type="QuadMesh" id="QuadMesh_314"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.2194, 0.2194)
 
 [sub_resource type="QuadMesh" id="QuadMesh_315"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1935, 0.1935)
 
 [sub_resource type="QuadMesh" id="QuadMesh_316"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.204, 0.204)
 
 [sub_resource type="QuadMesh" id="QuadMesh_317"]
-material = ExtResource("271_nightlight_star")
+material = ExtResource("274_nightlight_star")
 size = Vector2(0.1621, 0.1621)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_318"]
-albedo_texture = ExtResource("272_drawing_papa_lin")
+albedo_texture = ExtResource("275_drawing_papa_lin")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_319"]
@@ -1536,31 +1539,31 @@ size = Vector3(1.4, 2, 3.8)
 size = Vector3(2, 2, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_324"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(17.8, 0.05, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_325"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(0.03, 0.03, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_326"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(21.8, 0.05, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_327"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(0.05, 0.05, 29.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_328"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(0.08, 0.03, 0.03)
 
 [sub_resource type="BoxMesh" id="BoxMesh_329"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(0.05, 0.05, 37.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_330"]
-material = ExtResource("274_ar_handrail")
+material = ExtResource("277_ar_handrail")
 size = Vector3(13.8, 0.05, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_331"]
@@ -1572,11 +1575,11 @@ material = ExtResource("80_lab_metal")
 size = Vector3(0.02, 2.2, 1.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_333"]
-material = ExtResource("275_ar_vent")
+material = ExtResource("278_ar_vent")
 size = Vector3(0.6, 0.3, 0.02)
 
 [sub_resource type="BoxMesh" id="BoxMesh_334"]
-material = ExtResource("275_ar_vent")
+material = ExtResource("278_ar_vent")
 size = Vector3(0.02, 0.3, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_335"]
@@ -1591,10 +1594,10 @@ material = ExtResource("86_memory_glow")
 size = Vector2(0.14, 0.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_338"]
-albedo_texture = ExtResource("258_ar_screen_core")
+albedo_texture = ExtResource("260_ar_screen_core")
 roughness = 0.75
 emission_enabled = true
-emission_texture = ExtResource("258_ar_screen_core")
+emission_texture = ExtResource("260_ar_screen_core")
 emission_energy_multiplier = 1.2
 
 [sub_resource type="QuadMesh" id="QuadMesh_339"]
@@ -1616,11 +1619,11 @@ height = 0.4
 size = Vector3(0.7, 2.2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_344"]
-material = ExtResource("279_ar_cable")
+material = ExtResource("282_ar_cable")
 size = Vector3(0.07, 0.06, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_345"]
-material = ExtResource("280_ar_ring")
+material = ExtResource("283_ar_ring")
 size = Vector3(0.08, 0.01, 0.66)
 
 [sub_resource type="BoxMesh" id="BoxMesh_346"]
@@ -1648,7 +1651,7 @@ material = ExtResource("195_ar_pipe_bracket")
 size = Vector3(0.16, 4.2, 0.16)
 
 [sub_resource type="BoxMesh" id="BoxMesh_352"]
-material = ExtResource("279_ar_cable")
+material = ExtResource("282_ar_cable")
 size = Vector3(0.06, 2.8, 0.06)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_353"]
@@ -1772,7 +1775,7 @@ size = Vector3(0.2517, 0.7134, 0.012)
 material = SubResource("StandardMaterial3D_353")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_376"]
-albedo_texture = ExtResource("282_ar_warning_core")
+albedo_texture = ExtResource("285_ar_warning_core")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_377"]
@@ -1780,7 +1783,7 @@ material = SubResource("StandardMaterial3D_376")
 size = Vector2(0.5, 0.62)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_378"]
-albedo_texture = ExtResource("283_ar_core_rules")
+albedo_texture = ExtResource("286_ar_core_rules")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_379"]
@@ -1797,11 +1800,11 @@ size = Vector3(0.35, 0.05, 2.4)
 size = Vector3(2.1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_383"]
-material = ExtResource("284_ar_hazard_y")
+material = ExtResource("287_ar_hazard_y")
 size = Vector3(1.2, 0.008, 0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_384"]
-material = ExtResource("285_ar_hazard_k")
+material = ExtResource("288_ar_hazard_k")
 size = Vector3(1.2, 0.008, 0.25)
 
 [sub_resource type="QuadMesh" id="QuadMesh_385"]
@@ -1813,15 +1816,15 @@ material = SubResource("StandardMaterial3D_376")
 size = Vector2(0.45, 0.56)
 
 [sub_resource type="BoxMesh" id="BoxMesh_387"]
-material = ExtResource("279_ar_cable")
+material = ExtResource("282_ar_cable")
 size = Vector3(0.07, 0.06, 3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_388"]
-material = ExtResource("279_ar_cable")
+material = ExtResource("282_ar_cable")
 size = Vector3(4.6, 0.06, 0.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_389"]
-material = ExtResource("279_ar_cable")
+material = ExtResource("282_ar_cable")
 size = Vector3(0.07, 0.06, 2.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_390"]
@@ -8145,29 +8148,32 @@ transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 28.1, 0.42, -34.
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
 [node name="AnnaPlant0" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 0, -37.4)
+transform = Transform3D(0.3907, 0, 0.9205, 0, 1, 0, -0.9205, 0, 0.3907, 26.7, 0, -37.4)
 
-[node name="Model" parent="Props/AnnaPlant0" instance=ExtResource("251_pachira_aquatica")]
-transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
+[node name="Pot" parent="Props/AnnaPlant0" instance=ExtResource("251_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Model" parent="Props/AnnaPlant0" instance=ExtResource("252_pachira_aquatica")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/AnnaPlant0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_285")
 
 [node name="AnnaPlant1" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.4, 0, -24.6)
+transform = Transform3D(-0.6947, 0, 0.7193, 0, 1, 0, -0.7193, 0, -0.6947, 35.4, 0, -24.6)
 
-[node name="Model" parent="Props/AnnaPlant1" instance=ExtResource("251_pachira_aquatica")]
-transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+[node name="Model" parent="Props/AnnaPlant1" instance=ExtResource("253_anthurium_botany")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/AnnaPlant1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_285")
 
 [node name="AnnaCoatRack" type="StaticBody3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, -37.4)
 
-[node name="Model" parent="Props/AnnaCoatRack" instance=ExtResource("252_coat_rack")]
+[node name="Model" parent="Props/AnnaCoatRack" instance=ExtResource("254_coat_rack")]
 
 [node name="Shape0" type="CollisionShape3D" parent="Props/AnnaCoatRack"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -8176,7 +8182,7 @@ shape = SubResource("BoxShape3D_286")
 [node name="AnnaClock" type="Node3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 2.25, -23.95)
 
-[node name="Model" parent="Props/AnnaClock" instance=ExtResource("253_wall_clock_1k")]
+[node name="Model" parent="Props/AnnaClock" instance=ExtResource("255_wall_clock_1k")]
 
 [node name="DiplomaFrame0" type="MeshInstance3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 1.75, -23.99)
@@ -8260,7 +8266,7 @@ shape = SubResource("BoxShape3D_281")
 [node name="AnnaMeetClip" type="Node3D" parent="Props"]
 transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 31.8, 0.761, -32.2)
 
-[node name="Model" parent="Props/AnnaMeetClip" instance=ExtResource("256_clipboard_1k")]
+[node name="Model" parent="Props/AnnaMeetClip" instance=ExtResource("258_clipboard_1k")]
 
 [node name="AnnaMeetTea" type="Node3D" parent="Props"]
 transform = Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.766, 31.5, 0.76, -32.75)
@@ -8271,7 +8277,7 @@ transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
 [node name="AnnaFlipchart" type="StaticBody3D" parent="Props"]
 transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, 35, 0, -34.4)
 
-[node name="Model" parent="Props/AnnaFlipchart" instance=ExtResource("257_standing_chalkbo")]
+[node name="Model" parent="Props/AnnaFlipchart" instance=ExtResource("259_standing_chalkbo")]
 
 [node name="Collision" type="CollisionShape3D" parent="Props/AnnaFlipchart"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -8282,45 +8288,48 @@ transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, 0.014, 0
 mesh = SubResource("QuadMesh_295")
 
 [node name="AnnaPlant2" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.4, 0, -37.4)
+transform = Transform3D(-0.9336, 0, -0.3584, 0, 1, 0, 0.3584, 0, -0.9336, 35.4, 0, -37.4)
 
-[node name="Model" parent="Props/AnnaPlant2" instance=ExtResource("251_pachira_aquatica")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+[node name="Pot" parent="Props/AnnaPlant2" instance=ExtResource("251_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Model" parent="Props/AnnaPlant2" instance=ExtResource("261_pachira_aquatica")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/AnnaPlant2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_285")
 
 [node name="AnnaLamp" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 31.65, 0.775, -26.25)
 
-[node name="Model" parent="Props/AnnaLamp" instance=ExtResource("259_desk_lamp_arm_01")]
+[node name="Model" parent="Props/AnnaLamp" instance=ExtResource("262_desk_lamp_arm_01")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 
 [node name="AnnaClip" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, -0.9848, 31.25, 0.776, -26.55)
 
-[node name="Model" parent="Props/AnnaClip" instance=ExtResource("256_clipboard_1k")]
+[node name="Model" parent="Props/AnnaClip" instance=ExtResource("258_clipboard_1k")]
 
 [node name="AnnaGlasses" type="Node3D" parent="Props"]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 30.9, 0.799, -26.8)
 
-[node name="Model" parent="Props/AnnaGlasses" instance=ExtResource("260_round_spectacles")]
+[node name="Model" parent="Props/AnnaGlasses" instance=ExtResource("263_round_spectacles")]
 
 [node name="AnnaFrame" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 30.2, 0.775, -26.25)
 
-[node name="Model" parent="Props/AnnaFrame" instance=ExtResource("261_standing_picture")]
+[node name="Model" parent="Props/AnnaFrame" instance=ExtResource("264_standing_picture")]
 
 [node name="AnnaStapler" type="Node3D" parent="Props"]
 transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 31.95, 0.776, -26.7)
 
-[node name="Model" parent="Props/AnnaStapler" instance=ExtResource("262_vintage_stapler_")]
+[node name="Model" parent="Props/AnnaStapler" instance=ExtResource("265_vintage_stapler_")]
 
 [node name="AnnaBox0" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 33.4, 0, -36.6)
 
-[node name="Model" parent="RealityOnly/AnnaBox0" instance=ExtResource("263_cardboard_box_01")]
+[node name="Model" parent="RealityOnly/AnnaBox0" instance=ExtResource("266_cardboard_box_01")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/AnnaBox0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
@@ -8329,7 +8338,7 @@ shape = SubResource("BoxShape3D_296")
 [node name="AnnaBox1" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 34, 0, -37.4)
 
-[node name="Model" parent="RealityOnly/AnnaBox1" instance=ExtResource("263_cardboard_box_01")]
+[node name="Model" parent="RealityOnly/AnnaBox1" instance=ExtResource("266_cardboard_box_01")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/AnnaBox1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
@@ -8338,7 +8347,7 @@ shape = SubResource("BoxShape3D_296")
 [node name="AnnaBox2" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 28.9, 0, -30.9)
 
-[node name="Model" parent="RealityOnly/AnnaBox2" instance=ExtResource("263_cardboard_box_01")]
+[node name="Model" parent="RealityOnly/AnnaBox2" instance=ExtResource("266_cardboard_box_01")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/AnnaBox2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
@@ -8371,12 +8380,12 @@ mesh = SubResource("QuadMesh_275")
 [node name="AnnaChairFallen" type="Node3D" parent="RealityOnly"]
 transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 33.6, 0, -30.2)
 
-[node name="Model" parent="RealityOnly/AnnaChairFallen" instance=ExtResource("264_chair_fallen")]
+[node name="Model" parent="RealityOnly/AnnaChairFallen" instance=ExtResource("267_chair_fallen")]
 
 [node name="AnnaTrash" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 35.4, 0, -33.2)
 
-[node name="Model" parent="RealityOnly/AnnaTrash" instance=ExtResource("265_trashbag_1k")]
+[node name="Model" parent="RealityOnly/AnnaTrash" instance=ExtResource("268_trashbag_1k")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/AnnaTrash"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
@@ -8477,7 +8486,7 @@ mesh = SubResource("BoxMesh_305")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.225, 0.004, -47.75)
 mesh = SubResource("BoxMesh_305")
 
-[node name="Hook" parent="Props/Ward" instance=ExtResource("266_ar_ward_hook")]
+[node name="Hook" parent="Props/Ward" instance=ExtResource("269_ar_ward_hook")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 33.5, 1.65, -38.2)
 
 [node name="Bed" type="Node3D" parent="Props/Ward"]
@@ -8485,7 +8494,7 @@ script = ExtResource("7_flag_visibility")
 flag = &"archive_room_bed"
 visible_when_set = true
 
-[node name="BedModel" parent="Props/Ward/Bed" instance=ExtResource("267_ar_hospital_bed")]
+[node name="BedModel" parent="Props/Ward/Bed" instance=ExtResource("270_ar_hospital_bed")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -46)
 
 [node name="BedBody" type="StaticBody3D" parent="Props/Ward/Bed"]
@@ -8499,7 +8508,7 @@ script = ExtResource("7_flag_visibility")
 flag = &"archive_room_coat"
 visible_when_set = true
 
-[node name="Raincoat" parent="Props/Ward/Coat" instance=ExtResource("268_raincoat")]
+[node name="Raincoat" parent="Props/Ward/Coat" instance=ExtResource("271_raincoat")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 33.5, 0.17, -38.29)
 
 [node name="NightLight" type="Node3D" parent="Props/Ward"]
@@ -8507,7 +8516,7 @@ script = ExtResource("7_flag_visibility")
 flag = &"archive_room_light"
 visible_when_set = true
 
-[node name="Stand" parent="Props/Ward/NightLight" instance=ExtResource("269_nightstand_small")]
+[node name="Stand" parent="Props/Ward/NightLight" instance=ExtResource("272_nightstand_small")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -47.75)
 
 [node name="StandBody" type="StaticBody3D" parent="Props/Ward/NightLight"]
@@ -8516,7 +8525,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.25, -47.75)
 [node name="Collision" type="CollisionShape3D" parent="Props/Ward/NightLight/StandBody"]
 shape = SubResource("BoxShape3D_307")
 
-[node name="Lamp" parent="Props/Ward/NightLight" instance=ExtResource("270_ar_nightlight")]
+[node name="Lamp" parent="Props/Ward/NightLight" instance=ExtResource("273_ar_nightlight")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.5, -47.75)
 
 [node name="StarLight" type="OmniLight3D" parent="Props/Ward/NightLight"]
@@ -8708,7 +8717,7 @@ script = ExtResource("8_examinable")
 prompt = "Осмотреть завал"
 dialogue = ExtResource("179_ar_debris")
 
-[node name="Model" parent="Props/Debris" instance=ExtResource("273_ar_debris")]
+[node name="Model" parent="Props/Debris" instance=ExtResource("276_ar_debris")]
 
 [node name="Shape0" type="CollisionShape3D" parent="Props/Debris"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.9, 0)
@@ -8717,7 +8726,7 @@ shape = SubResource("BoxShape3D_320")
 [node name="DebrisB" type="StaticBody3D" parent="Props"]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 44, 0, -77)
 
-[node name="Model" parent="Props/DebrisB" instance=ExtResource("273_ar_debris")]
+[node name="Model" parent="Props/DebrisB" instance=ExtResource("276_ar_debris")]
 
 [node name="Shape0" type="CollisionShape3D" parent="Props/DebrisB"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -9125,42 +9134,42 @@ mesh = SubResource("BoxMesh_325")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.2, 0.9, -79.94)
 mesh = SubResource("BoxMesh_325")
 
-[node name="ChaseOfficeDoor0" parent="Static" instance=ExtResource("276_door_panel")]
+[node name="ChaseOfficeDoor0" parent="Static" instance=ExtResource("279_door_panel")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40.12, 0, -42.08)
 
 [node name="ChaseDoorFrame0" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.6, 1.08, -42.01)
 mesh = SubResource("BoxMesh_331")
 
-[node name="ChaseOfficeDoor1" parent="Static" instance=ExtResource("276_door_panel")]
+[node name="ChaseOfficeDoor1" parent="Static" instance=ExtResource("279_door_panel")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 49.02, 0, -42.08)
 
 [node name="ChaseDoorFrame1" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.5, 1.08, -42.01)
 mesh = SubResource("BoxMesh_331")
 
-[node name="ChaseOfficeDoor2" parent="Static" instance=ExtResource("276_door_panel")]
+[node name="ChaseOfficeDoor2" parent="Static" instance=ExtResource("279_door_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.92, 0, -51.98)
 
 [node name="ChaseDoorFrame2" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.99, 1.08, -51.5)
 mesh = SubResource("BoxMesh_332")
 
-[node name="ChaseOfficeDoor3" parent="Static" instance=ExtResource("276_door_panel")]
+[node name="ChaseOfficeDoor3" parent="Static" instance=ExtResource("279_door_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.08, 0, -62.98)
 
 [node name="ChaseDoorFrame3" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.01, 1.08, -62.5)
 mesh = SubResource("BoxMesh_332")
 
-[node name="ChaseOfficeDoor4" parent="Static" instance=ExtResource("276_door_panel")]
+[node name="ChaseOfficeDoor4" parent="Static" instance=ExtResource("279_door_panel")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 50.52, 0, -76.28)
 
 [node name="ChaseDoorFrame4" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 1.08, -76.21)
 mesh = SubResource("BoxMesh_331")
 
-[node name="ChaseOfficeDoor5" parent="Static" instance=ExtResource("276_door_panel")]
+[node name="ChaseOfficeDoor5" parent="Static" instance=ExtResource("279_door_panel")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 41.52, 0, -79.92)
 
 [node name="ChaseDoorFrame5" type="MeshInstance3D" parent="Static"]
@@ -9190,17 +9199,17 @@ mesh = SubResource("BoxMesh_333")
 [node name="ChaseAlarm0" type="Node3D" parent="Static"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 38.5, 1.9, -42.02)
 
-[node name="Model" parent="Static/ChaseAlarm0" instance=ExtResource("277_fire_alarm_1k")]
+[node name="Model" parent="Static/ChaseAlarm0" instance=ExtResource("280_fire_alarm_1k")]
 
 [node name="ChaseAlarm1" type="Node3D" parent="Static"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 57.98, 1.9, -70)
 
-[node name="Model" parent="Static/ChaseAlarm1" instance=ExtResource("277_fire_alarm_1k")]
+[node name="Model" parent="Static/ChaseAlarm1" instance=ExtResource("280_fire_alarm_1k")]
 
 [node name="ChaseAlarm2" type="Node3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1.9, -79.98)
 
-[node name="Model" parent="Static/ChaseAlarm2" instance=ExtResource("277_fire_alarm_1k")]
+[node name="Model" parent="Static/ChaseAlarm2" instance=ExtResource("280_fire_alarm_1k")]
 
 [node name="CoreLock" type="StaticBody3D" parent="Props" node_paths=PackedStringArray("door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.12, 1.35, -76.6)
@@ -9272,7 +9281,7 @@ shape = SubResource("BoxShape3D_241")
 [node name="Core" type="StaticBody3D" parent="Props"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20, 0, -78)
 
-[node name="Model" parent="Props/Core" instance=ExtResource("278_ar_core")]
+[node name="Model" parent="Props/Core" instance=ExtResource("281_ar_core")]
 
 [node name="Collision" type="CollisionShape3D" parent="Props/Core"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
@@ -10032,7 +10041,7 @@ mesh = SubResource("BoxMesh_352")
 
 [node name="CoreShard0" type="Node3D" parent="Props"]
 transform = Transform3D(0.9915, 0.0533, 0.1184, 0, 0.9117, -0.4108, -0.1298, 0.4074, 0.904, 24.1309, 4.6324, -80.6697)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 0
 bob_height = 0.2
 spin_speed = 6.8976
@@ -10042,7 +10051,7 @@ mesh = SubResource("PrismMesh_354")
 
 [node name="CoreShard1" type="Node3D" parent="Props"]
 transform = Transform3D(0.5234, -0.2092, -0.826, 0, 0.9694, -0.2455, 0.8521, 0.1285, 0.5073, 18.127, 4.279, -74.3295)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 1
 bob_height = 0.2
 spin_speed = 9.4783
@@ -10052,7 +10061,7 @@ mesh = SubResource("PrismMesh_355")
 
 [node name="CoreShard2" type="Node3D" parent="Props"]
 transform = Transform3D(0.8599, -0.2972, 0.4149, 0, 0.813, 0.5823, -0.5104, -0.5007, 0.6991, 18.3499, 4.1284, -73.9074)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 2
 bob_height = 0.2
 spin_speed = 8.7504
@@ -10062,7 +10071,7 @@ mesh = SubResource("PrismMesh_356")
 
 [node name="CoreShard3" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9978, -0.0121, -0.0648, 0, 0.9829, -0.1842, 0.0659, -0.1838, -0.9807, 19.9716, 5.2614, -71.6191)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 3
 bob_height = 0.2
 spin_speed = 9.9162
@@ -10072,7 +10081,7 @@ mesh = SubResource("PrismMesh_357")
 
 [node name="CoreShard4" type="Node3D" parent="Props"]
 transform = Transform3D(-0.8629, -0.033, -0.5043, 0, 0.9979, -0.0652, 0.5054, -0.0563, -0.861, 23.8318, 4.0548, -77.1803)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 4
 bob_height = 0.2
 spin_speed = 5.3463
@@ -10082,7 +10091,7 @@ mesh = SubResource("PrismMesh_358")
 
 [node name="CoreShard5" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9983, -0.0432, -0.0397, 0, 0.6769, -0.7361, 0.0587, -0.7348, -0.6757, 15.284, 4.7113, -77.8139)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 5
 bob_height = 0.2
 spin_speed = 9.3057
@@ -10092,7 +10101,7 @@ mesh = SubResource("PrismMesh_359")
 
 [node name="CoreShard6" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9562, 0.0252, -0.2915, 0, 0.9963, 0.086, 0.2926, 0.0822, -0.9527, 23.0726, 6.7855, -77.5309)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 6
 bob_height = 0.2
 spin_speed = 9.1852
@@ -10102,7 +10111,7 @@ mesh = SubResource("PrismMesh_360")
 
 [node name="CoreShard7" type="Node3D" parent="Props"]
 transform = Transform3D(0.3353, -0.0804, -0.9387, 0, 0.9964, -0.0853, 0.9421, 0.0286, 0.3341, 19.6979, 4.5909, -74.9321)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 7
 bob_height = 0.2
 spin_speed = 9.1374
@@ -10112,7 +10121,7 @@ mesh = SubResource("PrismMesh_361")
 
 [node name="CoreShard8" type="Node3D" parent="Props"]
 transform = Transform3D(0.7233, -0.0098, 0.6904, 0, 0.9999, 0.0141, -0.6905, -0.0102, 0.7233, 17.8679, 4.2164, -79.9721)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 8
 bob_height = 0.2
 spin_speed = 8.5524
@@ -10122,7 +10131,7 @@ mesh = SubResource("PrismMesh_362")
 
 [node name="CoreShard9" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9327, 0.2027, 0.2984, 0, 0.8272, -0.5619, -0.3607, -0.5241, -0.7715, 20.6987, 4.7774, -72.6065)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 9
 bob_height = 0.2
 spin_speed = 7.3062
@@ -10132,7 +10141,7 @@ mesh = SubResource("PrismMesh_363")
 
 [node name="CoreShard10" type="Node3D" parent="Props"]
 transform = Transform3D(-0.7512, -0.4864, -0.4463, 0, 0.6761, -0.7369, 0.6601, -0.5535, -0.5078, 24.3406, 5.6156, -77.3382)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 10
 bob_height = 0.2
 spin_speed = 4.7973
@@ -10142,7 +10151,7 @@ mesh = SubResource("PrismMesh_364")
 
 [node name="CoreShard11" type="Node3D" parent="Props"]
 transform = Transform3D(0.9186, -0.0182, -0.3947, 0, 0.9989, -0.046, 0.3952, 0.0423, 0.9176, 21.1949, 4.6046, -81.6505)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 11
 bob_height = 0.2
 spin_speed = 7.6103
@@ -10152,7 +10161,7 @@ mesh = SubResource("PrismMesh_365")
 
 [node name="CoreShard12" type="Node3D" parent="Props"]
 transform = Transform3D(-0.1075, 0.6279, 0.7708, 0, 0.7753, -0.6316, -0.9942, -0.0679, -0.0834, 14.7993, 3.6201, -78.5891)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 12
 bob_height = 0.2
 spin_speed = 7.5753
@@ -10162,7 +10171,7 @@ mesh = SubResource("PrismMesh_366")
 
 [node name="CoreShard13" type="Node3D" parent="Props"]
 transform = Transform3D(0.8338, -0.3501, -0.4269, 0, 0.7732, -0.6341, 0.5521, 0.5287, 0.6447, 22.8351, 3.4775, -77.8355)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 13
 bob_height = 0.2
 spin_speed = 5.5687
@@ -10172,7 +10181,7 @@ mesh = SubResource("PrismMesh_367")
 
 [node name="CoreShard14" type="Node3D" parent="Props"]
 transform = Transform3D(-0.2666, 0.6209, -0.7372, 0, 0.7649, 0.6442, 0.9638, 0.1717, -0.2039, 22.0806, 6.5358, -81.1189)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 14
 bob_height = 0.2
 spin_speed = 5.5993
@@ -10182,7 +10191,7 @@ mesh = SubResource("PrismMesh_368")
 
 [node name="CoreShard15" type="Node3D" parent="Props"]
 transform = Transform3D(-0.7923, 0.0954, 0.6026, 0, 0.9877, -0.1564, -0.6101, -0.1239, -0.7826, 23.1809, 3.5618, -79.5868)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 15
 bob_height = 0.2
 spin_speed = 7.7958
@@ -10192,7 +10201,7 @@ mesh = SubResource("PrismMesh_369")
 
 [node name="CoreShard16" type="Node3D" parent="Props"]
 transform = Transform3D(-0.9976, -0.02, 0.0657, 0, 0.9565, 0.2918, -0.0687, 0.2911, -0.9542, 14.5045, 5.5974, -76.8811)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 16
 bob_height = 0.2
 spin_speed = 7.181
@@ -10202,7 +10211,7 @@ mesh = SubResource("PrismMesh_370")
 
 [node name="CoreShard17" type="Node3D" parent="Props"]
 transform = Transform3D(-0.5351, -0.0131, -0.8447, 0, 0.9999, -0.0155, 0.8448, -0.0083, -0.5351, 16.3663, 4.5502, -75.1826)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 17
 bob_height = 0.2
 spin_speed = 4.1566
@@ -10212,7 +10221,7 @@ mesh = SubResource("PrismMesh_371")
 
 [node name="CoreShard18" type="Node3D" parent="Props"]
 transform = Transform3D(-0.3144, -0.3344, -0.8884, 0, 0.9359, -0.3523, 0.9493, -0.1108, -0.2943, 22.4678, 2.7354, -81.2779)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 18
 bob_height = 0.2
 spin_speed = 4.4431
@@ -10222,7 +10231,7 @@ mesh = SubResource("PrismMesh_372")
 
 [node name="CoreShard19" type="Node3D" parent="Props"]
 transform = Transform3D(0.6442, 0.2299, -0.7295, 0, 0.9538, 0.3005, 0.7649, -0.1936, 0.6144, 25.1676, 2.8675, -81.4418)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 19
 bob_height = 0.2
 spin_speed = 8.1153
@@ -10232,7 +10241,7 @@ mesh = SubResource("PrismMesh_373")
 
 [node name="CoreShard20" type="Node3D" parent="Props"]
 transform = Transform3D(0.9946, 0.0416, 0.0947, 0, 0.9156, -0.402, -0.1035, 0.3999, 0.9107, 20.3141, 3.9211, -83.4117)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 20
 bob_height = 0.2
 spin_speed = 4.1541
@@ -10242,7 +10251,7 @@ mesh = SubResource("PrismMesh_374")
 
 [node name="CoreShard21" type="Node3D" parent="Props"]
 transform = Transform3D(0.9727, 0.1509, 0.1764, 0, 0.7599, -0.6501, -0.2321, 0.6323, 0.7391, 24.0855, 2.9627, -81.2046)
-script = ExtResource("281_drift")
+script = ExtResource("284_drift")
 seed = 21
 bob_height = 0.2
 spin_speed = 6.7265
@@ -10321,7 +10330,7 @@ shape = SubResource("BoxShape3D_381")
 [node name="LockCart" parent="Props" instance=ExtResource("239_ar_tray_cart")]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 38.4, 0, -81.3)
 
-[node name="LockGurney" parent="Props" instance=ExtResource("267_ar_hospital_bed")]
+[node name="LockGurney" parent="Props" instance=ExtResource("270_ar_hospital_bed")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36, 0, -83)
 
 [node name="LockGurneyBody" type="StaticBody3D" parent="Props"]
@@ -10391,7 +10400,7 @@ transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 38.8, 0, -
 [node name="LockBox" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 39.2, 0, -73.4)
 
-[node name="Model" parent="RealityOnly/LockBox" instance=ExtResource("263_cardboard_box_01")]
+[node name="Model" parent="RealityOnly/LockBox" instance=ExtResource("266_cardboard_box_01")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/LockBox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
@@ -10413,9 +10422,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 27)
 script = ExtResource("74_caretaker")
 stations = NodePath("../CaretakerStations")
 met_flag = &"archive_caretaker_met"
-appear_sound = ExtResource("286_hollow_whisper")
+appear_sound = ExtResource("289_hollow_whisper")
 
-[node name="Model" parent="Caretaker" instance=ExtResource("287_sq_caretaker")]
+[node name="Model" parent="Caretaker" instance=ExtResource("290_sq_caretaker")]
 
 [node name="Collision" type="CollisionShape3D" parent="Caretaker"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
