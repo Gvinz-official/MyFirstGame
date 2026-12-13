@@ -30,6 +30,10 @@ const ACTION_NAMES: Dictionary = {
 ## Размер субтитров: подпись и размер шрифта (при высоте окна 720).
 const SUBTITLE_SIZES: Array[int] = [18, 22, 28, 34]
 const SUBTITLE_SIZE_NAMES: Array[String] = ["Маленький", "Средний", "Крупный", "Очень крупный"]
+const MIN_BRIGHTNESS: float = 0.7
+const MAX_BRIGHTNESS: float = 1.6
+## Звуки, которые в режиме «без резких звуков» звучат заметно тише (резкие стингеры и удары).
+const HARSH_SOUNDS: Array[String] = ["sting", "hollow_manifest", "door_slam", "tray_crash", "tower_bell"]
 const _MEASURE_SECONDS: float = 1.0
 const _SCALE_STEP: float = 0.05
 
@@ -48,6 +52,10 @@ var subtitle_size: int = 1          # индекс в SUBTITLE_SIZES
 var target_fps: int = 60
 var fps_limit: int = 120
 var show_fps: bool = false
+## Яркость (гамма): 1.0 — как задумано, больше — светлее тёмные места.
+var brightness: float = 1.0
+## Без резких звуков: компрессор на общей шине сглаживает громкие пики, стингеры тише.
+var soft_sounds: bool = false
 
 ## Текущий масштаб, который выставил регулятор (не сохраняется).
 var _current_scale: float = 1.0
@@ -56,11 +64,15 @@ var _frame_count: int = 0
 var _fps_layer: CanvasLayer
 var _fps_label: Label
 var _fps_timer: float = 0.0
+var _bright_layer: CanvasLayer
+var _bright_rect: ColorRect
+var _soft_compressor: AudioEffectCompressor
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_create_fps_counter()
+	_create_brightness_layer()
 	load_settings()
 
 
@@ -220,6 +232,8 @@ func apply_all() -> void:
 	_apply_fps_limit()
 	_fps_layer.visible = show_fps
 	_set_viewport_scale(render_scale)
+	_apply_brightness()
+	_apply_soft_sounds()
 
 
 func load_settings() -> void:
@@ -238,6 +252,8 @@ func load_settings() -> void:
 		var limit: int = int(config.get_value("display", "fps_limit", fps_limit))
 		fps_limit = limit if limit in FPS_LIMIT_OPTIONS else 120
 		show_fps = bool(config.get_value("display", "show_fps", show_fps))
+		brightness = clampf(float(config.get_value("display", "brightness", brightness)), MIN_BRIGHTNESS, MAX_BRIGHTNESS)
+		soft_sounds = bool(config.get_value("audio", "soft_sounds", soft_sounds))
 		hints_enabled = bool(config.get_value("gameplay", "hints_enabled", hints_enabled))
 		interact_outline = bool(config.get_value("gameplay", "interact_outline", interact_outline))
 		film_effects = bool(config.get_value("graphics", "film_effects", film_effects))
@@ -258,6 +274,8 @@ func save_settings() -> void:
 		config.set_value("audio", String(bus).to_lower(), get_volume(bus))
 	config.set_value("display", "fullscreen", fullscreen)
 	config.set_value("display", "vsync", vsync)
+	config.set_value("display", "brightness", brightness)
+	config.set_value("audio", "soft_sounds", soft_sounds)
 	config.set_value("display", "render_scale", render_scale)
 	config.set_value("display", "dynamic_resolution", dynamic_resolution)
 	config.set_value("display", "target_fps", target_fps)
@@ -310,6 +328,69 @@ func _apply_fps_limit() -> void:
 
 
 ## Счётчик FPS в правом верхнем углу (поверх всего, работает и в меню, и на паузе).
+func set_brightness(value: float) -> void:
+	brightness = clampf(value, MIN_BRIGHTNESS, MAX_BRIGHTNESS)
+	_apply_brightness()
+	settings_changed.emit()
+
+
+func set_soft_sounds(value: bool) -> void:
+	soft_sounds = value
+	_apply_soft_sounds()
+	settings_changed.emit()
+
+
+## Множитель громкости для звука: в режиме «без резких звуков» стингеры и удары тише на 9 дБ.
+func get_sound_volume_offset(stream: AudioStream) -> float:
+	if not soft_sounds or stream == null:
+		return 0.0
+	var file := stream.resource_path.get_file().get_basename()
+	return -9.0 if file in HARSH_SOUNDS else 0.0
+
+
+func _create_brightness_layer() -> void:
+	_bright_layer = CanvasLayer.new()
+	_bright_layer.layer = 110
+	_bright_layer.visible = false
+	add_child(_bright_layer)
+	_bright_rect = ColorRect.new()
+	_bright_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_bright_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://assets/materials/fx/brightness.gdshader")
+	_bright_rect.material = mat
+	_bright_layer.add_child(_bright_rect)
+
+
+func _apply_brightness() -> void:
+	if _bright_rect == null:
+		return
+	# При 1.0 слой выключен: лишнего прохода по кадру нет.
+	_bright_layer.visible = not is_equal_approx(brightness, 1.0)
+	(_bright_rect.material as ShaderMaterial).set_shader_parameter("gamma", brightness)
+
+
+func _apply_soft_sounds() -> void:
+	var bus := AudioServer.get_bus_index(&"Master")
+	if bus < 0:
+		return
+	if _soft_compressor == null:
+		_soft_compressor = AudioEffectCompressor.new()
+		_soft_compressor.threshold = -20.0
+		_soft_compressor.ratio = 6.0
+		_soft_compressor.attack_us = 200.0
+		_soft_compressor.release_ms = 250.0
+		_soft_compressor.gain = 2.0
+	var index := -1
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i) == _soft_compressor:
+			index = i
+	if soft_sounds and index < 0:
+		AudioServer.add_bus_effect(bus, _soft_compressor)
+	elif not soft_sounds and index >= 0:
+		AudioServer.remove_bus_effect(bus, index)
+
+
 func _create_fps_counter() -> void:
 	_fps_layer = CanvasLayer.new()
 	_fps_layer.layer = 120

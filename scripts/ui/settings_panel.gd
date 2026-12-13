@@ -32,6 +32,10 @@ func _ready() -> void:
 		_add_slider(VOLUME_LABELS.get(bus, String(bus)), 0.0, 100.0, 1.0,
 			func() -> float: return SettingsManager.get_volume(bus) * 100.0,
 			func(value: float) -> void: SettingsManager.set_volume(bus, value / 100.0), "%d %%")
+	_add_check("Без резких звуков", func() -> bool: return SettingsManager.soft_sounds, SettingsManager.set_soft_sounds)
+	_add_slider("Яркость", SettingsManager.MIN_BRIGHTNESS * 100.0, SettingsManager.MAX_BRIGHTNESS * 100.0, 5.0,
+		func() -> float: return SettingsManager.brightness * 100.0,
+		func(value: float) -> void: SettingsManager.set_brightness(value / 100.0), "%d %%")
 	_add_check("Полный экран", func() -> bool: return SettingsManager.fullscreen, SettingsManager.set_fullscreen)
 	_add_check("Вертикальная синхронизация", func() -> bool: return SettingsManager.vsync, SettingsManager.set_vsync)
 	_add_fps_limit_option()

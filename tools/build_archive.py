@@ -329,6 +329,9 @@ floor("ChaseA", 36, 58, -46, -42, FLOOR, tile=4.0)
 floor("ChaseB", 54, 58, -76, -46, FLOOR, tile=4.0)
 floor("ChaseC", 40, 58, -80, -76, FLOOR, tile=4.0)
 floor("Lock", 30, 40, -84, -72, HALL_FLOOR, surface="metal")
+reverb_zone(PROPS, "HallEcho", (14, 1.6, -23), (24, 3.2, 30), room_size=0.75, wet=0.22)
+reverb_zone(PROPS, "CoreEcho", (21, 4.0, -78), (18, 8.0, 24), room_size=0.92, wet=0.3, damping=0.35)
+reverb_zone(PROPS, "CorridorEcho", (0, 1.6, -1), (4, 3.2, 42), room_size=0.55, wet=0.16)
 floor("Core", 12, 30, -90, -66, HALL_FLOOR, surface="metal", tile=6.0, ceil_h=8.0)
 
 # ================================================================================================

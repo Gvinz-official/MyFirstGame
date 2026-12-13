@@ -432,6 +432,7 @@ solid(STAIR, "LandingCeiling", (12.2, H + 0.05, 5.2), (2.0, 0.1, 3.6), SW["wall"
 solid(STAIR, "LowerLanding", (17.3, YD - 0.05, 5.2), (1.6, 0.1, 3.6), SW["step"], extra={"metadata/surface": '&"concrete"'})
 solid(STAIR, "UpperLanding", (17.3, YU - 0.1, 5.2), (1.6, 0.2, 3.6), SW["step"])
 solid(STAIR, "StairCeiling", (15.7, 4.45, 5.2), (4.8, 0.1, 3.6), SW["wall"])
+reverb_zone(STAIR, "StairEcho", (15.7, 1.0, 5.2), (6.0, 7.0, 3.6), room_size=0.7, wet=0.24, damping=0.3)
 mesh(STAIR, "Pit", (14.85, -3.5, 5.2), (3.5, 0.02, 1.0), SW["pit"])
 stairs(STAIR, "FlightDown", (13.2, 0.0, 4.05), 90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"], soffit=True)
 stairs(STAIR, "FlightUp", (13.2, 0.0, 6.35), 90, 1.3, 11, -0.15, 0.3, SW["step"], edge=SW["edge"], collide=False, soffit=True)

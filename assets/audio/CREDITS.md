@@ -44,6 +44,8 @@ peak-normalized and (footstep) trimmed with ffmpeg.
 | steps/tile_01..06.wav | footsteps on ceramic tile floor (kitchen, bathroom) | sliced into 6 steps, 0.38 s, normalized |
 | steps/school_01..06.wav | footsteps on school linoleum / terrazzo corridor | sliced into 6 steps, 0.38 s, normalized |
 | steps/concrete_01..06.wav | footsteps on a concrete stairwell landing | sliced into 6 steps, 0.38 s, normalized |
+| steps/stone_01..06.wav | footsteps on wet cobblestone (square) | ElevenLabs Sound Effects, Starter plan, 2026-12-13; sliced into 6 steps, 0.38 s, normalized |
+| steps/grass_01..06.wav | footsteps on short wet grass (school yard) | ElevenLabs Sound Effects, Starter plan, 2026-12-13; sliced into 6 steps, 0.38 s, normalized |
 | reality_shift.wav | reality-shift whoosh with reversed shimmer | mono WAV |
 | memory_pickup.wav | soft glassy chime when a memory is found | mono WAV |
 | journal_open.wav | old notebook opened, paper pages | mono WAV |

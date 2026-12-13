@@ -53,6 +53,23 @@ func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 
 
+## Можно ли продолжить: слот есть и в нём не пройденная до конца игра. После финала
+## «Продолжить» не возвращает в последнюю главу — для повторной игры есть «Главы».
+func has_continue() -> bool:
+	if not has_save():
+		return false
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return false
+	var data: Variant = JSON.parse_string(file.get_as_text())
+	if not data is Dictionary:
+		return true
+	var puzzles: Variant = (data as Dictionary).get("puzzles", {})
+	if puzzles is Dictionary and (puzzles as Dictionary).get("flags", []) is Array:
+		return not ((puzzles as Dictionary)["flags"] as Array).has("game_finished")
+	return true
+
+
 func save_checkpoint() -> bool:
 	return save_game(CHECKPOINT_PATH)
 

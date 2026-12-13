@@ -2,7 +2,7 @@ extends AudioStreamPlayer
 ## Шаги игрока. Звучат каждые stride метров по полу и сообщаются в SoundManager
 ## (The Hollow запоминает их и потом копирует).
 ## Каждый шаг — случайный звук из step_streams, без повтора одного и того же подряд.
-## Поверхность пола берётся из метаданных "surface" тела под ногами (tile, school, concrete, metal, bridge);
+## Поверхность пола берётся из метаданных "surface" тела под ногами (tile, school, concrete, metal, bridge, stone, grass);
 ## без метки — дерево (step_streams).
 
 const SURFACE_STREAMS: Dictionary = {
@@ -19,6 +19,10 @@ const SURFACE_STREAMS: Dictionary = {
 	&"metal": [preload("res://assets/audio/sfx/steps/metal_01.wav"), preload("res://assets/audio/sfx/steps/metal_02.wav"),
 		preload("res://assets/audio/sfx/steps/metal_03.wav"), preload("res://assets/audio/sfx/steps/metal_04.wav"),
 		preload("res://assets/audio/sfx/steps/metal_05.wav"), preload("res://assets/audio/sfx/steps/metal_06.wav")],
+	&"stone": [preload("res://assets/audio/sfx/steps/stone_01.wav"), preload("res://assets/audio/sfx/steps/stone_02.wav"), preload("res://assets/audio/sfx/steps/stone_03.wav"),
+		preload("res://assets/audio/sfx/steps/stone_04.wav"), preload("res://assets/audio/sfx/steps/stone_05.wav"), preload("res://assets/audio/sfx/steps/stone_06.wav")],
+	&"grass": [preload("res://assets/audio/sfx/steps/grass_01.wav"), preload("res://assets/audio/sfx/steps/grass_02.wav"), preload("res://assets/audio/sfx/steps/grass_03.wav"),
+		preload("res://assets/audio/sfx/steps/grass_04.wav"), preload("res://assets/audio/sfx/steps/grass_05.wav"), preload("res://assets/audio/sfx/steps/grass_06.wav")],
 	&"bridge": [preload("res://assets/audio/sfx/steps/bridge_01.wav"), preload("res://assets/audio/sfx/steps/bridge_02.wav"),
 		preload("res://assets/audio/sfx/steps/bridge_03.wav"), preload("res://assets/audio/sfx/steps/bridge_04.wav"),
 		preload("res://assets/audio/sfx/steps/bridge_05.wav"), preload("res://assets/audio/sfx/steps/bridge_06.wav")],

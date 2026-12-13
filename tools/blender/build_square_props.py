@@ -902,6 +902,57 @@ def sq_flagpole(m: Model):
 def sq_caretaker(m: Model):
     """Смотритель: высокий мужчина в длинном тёмном пальто с поясом, шляпа, шарф, руки в карманах."""
     _figure(m, "coat_dark", "skin_pale", 1.86, coat_len=0.8, hat="fedora", arms="pockets", collar=True, belt=True)
+    _caretaker_details(m, 1.86)
+
+
+def _caretaker_details(m: Model, height):
+    """Детали Смотрителя: накидка на плечах (пальто-«инвернесс»), двубортная застёжка, шарф с бахромой,
+    часы на цепочке (он «хранит время»), связка старых ключей на поясе, ремешок на шляпе, швы рукавов."""
+    s = height / 1.75
+    sh = 1.45 * s
+    waist = sh - 0.42 * s
+    # Накидка: короткий расширяющийся конус до середины груди, открытый спереди, и её кромка.
+    m.cyl((0, sh - 0.12 * s, -0.01), 0.3 * s, 0.26 * s, "coat_dark", seg=22, radius_top=0.2 * s)
+    m.torus((0, sh - 0.25 * s, -0.01), 0.3 * s, 0.012 * s, "black", seg=24, seg_minor=4)
+    # Двубортная застёжка: два ряда по три пуговицы с латунным ободком.
+    for side in (-1, 1):
+        for k in range(3):
+            y = sh - 0.3 * s - k * 0.14 * s
+            m.cyl((side * 0.07 * s, y, 0.172 * s), 0.016 * s, 0.012, "black", seg=10, rot=(90, 0, 0))
+            m.torus((side * 0.07 * s, y, 0.176 * s), 0.016 * s, 0.003, "brass", seg=10, seg_minor=3, rot=(90, 0, 0))
+    # Шарф: виток на шее и два длинных конца с бахромой, один заброшен за плечо.
+    m.torus((0, sh + 0.035 * s, 0.0), 0.088 * s, 0.04 * s, "fabric_red", seg=18, seg_minor=8)
+    _tube(m, (0.04 * s, sh + 0.0, 0.11 * s), (0.06 * s, sh - 0.42 * s, 0.19 * s), 0.036 * s, "fabric_red", seg=8)
+    _tube(m, (-0.05 * s, sh + 0.04 * s, -0.08 * s), (-0.09 * s, sh - 0.3 * s, -0.2 * s), 0.034 * s, "fabric_red", seg=8)
+    for k in range(5):
+        dx = (k - 2) * 0.012 * s
+        _tube(m, (0.06 * s + dx, sh - 0.43 * s, 0.19 * s), (0.06 * s + dx, sh - 0.48 * s, 0.195 * s), 0.004, "fabric_red",
+              seg=4)
+    # Часы на цепочке: цепочка провисает дугой от пуговицы к карману, корпус часов у кармана.
+    pts = [(0.07 * s, sh - 0.44 * s, 0.175 * s)]
+    for k in range(1, 7):
+        t = k / 6
+        pts.append((0.07 * s + 0.09 * s * t, sh - 0.44 * s - 0.07 * s * math.sin(math.pi * t) - 0.04 * s * t,
+                    0.175 * s + 0.01 * t))
+    for p0, p1 in zip(pts, pts[1:]):
+        _tube(m, p0, p1, 0.003, "brass", seg=4)
+    m.cyl((pts[-1][0], pts[-1][1] - 0.025 * s, pts[-1][2] + 0.01), 0.025 * s, 0.012, "brass", seg=14, rot=(90, 0, 0))
+    m.cyl((pts[-1][0], pts[-1][1] - 0.025 * s, pts[-1][2] + 0.017), 0.02 * s, 0.004, "paper", seg=14, rot=(90, 0, 0))
+    # Связка ключей на кольце у левого бедра.
+    ring = (-0.19 * s, waist - 0.06 * s, 0.08 * s)
+    m.torus(ring, 0.035 * s, 0.004, "zinc", seg=12, seg_minor=3, rot=(90, 0, 0))
+    for k in range(4):
+        a = math.radians(-60 + k * 30)
+        tip = (ring[0] + math.sin(a) * 0.09 * s, ring[1] - 0.035 * s - math.cos(a) * 0.08 * s, ring[2] + 0.01)
+        _tube(m, (ring[0] + math.sin(a) * 0.03 * s, ring[1] - math.cos(a) * 0.03 * s, ring[2]), tip, 0.004,
+              "brass" if k % 2 else "zinc", seg=4)
+        m.box((tip[0], tip[1], tip[2]), (0.012 * s, 0.018 * s, 0.004), "brass" if k % 2 else "zinc", bevel=0.001)
+    # Стёжка и шов по краю пол, манжеты рукавов у карманов.
+    hem_y = sh - 0.8 * height
+    m.torus((0, hem_y + 0.03 * s, 0), 0.258 * s, 0.006 * s, "black", seg=24, seg_minor=3)
+    for side in (-1, 1):
+        m.torus((side * 0.17 * s, sh - 0.5 * s, 0.11 * s), 0.05 * s, 0.01 * s, "black", seg=12, seg_minor=4,
+                rot=(60, 0, side * 20))
 
 
 def _bicycle(m: Model, frame_mat, lean=9.0):

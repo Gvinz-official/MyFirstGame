@@ -476,11 +476,25 @@ def _staff_details(m: Model, h, reach):
                 rot=(90, 0, 0))
         _tube(m, (side * hr * 0.57, hc_y + hr * 0.05, 0.012 + hr * 0.88), (side * hr * 0.8, hc_y + hr * 0.02, 0.0),
               0.004, "black", seg=4)
+    # Рубашка и галстук в вырезе халата, боковые карманы, стёжка по краю, шнурок бейджа.
+    m.box((0, sh - 0.1 * sc, 0.15 * sc), (0.07 * sc, 0.16 * sc, 0.008), "lab_white", bevel=0.002, rot=(-10, 0, 0))
+    m.box((0, sh - 0.11 * sc, 0.158 * sc), (0.022 * sc, 0.15 * sc, 0.006), "toy_blue", bevel=0.002, rot=(-10, 0, 0))
+    m.box((0, sh - 0.035 * sc, 0.152 * sc), (0.03 * sc, 0.025 * sc, 0.01), "toy_blue", bevel=0.002)
+    for side in (-1, 1):
+        m.box((side * 0.14 * sc, sh - 0.62 * sc, 0.2 * sc), (0.12 * sc, 0.13 * sc, 0.012), "lab_coat", bevel=0.003,
+              rot=(-6, side * 18, 0))
+        m.box((side * 0.14 * sc, sh - 0.56 * sc, 0.206 * sc), (0.12 * sc, 0.008, 0.008), "lab_white", bevel=0.001,
+              rot=(-6, side * 18, 0))
+        _tube(m, (side * 0.05 * sc, sh + 0.02 * sc, 0.06 * sc), (-0.1 * sc + side * 0.0, sh - 0.15 * sc, 0.16 * sc),
+              0.003, "toy_blue", seg=4)
+    for k in range(4):
+        m.cyl((0.0, sh - 0.28 * sc - k * 0.13 * sc, 0.168 * sc), 0.011 * sc, 0.008, "lab_white", seg=8, rot=(90, 0, 0))
     if reach:
-        z = 0.42
-        m.box((0, 1.18, z), (0.24, 0.32, 0.02), "lab_metal", bevel=0.005, rot=(-60, 0, 0))
-        m.box((0, 1.19, z + 0.012), (0.21, 0.27, 0.006), "lab_white", bevel=0.001, rot=(-60, 0, 0))
-        m.box((0, 1.3, z - 0.06), (0.08, 0.03, 0.02), "lab_metal", bevel=0.004, rot=(-60, 0, 0))     # зажим
+        # Планшет лежит в ладонях (кисти «reach» на высоте плеч − 0.1, вынесены на 0.53 вперёд).
+        y, z = sh - 0.13 * sc, 0.52 * sc
+        m.box((0, y, z), (0.3, 0.36, 0.02), "lab_metal", bevel=0.005, rot=(-62, 0, 0))
+        m.box((0, y + 0.01, z + 0.006), (0.27, 0.31, 0.006), "lab_white", bevel=0.001, rot=(-62, 0, 0))
+        m.box((0, y + 0.08, z - 0.08), (0.08, 0.03, 0.02), "lab_metal", bevel=0.004, rot=(-62, 0, 0))     # зажим
 
 
 @model

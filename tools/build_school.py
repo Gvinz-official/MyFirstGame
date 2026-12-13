@@ -220,6 +220,7 @@ def room(name, x0, x1, z0, z1, floor):
 
 room("Lobby", 0, 10, 0, 10, S_CORR)
 room("CorridorA", 0, 34.1, -3.2, -0.1, S_CORR)
+reverb_zone(G, "CorridorAEcho", (17, 1.6, -1.65), (34, 3.2, 3.1), room_size=0.6, wet=0.18)
 room("Class1A", 8, 16.9, -11.4, -3.3, S_WOOD)
 room("Class2B", 17.1, 26, -11.4, -3.3, S_WOOD)
 room("F1", 34.1, 50, -3.2, -0.2, S_CORR)
@@ -242,6 +243,8 @@ solid(YARD, "YardFloor", (51.6, -0.05, 33.0), (16.8, 0.1, 22.0), YM["asphalt"], 
 for k, (c, sz) in enumerate([((48.0, 0.0, 23.6), (9.0, 0.04, 2.6)), ((48.0, 0.0, 42.4), (9.0, 0.04, 2.6)),
                              ((57.6, 0.0, 24.4), (2.4, 0.04, 4.0)), ((57.6, 0.0, 41.6), (2.4, 0.04, 4.0))]):
     mesh(YARD, f"Lawn{k}", c, sz, YM["grass"])
+    _lawn = S.node(f"LawnBody{k}", "StaticBody3D", YARD, {"transform": tf(c), "metadata/surface": '&"grass"'})
+    S.node("Collision", "CollisionShape3D", _lawn, {"shape": box_shape(sz)})
     mesh(YARD, f"Curb{k}", (c[0], 0.06, c[2] + (sz[2] / 2 + 0.06) * (1 if c[2] < 33 else -1)), (sz[0], 0.12, 0.12),
          YM["curb"])
 # Фасад школы со стороны двора: кирпич, над дверью козырёк и фонарь.

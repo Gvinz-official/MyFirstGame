@@ -272,7 +272,8 @@ def ground_tiles(name, x0, x1, z0, z1, reality, tile=5.5, y=-0.05):
         for j in range(nz):
             mesh(GROUND, f"{name}{i}_{j}", (x0 + (i + 0.5) * w, y, z0 + (j + 0.5) * d), (w, 0.1, d),
                  reality[0], reality=reality)
-    body = S.node(f"{name}Body", "StaticBody3D", GROUND, {"transform": tf(((x0 + x1) / 2, y, (z0 + z1) / 2))})
+    body = S.node(f"{name}Body", "StaticBody3D", GROUND, {"transform": tf(((x0 + x1) / 2, y, (z0 + z1) / 2)),
+                                                          "metadata/surface": '&"stone"'})
     S.node("Collision", "CollisionShape3D", body, {"shape": box_shape((x1 - x0, 0.1, z1 - z0))})
 
 
@@ -551,6 +552,7 @@ for k, (x0, x1, z0, z1) in enumerate([(-5.0, 5.0, -27.5, -22.4), (-5.0, -1.7, -3
     solid(FOY, f"Floor{k}", ((x0 + x1) / 2, FY - 0.05, (z0 + z1) / 2), (x1 - x0, 0.1, z1 - z0), HALL_R[0],
           reality=HALL_R, extra={"metadata/surface": '&"tile"'})
 solid(FOY, "Ceiling", (0, FY + FH + 0.05, -26.7), (10.4, 0.1, 8.8), FC[0], reality=FC)
+reverb_zone(FOY, "FoyerEcho", (0, FY + 2.5, -26.7), (10.4, 5.0, 8.8), room_size=0.8, wet=0.25)
 for k, (c, sz) in enumerate([((-5.1, FY + FH / 2, -26.7), (0.2, FH, 8.8)), ((5.1, FY + FH / 2, -26.7), (0.2, FH, 8.8)),
                              ((-3.35, FY + FH / 2, -31.1), (3.3, FH, 0.2)), ((3.35, FY + FH / 2, -31.1), (3.3, FH, 0.2)),
                              ((0, (FY + 0.6 + FY + FH) / 2, -31.1), (3.4, FH - 0.6, 0.2))]):

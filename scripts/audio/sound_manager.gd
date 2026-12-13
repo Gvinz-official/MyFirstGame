@@ -36,7 +36,7 @@ func play_ui(stream: AudioStream, volume_db: float = 0.0, bus: StringName = &"SF
 		return null
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
-	player.volume_db = volume_db
+	player.volume_db = volume_db + SettingsManager.get_sound_volume_offset(stream)
 	player.bus = bus
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(player)
@@ -73,7 +73,7 @@ func play_3d(stream: AudioStream, position: Vector3, volume_db: float = 0.0, pit
 		return null
 	var player := AudioStreamPlayer3D.new()
 	player.stream = stream
-	player.volume_db = volume_db
+	player.volume_db = volume_db + SettingsManager.get_sound_volume_offset(stream)
 	player.pitch_scale = pitch
 	player.bus = bus
 	player.unit_size = 4.0

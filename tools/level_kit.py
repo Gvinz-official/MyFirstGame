@@ -677,3 +677,11 @@ def stairs(parent, name, top, yaw, width, steps, rise, tread, material, edge=Non
             "metadata/surface": '&"concrete"'})
         S.node("Collision", "CollisionShape3D", body, {"shape": box_shape((width, 0.2, length))})
     return path
+
+
+def reverb_zone(parent, name, center, size, room_size=0.7, wet=0.22, damping=0.5):
+    """Зона эха (scripts/audio/reverb_zone.gd): пока игрок внутри, на шине SFX звучит реверберация."""
+    zone = S.node(name, "Area3D", parent, {"transform": tf(center), "script": SCR("audio/reverb_zone.gd"),
+                                          "room_size": f(room_size), "wet": f(wet), "damping": f(damping)})
+    S.node("Shape", "CollisionShape3D", zone, {"shape": box_shape(size)})
+    return zone

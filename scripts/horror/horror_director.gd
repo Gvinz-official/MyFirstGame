@@ -95,6 +95,7 @@ func player_caught() -> void:
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if player != null:
 		player.controls_enabled = false
+	_sting.volume_db = SettingsManager.get_sound_volume_offset(STING_STREAM)
 	_sting.play()
 	await _fade_to(1.0, 0.35)
 	await get_tree().create_timer(1.6).timeout

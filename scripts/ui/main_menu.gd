@@ -41,7 +41,7 @@ func _ready() -> void:
 	_settings_panel.back_requested.connect(_show.bind(_menu))
 	_credits_back.pressed.connect(_show.bind(_menu))
 	_build_chapters()
-	_continue_button.disabled = not SaveManager.has_save()
+	_continue_button.disabled = not SaveManager.has_continue()
 	_continue_button.visible = not _continue_button.disabled
 	_test_room_button.visible = OS.is_debug_build()
 	# Наведение мышью = фокус: подсвечена всегда ровно одна кнопка, и мышью, и с клавиатуры.
@@ -68,7 +68,7 @@ func _on_continue_pressed() -> void:
 
 func _on_new_game_pressed() -> void:
 	# Если сохранение есть, первое нажатие только предупреждает: новая игра его перезапишет.
-	if SaveManager.has_save() and not _confirm_new_game:
+	if SaveManager.has_continue() and not _confirm_new_game:
 		_confirm_new_game = true
 		_new_game_button.text = "Начать заново?"
 		_status.text = "Сохранение будет перезаписано. Нажмите ещё раз."
