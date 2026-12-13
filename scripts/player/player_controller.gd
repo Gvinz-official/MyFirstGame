@@ -48,6 +48,7 @@ func _ready() -> void:
 	_interaction_ray.add_exception(self)
 	_base_fov = _camera.fov
 	DialogueManager.dialogue_finished.connect(func(_d: DialogueData) -> void: _end_examine_zoom())
+	RealityManager.reality_changed.connect(func(_s: RealityManager.State) -> void: _unstick_after_shift())
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -230,3 +231,51 @@ func _set_highlight(target: Node) -> void:
 			gi.material_overlay = _outline_material
 			_outlined.append(gi)
 
+
+## Защита от застревания при смене реальности: если там, где стоит игрок, появилось препятствие
+## (коробка, мебель или фигура, которые есть только в одной реальности), игрока мягко выносит
+## на ближайшее свободное место рядом — по эту же сторону стен.
+func _unstick_after_shift() -> void:
+	for i in 3:
+		if not is_inside_tree():
+			return
+		await get_tree().physics_frame
+	if not is_inside_tree() or _collision.disabled or is_hidden():
+		return
+	var space := get_world_3d().direct_space_state
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.33
+	shape.height = 1.7
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = shape
+	q.collision_mask = collision_mask
+	q.exclude = [get_rid()]
+	var lift := Vector3(0, 0.92, 0)
+	q.transform = Transform3D(Basis(), global_position + lift)
+	var hits := space.intersect_shape(q, 8)
+	if hits.is_empty():
+		return
+	var trapped: Array[RID] = [get_rid()]
+	for h in hits:
+		trapped.append(h.rid)
+	var origin := global_position
+	for step in range(1, 13):
+		var r := step * 0.25
+		for k in 16:
+			var a := TAU * k / 16.0
+			var cand := origin + Vector3(cos(a) * r, 0, sin(a) * r)
+			q.transform = Transform3D(Basis(), cand + lift)
+			q.exclude = [get_rid()]
+			if not space.intersect_shape(q, 1).is_empty():
+				continue
+			# Не выносить сквозь стену: луч от игрока к точке задевает только то, во что он застрял.
+			var ray := PhysicsRayQueryParameters3D.create(origin + Vector3(0, 1.0, 0), cand + Vector3(0, 1.0, 0), collision_mask, trapped)
+			if not space.intersect_ray(ray).is_empty():
+				continue
+			# Под точкой должен быть пол.
+			var down := PhysicsRayQueryParameters3D.create(cand + Vector3(0, 0.5, 0), cand + Vector3(0, -1.0, 0), collision_mask, [get_rid()])
+			if space.intersect_ray(down).is_empty():
+				continue
+			global_position = cand
+			velocity = Vector3.ZERO
+			return

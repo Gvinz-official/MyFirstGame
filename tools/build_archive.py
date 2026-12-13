@@ -59,7 +59,7 @@ AR = {
     "led_green": mat("led_green", (0.2, 1.0, 0.4), 0.4, emission=(0.2, 1.0, 0.4), energy=4.0),
     "led_red": mat("led_red", (1.0, 0.15, 0.1), 0.4, emission=(1.0, 0.12, 0.08), energy=4.0),
     "capsule_glass": mat("capsule_glass", (0.55, 0.8, 0.9), 0.05, metal=0.2, emission=(0.1, 0.25, 0.32), energy=0.6),
-    "memory_glow": mat("memory_glow", (0.6, 0.92, 1.0), 0.3, emission=(0.45, 0.85, 1.0), energy=4.0),
+    "memory_glow": mat("memory_glow", (0.6, 0.92, 1.0), 0.3, emission=(0.45, 0.85, 1.0), energy=2.6),
     "screen_glow": mat("screen_glow", (0.2, 0.4, 0.6), 0.2, emission=(0.25, 0.55, 0.85), energy=2.0),
     "lab_coat": mat("lab_coat", (0.82, 0.84, 0.85), texture="cotton_jersey"),
     "cake_cream": mat("cake_cream", (0.98, 0.9, 0.82), 0.6),
@@ -74,15 +74,15 @@ AR = {
     "core_ring": mat("core_ring", (0.3, 0.32, 0.36), texture="rusty_metal_02", world=False),
     # Только сцена.
     "floor_r": mat("ar_floor_r", (0.46, 0.48, 0.5), texture="terrazzo_tiles"),
-    "floor_m": mat("ar_floor_m", (1.0, 1.0, 0.98), texture="terrazzo_tiles"),
+    "floor_m": mat("ar_floor_m", (0.88, 0.88, 0.86), texture="terrazzo_tiles"),
     "hall_floor_r": mat("ar_hall_floor_r", (0.4, 0.4, 0.42), texture="concrete_floor_worn_001"),
     "hall_floor_m": mat("ar_hall_floor_m", (0.95, 0.95, 0.95), texture="concrete_floor_worn_001"),
     "wall_r": mat("ar_wall_r", (0.5, 0.53, 0.55), texture="worn_plaster_wall"),
-    "wall_m": mat("ar_wall_m", (0.96, 0.97, 0.98), texture="white_stucco", normal_scale=0.4),
+    "wall_m": mat("ar_wall_m", (0.8, 0.82, 0.84), texture="white_stucco", normal_scale=0.6),
     "ward_r": mat("ar_ward_r", (0.55, 0.55, 0.58), texture="worn_plaster_wall"),
     "ward_m": mat("ar_ward_m", (1.0, 0.92, 0.94), texture="beige_wall_002"),
     "ceil_r": mat("ar_ceil_r", (0.32, 0.33, 0.35), texture="white_stucco", normal_scale=0.5),
-    "ceil_m": mat("ar_ceil_m", (0.96, 0.96, 0.95), texture="white_stucco", normal_scale=0.5),
+    "ceil_m": mat("ar_ceil_m", (0.78, 0.79, 0.8), texture="white_stucco", normal_scale=0.5),
     "partition": mat("ar_partition_glass", (0.6, 0.75, 0.82, 0.22), 0.05, metal=0.3),
     "stripe_r": mat("ar_stripe_r", (0.35, 0.08, 0.06), 0.7),
     "stripe_m": mat("ar_stripe_m", (0.25, 0.55, 0.75), 0.6),
@@ -274,11 +274,14 @@ env_r = S.sub("Environment", {
     "ambient_light_source": "2", "ambient_light_color": color(0.3, 0.32, 0.38), "ambient_light_energy": "0.5",
     "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.7", "glow_bloom": "0.08",
     "fog_enabled": "true", "fog_light_color": color(0.05, 0.04, 0.045), "fog_density": "0.035"})
+# MEMORY: чистая лаборатория, но без пересвета — приглушённый фон, контраст и ACES вместо «белой стены».
 env_m = S.sub("Environment", {
-    "background_mode": "1", "background_color": color(0.72, 0.75, 0.8),
-    "ambient_light_source": "2", "ambient_light_color": color(0.82, 0.85, 0.9), "ambient_light_energy": "0.42",
-    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.45", "glow_bloom": "0.05",
-    "fog_enabled": "true", "fog_light_color": color(0.85, 0.88, 0.92), "fog_density": "0.008"})
+    "background_mode": "1", "background_color": color(0.3, 0.32, 0.35),
+    "ambient_light_source": "2", "ambient_light_color": color(0.8, 0.83, 0.9), "ambient_light_energy": "0.22",
+    "tonemap_mode": "3", "tonemap_exposure": "1.02", "tonemap_white": "6.0",
+    "glow_enabled": "true", "glow_intensity": "0.32", "glow_bloom": "0.03", "glow_hdr_threshold": "1.2",
+    "adjustment_enabled": "true", "adjustment_contrast": "1.12", "adjustment_saturation": "1.06",
+    "fog_enabled": "true", "fog_light_color": color(0.5, 0.53, 0.58), "fog_density": "0.006"})
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
     "environment": env_r, "script": R_ENV, "reality_environment": env_r, "memory_environment": env_m})
 S.node("Ambience", "Node", ".", {
@@ -486,7 +489,7 @@ def light(pos, r_col, r_en, m_col, m_en, rng=8.0, shadow=False, flicker=False, p
         props.update({"script": FLICKER, "buzz": SND("sfx/flicker_buzz.wav"), "min_gap": "2.0", "max_gap": "7.0"})
     else:
         props.update({"script": R_LIGHT, "reality_color": color(*r_col), "reality_energy": f(r_en),
-                      "memory_color": color(*m_col), "memory_energy": f(m_en)})
+                      "memory_color": color(*m_col), "memory_energy": f(m_en * 0.8)})
     path = S.node(f"Light{n}", "OmniLight3D", parent, props)
     if lamp:
         S.node(f"Lamp{n}", None, PROPS, {"transform": tf((pos[0], level_kit.H, pos[2]), lamp_yaw)},

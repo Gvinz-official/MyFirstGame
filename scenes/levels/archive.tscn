@@ -323,17 +323,23 @@ fog_density = 0.035
 
 [sub_resource type="Environment" id="Environment_2"]
 background_mode = 1
-background_color = Color(0.72, 0.75, 0.8, 1)
+background_color = Color(0.3, 0.32, 0.35, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.82, 0.85, 0.9, 1)
-ambient_light_energy = 0.42
-tonemap_mode = 2
+ambient_light_color = Color(0.8, 0.83, 0.9, 1)
+ambient_light_energy = 0.22
+tonemap_mode = 3
+tonemap_exposure = 1.02
+tonemap_white = 6.0
 glow_enabled = true
-glow_intensity = 0.45
-glow_bloom = 0.05
+glow_intensity = 0.32
+glow_bloom = 0.03
+glow_hdr_threshold = 1.2
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 1.06
 fog_enabled = true
-fog_light_color = Color(0.85, 0.88, 0.92, 1)
-fog_density = 0.008
+fog_light_color = Color(0.5, 0.53, 0.58, 1)
+fog_density = 0.006
 
 [sub_resource type="BoxMesh" id="BoxMesh_3"]
 material = ExtResource("99_ar_floor_r")
@@ -5911,7 +5917,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(0.7, 0.8, 1, 1)
 reality_energy = 1.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.3
+memory_energy = 1.04
 
 [node name="Lamp1" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 30)
@@ -5930,7 +5936,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.9
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.1
+memory_energy = 0.88
 
 [node name="Lamp2" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.2, 24.5)
@@ -5967,7 +5973,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.05
+memory_energy = 0.84
 
 [node name="Lamp4" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 3.2, 16)
@@ -5986,7 +5992,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.05
+memory_energy = 0.84
 
 [node name="Lamp5" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 3.2, 8)
@@ -6005,7 +6011,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.05
+memory_energy = 0.84
 
 [node name="Lamp6" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 3.2, 0)
@@ -6024,7 +6030,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.05
+memory_energy = 0.84
 
 [node name="Lamp7" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 3.2, -8)
@@ -6043,7 +6049,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.05
+memory_energy = 0.84
 
 [node name="Lamp8" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 3.2, -16)
@@ -6066,7 +6072,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(0.7, 0.8, 1, 1)
 reality_energy = 1.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1.2
+memory_energy = 0.96
 
 [node name="Lamp9" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.2, 14.5)
@@ -6085,7 +6091,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.7
 memory_color = Color(1, 0.95, 0.85, 1)
-memory_energy = 1.15
+memory_energy = 0.92
 
 [node name="Lamp10" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.2, 4)
@@ -6122,7 +6128,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp12" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.2, -10.5)
@@ -6141,7 +6147,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp13" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.2, -23)
@@ -6160,7 +6166,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp14" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.2, -36)
@@ -6179,7 +6185,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp15" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 3.2, -10.5)
@@ -6198,7 +6204,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp16" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 3.2, -23)
@@ -6217,7 +6223,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp17" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 3.2, -36)
@@ -6236,7 +6242,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp18" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.2, -10.5)
@@ -6255,7 +6261,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp19" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.2, -23)
@@ -6274,7 +6280,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 1.4
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 0.95
+memory_energy = 0.76
 
 [node name="Lamp20" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.2, -36)
@@ -6337,7 +6343,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.85, 0.6, 1)
 reality_energy = 1.4
 memory_color = Color(1, 0.95, 0.85, 1)
-memory_energy = 1.15
+memory_energy = 0.92
 
 [node name="Lamp23" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 3.2, -31)
@@ -6360,7 +6366,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(0.75, 0.8, 0.95, 1)
 reality_energy = 1.3
 memory_color = Color(1, 0.92, 0.9, 1)
-memory_energy = 1.2
+memory_energy = 0.96
 
 [node name="Lamp24" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 3.2, -44)
@@ -6379,7 +6385,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp25" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 41, 3.2, -44)
@@ -6398,7 +6404,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp26" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 48, 3.2, -44)
@@ -6417,7 +6423,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp27" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 3.2, -50)
@@ -6436,7 +6442,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp28" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 3.2, -60)
@@ -6455,7 +6461,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp29" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 3.2, -70)
@@ -6474,7 +6480,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp30" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 51, 3.2, -78)
@@ -6493,7 +6499,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(1, 0.16, 0.1, 1)
 reality_energy = 2.1
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp31" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 44, 3.2, -78)
@@ -6516,7 +6522,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(0.7, 0.8, 1, 1)
 reality_energy = 1.3
 memory_color = Color(0.95, 0.97, 1, 1)
-memory_energy = 1
+memory_energy = 0.8
 
 [node name="Lamp32" parent="Props" instance=ExtResource("196_ar_ceiling_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 3.2, -78)
@@ -6539,7 +6545,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(0.4, 0.8, 1, 1)
 reality_energy = 4
 memory_color = Color(0.6, 0.9, 1, 1)
-memory_energy = 4
+memory_energy = 3.2
 
 [node name="Light34" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6.5, -78)
@@ -6555,7 +6561,7 @@ script = ExtResource("3_reality_light")
 reality_color = Color(0.35, 0.7, 1, 1)
 reality_energy = 2
 memory_color = Color(0.6, 0.9, 1, 1)
-memory_energy = 2.5
+memory_energy = 2
 
 [node name="StairDoor" parent="Doors" instance=ExtResource("14_door")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.48, 0, 34.1)
