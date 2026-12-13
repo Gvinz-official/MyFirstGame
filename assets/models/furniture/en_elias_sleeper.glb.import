@@ -47,6 +47,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/black.tres",
 "use_external/path": "res://assets/materials/black.tres"
 },
+"chrome": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/chrome.tres",
+"use_external/path": "res://assets/materials/chrome.tres"
+},
 "coat_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/coat_dark.tres",
@@ -56,6 +61,21 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
 "use_external/path": "res://assets/materials/contact_shadow.tres"
+},
+"lab_white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/lab_white.tres",
+"use_external/path": "res://assets/materials/lab_white.tres"
+},
+"led_green": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/led_green.tres",
+"use_external/path": "res://assets/materials/led_green.tres"
+},
+"rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/rubber.tres",
+"use_external/path": "res://assets/materials/rubber.tres"
 },
 "skin_pale": {
 "use_external/enabled": true,

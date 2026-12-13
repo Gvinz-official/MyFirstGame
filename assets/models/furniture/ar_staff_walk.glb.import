@@ -66,6 +66,21 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/lab_coat.tres",
 "use_external/path": "res://assets/materials/lab_coat.tres"
+},
+"lab_white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/lab_white.tres",
+"use_external/path": "res://assets/materials/lab_white.tres"
+},
+"led_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/led_red.tres",
+"use_external/path": "res://assets/materials/led_red.tres"
+},
+"toy_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_blue.tres",
+"use_external/path": "res://assets/materials/toy_blue.tres"
 }
 }
 }

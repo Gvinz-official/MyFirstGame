@@ -1,4 +1,4 @@
-[gd_scene load_steps=458 format=3]
+[gd_scene load_steps=459 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -122,8 +122,8 @@
 [ext_resource type="Resource" path="res://resources/dialogues/ending/en_ending_a.tres" id="120_en_ending_a"]
 [ext_resource type="Resource" path="res://resources/dialogues/ending/en_ending_b.tres" id="121_en_ending_b"]
 [ext_resource type="Resource" path="res://resources/dialogues/ending/en_ending_c.tres" id="122_en_ending_c"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_archive_reality.ogg" id="123_ambience_archive"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_archive_memory.ogg" id="124_ambience_archive"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_ending_reality.ogg" id="123_ambience_ending_"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_ending_memory.ogg" id="124_ambience_ending_"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/en_island.glb" id="125_en_island"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/hollow_whisper.wav" id="126_hollow_whisper"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/sq_caretaker.glb" id="127_sq_caretaker"]
@@ -148,23 +148,24 @@
 [ext_resource type="Material" path="res://assets/materials/fx/nightlight_star.tres" id="146_nightlight_star"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule.glb" id="147_ar_capsule"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/en_elias_sleeper.glb" id="148_en_elias_sleeper"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_console.glb" id="149_ar_console"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_screen_core.png" id="150_ar_screen_core"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_server_rack.glb" id="151_ar_server_rack"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tram_stop.glb" id="152_sq_tram_stop"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_file_cabinet.glb" id="153_ar_file_cabinet"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/chair.glb" id="154_chair"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_clock_gear_2.glb" id="155_sq_clock_gear_2"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_planter.glb" id="156_sq_planter"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule_broken.glb" id="157_ar_capsule_broke"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/family_photo_restored.jpg" id="158_family_photo_res"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/class_photo_full.jpg" id="159_class_photo_full"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_school_car.png" id="160_drawing_school_c"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tram.glb" id="161_sq_tram"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_fountain.glb" id="162_sq_fountain"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_kiosk_burnt.glb" id="163_sq_kiosk_burnt"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tree_bare.glb" id="164_sq_tree_bare"]
-[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_spire.glb" id="165_sq_spire"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/core_hum_loop.ogg" id="149_core_hum_loop"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_console.glb" id="150_ar_console"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/ar_screen_core.png" id="151_ar_screen_core"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_server_rack.glb" id="152_ar_server_rack"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tram_stop.glb" id="153_sq_tram_stop"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_file_cabinet.glb" id="154_ar_file_cabinet"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/chair.glb" id="155_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_clock_gear_2.glb" id="156_sq_clock_gear_2"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_planter.glb" id="157_sq_planter"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule_broken.glb" id="158_ar_capsule_broke"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/family_photo_restored.jpg" id="159_family_photo_res"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/class_photo_full.jpg" id="160_class_photo_full"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_school_car.png" id="161_drawing_school_c"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tram.glb" id="162_sq_tram"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_fountain.glb" id="163_sq_fountain"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_kiosk_burnt.glb" id="164_sq_kiosk_burnt"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_tree_bare.glb" id="165_sq_tree_bare"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sq_spire.glb" id="166_sq_spire"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -481,10 +482,10 @@ size = Vector3(0.06, 0.05, 3.1048)
 size = Vector3(1.4, 1.2, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_78"]
-albedo_texture = ExtResource("150_ar_screen_core")
+albedo_texture = ExtResource("151_ar_screen_core")
 roughness = 0.75
 emission_enabled = true
-emission_texture = ExtResource("150_ar_screen_core")
+emission_texture = ExtResource("151_ar_screen_core")
 emission_energy_multiplier = 1.2
 
 [sub_resource type="QuadMesh" id="QuadMesh_79"]
@@ -515,11 +516,11 @@ material = SubResource("StandardMaterial3D_80")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_83"]
 transparency = 1
 cull_mode = 2
-albedo_texture = ExtResource("158_family_photo_res")
+albedo_texture = ExtResource("159_family_photo_res")
 albedo_color = Color(1, 1, 1, 0.85)
 roughness = 0.1
 emission_enabled = true
-emission_texture = ExtResource("158_family_photo_res")
+emission_texture = ExtResource("159_family_photo_res")
 emission_energy_multiplier = 1.3
 
 [sub_resource type="PrismMesh" id="PrismMesh_84"]
@@ -605,11 +606,11 @@ material = SubResource("StandardMaterial3D_80")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_98"]
 transparency = 1
 cull_mode = 2
-albedo_texture = ExtResource("159_class_photo_full")
+albedo_texture = ExtResource("160_class_photo_full")
 albedo_color = Color(1, 1, 1, 0.85)
 roughness = 0.1
 emission_enabled = true
-emission_texture = ExtResource("159_class_photo_full")
+emission_texture = ExtResource("160_class_photo_full")
 emission_energy_multiplier = 1.3
 
 [sub_resource type="PrismMesh" id="PrismMesh_99"]
@@ -630,11 +631,11 @@ material = SubResource("StandardMaterial3D_80")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_102"]
 transparency = 1
 cull_mode = 2
-albedo_texture = ExtResource("160_drawing_school_c")
+albedo_texture = ExtResource("161_drawing_school_c")
 albedo_color = Color(1, 1, 1, 0.85)
 roughness = 0.1
 emission_enabled = true
-emission_texture = ExtResource("160_drawing_school_c")
+emission_texture = ExtResource("161_drawing_school_c")
 emission_energy_multiplier = 1.3
 
 [sub_resource type="PrismMesh" id="PrismMesh_103"]
@@ -1575,8 +1576,8 @@ memory_energy = 0.2
 
 [node name="Ambience" type="Node" parent="."]
 script = ExtResource("5_reality_ambience")
-reality_stream = ExtResource("123_ambience_archive")
-memory_stream = ExtResource("124_ambience_archive")
+reality_stream = ExtResource("123_ambience_ending_")
+memory_stream = ExtResource("124_ambience_ending_")
 volume_db = -6.0
 
 [node name="Static" type="Node3D" parent="."]
@@ -2272,7 +2273,7 @@ visible_in = 1
 
 [node name="BridgeHome" type="StaticBody3D" parent="BridgeHomeReality"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -7)
-metadata/surface = &"wood"
+metadata/surface = &"bridge"
 
 [node name="Deck" type="MeshInstance3D" parent="BridgeHomeReality/BridgeHome"]
 script = ExtResource("2_reality_material")
@@ -2348,7 +2349,7 @@ visible_in = 0
 
 [node name="BridgeSchool" type="StaticBody3D" parent="BridgeSchoolFlag/BridgeSchoolReality"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7, -0.08, -14)
-metadata/surface = &"wood"
+metadata/surface = &"bridge"
 
 [node name="Deck" type="MeshInstance3D" parent="BridgeSchoolFlag/BridgeSchoolReality/BridgeSchool"]
 script = ExtResource("2_reality_material")
@@ -2424,7 +2425,7 @@ visible_in = 1
 
 [node name="BridgeSquare" type="StaticBody3D" parent="BridgeSquareFlag/BridgeSquareReality"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.08, -21)
-metadata/surface = &"wood"
+metadata/surface = &"bridge"
 
 [node name="Deck" type="MeshInstance3D" parent="BridgeSquareFlag/BridgeSquareReality/BridgeSquare"]
 script = ExtResource("2_reality_material")
@@ -2496,7 +2497,7 @@ visible_when_set = true
 
 [node name="BridgeRoom" type="StaticBody3D" parent="BridgeRoomFlag"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.75, -0.08, -28)
-metadata/surface = &"wood"
+metadata/surface = &"bridge"
 
 [node name="Deck" type="MeshInstance3D" parent="BridgeRoomFlag/BridgeRoom"]
 script = ExtResource("2_reality_material")
@@ -3020,6 +3021,15 @@ mesh = SubResource("BoxMesh_75")
 transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -8.6, 0.03, -32.5)
 mesh = SubResource("BoxMesh_76")
 
+[node name="CoreHum" type="AudioStreamPlayer3D" parent="RealityOnly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.2, -33.9)
+stream = ExtResource("149_core_hum_loop")
+autoplay = true
+volume_db = -8.0
+unit_size = 4.0
+max_distance = 18.0
+bus = &"SFX"
+
 [node name="Console" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -33.4)
 script = ExtResource("71_ending_choice")
@@ -3033,7 +3043,7 @@ locked_dialogue = ExtResource("115_en_console_locke")
 ask_dialogue = ExtResource("116_en_console_ask")
 wrong_state_dialogue = ExtResource("117_en_console_wrong")
 
-[node name="Model" parent="RealityOnly/Console" instance=ExtResource("149_ar_console")]
+[node name="Model" parent="RealityOnly/Console" instance=ExtResource("150_ar_console")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/Console"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
@@ -3103,14 +3113,14 @@ transform = Transform3D(0.95, -0.0851, 0.3005, 0, 0.9622, 0.2725, -0.3123, -0.25
 script = ExtResource("73_drift")
 seed = 0
 
-[node name="Model" parent="Debris/Drift0" instance=ExtResource("151_ar_server_rack")]
+[node name="Model" parent="Debris/Drift0" instance=ExtResource("152_ar_server_rack")]
 
 [node name="Drift1" type="Node3D" parent="Debris"]
 transform = Transform3D(0.9229, 0.1048, -0.3706, 0, 0.9623, 0.2722, 0.3851, -0.2512, 0.888, 24, -1.5, -6)
 script = ExtResource("73_drift")
 seed = 1
 
-[node name="Model" parent="Debris/Drift1" instance=ExtResource("152_sq_tram_stop")]
+[node name="Model" parent="Debris/Drift1" instance=ExtResource("153_sq_tram_stop")]
 
 [node name="Drift2" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.5088, 0.0775, 0.8574, 0, 0.9959, -0.09, -0.8609, -0.0458, -0.5067, 24, 1.5, -22)
@@ -3131,21 +3141,21 @@ transform = Transform3D(0.2555, 0.2626, -0.9304, 0, 0.9624, 0.2717, 0.9668, -0.0
 script = ExtResource("73_drift")
 seed = 4
 
-[node name="Model" parent="Debris/Drift4" instance=ExtResource("153_ar_file_cabinet")]
+[node name="Model" parent="Debris/Drift4" instance=ExtResource("154_ar_file_cabinet")]
 
 [node name="Drift5" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.178, -0.1416, 0.9738, 0, 0.9896, 0.1439, -0.984, 0.0256, -0.1761, -14, 2.5, -36)
 script = ExtResource("73_drift")
 seed = 5
 
-[node name="Model" parent="Debris/Drift5" instance=ExtResource("154_chair")]
+[node name="Model" parent="Debris/Drift5" instance=ExtResource("155_chair")]
 
 [node name="Drift6" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.895, 0.071, -0.4404, 0, 0.9873, 0.1591, 0.446, 0.1424, -0.8836, 26, 3, -34)
 script = ExtResource("73_drift")
 seed = 6
 
-[node name="Model" parent="Debris/Drift6" instance=ExtResource("155_sq_clock_gear_2")]
+[node name="Model" parent="Debris/Drift6" instance=ExtResource("156_sq_clock_gear_2")]
 
 [node name="Drift7" type="Node3D" parent="Debris"]
 transform = Transform3D(0.7678, -0.0114, 0.6405, 0, 0.9998, 0.0178, -0.6406, -0.0137, 0.7677, 8, -3, 6)
@@ -3159,14 +3169,14 @@ transform = Transform3D(-0.8909, -0.1877, -0.4137, 0, 0.9107, -0.4131, 0.4543, -
 script = ExtResource("73_drift")
 seed = 8
 
-[node name="Model" parent="Debris/Drift8" instance=ExtResource("156_sq_planter")]
+[node name="Model" parent="Debris/Drift8" instance=ExtResource("157_sq_planter")]
 
 [node name="Drift9" type="Node3D" parent="Debris"]
 transform = Transform3D(0.9005, 0.086, -0.4262, 0, 0.9803, 0.1977, 0.4348, -0.178, 0.8827, 22, -3.5, -40)
 script = ExtResource("73_drift")
 seed = 9
 
-[node name="Model" parent="Debris/Drift9" instance=ExtResource("157_ar_capsule_broke")]
+[node name="Model" parent="Debris/Drift9" instance=ExtResource("158_ar_capsule_broke")]
 
 [node name="Shards" type="Node3D" parent="."]
 
@@ -5245,7 +5255,7 @@ seed = 60
 bob_height = 0.5
 spin_speed = 1.2
 
-[node name="Model" parent="Debris/BigDrift0" instance=ExtResource("161_sq_tram")]
+[node name="Model" parent="Debris/BigDrift0" instance=ExtResource("162_sq_tram")]
 
 [node name="BigDrift1" type="Node3D" parent="Debris"]
 transform = Transform3D(0.1505, 0, 1.1905, 0, 1.2, 0, -1.1905, 0, 0.1505, 32, -7, -36)
@@ -5254,7 +5264,7 @@ seed = 61
 bob_height = 0.5
 spin_speed = 1.2
 
-[node name="Model" parent="Debris/BigDrift1" instance=ExtResource("162_sq_fountain")]
+[node name="Model" parent="Debris/BigDrift1" instance=ExtResource("163_sq_fountain")]
 
 [node name="BigDrift2" type="Node3D" parent="Debris"]
 transform = Transform3D(-0.1593, 0, 0.9872, 0, 1, 0, -0.9872, 0, -0.1593, -24, -5, 2)
@@ -5263,7 +5273,7 @@ seed = 62
 bob_height = 0.5
 spin_speed = 1.2
 
-[node name="Model" parent="Debris/BigDrift2" instance=ExtResource("163_sq_kiosk_burnt")]
+[node name="Model" parent="Debris/BigDrift2" instance=ExtResource("164_sq_kiosk_burnt")]
 
 [node name="BigDrift3" type="Node3D" parent="Debris"]
 transform = Transform3D(-1.2786, 0, -0.5702, 0, 1.4, 0, 0.5702, 0, -1.2786, 30, -4, -8)
@@ -5272,7 +5282,7 @@ seed = 63
 bob_height = 0.5
 spin_speed = 1.2
 
-[node name="Model" parent="Debris/BigDrift3" instance=ExtResource("164_sq_tree_bare")]
+[node name="Model" parent="Debris/BigDrift3" instance=ExtResource("165_sq_tree_bare")]
 
 [node name="BigDrift4" type="Node3D" parent="Debris"]
 transform = Transform3D(1.5966, 0, 0.1039, 0, 1.6, 0, -0.1039, 0, 1.5966, 10, -12, -52)
@@ -5281,4 +5291,4 @@ seed = 64
 bob_height = 0.5
 spin_speed = 1.2
 
-[node name="Model" parent="Debris/BigDrift4" instance=ExtResource("165_sq_spire")]
+[node name="Model" parent="Debris/BigDrift4" instance=ExtResource("166_sq_spire")]

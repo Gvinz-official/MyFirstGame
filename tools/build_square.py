@@ -338,7 +338,7 @@ def window(side, plane, u, y, lit_r=None, lit_m=None, scale=1.0):
 
 
 def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(), name=None, floors=None,
-          bands=True, skip_windows=()):
+          bands=True, skip_windows=(), details=True):
     """Дом шириной a..b вдоль фасада на линии plane. door=(u, ширина, высота) — проём в стене.
     lit_r / lit_m — индексы окон (по порядку), которые светятся в REALITY / MEMORY."""
     name = name or f"House{side}{int(a)}"
@@ -416,6 +416,35 @@ def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(),
                     f"sq_shop_{k}.png", yaw=YAW[side], emission=0.25)
             picture(REAL, f"{name}SignOld{i}", _face_point(side, plane, u, 3.02, 0.075), (sw + 0.2, 0.4),
                     f"sq_shop_{k}_old.png", yaw=YAW[side])
+    if details:
+        _house_details(name, side, plane, a, b, h, floors, count, step, skip_windows, door)
+
+
+def _stretched(pos, yaw, ys):
+    """Transform3D с поворотом yaw и растяжением только по высоте."""
+    cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    vals = [cy, 0, sy, 0, ys, 0, -sy, 0, cy] + list(pos)
+    return "Transform3D(" + ", ".join(f(v) for v in vals) + ")"
+
+
+def _house_details(name, side, plane, a, b, h, floors, count, step, skip_windows, door):
+    """Водосток у края дома, балконы над каждым вторым окном второго этажа, печные трубы на крыше."""
+    yaw = YAW[side]
+    S.node(f"{name}Downpipe", None, FACADE_NODE, {"transform": _stretched(_face_point(side, plane, a + 0.3, 0.0, 0.0),
+                                                                          yaw, (h - 0.3) / 12.0)},
+           instance=MODEL("sq_downpipe"))
+    if floors and abs(floors[0] - 5.0) < 0.01 and count >= 2:
+        for i in range(0, count, 2):
+            if i in skip_windows:
+                continue
+            u = a + (i + 0.5) * step
+            if door and abs(u - door[0]) < 1.5:
+                continue
+            S.node(f"{name}Balcony{i}", None, FACADE_NODE,
+                   {"transform": tf(_face_point(side, plane, u, 5.0 - 1.05, 0.0), yaw)}, instance=MODEL("sq_balcony"))
+    for k, t in enumerate((0.28, 0.74) if b - a > 9.5 else (0.6,)):
+        S.node(f"{name}Chimney{k}", None, FACADE_NODE,
+               {"transform": tf(_face_point(side, plane, a + (b - a) * t, h, -0.3), yaw)}, instance=MODEL("sq_chimney"))
 
 
 _shop_n = [0]
@@ -468,12 +497,21 @@ for i, (c, s) in enumerate([((-22.25, 6, -22.25), (0.5, 12, 0.5)), ((22.25, 6, -
 # Ратуша и часовая башня
 # ================================================================================================
 HALL = S.node("TownHall", "Node3D", STATIC)
-house("N", -22, -14, 14, 13.0, 0, door=(0.0, 2.4, 4.0), shop=False, name="Hall", floors=(7.3, 10.6), bands=False)  # стена, пояса, окна
+house("N", -22, -14, 14, 13.0, 0, door=(0.0, 2.4, 4.0), shop=False, name="Hall", floors=(7.3, 10.6), bands=False,
+      details=False)  # стена, пояса, окна
 # Каменная облицовка поверх штукатурки: пилястры и колонны.
 for i, x in enumerate((-10.5, -6.5, -2.6, 2.6, 6.5, 10.5)):
     prop(HALL, f"Column{i}", (x, 0, -21.36), [((0, 2.3, 0), (1.1, 4.6, 1.1), None)], model="sq_column")
 mesh(HALL, "Entablature", (0, 4.85, -21.5), (28.4, 0.5, 1.2), TRIM_R[0], reality=TRIM_R)
 mesh(HALL, "Pediment", (0, 13.4, -21.6), (28.6, 0.8, 1.0), TRIM_R[0], reality=TRIM_R)
+# Балюстрада по краю крыши, флагштоки над входом и водостоки по углам.
+for i, x in enumerate(range(-12, 13, 4)):
+    S.node(f"Balustrade{i}", None, HALL, {"transform": tf((x, 13.8, -21.55))}, instance=MODEL("sq_balustrade"))
+for i, x in enumerate((-4.6, 4.6)):
+    S.node(f"Flagpole{i}", None, HALL, {"transform": tf((x, 5.25, -21.1))}, instance=MODEL("sq_flagpole"))
+for i, x in enumerate((-13.7, 13.7)):
+    S.node(f"HallDownpipe{i}", None, HALL, {"transform": _stretched((x, 0.0, -22.0), 0.0, 12.7 / 12.0)},
+           instance=MODEL("sq_downpipe"))
 # Ступени.
 for i, (z0, z1) in enumerate(((-19.6, -20.0), (-20.0, -20.4), (-20.4, -22.0))):
     hgt = 0.1 * (i + 1)

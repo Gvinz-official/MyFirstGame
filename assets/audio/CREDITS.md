@@ -111,3 +111,7 @@ Generated with numpy by `tools/generate_archive_audio.py`, no third-party sample
 `sfx/glass_crunch_01..04.wav` (steps on broken glass), `sfx/tray_crash.wav` (falling instrument tray),
 `ambience/ambience_archive_reality.ogg` (ventilation hum, drips, distant metal, 40 s loop),
 `ambience/ambience_archive_memory.ogg` (clean lab hum, soft instrument beeps, 40 s loop).
+
+Generated with numpy by `tools/generate_ending_audio.py`, no third-party samples:
+`ambience/ambience_ending_reality.ogg` and `ambience/ambience_ending_memory.ogg` (48 s loops),
+`sfx/core_hum_loop.ogg` (8 s loop), `sfx/steps/metal_01..06.wav`, `sfx/steps/bridge_01..06.wav`.

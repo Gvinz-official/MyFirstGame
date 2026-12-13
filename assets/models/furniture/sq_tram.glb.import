@@ -47,6 +47,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/bench_wood.tres",
 "use_external/path": "res://assets/materials/bench_wood.tres"
 },
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "cast_iron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/cast_iron.tres",

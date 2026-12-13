@@ -42,10 +42,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/bark.tres",
+"use_external/path": "res://assets/materials/bark.tres"
+},
 "black": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/black.tres",
 "use_external/path": "res://assets/materials/black.tres"
+},
+"cake_cream": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/cake_cream.tres",
+"use_external/path": "res://assets/materials/cake_cream.tres"
 },
 "coat_dark": {
 "use_external/enabled": true,
@@ -57,6 +67,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
 "use_external/path": "res://assets/materials/contact_shadow.tres"
 },
+"lab_white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/lab_white.tres",
+"use_external/path": "res://assets/materials/lab_white.tres"
+},
 "raincoat_yellow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/raincoat_yellow.tres",
@@ -66,6 +81,16 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/skin_pale.tres",
 "use_external/path": "res://assets/materials/skin_pale.tres"
+},
+"teddy": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/teddy.tres",
+"use_external/path": "res://assets/materials/teddy.tres"
+},
+"toy_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_blue.tres",
+"use_external/path": "res://assets/materials/toy_blue.tres"
 }
 }
 }

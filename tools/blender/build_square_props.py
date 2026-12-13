@@ -35,7 +35,8 @@ BF.MODELS.clear()
 # иначе трамвай или фонтан набирают сотни тысяч треугольников.
 _SLICE_STEP = {**{n: 5.0 for n in ("sq_person_coat", "sq_person_walk", "sq_person_umbrella", "sq_person_child", "sq_person_woman", "sq_person_old", "sq_caretaker")},
                "sq_tram": 0.6, "sq_fountain": 0.5, "sq_spire": 0.8, "sq_column": 0.6, "sq_kiosk": 0.35,
-               "sq_kiosk_burnt": 0.35, "sq_window": 5.0, "sq_tram_stop": 0.4, "sq_awning": 0.5}
+               "sq_kiosk_burnt": 0.35, "sq_window": 5.0, "sq_tram_stop": 0.4, "sq_awning": 0.5,
+               "sq_balcony": 0.5, "sq_downpipe": 2.0, "sq_chimney": 0.5, "sq_balustrade": 0.5, "sq_flagpole": 1.0}
 _current = [BF.STEP]
 _orig_slice = BF._slice
 
@@ -221,6 +222,40 @@ def sq_tram(m: Model):
             m.box((x - 0.24, H0 + 1.1, z), (0.06, 0.7, 0.85), "bench_wood", bevel=0.02)
     _tube(m, (-L / 2 + 0.8, H0 + 2.25, 0.3), (L / 2 - 0.8, H0 + 2.25, 0.3), 0.015, "chrome", seg=8)
     _tube(m, (-L / 2 + 0.8, H0 + 2.25, -0.3), (L / 2 - 0.8, H0 + 2.25, -0.3), 0.015, "chrome", seg=8)
+    # Детали кузова: заклёпки по поясу, вентиляторы на крыше, зеркала, дворники, сцепка, поручни у дверей.
+    for side in (-1, 1):
+        z = side * (W / 2 + 0.005)
+        for k in range(46):
+            x = -L / 2 + 0.2 + k * (L - 0.4) / 45
+            m.cyl((x, H0 + 0.08, z), 0.012, 0.012, "tram_trim", seg=6, rot=(90, 0, 0))
+            m.cyl((x, H0 + 1.15, z), 0.012, 0.012, "tram_trim", seg=6, rot=(90, 0, 0))
+        m.box((0, H0 + 0.62, z + side * 0.01), (L - 1.0, 0.14, 0.01), "tram_trim", bevel=0.003)   # полоса по борту
+        for dx in (-L / 2 + 3.3, L / 2 - 3.3):
+            for e in (-0.56, 0.56):
+                _tube(m, (dx + e, H0 + 0.4, z + side * 0.04), (dx + e, H0 + 1.9, z + side * 0.04), 0.015, "chrome", seg=8)
+            m.box((dx, H0 + 2.55, z + side * 0.06), (1.1, 0.06, 0.12), "tram_paint", bevel=0.01)  # козырёк
+    for k in range(4):                                                             # вентиляционные колпаки
+        x = -L / 2 + 1.8 + k * 2.6
+        m.box((x, H0 + 3.03, 0), (0.7, 0.1, 0.5), "tram_paint", bevel=0.03)
+        m.box((x, H0 + 3.1, 0), (0.6, 0.05, 0.4), "tram_trim", bevel=0.02)
+    for sx in (-1, 1):
+        x = sx * (L / 2 + 0.03)
+        for z in (-0.5, 0.5):                                                       # дворники
+            _tube(m, (x + sx * 0.02, H0 + 1.6, z), (x + sx * 0.02, H0 + 2.25, z * 0.4), 0.008, "black", seg=5)
+        for z in (-1, 1):                                                           # зеркала на кронштейнах
+            _tube(m, (x - sx * 0.2, H0 + 2.3, z * (W / 2)), (x + sx * 0.12, H0 + 2.3, z * (W / 2 + 0.25)), 0.012,
+                  "cast_iron", seg=6)
+            m.box((x + sx * 0.12, H0 + 2.3, z * (W / 2 + 0.28)), (0.04, 0.22, 0.14), "glass_dark", bevel=0.01)
+        for z in (-0.8, 0.8):                                                       # козырьки фар
+            m.cyl((x + sx * 0.06, H0 + 0.82, z), 0.14, 0.06, "tram_paint", seg=14, rot=(0, 0, 90))
+        m.box((x + sx * 0.25, H0 + 0.25, 0), (0.35, 0.1, 0.18), "cast_iron", bevel=0.02)   # сцепка
+        m.cyl((x + sx * 0.43, H0 + 0.25, 0), 0.08, 0.12, "cast_iron", seg=12)
+    for k in range(10):                                                            # ремни-ручки в салоне
+        x = -L / 2 + 1.2 + k * 1.0
+        for z in (-0.3, 0.3):
+            _tube(m, (x, H0 + 2.25, z), (x, H0 + 2.0, z), 0.008, "black", seg=4)
+            m.torus((x, H0 + 1.95, z), 0.045, 0.01, "black", seg=10, seg_minor=4, rot=(90, 0, 0))
+    _tube(m, (-0.2, H0 + 4.32, 0), (-0.2, H0 + 4.6, 0), 0.012, "metal", seg=6)     # провод к пантографу
 
 
 # ================================================================================================
@@ -611,7 +646,7 @@ def _arm(m: Model, sh, el, wr, s, coat, skin, hand_dir=None, open_hand=False, hi
 
 def _figure(m: Model, coat, skin, height=1.75, coat_len=0.55, hat=None, umbrella=False, child=False,
             step=0.0, arms="down", collar=False, bag=None, scarf=False, belt=False, hair=None, cane=False,
-            backpack=False, skirt=False):
+            backpack=False, skirt=False, bow=0.0):
     """Человек без лица. step — шаг (0 — стоит), arms — поза рук (down/pockets/umbrella/reach),
     hat — None/"fedora"/"beret"/"cap", bag — None/"briefcase"/"handbag", hair — None/"short"/"bun"."""
     s = height / 1.75
@@ -702,9 +737,11 @@ def _figure(m: Model, coat, skin, height=1.75, coat_len=0.55, hat=None, umbrella
                   (top[0] + math.cos(ang) * 0.56 * s, cy - 0.13 * s, top[2] + math.sin(ang) * 0.56 * s),
                   0.007, "black", seg=4)
     # Шея и голова: гладкое лицо без черт, но с формой черепа, скул и ушей.
-    m.cyl((0, shoulder + 0.05 * s, 0.005), 0.05 * s, 0.1 * s, skin, seg=12, radius_top=0.046 * s)
+    # bow — голова опущена (0..1): шея наклоняется вперёд, голова уходит вниз и вперёд.
+    m.cyl((0, shoulder + 0.05 * s, 0.005 + 0.03 * s * bow), 0.05 * s, 0.1 * s, skin, seg=12, radius_top=0.046 * s,
+          rot=(28 * bow, 0, 0))
     hr = 0.11 * s * (1.12 if child else 1.0)
-    hc = (0, shoulder + 0.06 * s + hr, 0.012)
+    hc = (0, shoulder + 0.06 * s + hr - hr * 0.42 * bow, 0.012 + hr * 0.62 * bow)
     m.ellipsoid(hc, (hr * 0.82, hr, hr * 0.96), skin, seg=18)                                  # череп
     # Подбородок и скулы сливаются с черепом: лицо гладкое, без черт.
     m.ellipsoid((0, hc[1] - hr * 0.38, hc[2] + hr * 0.12), (hr * 0.64, hr * 0.6, hr * 0.8), skin, seg=14)
@@ -778,6 +815,87 @@ def sq_person_woman(m: Model):
 def sq_person_old(m: Model):
     """Пожилой мужчина с тростью, в кепке."""
     _figure(m, "crowd_grey", "crowd_grey", 1.7, coat_len=0.6, hat="cap", cane=True, collar=True)
+
+
+# ================================================================================================
+# Детали фасадов: балконы, водостоки, печные трубы, балюстрада, флагшток
+# ================================================================================================
+@model
+def sq_balcony(m: Model):
+    """Балкон 1.9 x 0.75 м под окно: плита с карнизом, консоли и кованая решётка. Начало — низ плиты у стены,
+    балкон выступает на +Z."""
+    m.box((0, 0.07, 0.37), (1.9, 0.14, 0.75), "stone_granite", bevel=0.02)
+    m.box((0, 0.0, 0.37), (1.94, 0.04, 0.79), "stone_granite", bevel=0.01)
+    for x in (-0.75, 0.75):                                                        # консоли
+        m.box((x, -0.18, 0.2), (0.14, 0.3, 0.4), "stone_granite", bevel=0.03)
+        m.ellipsoid((x, -0.33, 0.06), (0.07, 0.07, 0.08), "stone_granite", seg=8)
+    for k in range(19):                                                            # прутья решётки
+        x = -0.9 + k * 0.1
+        m.cyl((x, 0.6, 0.72), 0.009, 0.9, "cast_iron", seg=6)
+    for z in (0.05, 0.4):                                                          # боковые прутья
+        for x in (-0.92, 0.92):
+            m.cyl((x, 0.6, z + 0.15), 0.009, 0.9, "cast_iron", seg=6)
+    _tube(m, (-0.93, 1.06, 0.73), (0.93, 1.06, 0.73), 0.022, "cast_iron", seg=8)    # перила
+    _tube(m, (-0.93, 0.2, 0.73), (0.93, 0.2, 0.73), 0.012, "cast_iron", seg=6)
+    for x in (-0.93, 0.93):
+        _tube(m, (x, 1.06, 0.73), (x, 1.06, 0.0), 0.02, "cast_iron", seg=8)
+    for k in range(6):                                                             # завитки
+        x = -0.75 + k * 0.3
+        m.torus((x, 0.85, 0.73), 0.08, 0.008, "cast_iron", seg=12, seg_minor=4, rot=(90, 0, 0))
+
+
+@model
+def sq_downpipe(m: Model):
+    """Водосточная труба высотой 12 м (по высоте масштабируется): воронка сверху, колено и отлив внизу,
+    хомуты через 1.5 м. Начало — у стены внизу, труба на +Z 0.12."""
+    m.cyl((0, 6.0, 0.12), 0.055, 11.6, "zinc", seg=12)
+    m.cyl((0, 11.85, 0.14), 0.07, 0.3, "zinc", seg=12, radius_top=0.16)             # воронка
+    m.box((0, 12.0, 0.1), (0.36, 0.05, 0.25), "zinc", bevel=0.01)
+    for k in range(8):
+        y = 0.9 + k * 1.5
+        m.torus((0, y, 0.12), 0.06, 0.012, "zinc", seg=12, seg_minor=4)
+        m.box((0, y, 0.04), (0.03, 0.03, 0.1), "cast_iron", bevel=0.003)
+    _tube(m, (0, 0.25, 0.12), (0, 0.12, 0.3), 0.055, "zinc", seg=12)
+    m.box((0, 0.03, 0.42), (0.18, 0.04, 0.35), "zinc", bevel=0.01)
+
+
+@model
+def sq_chimney(m: Model):
+    """Кирпичная печная труба на крыше (низ на y = 0): кладка с выступами, колпак и две трубки."""
+    m.box((0, 0.7, 0), (0.9, 1.4, 0.6), "stone_granite", bevel=0.02)
+    for y in (0.5, 1.0):
+        m.box((0, y, 0), (0.94, 0.06, 0.64), "stone_granite", bevel=0.01)
+    m.box((0, 1.45, 0), (1.02, 0.1, 0.72), "stone_granite", bevel=0.02)
+    for x in (-0.2, 0.2):
+        m.cyl((x, 1.65, 0), 0.1, 0.35, "cast_iron", seg=10, radius_top=0.09)
+        m.cyl((x, 1.85, 0), 0.13, 0.04, "cast_iron", seg=10)
+
+
+@model
+def sq_balustrade(m: Model):
+    """Каменная балюстрада 4 м для крыши ратуши (вдоль X): цоколь, балясины, поручень, тумбы по краям."""
+    m.box((0, 0.1, 0), (4.0, 0.2, 0.5), "stone_granite", bevel=0.02)
+    m.box((0, 0.88, 0), (4.0, 0.14, 0.5), "stone_granite", bevel=0.03)
+    for k in range(13):
+        x = -1.65 + k * 0.275
+        m.cyl((x, 0.32, 0), 0.07, 0.22, "stone_granite", seg=10, radius_top=0.11)
+        m.ellipsoid((x, 0.5, 0), (0.1, 0.1, 0.1), "stone_granite", seg=10)
+        m.cyl((x, 0.7, 0), 0.06, 0.3, "stone_granite", seg=10, radius_top=0.08)
+    for x in (-1.92, 1.92):
+        m.box((x, 0.5, 0), (0.24, 0.98, 0.56), "stone_granite", bevel=0.02)
+        m.ellipsoid((x, 1.12, 0), (0.13, 0.14, 0.13), "stone_granite", seg=10)
+
+
+@model
+def sq_flagpole(m: Model):
+    """Наклонный флагшток со стены (крепление на y = 0, флагшток смотрит на +Z и вверх) с поникшим флагом."""
+    m.box((0, 0, 0.05), (0.2, 0.3, 0.1), "cast_iron", bevel=0.01)
+    _tube(m, (0, 0, 0.06), (0, 1.1, 1.9), 0.025, "cast_iron", seg=8)
+    m.ellipsoid((0, 1.12, 1.93), (0.05, 0.05, 0.05), "zinc", seg=8)
+    # Флаг висит с конца древка, ткань в складках (три полосы с разным наклоном).
+    for k in range(3):
+        m.box((0.02 * (k - 1), 0.55, 1.62 + k * 0.12), (0.02, 1.0, 0.14), "awning", bevel=0.004,
+              rot=(-8 + k * 6, 0, (k - 1) * 3))
 
 
 @model

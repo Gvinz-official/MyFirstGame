@@ -325,8 +325,8 @@ floor("Ward", 26, 36, -50, -38, (AR["floor_m"], AR["floor_m"]))
 floor("ChaseA", 36, 58, -46, -42, FLOOR, tile=4.0)
 floor("ChaseB", 54, 58, -76, -46, FLOOR, tile=4.0)
 floor("ChaseC", 40, 58, -80, -76, FLOOR, tile=4.0)
-floor("Lock", 30, 40, -84, -72, HALL_FLOOR, surface="concrete")
-floor("Core", 12, 30, -90, -66, HALL_FLOOR, surface="concrete", tile=6.0, ceil_h=8.0)
+floor("Lock", 30, 40, -84, -72, HALL_FLOOR, surface="metal")
+floor("Core", 12, 30, -90, -66, HALL_FLOOR, surface="metal", tile=6.0, ceil_h=8.0)
 
 # ================================================================================================
 # Стены
@@ -595,8 +595,9 @@ gate = flag_group(".", "TurnstileGate", "archive_turnstile_open", when_set=False
 gb = S.node("Barrier", "StaticBody3D", gate, {"transform": tf((0.0, 1.2, 23.0))})
 S.node("Collision", "CollisionShape3D", gb, {"shape": box_shape((1.4, 2.4, 0.3))})
 # Скамьи, кадки, сотрудники (в воспоминании).
-for k, (x, z, yaw) in enumerate(((6.8, 28, -90), (6.8, 31.5, -90), (-6.8, 31.5, 90))):
-    prop(PROPS, f"Bench{k}", (x, 0, z), [((0, 0.25, 0), (1.8, 0.5, 0.5), None)], yaw=yaw, model="school_bench")
+# Скамья 4 м вдоль стены (длина по Z при yaw 0).
+for k, (x, z) in enumerate(((7.4, 25.5), (7.4, 30.0), (-7.4, 29.5))):
+    prop(PROPS, f"Bench{k}", (x, 0, z), [((0, 0.25, 0), (0.4, 0.5, 4.0), None)], yaw=0, model="school_bench")
 for k, (x, z) in enumerate(((-7.3, 21.0), (7.3, 21.0), (-7.3, 33.3), (7.3, 33.3))):
     prop(PROPS, f"Planter{k}", (x, 0, z), [((0, 0.6, 0), (1.4, 1.2, 1.4), None)], model="sq_planter")
 for k, (x, z, yaw, mdl) in enumerate(((-3.0, 26.6, 180, "ar_staff"), (2.6, 29.0, 210, "ar_staff_walk"),
@@ -767,7 +768,7 @@ deco(REAL, "LoungeCans", "russian_food_cans_01", (-6.2, 0, -3.2), yaw=80)
 
 # --- Коридор: скамьи, кадки, доски объявлений, часы, огнетушители и плакаты между дверями.
 for k, z in enumerate((10.0, -3.0)):
-    prop(PROPS, f"CorrBench{k}", (1.6, 0, z), [((0, 0.45, 0), (2.0, 0.9, 0.7), None)], yaw=90, model="sq_bench")
+    prop(PROPS, f"CorrBench{k}", (1.6, 0, z), [((0, 0.45, 0), (2.0, 0.9, 0.7), None)], yaw=-90, model="sq_bench")
 for k, z in enumerate((18.6, 6.2, -9.4, -20.8)):
     potted_plant(PROPS, f"CorrPlant{k}", (1.55, 0, z))
 for k, z in enumerate((9.2, -0.8)):
@@ -777,10 +778,7 @@ for k, z in enumerate((9.2, -0.8)):
         picture(PROPS, f"CorrNote{k}_{j}", (-1.96, 1.6 + dy, z + dz), (0.26, 0.32), img, yaw=90)
 deco(PROPS, "CorrClock", "wall_clock", (1.95, 2.35, 3.5), yaw=90)
 for k, z in enumerate((12.4, -12.6)):
-    S.node(f"Extinguisher{k}", "MeshInstance3D", PROPS, {"transform": tf((-1.86, 0.45, z)), "mesh": S.sub(
-        "CylinderMesh", {"top_radius": "0.08", "bottom_radius": "0.09", "height": "0.55",
-                         "material": AR["balloon_red"]}, key=("extinguisher",))})
-    mesh(PROPS, f"ExtSign{k}", (-1.99, 1.05, z), (0.01, 0.2, 0.2), AR["balloon_red"])
+    S.node(f"Extinguisher{k}", None, PROPS, {"transform": tf((-2.0, 0.0, z), 90)}, instance=MODEL("ar_extinguisher"))
 for k, (z, img) in enumerate(((1.0, "ar_logo.png"), (-13.5, "ar_core_rules.png"))):
     picture(PROPS, f"CorrPoster{k}", (1.98, 1.7, z), (0.9, 0.6) if img == "ar_logo.png" else (0.5, 0.7), img, yaw=-90)
 
@@ -1113,6 +1111,9 @@ for k, (x, z) in enumerate(((31.0, -73.0), (31.0, -83.0), (39.0, -83.0))):
          yaw=90 if x < 35 else -90, model="ar_file_cabinet")
 S.node("Core", "StaticBody3D", PROPS, {"transform": tf((20.0, 0, -78.0), -90)})
 S.node("Model", None, "Props/Core", instance=MODEL("ar_core"))
+S.node("Hum", "AudioStreamPlayer3D", "Props/Core", {"transform": tf((0, 2.0, 0)), "stream": SND("sfx/core_hum_loop.ogg"),
+                                                  "autoplay": "true", "volume_db": "-4.0", "unit_size": "6.0",
+                                                  "max_distance": "30.0", "bus": '&"SFX"'})
 S.node("Collision", "CollisionShape3D", "Props/Core", {"transform": tf((0, 2.5, 0)), "shape": S.sub(
     "CylinderShape3D", {"radius": "1.6", "height": "5.0"})})
 S.node("CoreBase", "CollisionShape3D", "Props/Core", {"transform": tf((0, 0.2, 0)), "shape": S.sub(

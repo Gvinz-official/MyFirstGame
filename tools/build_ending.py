@@ -169,8 +169,8 @@ S.node("MoonLight", "DirectionalLight3D", ".", {
     "reality_color": color(0.55, 0.65, 0.95), "reality_energy": "0.55",
     "memory_color": color(1.0, 0.85, 0.7), "memory_energy": "0.2"})
 S.node("Ambience", "Node", ".", {
-    "script": R_AMB, "reality_stream": SND("ambience/ambience_archive_reality.ogg"),
-    "memory_stream": SND("ambience/ambience_archive_memory.ogg"), "volume_db": "-6.0"})
+    "script": R_AMB, "reality_stream": SND("ambience/ambience_ending_reality.ogg"),
+    "memory_stream": SND("ambience/ambience_ending_memory.ogg"), "volume_db": "-6.0"})
 
 STATIC = S.node("Static", "Node3D")
 PROPS = S.node("Props", "Node3D")
@@ -249,7 +249,7 @@ def bridge(name, a, b, width, reality_state=None, flag=None):
     length = math.hypot(b[0] - a[0], b[1] - a[1])
     yaw = math.degrees(math.atan2(-(b[0] - a[0]), -(b[1] - a[1])))
     c = ((a[0] + b[0]) / 2, -0.08, (a[1] + b[1]) / 2)
-    body = S.node(name, "StaticBody3D", parent, {"transform": tf(c, yaw), "metadata/surface": '&"wood"'})
+    body = S.node(name, "StaticBody3D", parent, {"transform": tf(c, yaw), "metadata/surface": '&"bridge"'})
     mat_r, mat_m = EN["bridge_r"], EN["bridge_m"]
     S.node("Deck", "MeshInstance3D", body, {"script": R_MAT, "reality_material": mat_r, "memory_material": mat_m,
                                             "mesh": box_mesh((width, 0.16, length + 1.2), mat_r)})
@@ -399,6 +399,9 @@ for k, (a, b) in enumerate((((-7.0, -30.9), (-3.0, -33.0)), ((-7.0, -30.2), (-2.
     ln = math.hypot(b[0] - a[0], b[1] - a[1])
     yaw = math.degrees(math.atan2(-(b[0] - a[0]), -(b[1] - a[1])))
     mesh(real_room, f"Cable{k}", ((a[0] + b[0]) / 2, 0.03, (a[1] + b[1]) / 2), (0.06, 0.05, ln), EN["cable"], yaw=yaw)
+S.node("CoreHum", "AudioStreamPlayer3D", real_room, {"transform": tf((-2.5, 1.2, -33.9)), "stream": SND("sfx/core_hum_loop.ogg"),
+                                                 "autoplay": "true", "volume_db": "-8.0", "unit_size": "4.0",
+                                                 "max_distance": "18.0", "bus": '&"SFX"'})
 console = S.node("Console", "StaticBody3D", real_room, {
     "transform": tf((-2.5, 0, -33.4)), "script": CHOICE, "choice": '&"shutdown"', "prompt": '"Осмотреть пульт ядра"',
     "action_prompt": '"Отключить ядро"', "confirm_prompt": '"Отключить THE RECALL"',

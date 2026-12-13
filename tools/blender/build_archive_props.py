@@ -460,16 +460,63 @@ def ar_core(m: Model):
     _tube(m, (0, 1.75, z + 0.4), (0, 2.4, 0.8), 0.03, "rubber", seg=8)
 
 
+def _staff_details(m: Model, h, reach):
+    """Бейдж на кармане, ручки в нагрудном кармане, очки; у тянущегося — планшет с листами."""
+    sc = h / 1.75
+    sh = 1.45 * sc
+    m.box((-0.1 * sc, sh - 0.2 * sc, 0.155 * sc), (0.075 * sc, 0.1 * sc, 0.008), "lab_white", bevel=0.002)   # бейдж
+    m.box((-0.1 * sc, sh - 0.165 * sc, 0.16 * sc), (0.03 * sc, 0.012, 0.01), "led_red", bevel=0.001)
+    m.box((0.1 * sc, sh - 0.2 * sc, 0.155 * sc), (0.09 * sc, 0.1 * sc, 0.012), "lab_coat", bevel=0.003)       # карман
+    for k, mat in enumerate(("toy_blue", "black")):
+        m.cyl((0.08 * sc + k * 0.025, sh - 0.14 * sc, 0.16 * sc), 0.006, 0.12 * sc, mat, seg=6)
+    hr = 0.11 * sc
+    hc_y = sh + 0.06 * sc + hr
+    for side in (-1, 1):                                                           # очки
+        m.torus((side * hr * 0.35, hc_y + hr * 0.05, 0.012 + hr * 0.9), hr * 0.22, 0.004, "black", seg=12, seg_minor=4,
+                rot=(90, 0, 0))
+        _tube(m, (side * hr * 0.57, hc_y + hr * 0.05, 0.012 + hr * 0.88), (side * hr * 0.8, hc_y + hr * 0.02, 0.0),
+              0.004, "black", seg=4)
+    if reach:
+        z = 0.42
+        m.box((0, 1.18, z), (0.24, 0.32, 0.02), "lab_metal", bevel=0.005, rot=(-60, 0, 0))
+        m.box((0, 1.19, z + 0.012), (0.21, 0.27, 0.006), "lab_white", bevel=0.001, rot=(-60, 0, 0))
+        m.box((0, 1.3, z - 0.06), (0.08, 0.03, 0.02), "lab_metal", bevel=0.004, rot=(-60, 0, 0))     # зажим
+
+
 @model
 def ar_staff(m: Model):
-    """Сотрудник лаборатории в халате (силуэт в воспоминании, без лица), смотрит на +Z, папка в руках."""
-    SQP._figure(m, "lab_coat", "crowd_grey", 1.78, coat_len=0.72, arms="reach", collar=True)
-    m.box((0, 1.18, 0.42), (0.24, 0.32, 0.02), "lab_metal", bevel=0.005, rot=(-60, 0, 0))
+    """Сотрудник лаборатории в халате (силуэт в воспоминании, без лица), смотрит на +Z, планшет в руках."""
+    SQP._figure(m, "lab_coat", "crowd_grey", 1.78, coat_len=0.72, arms="reach", collar=True, hair="short")
+    _staff_details(m, 1.78, True)
 
 
 @model
 def ar_staff_walk(m: Model):
-    SQP._figure(m, "lab_coat", "crowd_grey", 1.7, coat_len=0.7, step=1.0)
+    SQP._figure(m, "lab_coat", "crowd_grey", 1.7, coat_len=0.7, step=1.0, hair="bun")
+    _staff_details(m, 1.7, False)
+
+
+@model
+def ar_extinguisher(m: Model):
+    """Огнетушитель на настенном кронштейне (стена на -Z, низ баллона на y = 0.3) и табличка над ним."""
+    m.box((0, 0.62, -0.02), (0.12, 0.5, 0.03), "lab_metal", bevel=0.005)                  # кронштейн
+    m.torus((0, 0.7, 0.09), 0.1, 0.012, "lab_metal", seg=16, seg_minor=4)                 # хомут
+    m.cyl((0, 0.58, 0.1), 0.09, 0.56, "balloon_red", seg=20)                              # баллон
+    m.ellipsoid((0, 0.86, 0.1), (0.09, 0.05, 0.09), "balloon_red", seg=16)                # купол
+    m.ellipsoid((0, 0.3, 0.1), (0.09, 0.02, 0.09), "balloon_red", seg=16)
+    m.box((0, 0.6, 0.19), (0.12, 0.18, 0.004), "lab_white", bevel=0.001)                  # этикетка
+    m.box((0, 0.6, 0.192), (0.1, 0.03, 0.004), "black", bevel=0.001)
+    m.cyl((0, 0.93, 0.1), 0.025, 0.06, "black", seg=10)                                   # горловина
+    m.box((0, 0.98, 0.12), (0.03, 0.03, 0.14), "black", bevel=0.005, rot=(-10, 0, 0))     # рукоять
+    m.box((0, 1.01, 0.08), (0.025, 0.02, 0.12), "black", bevel=0.004, rot=(12, 0, 0))     # рычаг
+    m.cyl((0.04, 0.96, 0.12), 0.022, 0.02, "chrome", seg=10, rot=(0, 0, 90))              # манометр
+    _tube(m, (-0.02, 0.95, 0.12), (-0.11, 0.7, 0.16), 0.012, "black", seg=6)              # шланг
+    _tube(m, (-0.11, 0.7, 0.16), (-0.1, 0.45, 0.17), 0.012, "black", seg=6)
+    m.cyl((-0.1, 0.42, 0.17), 0.016, 0.07, "black", seg=8, radius_top=0.012)
+    m.box((0, 1.38, -0.015), (0.24, 0.24, 0.01), "balloon_red", bevel=0.003)              # табличка
+    m.box((0, 1.38, -0.009), (0.2, 0.2, 0.004), "lab_white", bevel=0.001)
+    m.box((0, 1.36, -0.006), (0.05, 0.12, 0.004), "balloon_red", bevel=0.001)
+    m.ellipsoid((0, 1.43, -0.006), (0.03, 0.02, 0.003), "balloon_red", seg=8)
 
 
 @model
@@ -502,36 +549,98 @@ def ar_ceiling_lamp(m: Model):
 # ------------------------------------------------------------------------------------------------
 @model
 def en_lina(m: Model):
-    """Лина, 8 лет: жёлтый дождевик с капюшоном, без лица (образ из памяти). Лицом на +Z."""
-    SQP._figure(m, "raincoat_yellow", "skin_pale", 1.22, coat_len=0.5, child=True)
-    s = 1.22 / 1.75
+    """Лина, 8 лет: жёлтый дождевик с капюшоном, резиновые сапоги, в руке плюшевый медведь.
+    Лица нет (образ из памяти). Лицом на +Z."""
+    H = 1.22
+    SQP._figure(m, "raincoat_yellow", "skin_pale", H, coat_len=0.5, child=True)
+    s = H / 1.75
     shoulder = 1.45 * s
     hr = 0.11 * s * 1.12
-    head_y = shoulder + 0.13 * s + hr
-    m.ellipsoid((0, head_y + 0.01, -0.015), (hr * 1.08, hr * 1.1, hr * 1.08), "raincoat_yellow", seg=16)
-    m.box((0, head_y - hr * 0.2, hr * 0.92), (hr * 1.5, hr * 1.6, 0.01), "skin_pale", bevel=0.004)
+    head_y = shoulder + 0.06 * s + hr
+    # Капюшон: объём над головой, мягкий обод вокруг лица, складка сзади.
+    m.ellipsoid((0, head_y + 0.015, -0.02), (hr * 1.1, hr * 1.12, hr * 1.1), "raincoat_yellow", seg=18)
+    m.torus((0, head_y - hr * 0.05, hr * 0.86), hr * 0.78, hr * 0.12, "raincoat_yellow", seg=20, seg_minor=6,
+            rot=(90, 0, 0))
+    m.box((0, head_y - hr * 0.15, hr * 0.9), (hr * 1.4, hr * 1.5, 0.01), "skin_pale", bevel=0.004)
+    m.box((0, head_y + hr * 0.4, -hr * 0.9), (0.01, hr * 0.9, hr * 0.3), "raincoat_yellow", bevel=0.004)
+    # Две косички выглядывают из-под капюшона.
+    for side in (-1, 1):
+        _tube(m, (side * hr * 0.75, head_y - hr * 0.5, hr * 0.2), (side * hr * 0.95, head_y - hr * 1.6, hr * 0.35),
+              0.016, "bark", seg=6)
+        m.ellipsoid((side * hr * 0.96, head_y - hr * 1.65, hr * 0.36), (0.022, 0.03, 0.022), "toy_blue", seg=8)
+    # Застёжки-клыки и светоотражающая полоса.
+    for k in range(4):
+        y = shoulder - 0.08 - k * 0.1
+        m.box((0.0, y, 0.15 * s + 0.012), (0.06, 0.018, 0.02), "black", bevel=0.004)
+    m.torus((0, shoulder - 0.5 * s, 0), 0.19 * s, 0.01, "lab_white", seg=24, seg_minor=4)
+    # Резиновые сапоги до середины голени поверх ног.
+    for side in (-1, 1):
+        x = side * 0.09 * s
+        m.cyl((x, 0.17 * s, 0.0), 0.06 * s, 0.3 * s, "toy_blue", seg=12, radius_top=0.065 * s)
+        m.ellipsoid((x, 0.05 * s, 0.07 * s), (0.06 * s, 0.05 * s, 0.11 * s), "toy_blue", seg=12)
+        m.torus((x, 0.32 * s, 0.0), 0.065 * s, 0.01, "toy_blue", seg=12, seg_minor=4)
+    # Медведь в правой руке.
+    hx, hy, hz = 0.26 * s, shoulder - 0.66 * s, 0.03
+    m.ellipsoid((hx + 0.02, hy - 0.08, hz + 0.03), (0.06, 0.08, 0.05), "teddy", seg=10)        # тело
+    m.ellipsoid((hx + 0.02, hy + 0.02, hz + 0.04), (0.05, 0.05, 0.045), "teddy", seg=10)       # голова
+    for e in (-1, 1):
+        m.ellipsoid((hx + 0.02 + e * 0.035, hy + 0.065, hz + 0.04), (0.018, 0.018, 0.012), "teddy", seg=6)
+        m.ellipsoid((hx + 0.02 + e * 0.035, hy - 0.16, hz + 0.05), (0.022, 0.03, 0.022), "teddy", seg=6)
+    m.ellipsoid((hx + 0.02, hy + 0.01, hz + 0.08), (0.018, 0.014, 0.012), "cake_cream", seg=6)
 
 
 @model
 def en_elias_sleeper(m: Model):
-    """Элиас в капсуле: стоит, опустив голову, руки вдоль тела (лица не видно)."""
-    SQP._figure(m, "coat_dark", "skin_pale", 1.8, coat_len=0.55, collar=True)
+    """Элиас в капсуле: стоит, уронив голову, руки вдоль тела; к вискам тянутся провода, на запястье браслет."""
+    SQP._figure(m, "coat_dark", "skin_pale", 1.8, coat_len=0.55, collar=False, hair="short", bow=1.0)
+    s = 1.8 / 1.75
+    sh = 1.45 * s
+    hr = 0.11 * s
+    hc = (0, sh + 0.06 * s + hr - hr * 0.42, 0.012 + hr * 0.62)
+    m.torus((hc[0], hc[1] + hr * 0.25, hc[2]), hr * 0.92, 0.012, "chrome", seg=20, seg_minor=5, rot=(12, 0, 0))
+    for side in (-1, 1):                                                           # датчики и провода
+        m.cyl((side * hr * 0.88, hc[1] + hr * 0.15, hc[2]), 0.02, 0.02, "led_green", seg=8, rot=(0, 0, 90))
+        _tube(m, (side * hr * 0.9, hc[1] + hr * 0.15, hc[2] - 0.01), (side * 0.12, sh + 0.55, -0.3), 0.008,
+              "rubber", seg=5)
+    m.torus((0.27 * s, sh - 0.55 * s, 0.0), 0.04, 0.008, "lab_white", seg=10, seg_minor=4)   # браслет пациента
 
 
 @model
 def en_island(m: Model):
-    """Парящий остров: перевёрнутый каменный конус (верх на y = 0, радиус 1) с выступами снизу.
-    В уровне масштабируется по X/Z до радиуса острова."""
+    """Парящий остров: перевёрнутый каменный конус (верх на y = 0, радиус 1) — слои породы, свисающие корни,
+    сталактиты и светящиеся осколки памяти снизу. В уровне масштабируется по X/Z до радиуса острова."""
     m.floor_shadow = False
     rnd = random.Random(7)
-    m.cyl((0, -0.35, 0), 1.0, 0.7, "en_rock", seg=24, radius_top=1.02)
-    m.cyl((0, -1.6, 0), 0.35, 1.8, "en_rock", seg=18, radius_top=1.0)
-    for k in range(10):
-        a = k / 10 * math.tau + rnd.uniform(-0.2, 0.2)
-        r = rnd.uniform(0.45, 0.8)
+    m.cyl((0, -0.35, 0), 1.0, 0.7, "en_rock", seg=28, radius_top=1.02)
+    m.cyl((0, -1.6, 0), 0.35, 1.8, "en_rock", seg=20, radius_top=1.0)
+    for k, (y, r) in enumerate(((-0.72, 0.97), (-1.1, 0.8), (-1.6, 0.62))):         # уступы слоёв породы
+        m.torus((0, y, 0), r, 0.05 + k * 0.01, "en_rock", seg=28, seg_minor=5)
+    m.torus((0, -0.03, 0), 1.0, 0.035, "bark", seg=32, seg_minor=5)                # дёрн по краю
+    for k in range(14):
+        a = k / 14 * math.tau + rnd.uniform(-0.2, 0.2)
+        r = rnd.uniform(0.45, 0.85)
         m.ellipsoid((math.cos(a) * r, -rnd.uniform(0.7, 1.6), math.sin(a) * r),
                     (rnd.uniform(0.15, 0.3), rnd.uniform(0.3, 0.6), rnd.uniform(0.15, 0.3)), "en_rock", seg=8)
+    for k in range(18):                                                            # свисающие корни
+        a = k / 18 * math.tau + rnd.uniform(-0.1, 0.1)
+        r0 = rnd.uniform(0.85, 0.98)
+        top = (math.cos(a) * r0, -0.1, math.sin(a) * r0)
+        mid = (math.cos(a) * (r0 + 0.05), -0.6 - rnd.uniform(0, 0.4), math.sin(a) * (r0 + 0.05))
+        end = (math.cos(a) * (r0 - 0.1), -1.1 - rnd.uniform(0, 0.8), math.sin(a) * (r0 - 0.1))
+        _tube(m, top, mid, 0.012, "bark", seg=5)
+        _tube(m, mid, end, 0.007, "bark", seg=4)
+    for k in range(7):                                                             # сталактиты
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.1, 0.35)
+        ln = rnd.uniform(0.4, 0.9)
+        m.cyl((math.cos(a) * r, -2.4 - ln / 2, math.sin(a) * r), 0.01, ln, "en_rock", seg=7,
+              radius_top=rnd.uniform(0.06, 0.12))
     m.cyl((0, -2.9, 0), 0.02, 1.0, "en_rock", seg=10, radius_top=0.33)
+    for k in range(6):                                                             # светящиеся осколки снизу
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.3, 0.7)
+        m.box((math.cos(a) * r, -rnd.uniform(1.0, 1.9), math.sin(a) * r), (0.05, 0.22, 0.05), "memory_glow",
+              bevel=0.005, rot=(rnd.uniform(-30, 30), rnd.uniform(0, 90), rnd.uniform(-30, 30)))
 
 if __name__ == "__main__":
     os.makedirs(BF.OUT_DIR, exist_ok=True)

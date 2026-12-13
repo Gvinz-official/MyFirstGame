@@ -42,10 +42,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/bark.tres",
+"use_external/path": "res://assets/materials/bark.tres"
+},
 "en_rock": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/en_rock.tres",
 "use_external/path": "res://assets/materials/en_rock.tres"
+},
+"memory_glow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/memory_glow.tres",
+"use_external/path": "res://assets/materials/memory_glow.tres"
 }
 }
 }
