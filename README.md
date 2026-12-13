@@ -385,3 +385,16 @@ The Hollow приходит из главной комнаты, копируя �
 пока игрок внутри: вестибюль ратуши, серверный зал, зал ядра и коридор архива, коридор школы, лестница подъезда.
 Зоны ставит `level_kit.reverb_zone()` в генераторах уровней.
 
+
+## Сборка для Windows
+
+Пресет экспорта — `export_presets.cfg` («Windows Desktop», x86_64, `.exe` и рядом `.pck`). Нужны шаблоны
+экспорта Godot 4.8 (редактор: Editor → Manage Export Templates → Download). Сборка из командной строки:
+
+```
+godot --headless --path . --export-release "Windows Desktop" build/windows/TheLastOneWhoRemembers.exe
+```
+
+Папка `build/` в git не попадает. В сборку не входят `tools/` и `*.md`; `resources/credits.txt` добавлен
+явно (титры читают его как текст). Иконка игры — `assets/ui/icon.png` (окно и Linux) и `assets/ui/icon.ico` (`.exe`, размеры 16–256; исходник
+`tools/source_images/icon_source.webp`, картинка автора), Godot вшивает её в `.exe` при экспорте.
