@@ -1,4 +1,4 @@
-[gd_scene load_steps=516 format=3]
+[gd_scene load_steps=521 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -178,21 +178,24 @@
 [ext_resource type="PackedScene" path="res://assets/models/polyhaven/book_encyclopedia_set_01/book_encyclopedia_set_01_row.gltf" id="176_book_encyclopedi"]
 [ext_resource type="PackedScene" path="res://assets/models/polyhaven/binder_notebook/binder_notebook_open.gltf" id="177_binder_notebook_"]
 [ext_resource type="PackedScene" path="res://assets/models/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf" id="178_vintage_electric"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf" id="179_desk_lamp_arm_01"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/book_encyclopedia_set_01/book_encyclopedia_set_01_row2.gltf" id="180_book_encyclopedi"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/plastic_crate_01/plastic_crate_01_1k.gltf" id="181_plastic_crate_01"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="182_cardboard_box_01"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_bells.png" id="183_poster_bells"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_bells_old.png" id="184_poster_bells_old"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_news.png" id="185_poster_news"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_news_old.png" id="186_poster_news_old"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_rules.png" id="187_poster_rules"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_rules_old.png" id="188_poster_rules_old"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_chalkboard_01/standing_chalkboard_01_1k.gltf" id="189_standing_chalkbo"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_welcome.png" id="190_poster_welcome"]
-[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_welcome_old.png" id="191_poster_welcome_o"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/plastic_broom/plastic_broom_1k.gltf" id="192_plastic_broom_1k"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/trashbag/trashbag_1k.gltf" id="193_trashbag_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/sofa.glb" id="179_sofa"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/coffee_table.glb" id="180_coffee_table"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/wall_clock/wall_clock_1k.gltf" id="181_wall_clock_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf" id="182_desk_lamp_arm_01"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/book_encyclopedia_set_01/book_encyclopedia_set_01_row2.gltf" id="183_book_encyclopedi"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/plastic_crate_01/plastic_crate_01_1k.gltf" id="184_plastic_crate_01"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf" id="185_cardboard_box_01"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_bells.png" id="186_poster_bells"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_bells_old.png" id="187_poster_bells_old"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_news.png" id="188_poster_news"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_news_old.png" id="189_poster_news_old"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_rules.png" id="190_poster_rules"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_rules_old.png" id="191_poster_rules_old"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/standing_chalkboard_01/standing_chalkboard_01_1k.gltf" id="192_standing_chalkbo"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_welcome.png" id="193_poster_welcome"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/poster_welcome_old.png" id="194_poster_welcome_o"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/plastic_broom/plastic_broom_1k.gltf" id="195_plastic_broom_1k"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/trashbag/trashbag_1k.gltf" id="196_trashbag_1k"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -1310,21 +1313,19 @@ size = Vector3(0.6, 1.2, 0.6)
 size = Vector3(0.6, 1.1, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_302"]
-size = Vector3(0.3, 0.26, 0.41)
+size = Vector3(2.2, 0.84, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_303"]
+size = Vector3(1.2, 0.45, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_304"]
+size = Vector3(0.3, 0.26, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_305"]
 size = Vector3(0.4, 0.34, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_304"]
-albedo_texture = ExtResource("183_poster_bells")
-roughness = 0.75
-
-[sub_resource type="QuadMesh" id="QuadMesh_305"]
-material = SubResource("StandardMaterial3D_304")
-size = Vector2(0.45, 0.6)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_306"]
-albedo_texture = ExtResource("184_poster_bells_old")
+albedo_texture = ExtResource("186_poster_bells")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_307"]
@@ -1332,15 +1333,15 @@ material = SubResource("StandardMaterial3D_306")
 size = Vector2(0.45, 0.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_308"]
-albedo_texture = ExtResource("185_poster_news")
+albedo_texture = ExtResource("187_poster_bells_old")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_309"]
 material = SubResource("StandardMaterial3D_308")
-size = Vector2(1, 0.64)
+size = Vector2(0.45, 0.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_310"]
-albedo_texture = ExtResource("186_poster_news_old")
+albedo_texture = ExtResource("188_poster_news")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_311"]
@@ -1348,44 +1349,52 @@ material = SubResource("StandardMaterial3D_310")
 size = Vector2(1, 0.64)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_312"]
-albedo_texture = ExtResource("187_poster_rules")
+albedo_texture = ExtResource("189_poster_news_old")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_313"]
 material = SubResource("StandardMaterial3D_312")
-size = Vector2(0.45, 0.6)
+size = Vector2(1, 0.64)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_314"]
-albedo_texture = ExtResource("188_poster_rules_old")
+albedo_texture = ExtResource("190_poster_rules")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_315"]
 material = SubResource("StandardMaterial3D_314")
 size = Vector2(0.45, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_316"]
-size = Vector3(0.92, 1.5, 0.76)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_317"]
-albedo_texture = ExtResource("190_poster_welcome")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_316"]
+albedo_texture = ExtResource("191_poster_rules_old")
 roughness = 0.75
 
-[sub_resource type="QuadMesh" id="QuadMesh_318"]
-material = SubResource("StandardMaterial3D_317")
-size = Vector2(0.74, 0.55)
+[sub_resource type="QuadMesh" id="QuadMesh_317"]
+material = SubResource("StandardMaterial3D_316")
+size = Vector2(0.45, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_318"]
+size = Vector3(0.92, 1.5, 0.76)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_319"]
-albedo_texture = ExtResource("191_poster_welcome_o")
+albedo_texture = ExtResource("193_poster_welcome")
 roughness = 0.75
 
 [sub_resource type="QuadMesh" id="QuadMesh_320"]
 material = SubResource("StandardMaterial3D_319")
 size = Vector2(0.74, 0.55)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_321"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_321"]
+albedo_texture = ExtResource("194_poster_welcome_o")
+roughness = 0.75
+
+[sub_resource type="QuadMesh" id="QuadMesh_322"]
+material = SubResource("StandardMaterial3D_321")
+size = Vector2(0.74, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_323"]
 size = Vector3(0.5, 0.5, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_322"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_324"]
 size = Vector3(2, 2, 3)
 
 [node name="School" type="Node3D" node_paths=PackedStringArray("wing_door", "exit_door", "music_point", "distortion_lights")]
@@ -5215,10 +5224,52 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34, 1.45, 23.6)
 
 [node name="Model" parent="Furniture/TeacherFireAlarm" instance=ExtResource("168_fire_alarm_1k")]
 
+[node name="TeacherSofa" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 42.5, 0, 28)
+
+[node name="Model" parent="Furniture/TeacherSofa" instance=ExtResource("179_sofa")]
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/TeacherSofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("BoxShape3D_302")
+
+[node name="TeacherCoffeeTable" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 41.2, 0, 28)
+
+[node name="Model" parent="Furniture/TeacherCoffeeTable" instance=ExtResource("180_coffee_table")]
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/TeacherCoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("BoxShape3D_303")
+
+[node name="CoffeeTableBinder" type="Node3D" parent="Furniture"]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, 41.25, 0.445, 27.8)
+
+[node name="Model" parent="Furniture/CoffeeTableBinder" instance=ExtResource("177_binder_notebook_")]
+
+[node name="CoffeeTableApple" type="Node3D" parent="MemoryOnly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.1, 0.445, 28.35)
+
+[node name="Model" parent="MemoryOnly/CoffeeTableApple" instance=ExtResource("173_food_apple_01_1k")]
+
+[node name="TeacherBookshelf2" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 34.2, 0, 25.2)
+
+[node name="Model" parent="Furniture/TeacherBookshelf2" instance=ExtResource("162_bookshelf")]
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/TeacherBookshelf2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_290")
+
+[node name="TeacherWallClock" type="Node3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.6, 2.05, 22.2)
+
+[node name="Model" parent="Furniture/TeacherWallClock" instance=ExtResource("181_wall_clock_1k")]
+
 [node name="ArchiveLamp" type="Node3D" parent="Furniture"]
 transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 39, 0.76, 35)
 
-[node name="Model" parent="Furniture/ArchiveLamp" instance=ExtResource("179_desk_lamp_arm_01")]
+[node name="Model" parent="Furniture/ArchiveLamp" instance=ExtResource("182_desk_lamp_arm_01")]
 
 [node name="ArchiveBinder" type="Node3D" parent="Furniture"]
 transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 40, 0.76, 34.6)
@@ -5228,108 +5279,155 @@ transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 40, 0.76
 [node name="ArchiveBooks" type="Node3D" parent="Furniture"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 39.85, 0.76, 35.2)
 
-[node name="Model" parent="Furniture/ArchiveBooks" instance=ExtResource("180_book_encyclopedi")]
+[node name="Model" parent="Furniture/ArchiveBooks" instance=ExtResource("183_book_encyclopedi")]
 
 [node name="ArchiveCrate1" type="StaticBody3D" parent="Furniture"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.4, 0, 35.45)
 
-[node name="Model" parent="Furniture/ArchiveCrate1" instance=ExtResource("181_plastic_crate_01")]
+[node name="Model" parent="Furniture/ArchiveCrate1" instance=ExtResource("184_plastic_crate_01")]
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/ArchiveCrate1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
-shape = SubResource("BoxShape3D_302")
+shape = SubResource("BoxShape3D_304")
 
 [node name="ArchiveCrate2" type="Node3D" parent="Furniture"]
 transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 35.4, 0.264, 35.45)
 
-[node name="Model" parent="Furniture/ArchiveCrate2" instance=ExtResource("181_plastic_crate_01")]
+[node name="Model" parent="Furniture/ArchiveCrate2" instance=ExtResource("184_plastic_crate_01")]
 
 [node name="ArchiveBox" type="StaticBody3D" parent="Furniture"]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 42.4, 0, 31)
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 41, 0, 30.75)
 
-[node name="Model" parent="Furniture/ArchiveBox" instance=ExtResource("182_cardboard_box_01")]
+[node name="Model" parent="Furniture/ArchiveBox" instance=ExtResource("185_cardboard_box_01")]
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/ArchiveBox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-shape = SubResource("BoxShape3D_303")
+shape = SubResource("BoxShape3D_305")
+
+[node name="ArchiveBox2" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 35.5, 0, 30.75)
+
+[node name="Model" parent="Furniture/ArchiveBox2" instance=ExtResource("185_cardboard_box_01")]
+
+[node name="Collision" type="CollisionShape3D" parent="Furniture/ArchiveBox2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+shape = SubResource("BoxShape3D_305")
+
+[node name="ArchiveBox3" type="Node3D" parent="Furniture"]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 35.5, 0.342, 30.78)
+
+[node name="Model" parent="Furniture/ArchiveBox3" instance=ExtResource("185_cardboard_box_01")]
+
+[node name="ArchiveShelfE0" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.65, 0, 31.3)
+script = ExtResource("8_examinable")
+prompt = "Осмотреть папки"
+dialogue = ExtResource("110_sch_archive_shel")
+
+[node name="Model" parent="Furniture/ArchiveShelfE0" instance=ExtResource("164_archive_shelf")]
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/ArchiveShelfE0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_299")
+
+[node name="ArchiveShelfE1" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.65, 0, 35.2)
+script = ExtResource("8_examinable")
+prompt = "Осмотреть папки"
+dialogue = ExtResource("110_sch_archive_shel")
+
+[node name="Model" parent="Furniture/ArchiveShelfE1" instance=ExtResource("164_archive_shelf")]
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/ArchiveShelfE1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_299")
+
+[node name="ArchiveChair" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0, 34.05)
+
+[node name="Model" parent="Furniture/ArchiveChair" instance=ExtResource("161_chair")]
+
+[node name="Shape0" type="CollisionShape3D" parent="Furniture/ArchiveChair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 0)
+shape = SubResource("BoxShape3D_288")
 
 [node name="PosterBells" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.55, -3.19)
-mesh = SubResource("QuadMesh_305")
+mesh = SubResource("QuadMesh_307")
 
 [node name="PosterBellsOld" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.55, -3.19)
-mesh = SubResource("QuadMesh_307")
+mesh = SubResource("QuadMesh_309")
 
 [node name="PosterNews" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 1.55, -3.19)
-mesh = SubResource("QuadMesh_309")
+mesh = SubResource("QuadMesh_311")
 
 [node name="PosterNewsOld" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 1.55, -3.19)
-mesh = SubResource("QuadMesh_311")
+mesh = SubResource("QuadMesh_313")
 
 [node name="PosterRules" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.55, -3.19)
-mesh = SubResource("QuadMesh_313")
+mesh = SubResource("QuadMesh_315")
 
 [node name="PosterRulesOld" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 1.55, -3.19)
-mesh = SubResource("QuadMesh_315")
+mesh = SubResource("QuadMesh_317")
 
 [node name="PosterRulesSouth" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 1.55, -0.21)
-mesh = SubResource("QuadMesh_313")
+mesh = SubResource("QuadMesh_315")
 
 [node name="PosterRulesSouthOld" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 1.55, -0.21)
-mesh = SubResource("QuadMesh_315")
+mesh = SubResource("QuadMesh_317")
 
 [node name="PosterBellsSouth" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 1.55, -0.21)
-mesh = SubResource("QuadMesh_305")
+mesh = SubResource("QuadMesh_307")
 
 [node name="PosterBellsSouthOld" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 1.55, -0.21)
-mesh = SubResource("QuadMesh_307")
+mesh = SubResource("QuadMesh_309")
 
 [node name="WelcomeBoard" type="StaticBody3D" parent="Furniture"]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 7.3, 0, 8.6)
 
-[node name="Model" parent="Furniture/WelcomeBoard" instance=ExtResource("189_standing_chalkbo")]
+[node name="Model" parent="Furniture/WelcomeBoard" instance=ExtResource("192_standing_chalkbo")]
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/WelcomeBoard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-shape = SubResource("BoxShape3D_316")
+shape = SubResource("BoxShape3D_318")
 
 [node name="WelcomeText" type="MeshInstance3D" parent="MemoryOnly"]
 transform = Transform3D(-0.9397, -0.1057, -0.3253, 0, 0.9511, -0.309, 0.342, -0.2904, -0.8937, 7.2384, 0.95, 8.4309)
-mesh = SubResource("QuadMesh_318")
+mesh = SubResource("QuadMesh_320")
 
 [node name="WelcomeTextOld" type="MeshInstance3D" parent="RealityOnly"]
 transform = Transform3D(-0.9397, -0.1057, -0.3253, 0, 0.9511, -0.309, 0.342, -0.2904, -0.8937, 7.2384, 0.95, 8.4309)
-mesh = SubResource("QuadMesh_320")
+mesh = SubResource("QuadMesh_322")
 
 [node name="WingBroom" type="Node3D" parent="RealityOnly"]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 33.5, 0, -0.55)
 
-[node name="Model" parent="RealityOnly/WingBroom" instance=ExtResource("192_plastic_broom_1k")]
+[node name="Model" parent="RealityOnly/WingBroom" instance=ExtResource("195_plastic_broom_1k")]
 
 [node name="WingTrash" type="StaticBody3D" parent="RealityOnly"]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 49.45, 0, 10.6)
 
-[node name="Model" parent="RealityOnly/WingTrash" instance=ExtResource("193_trashbag_1k")]
+[node name="Model" parent="RealityOnly/WingTrash" instance=ExtResource("196_trashbag_1k")]
 
 [node name="Collision" type="CollisionShape3D" parent="RealityOnly/WingTrash"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-shape = SubResource("BoxShape3D_321")
+shape = SubResource("BoxShape3D_323")
 
 [node name="ExitTrigger" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 1, 33)
 collision_layer = 0
 
 [node name="Shape" type="CollisionShape3D" parent="ExitTrigger"]
-shape = SubResource("BoxShape3D_322")
+shape = SubResource("BoxShape3D_324")
 
 [connection signal="body_entered" from="ExitTrigger" to="." method="_on_exit_trigger_body_entered"]
 

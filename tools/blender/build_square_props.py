@@ -33,7 +33,8 @@ BF.MODELS.clear()
 
 # Нарезка плоских граней (нужна для запекания AO в вершины): у крупных моделей шаг больше,
 # иначе трамвай или фонтан набирают сотни тысяч треугольников.
-_SLICE_STEP = {"sq_tram": 0.6, "sq_fountain": 0.5, "sq_spire": 0.8, "sq_column": 0.6, "sq_kiosk": 0.35,
+_SLICE_STEP = {**{n: 5.0 for n in ("sq_person_coat", "sq_person_walk", "sq_person_umbrella", "sq_person_child", "sq_person_woman", "sq_person_old", "sq_caretaker")},
+               "sq_tram": 0.6, "sq_fountain": 0.5, "sq_spire": 0.8, "sq_column": 0.6, "sq_kiosk": 0.35,
                "sq_kiosk_burnt": 0.35, "sq_window": 5.0, "sq_tram_stop": 0.4, "sq_awning": 0.5}
 _current = [BF.STEP]
 _orig_slice = BF._slice
@@ -571,90 +572,291 @@ def sq_clock_pendulum(m: Model):
 # ================================================================================================
 # Люди: застывшая толпа и Смотритель
 # ================================================================================================
-def _figure(m: Model, coat, skin, height=1.75, coat_len=0.55, hat=False, umbrella=False, child=False,
-            step=0.0, arms="down", collar=False, bag=False):
-    """Человек без лица: ноги, пальто-колокол, руки, голова. step — шаг (0 — стоит), arms — поза рук."""
+def _fig_hand(m: Model, wrist, direction, s, skin, open_hand=False):
+    """Кисть: ладонь и пять пальцев. direction — куда смотрят пальцы (единичный вектор)."""
+    dx, dy, dz = direction
+    palm = (wrist[0] + dx * 0.045 * s, wrist[1] + dy * 0.045 * s, wrist[2] + dz * 0.045 * s)
+    m.ellipsoid(palm, (0.036 * s, 0.05 * s, 0.022 * s), skin, seg=10)
+    # Пальцы веером поперёк ладони; у сжатой руки они короче и подогнуты.
+    flen = (0.075 if open_hand else 0.05) * s
+    side = (dz, 0.0, -dx) if abs(dy) > 0.5 else (0.0, 0.0, 1.0)
+    for k, off in enumerate((-0.024, -0.008, 0.008, 0.024)):
+        base = (palm[0] + dx * 0.04 * s + side[0] * off * s, palm[1] + dy * 0.04 * s,
+                palm[2] + dz * 0.04 * s + side[2] * off * s)
+        ln = flen * (0.85 if k in (0, 3) else 1.0)
+        tip = (base[0] + dx * ln, base[1] + dy * ln - (0 if open_hand else 0.02 * s), base[2] + dz * ln)
+        _tube(m, base, tip, 0.0085 * s, skin, seg=6)
+    thumb0 = (palm[0] - side[0] * 0.03 * s, palm[1] + 0.01 * s, palm[2] - side[2] * 0.03 * s + 0.015 * s)
+    _tube(m, thumb0, (thumb0[0] + dx * 0.04 * s, thumb0[1] + dy * 0.04 * s, thumb0[2] + dz * 0.04 * s + 0.01 * s),
+          0.01 * s, skin, seg=6)
+
+
+def _arm(m: Model, sh, el, wr, s, coat, skin, hand_dir=None, open_hand=False, hidden=False):
+    """Рукав пальто (плечо, локоть, манжета) и кисть."""
+    _tube(m, sh, el, 0.062 * s, coat, seg=10)
+    m.ellipsoid(el, (0.058 * s, 0.058 * s, 0.058 * s), coat, seg=8)
+    _tube(m, el, wr, 0.054 * s, coat, seg=10)
+    m.torus(wr, 0.052 * s, 0.012 * s, coat, seg=12, seg_minor=5,
+            rot=(math.degrees(math.atan2(math.hypot(wr[0] - el[0], wr[2] - el[2]), wr[1] - el[1])),
+                 math.degrees(math.atan2(wr[0] - el[0], wr[2] - el[2])), 0))
+    if hidden:
+        return
+    d = hand_dir
+    if d is None:
+        v = (wr[0] - el[0], wr[1] - el[1], wr[2] - el[2])
+        n = math.sqrt(sum(c * c for c in v)) or 1.0
+        d = tuple(c / n for c in v)
+    _fig_hand(m, wr, d, s, skin, open_hand)
+
+
+def _figure(m: Model, coat, skin, height=1.75, coat_len=0.55, hat=None, umbrella=False, child=False,
+            step=0.0, arms="down", collar=False, bag=None, scarf=False, belt=False, hair=None, cane=False,
+            backpack=False, skirt=False):
+    """Человек без лица. step — шаг (0 — стоит), arms — поза рук (down/pockets/umbrella/reach),
+    hat — None/"fedora"/"beret"/"cap", bag — None/"briefcase"/"handbag", hair — None/"short"/"bun"."""
     s = height / 1.75
     hip = 0.88 * s
     trousers = coat if coat_len > 0.8 else "coat_dark"
+    # Ноги: бедро, колено, голень сужаются; ботинок с носком и каблуком.
     for side in (-1, 1):
-        f = step * side                                  # +1 — нога впереди, -1 — сзади
+        f = step * side
         x = side * 0.09 * s
         hip_pt = (x, hip, 0.0)
-        ankle = (x, 0.09 * s, f * 0.2 * s)
-        knee = (x, hip * 0.5, f * 0.1 * s + 0.035 * s)   # колено чуть вперёд
-        _tube(m, hip_pt, knee, 0.072 * s, trousers, seg=10)
-        _tube(m, knee, ankle, 0.058 * s, trousers, seg=10)
-        m.ellipsoid(knee, (0.07 * s, 0.07 * s, 0.07 * s), trousers, seg=10)
-        # Ботинок стоит на земле: подошва на y = 0, носок вперёд.
-        m.box((x, 0.045 * s, ankle[2] + 0.05 * s), (0.105 * s, 0.09 * s, 0.27 * s), "black", bevel=0.03)
+        ankle = (x, 0.1 * s, f * 0.2 * s)
+        knee = (x, hip * 0.5, f * 0.1 * s + 0.035 * s)
+        if not skirt:
+            m.cyl(((hip_pt[0] + knee[0]) / 2, (hip_pt[1] + knee[1]) / 2, (hip_pt[2] + knee[2]) / 2), 0.074 * s,
+                  hip - knee[1] + 0.02, trousers, seg=12, radius_top=0.08 * s,
+                  rot=(math.degrees(math.atan2(knee[2] - hip_pt[2], hip_pt[1] - knee[1])), 0, 0))
+        _tube(m, knee, ankle, 0.052 * s, "coat_dark" if skirt else trousers, seg=10)
+        m.ellipsoid(knee, (0.066 * s, 0.07 * s, 0.07 * s), "coat_dark" if skirt else trousers, seg=10)
+        z = ankle[2]
+        m.box((x, 0.03 * s, z - 0.03 * s), (0.1 * s, 0.06 * s, 0.17 * s), "black", bevel=0.025)        # пятка
+        m.ellipsoid((x, 0.042 * s, z + 0.08 * s), (0.052 * s, 0.042 * s, 0.1 * s), "black", seg=12)    # носок
+        m.box((x, 0.006, z + 0.02 * s), (0.1 * s, 0.012, 0.28 * s), "black", bevel=0.004)               # подошва
+    # Корпус: грудь, талия, полы пальто расширяются книзу.
     shoulder = 1.45 * s
     bottom = shoulder - coat_len * height
-    m.cyl((0, (shoulder + bottom) / 2, 0), 0.25 * s, shoulder - bottom, coat, seg=18, radius_top=0.2 * s)
-    m.ellipsoid((0, shoulder, 0), (0.22 * s, 0.07 * s, 0.13 * s), coat, seg=14)
+    waist = shoulder - 0.42 * s
+    m.ellipsoid((0, shoulder - 0.17 * s, 0.01 * s), (0.2 * s, 0.22 * s, 0.13 * s), coat, seg=16)           # грудь
+    m.cyl((0, (shoulder - 0.05 * s + waist) / 2, 0), 0.165 * s, shoulder - 0.05 * s - waist, coat, seg=18,
+          radius_top=0.2 * s)
+    hem_r = (0.3 if skirt else 0.26) * s
+    if bottom < waist:
+        m.cyl((0, (waist + bottom) / 2, 0), hem_r, waist - bottom, coat, seg=20, radius_top=0.17 * s)
+        # Шлица сзади и складки полы.
+        m.box((0, bottom + 0.12 * s, -hem_r + 0.01), (0.012, 0.24 * s, 0.03), "coat_dark", bevel=0.003)
+    m.ellipsoid((0, shoulder, 0), (0.23 * s, 0.075 * s, 0.13 * s), coat, seg=14)                           # плечи
+    # Лацканы буквой V, пуговицы, карманы.
+    for side in (-1, 1):
+        m.box((side * 0.055 * s, shoulder - 0.13 * s, 0.125 * s), (0.07 * s, 0.24 * s, 0.018), coat, bevel=0.006,
+              rot=(-12, 0, side * 14))
+    for k in range(3 if coat_len > 0.4 else 2):
+        m.cyl((0.03 * s, shoulder - 0.3 * s - k * 0.13 * s, 0.155 * s if k == 0 else 0.15 * s), 0.013 * s, 0.012,
+              "black", seg=8, rot=(90, 0, 0))
+    if bottom < waist - 0.1:
+        for side in (-1, 1):
+            m.box((side * 0.12 * s, waist - 0.12 * s, 0.17 * s), (0.12 * s, 0.025 * s, 0.03), coat, bevel=0.006,
+                  rot=(-8, side * 22, 0))
+    if belt:
+        m.torus((0, waist, 0), 0.172 * s, 0.018 * s, coat, seg=20, seg_minor=5)
+        m.box((0, waist, 0.18 * s), (0.06 * s, 0.05 * s, 0.015), "black", bevel=0.004)
     if collar:
-        m.cyl((0, shoulder + 0.07 * s, 0), 0.1 * s, 0.16 * s, coat, seg=12, radius_top=0.12 * s)
+        m.cyl((0, shoulder + 0.04 * s, -0.015), 0.1 * s, 0.13 * s, coat, seg=14, radius_top=0.118 * s)
+    if scarf:
+        m.torus((0, shoulder + 0.035 * s, 0.0), 0.085 * s, 0.038 * s, "coat_dark", seg=16, seg_minor=8)
+        _tube(m, (0.05 * s, shoulder + 0.01 * s, 0.1 * s), (0.07 * s, shoulder - 0.28 * s, 0.165 * s), 0.035 * s,
+              "coat_dark", seg=8)
     # Руки.
     for side in (-1, 1):
-        sh = (side * 0.21 * s, shoulder - 0.04 * s, 0)
+        sh = (side * 0.22 * s, shoulder - 0.05 * s, 0)
         if arms == "pockets":
-            el = (side * 0.25 * s, shoulder - 0.32 * s, 0.04 * s)
-            hand = (side * 0.16 * s, shoulder - 0.52 * s, 0.1 * s)
+            _arm(m, sh, (side * 0.25 * s, shoulder - 0.33 * s, 0.05 * s),
+                 (side * 0.16 * s, shoulder - 0.53 * s, 0.13 * s), s, coat, skin, hidden=True)
         elif arms == "umbrella" and side == 1:
-            el = (0.24 * s, shoulder - 0.28 * s, 0.18 * s)
-            hand = (0.12 * s, shoulder - 0.05 * s, 0.3 * s)
+            _arm(m, sh, (0.25 * s, shoulder - 0.28 * s, 0.18 * s), (0.13 * s, shoulder - 0.07 * s, 0.3 * s),
+                 s, coat, skin, hand_dir=(0, 1, 0))
         elif arms == "reach":
-            el = (side * 0.22 * s, shoulder - 0.15 * s, 0.25 * s)
-            hand = (side * 0.18 * s, shoulder - 0.1 * s, 0.55 * s)
+            _arm(m, sh, (side * 0.22 * s, shoulder - 0.15 * s, 0.25 * s), (side * 0.18 * s, shoulder - 0.1 * s, 0.53 * s),
+                 s, coat, skin, open_hand=True)
+        elif cane and side == 1:
+            wr = (0.27 * s, shoulder - 0.6 * s, 0.14 * s)
+            _arm(m, sh, (0.27 * s, shoulder - 0.32 * s, 0.03 * s), wr, s, coat, skin, hand_dir=(0, -1, 0))
+            _tube(m, (wr[0], wr[1] - 0.02, wr[2] + 0.02), (wr[0] + 0.04, 0.0, wr[2] + 0.12), 0.013, "bark", seg=8)
+            m.torus((wr[0], wr[1] + 0.02, wr[2] + 0.06), 0.04, 0.012, "bark", seg=10, seg_minor=5, rot=(0, 0, 90))
         else:
             sw = step * side * -0.1
-            el = (side * 0.25 * s, shoulder - 0.3 * s, sw)
-            hand = (side * 0.26 * s, shoulder - 0.6 * s, sw * 1.8)
-        _tube(m, sh, el, 0.06 * s, coat, seg=8)
-        _tube(m, el, hand, 0.05 * s, coat, seg=8)
-        m.ellipsoid(hand, (0.045 * s, 0.06 * s, 0.035 * s), skin, seg=8)
+            _arm(m, sh, (side * 0.25 * s, shoulder - 0.31 * s, sw), (side * 0.26 * s, shoulder - 0.6 * s, sw * 1.8),
+                 s, coat, skin)
     if umbrella:
-        top = (0.12 * s, shoulder + 0.75 * s, 0.3 * s)
-        _tube(m, (0.12 * s, shoulder - 0.05 * s, 0.3 * s), top, 0.012, "black", seg=6)
-        m.cyl((top[0], top[1] - 0.08, top[2]), 0.55 * s, 0.25 * s, "coat_dark", seg=10, radius_top=0.02)
-    # Шея и голова — гладкая, без черт лица.
-    m.cyl((0, shoulder + 0.07 * s, 0), 0.05 * s, 0.12 * s, skin, seg=10)
+        hand_top = (0.13 * s, shoulder - 0.07 * s + 0.08 * s, 0.3 * s)
+        top = (0.13 * s, shoulder + 0.75 * s, 0.3 * s)
+        _tube(m, hand_top, top, 0.011, "black", seg=6)
+        m.torus((hand_top[0], hand_top[1] - 0.12, hand_top[2] + 0.03), 0.035, 0.01, "black", seg=10, seg_minor=5,
+                rot=(0, 90, 90))
+        cy = top[1] - 0.1
+        m.cyl((top[0], cy, top[2]), 0.56 * s, 0.24 * s, "coat_dark", seg=8, radius_top=0.03)
+        for k in range(8):
+            ang = math.radians(k * 45 + 22.5)
+            _tube(m, (top[0], top[1] - 0.02, top[2]),
+                  (top[0] + math.cos(ang) * 0.56 * s, cy - 0.13 * s, top[2] + math.sin(ang) * 0.56 * s),
+                  0.007, "black", seg=4)
+    # Шея и голова: гладкое лицо без черт, но с формой черепа, скул и ушей.
+    m.cyl((0, shoulder + 0.05 * s, 0.005), 0.05 * s, 0.1 * s, skin, seg=12, radius_top=0.046 * s)
     hr = 0.11 * s * (1.12 if child else 1.0)
-    m.ellipsoid((0, shoulder + 0.13 * s + hr, 0.01), (hr * 0.85, hr, hr * 0.95), skin, seg=16)
-    if hat:
-        ht = shoulder + 0.13 * s + hr * 1.6
-        m.cyl((0, ht, 0.01), 0.19 * s, 0.015, coat, seg=18)
-        m.cyl((0, ht + 0.07 * s, 0.01), 0.1 * s, 0.13 * s, coat, seg=14, radius_top=0.09 * s)
-        m.box((0, ht + 0.02 * s, 0.01), (0.2 * s, 0.025 * s, 0.2 * s), "black", bevel=0.01)
-    if bag:
-        m.box((-0.28 * s, shoulder - 0.62 * s, 0.05), (0.08 * s, 0.25 * s, 0.32 * s), "black", bevel=0.02)
+    hc = (0, shoulder + 0.06 * s + hr, 0.012)
+    m.ellipsoid(hc, (hr * 0.82, hr, hr * 0.96), skin, seg=18)                                  # череп
+    # Подбородок и скулы сливаются с черепом: лицо гладкое, без черт.
+    m.ellipsoid((0, hc[1] - hr * 0.38, hc[2] + hr * 0.12), (hr * 0.64, hr * 0.6, hr * 0.8), skin, seg=14)
+    for side in (-1, 1):
+        m.ellipsoid((side * hr * 0.8, hc[1] - hr * 0.08, hc[2] - hr * 0.05), (hr * 0.1, hr * 0.22, hr * 0.15),
+                    skin, seg=8)                                                               # уши
+    if hair == "short":
+        m.ellipsoid((0, hc[1] + hr * 0.16, hc[2] - hr * 0.1), (hr * 0.9, hr * 0.92, hr * 1.0), "coat_dark", seg=16)
+    elif hair == "bun":
+        m.ellipsoid((0, hc[1] + hr * 0.12, hc[2] - hr * 0.1), (hr * 0.9, hr * 0.96, hr * 1.0), "coat_dark", seg=16)
+        m.ellipsoid((0, hc[1] + hr * 0.5, hc[2] - hr * 0.85), (hr * 0.42, hr * 0.4, hr * 0.38), "coat_dark", seg=10)
+    if hat == "fedora":
+        ht = hc[1] + hr * 0.62
+        m.cyl((0, ht, 0.01), 0.2 * s, 0.014, coat, seg=22)
+        m.torus((0, ht + 0.004, 0.01), 0.2 * s, 0.008, coat, seg=22, seg_minor=4)
+        m.cyl((0, ht + 0.07 * s, 0.01), 0.105 * s, 0.13 * s, coat, seg=16, radius_top=0.09 * s)
+        m.box((0, ht + 0.135 * s, 0.01), (0.07 * s, 0.02, 0.16 * s), coat, bevel=0.008)       # залом тульи
+        m.cyl((0, ht + 0.025 * s, 0.01), 0.107 * s, 0.03 * s, "black", seg=16)                # лента
+    elif hat == "beret":
+        m.cyl((0.02, hc[1] + hr * 0.7, hc[2] - 0.01), 0.13 * s, 0.05 * s, coat, seg=18, radius_top=0.1 * s,
+              rot=(0, 0, -8))
+    elif hat == "cap":
+        m.ellipsoid((0, hc[1] + hr * 0.3, hc[2]), (hr * 0.9, hr * 0.78, hr * 1.0), coat, seg=14)
+        m.box((0, hc[1] + hr * 0.25, hc[2] + hr * 0.95), (hr * 1.3, 0.012, hr * 0.6), coat, bevel=0.004)
+    if bag == "briefcase":
+        y = shoulder - 0.75 * s
+        m.box((-0.29 * s, y, 0.02), (0.09 * s, 0.3 * s, 0.4 * s), "black", bevel=0.02)
+        m.torus((-0.29 * s, y + 0.17 * s, 0.02), 0.05 * s, 0.01, "black", seg=10, seg_minor=5, rot=(90, 0, 0))
+    elif bag == "handbag":
+        y = shoulder - 0.55 * s
+        m.box((-0.27 * s, y, 0.04), (0.1 * s, 0.2 * s, 0.26 * s), "black", bevel=0.03)
+        _tube(m, (-0.25 * s, y + 0.1 * s, 0.04), (-0.2 * s, shoulder - 0.02 * s, 0.0), 0.008, "black", seg=5)
+    if backpack:
+        m.box((0, shoulder - 0.22 * s, -0.18 * s), (0.28 * s, 0.32 * s, 0.13 * s), "awning", bevel=0.04)
+        for side in (-1, 1):
+            _tube(m, (side * 0.1 * s, shoulder, -0.08 * s), (side * 0.1 * s, shoulder - 0.32 * s, 0.13 * s),
+                  0.015 * s, "awning", seg=5)
 
 
 @model
 def sq_person_coat(m: Model):
-    """Застывший прохожий в пальто (лицом на +Z)."""
-    _figure(m, "crowd_grey", "crowd_grey", 1.78, coat_len=0.62, hat=True, collar=True, bag=True)
+    """Застывший прохожий в пальто (лицом на +Z): шляпа, шарф, портфель."""
+    _figure(m, "crowd_grey", "crowd_grey", 1.78, coat_len=0.62, hat="fedora", collar=True, bag="briefcase",
+            scarf=True)
 
 
 @model
 def sq_person_walk(m: Model):
-    _figure(m, "crowd_grey", "crowd_grey", 1.72, coat_len=0.5, step=1.0)
+    _figure(m, "crowd_grey", "crowd_grey", 1.72, coat_len=0.5, step=1.0, hair="short", belt=True)
 
 
 @model
 def sq_person_umbrella(m: Model):
-    _figure(m, "crowd_grey", "crowd_grey", 1.68, coat_len=0.58, umbrella=True, arms="umbrella")
+    _figure(m, "crowd_grey", "crowd_grey", 1.68, coat_len=0.58, umbrella=True, arms="umbrella", hair="short",
+            belt=True)
 
 
 @model
 def sq_person_child(m: Model):
-    _figure(m, "crowd_grey", "crowd_grey", 1.2, coat_len=0.45, child=True, arms="reach")
+    _figure(m, "crowd_grey", "crowd_grey", 1.2, coat_len=0.45, child=True, arms="reach", hat="cap", backpack=True)
+
+
+@model
+def sq_person_woman(m: Model):
+    """Женщина в длинном пальто с поясом, сумка на плече, волосы в пучок."""
+    _figure(m, "crowd_grey", "crowd_grey", 1.66, coat_len=0.68, hair="bun", bag="handbag", belt=True, skirt=True,
+            scarf=True)
+
+
+@model
+def sq_person_old(m: Model):
+    """Пожилой мужчина с тростью, в кепке."""
+    _figure(m, "crowd_grey", "crowd_grey", 1.7, coat_len=0.6, hat="cap", cane=True, collar=True)
 
 
 @model
 def sq_caretaker(m: Model):
-    """Смотритель: высокий мужчина в длинном тёмном пальто, шляпа, руки в карманах, поднятый воротник."""
-    _figure(m, "coat_dark", "skin_pale", 1.86, coat_len=0.78, hat=True, arms="pockets", collar=True)
+    """Смотритель: высокий мужчина в длинном тёмном пальто с поясом, шляпа, шарф, руки в карманах."""
+    _figure(m, "coat_dark", "skin_pale", 1.86, coat_len=0.8, hat="fedora", arms="pockets", collar=True, belt=True)
+
+
+def _bicycle(m: Model, frame_mat, lean=9.0):
+    """Городской велосипед вдоль оси Z (руль на +Z), стоит на подножке с наклоном lean градусов влево."""
+    a = math.radians(lean)
+
+    def L(p):
+        x, y, z = p
+        return (x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z)
+
+    def tube(p0, p1, r, mat, seg=8):
+        _tube(m, L(p0), L(p1), r, mat, seg=seg)
+
+    R = 0.33
+    rear, front = (0, R, -0.52), (0, R, 0.52)
+    bb = (0, 0.3, -0.06)
+    seat_top = (0, 0.84, -0.2)
+    head_top, head_bot = (0, 0.88, 0.36), (0, 0.72, 0.4)
+    for c in (rear, front):
+        m.torus(L(c), R - 0.015, 0.018, "black", seg=28, seg_minor=6, rot=(0, 0, 90 + lean))      # шина
+        m.torus(L(c), R - 0.04, 0.008, "zinc", seg=28, seg_minor=4, rot=(0, 0, 90 + lean))        # обод
+        m.cyl(L(c), 0.025, 0.1, "zinc", seg=10, rot=(0, 0, 90 + lean))                            # втулка
+        for k in range(14):
+            ang = math.radians(k * 360 / 14)
+            tube((0.03 * (1 if k % 2 else -1), c[1], c[2]),
+                 (0, c[1] + math.sin(ang) * (R - 0.045), c[2] + math.cos(ang) * (R - 0.045)), 0.0022, "zinc", seg=3)
+    # Рама: подседельная, верхняя, нижняя трубы, перья, вилка, рулевая.
+    tube(bb, seat_top, 0.017, frame_mat)
+    tube(seat_top, head_top, 0.015, frame_mat)
+    tube(bb, head_bot, 0.02, frame_mat)
+    tube(head_bot, head_top, 0.021, frame_mat)
+    for sx in (-0.04, 0.04):
+        tube((sx, bb[1], bb[2]), (sx, rear[1], rear[2]), 0.009, frame_mat)
+        tube((sx * 0.5, seat_top[1] - 0.05, seat_top[2]), (sx, rear[1], rear[2]), 0.008, frame_mat)
+        tube((sx * 0.6, head_bot[1], head_bot[2]), (sx, front[1], front[2]), 0.011, frame_mat)
+    # Крылья над колёсами.
+    for c in (rear, front):
+        sg = -1 if c is rear else 1          # крыло закрывает колесо сверху и со стороны от рамы
+        for k in range(7):
+            a0, a1 = math.radians(-45 + k * 19), math.radians(-45 + (k + 1) * 19)
+            tube((0, c[1] + (R + 0.04) * math.cos(a0), c[2] + sg * (R + 0.04) * math.sin(a0)),
+                 (0, c[1] + (R + 0.04) * math.cos(a1), c[2] + sg * (R + 0.04) * math.sin(a1)), 0.022, frame_mat, seg=6)
+    # Седло, подседельный штырь, руль с ручками, педали, звезда, багажник.
+    tube(seat_top, (0, 0.95, -0.23), 0.012, "zinc")
+    m.ellipsoid(L((0, 0.97, -0.24)), (0.075, 0.035, 0.13), "black", seg=10)
+    stem = (0, 1.0, 0.33)
+    tube(head_top, stem, 0.012, "zinc")
+    tube((-0.28, 1.02, 0.28), (0.28, 1.02, 0.28), 0.011, "zinc")
+    tube(stem, (0, 1.02, 0.28), 0.011, "zinc")
+    for sx in (-1, 1):
+        tube((sx * 0.28, 1.02, 0.28), (sx * 0.27, 1.02, 0.18), 0.011, "zinc")
+        tube((sx * 0.27, 1.02, 0.18), (sx * 0.26, 1.02, 0.08), 0.017, "black")
+    m.torus(L((0.05, bb[1], bb[2])), 0.09, 0.008, "zinc", seg=24, seg_minor=4, rot=(0, 0, 90 + lean))
+    for sx, dz in ((0.07, 0.16), (-0.07, -0.16)):
+        pedal = (sx * 1.4, bb[1] - 0.12 * (1 if dz > 0 else -1), bb[2] + dz * 0.4)
+        tube((sx, bb[1], bb[2]), pedal, 0.009, "zinc")
+        m.box(L((sx * 1.8, pedal[1], pedal[2])), (0.09, 0.02, 0.06), "black", bevel=0.004, rot=(0, 0, lean))
+    tube((0.04, rear[1], rear[2] - 0.12), (0.04, 0.78, -0.42), 0.006, "zinc")
+    tube((-0.04, rear[1], rear[2] - 0.12), (-0.04, 0.78, -0.42), 0.006, "zinc")
+    m.box(L((0, 0.79, -0.5)), (0.14, 0.01, 0.34), "zinc", bevel=0.003, rot=(0, 0, lean))
+    # Подножка (на неё велосипед опирается при наклоне).
+    _tube(m, L((-0.03, bb[1], bb[2] - 0.08)), (L((-0.03, bb[1], bb[2] - 0.08))[0] - 0.05, 0.0, bb[2] - 0.12), 0.009, "zinc",
+          seg=5)
+
+
+@model
+def sq_bicycle(m: Model):
+    _bicycle(m, "kiosk_paint")
+
+
+@model
+def sq_bicycle_red(m: Model):
+    _bicycle(m, "tram_paint", lean=-8.0)
 
 
 if __name__ == "__main__":

@@ -46,3 +46,8 @@
 | wicker_basket_01 | Wicker Basket 01 | Kuutti Siitonen (All) | https://polyhaven.com/a/wicker_basket_01 |
 | fire_alarm | Fire Alarm | Slinc (All) | https://polyhaven.com/a/fire_alarm |
 | standing_chalkboard_01 | Standing Chalkboard 01 | ParzivalCG (All) | https://polyhaven.com/a/standing_chalkboard_01 |
+| metal_trash_can | Metal Trash Can | GurJas Studios (All) | https://polyhaven.com/a/metal_trash_can |
+| fire_hydrant | Fire Hydrant | Gonçalo Felício (All) | https://polyhaven.com/a/fire_hydrant |
+| utility_box_01 | Utility Box 01 | James Ray Cock (All) | https://polyhaven.com/a/utility_box_01 |
+| wooden_crate_01 | Wooden Crate 01 | James Ray Cock (All) | https://polyhaven.com/a/wooden_crate_01 |
+| planter_box_01 | Planter Box 01 | James Ray Cock (All) | https://polyhaven.com/a/planter_box_01 |

@@ -552,13 +552,26 @@ deco(FURN, "TeacherKettle", "vintage_electric_kettle", (36.4, KT_TOP, 25.65), ya
 deco(FURN, "TeacherClipboard", "clipboard", (36.86, KT_TOP, 25.95), yaw=90)
 deco(FURN, "TeacherPlant", "pachira_aquatica_01/b", (42.45, 0, 22.8), scale=1.5, collide=(0.6, 1.1, 0.6))
 deco(FURN, "TeacherFireAlarm", "fire_alarm", (34.0, 1.45, 23.6), yaw=90)
+prop(FURN, "TeacherSofa", (42.5, 0, 28.0), [((0, 0.42, 0), (2.2, 0.84, 0.9), None)], yaw=90, model="sofa")
+prop(FURN, "TeacherCoffeeTable", (41.2, 0, 28.0), [((0, 0.22, 0), (1.2, 0.45, 0.7), None)], yaw=90,
+     model="coffee_table")
+deco(FURN, "CoffeeTableBinder", "binder_notebook/open", (41.25, 0.445, 27.8), yaw=100)
+deco(MEM, "CoffeeTableApple", "food_apple_01", (41.1, 0.445, 28.35))
+prop(FURN, "TeacherBookshelf2", (34.2, 0, 25.2), [((0, 0.95, 0), (0.9, 1.9, 0.4), None)], yaw=-90, model="bookshelf")
+deco(FURN, "TeacherWallClock", "wall_clock", (41.6, 2.05, 22.2))
 # Архив: настольная лампа, папки, ящики и коробки.
 deco(FURN, "ArchiveLamp", "desk_lamp_arm_01", (39.0, KT_TOP, 35.0), yaw=160)
 deco(FURN, "ArchiveBinder", "binder_notebook/closed", (40.0, KT_TOP, 34.6), yaw=-80)
 deco(FURN, "ArchiveBooks", "book_encyclopedia_set_01/row2", (39.85, KT_TOP, 35.2), yaw=180)
 deco(FURN, "ArchiveCrate1", "plastic_crate_01", (35.4, 0, 35.45), collide=(0.3, 0.26, 0.41))
 deco(FURN, "ArchiveCrate2", "plastic_crate_01", (35.4, 0.264, 35.45), yaw=12)
-deco(FURN, "ArchiveBox", "cardboard_box_01", (42.4, 0, 31.0), yaw=20, collide=(0.4, 0.34, 0.5))
+deco(FURN, "ArchiveBox", "cardboard_box_01", (41.0, 0, 30.75), yaw=20, collide=(0.4, 0.34, 0.5))
+deco(FURN, "ArchiveBox2", "cardboard_box_01", (35.5, 0, 30.75), yaw=-15, collide=(0.4, 0.34, 0.5))
+deco(FURN, "ArchiveBox3", "cardboard_box_01", (35.5, 0.342, 30.78), yaw=5)
+for i, z in enumerate((31.3, 35.2)):
+    examinable(FURN, f"ArchiveShelfE{i}", (42.65, 0, z), [((0, 1.0, 0), (0.6, 2.0, 1.4), M["metal"])],
+               DLG_S["archive_shelves"], "Осмотреть папки", yaw=180, model="archive_shelf")
+prop(FURN, "ArchiveChair", (39.5, 0, 34.05), [((0, 0.235, 0), (0.42, 0.47, 0.42), None)], model="chair")
 # Плакаты (tools/generate_school_posters.py): в MEMORY свежие, в REALITY выцветшие, с отклеившимся углом.
 POSTERS = [("PosterBells", (7.0, 1.55, -3.19), (0.45, 0.6), "bells", 0),
            ("PosterNews", (16.7, 1.55, -3.19), (1.0, 0.64), "news", 0),

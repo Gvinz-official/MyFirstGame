@@ -407,6 +407,19 @@ def house(side, plane, a, b, h, style, door=None, shop=True, lit_r=(), lit_m=(),
                      (0.12, sh + 0.1, 0.1) if ns else (0.1, sh + 0.1, 0.12), TRIM_R[0], reality=TRIM_R)
             picture(MEM, f"{name}ShopLit{i}", _face_point(side, plane, u, yc, 0.012), (sw - 0.1, sh - 0.1),
                     LIT_M[(i + int(a)) % len(LIT_M)], yaw=YAW[side], emission=1.0)
+            # Вывеска над витриной (tools/generate_shop_signs.py): свежая в MEMORY, облезлая в REALITY.
+            k = _shop_n[0] % SHOP_SIGNS
+            _shop_n[0] += 1
+            mesh(FACADE_NODE, f"{name}SignBoard{i}", _face_point(side, plane, u, 3.02, 0.04),
+                 (sw + 0.3, 0.5, 0.06) if ns else (0.06, 0.5, sw + 0.3), M["wood_dark"])
+            picture(MEM, f"{name}Sign{i}", _face_point(side, plane, u, 3.02, 0.075), (sw + 0.2, 0.4),
+                    f"sq_shop_{k}.png", yaw=YAW[side], emission=0.25)
+            picture(REAL, f"{name}SignOld{i}", _face_point(side, plane, u, 3.02, 0.075), (sw + 0.2, 0.4),
+                    f"sq_shop_{k}_old.png", yaw=YAW[side])
+
+
+_shop_n = [0]
+SHOP_SIGNS = 12
 
 
 def side_seed(side):
@@ -756,6 +769,30 @@ for g, (a, b) in enumerate([((-4.8, 5.2, 24), (4.8, 5.2, 28)), ((-4.8, 5.2, 30),
         S.node(f"Wire{g}_{k}", "MeshInstance3D", GARL, {"transform": tf(mid, yaw, pitch),
                                                         "mesh": box_mesh((0.012, 0.012, ln + 0.01), SQ["wire"])})
 
+# ================================================================================================
+# Уличные мелочи (Poly Haven CC0 и велосипеды из build_square_props.py): урны, гидрант,
+# электрощиты, ящики, клумбы у кафе, велосипеды, мусор и размокшие газеты (в настоящем).
+# ================================================================================================
+CLUTTER = S.node("Clutter", "Node3D", PROPS)
+for i, (x, z, yaw) in enumerate([(-18.75, -5.2, 90), (18.75, 7.9, -90), (-3.9, 28.6, 90), (18.75, -17.0, -90)]):
+    deco(MEM, f"Bin{i}", "metal_trash_can/clean", (x, 0, z), yaw=yaw, collide=(0.6, 0.9, 0.6))
+    deco(REAL, f"BinRust{i}", "metal_trash_can/rust", (x, 0, z), yaw=yaw + 8, collide=(0.6, 0.9, 0.6))
+deco(CLUTTER, "Hydrant", "fire_hydrant/aged", (19.6, 0, -13.4), yaw=-90, collide=(0.3, 0.8, 0.3))
+for i, (x, z, yaw) in enumerate([(-21.74, 13.0, 90), (21.74, 12.0, -90), (-21.74, -13.0, 90)]):
+    deco(CLUTTER, f"UtilityBox{i}", "utility_box_01", (x, 0, z), yaw=yaw, collide=(0.52, 1.12, 0.43))
+for i, (x, y, z, yaw) in enumerate([(-15.9, 0, -3.5, 10), (-15.9, 0.35, -3.45, -6), (-16.0, 0, -8.6, 80)]):
+    deco(CLUTTER, f"Crate{i}", "wooden_crate_01", (x, y, z), yaw=yaw, collide=(0.82, 0.35, 0.41) if y == 0 else None)
+for i, z in enumerate((-5.6, -2.4)):
+    deco(CLUTTER, f"CafePlanter{i}", "planter_box_01", (21.55, 0, z), yaw=90, collide=(0.41, 0.43, 0.92))
+for i, (mdl, x, z, yaw) in enumerate([("sq_bicycle", -18.45, 5.9, 4), ("sq_bicycle_red", 17.35, -17.0, 176),
+                                      ("sq_bicycle", 20.9, 0.9, 182), ("sq_bicycle_red", -3.7, 25.0, 2)]):
+    prop(CLUTTER, f"Bicycle{i}", (x, 0, z), [((0, 0.5, 0), (0.25, 1.0, 1.6), None)], yaw=yaw, model=mdl)
+for i, (x, z, yaw) in enumerate([(20.9, 3.1, 20), (-20.6, -14.6, -30), (-20.7, -15.3, 60)]):
+    deco(REAL, f"TrashBag{i}", "trashbag", (x, 0, z), yaw=yaw, collide=(0.5, 0.5, 0.5))
+deco(REAL, "KioskBoxes", "cardboard_box_01", (-15.7, 0, -9.0), yaw=35, collide=(0.4, 0.34, 0.5))
+for i, (x, z, yaw) in enumerate([(3.2, -8.4, 30), (-6.5, 9.8, -50), (9.6, 15.5, 80), (-12.0, 4.0, 10), (1.5, 21.0, -20)]):
+    deco(REAL, f"WetPaper{i}", "office_notepads/a4stack", (x, 0.002, z), yaw=yaw)
+
 # Морось вокруг игрока (только в настоящем).
 rain_mesh = S.sub("QuadMesh", {"material": S.sub("StandardMaterial3D", {
     "transparency": "1", "shading_mode": "0", "albedo_color": color(0.7, 0.75, 0.85, 0.35),
@@ -790,7 +827,8 @@ for k, (pos, yaw, need) in enumerate([((5.4, 0, 7.4), 200, ""), ((2.4, 0, 18.4),
 # The Empty Crowd: застывшие люди (только в MEMORY) и The Hollow среди них.
 # ================================================================================================
 CROWD_NODE = S.node("Crowd", "Node3D", MEM)
-MODELS = ["sq_person_coat", "sq_person_walk", "sq_person_umbrella", "sq_person_coat", "sq_person_child"]
+MODELS = ["sq_person_coat", "sq_person_walk", "sq_person_woman", "sq_person_umbrella", "sq_person_old",
+          "sq_person_child", "sq_person_woman"]
 
 
 def free_spot(x, z):
