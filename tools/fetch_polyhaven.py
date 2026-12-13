@@ -20,6 +20,9 @@ def get(url):
 def fetch(asset_id):
     info = json.loads(get(f"{API}/info/{asset_id}"))
     files = json.loads(get(f"{API}/files/{asset_id}"))
+    if "gltf" not in files:
+        print("skip (no glTF):", asset_id)
+        return None
     g = files["gltf"]["1k"]["gltf"]
     out = os.path.join(ROOT, asset_id)
     os.makedirs(out, exist_ok=True)
@@ -46,6 +49,8 @@ def main():
         "| id | Название | Авторы | Страница |\n|---|---|---|---|\n")
     for asset_id in sys.argv[1:]:
         row = fetch(asset_id)
+        if row is None:
+            continue
         if f"| {asset_id} |" not in have:
             have += row + "\n"
         print("ok", asset_id)

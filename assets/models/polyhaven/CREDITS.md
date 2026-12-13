@@ -32,3 +32,17 @@
 | lemon | Lemon | Kuutti Siitonen (All) | https://polyhaven.com/a/lemon |
 | wall_clock | Wall Clock | PierreB3D (All) | https://polyhaven.com/a/wall_clock |
 | trashbag | Trashbag | Benny Weimer (All) | https://polyhaven.com/a/trashbag |
+| food_apple_01 | Food Apple 01 | Oliver Harries (All) | https://polyhaven.com/a/food_apple_01 |
+| book_encyclopedia_set_01 | Book Encyclopedia Set 01 | John Malcolm (All) | https://polyhaven.com/a/book_encyclopedia_set_01 |
+| binder_notebook | Binder Notebook | DaDrood (All) | https://polyhaven.com/a/binder_notebook |
+| clipboard | Clipboard | ProgrammerOnCoffee (All) | https://polyhaven.com/a/clipboard |
+| vintage_stapler | Vintage Stapler | Mateusz Sadek (All) | https://polyhaven.com/a/vintage_stapler |
+| plastic_broom | Plastic Broom | L (All) | https://polyhaven.com/a/plastic_broom |
+| football | Football | Amal Kumar (All) | https://polyhaven.com/a/football |
+| anthurium_botany_01 | Anthurium Botany 01 | Rob Tuytel (scanning), Rico Cilliers (modeling) | https://polyhaven.com/a/anthurium_botany_01 |
+| pachira_aquatica_01 | Pachira Aquatica 01 | Rob Tuytel (scanning), Rico Cilliers (modeling) | https://polyhaven.com/a/pachira_aquatica_01 |
+| plastic_crate_01 | Plastic Crate 01 | PierreB3D (All) | https://polyhaven.com/a/plastic_crate_01 |
+| desk_lamp_arm_01 | Desk Lamp Arm 01 | Yann Kervran (Rigging), Kuutti Siitonen (Modeling & texturing) | https://polyhaven.com/a/desk_lamp_arm_01 |
+| wicker_basket_01 | Wicker Basket 01 | Kuutti Siitonen (All) | https://polyhaven.com/a/wicker_basket_01 |
+| fire_alarm | Fire Alarm | Slinc (All) | https://polyhaven.com/a/fire_alarm |
+| standing_chalkboard_01 | Standing Chalkboard 01 | ParzivalCG (All) | https://polyhaven.com/a/standing_chalkboard_01 |

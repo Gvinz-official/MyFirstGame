@@ -13,6 +13,7 @@
   Старое крыло: F1 → F2 → F3 → F4        коридор с поворотами («Someone Is Following You»)
   Учительская (журнал), архив, двор      x 34..43, z 22.2..36
 """
+import math
 import os
 
 import level_kit as K
@@ -520,6 +521,63 @@ for i in range(3):
                DLG_S["archive_shelves"], "Осмотреть папки", model="archive_shelf")
 prop(FURN, "ArchiveDesk", (39.5, 0, 34.8), [((0, 0.74, 0), (1.2, 0.04, 0.9), None)], model="kitchen_table")
 S.node("AnnaNote", None, ".", {"transform": tf((39.5, 1.05, 34.8)), "memory": MEM_ANNA}, instance=FRAGMENT)
+
+# ================================================================================================
+# Декорации Poly Haven (CC0): следы обычного школьного дня. pos — точка, где стоит низ предмета.
+# ================================================================================================
+TD_TOP = 0.7725   # верх учительского стола
+KT_TOP = 0.76     # верх кухонного стола (учительская, архив)
+RC_TOP = 1.14     # верх стойки вахты
+# Холл: вахта, забытые вещи, пожарная сигнализация, цветок.
+deco(FURN, "ReceptionClipboard", "clipboard", (7.05, RC_TOP, 3.0), yaw=12)
+deco(FURN, "ReceptionStapler", "vintage_stapler", (8.25, RC_TOP, 3.1), yaw=-30)
+deco(FURN, "ReceptionBinder", "binder_notebook/closed", (7.6, RC_TOP, 2.95), yaw=88)
+deco(FURN, "LobbyFireAlarm", "fire_alarm", (10.0, 1.45, 7.5), yaw=-90)
+deco(FURN, "LobbyPlant", "pachira_aquatica_01/b", (9.45, 0, 9.4), scale=1.7, collide=(0.6, 1.2, 0.6))
+deco(MEM, "LostBasket", "wicker_basket_01", (1.75, 0, 8.7), yaw=15)
+deco(MEM, "LobbyBall", "football/inflated", (1.8, 0, 8.7))
+deco(REAL, "LobbyBallOld", "football/deflated", (3.6, 0, 8.1), yaw=40)
+# Класс 1А: яблоко «для учительницы» (MEMORY), разбросанные листы (REALITY), сдутый мяч в углу.
+deco(MEM, "Desk1AApple", "food_apple_01", (13.85, 0.74, -7.8))
+deco(MEM, "Desk1APad", "office_notepads/yellowpad", (10.3, 0.74, -6.15), yaw=8)
+deco(REAL, "Desk1APapers", "office_notepads/a4stack", (10.8, 0.74, -9.3), yaw=-25)
+deco(REAL, "Class1ABall", "football/deflated", (16.3, 0, -10.8), yaw=-60)
+# Класс 2Б: учительский стол.
+deco(MEM, "TeacherBooks2B", "book_encyclopedia_set_01/row", (21.9, TD_TOP, -4.72))
+deco(MEM, "TeacherApple2B", "food_apple_01", (21.62, TD_TOP, -5.18))
+deco(FURN, "TeacherBinder2B", "binder_notebook/open", (22.0, TD_TOP, -5.15), yaw=-10)
+deco(REAL, "TeacherPapers2B", "office_notepads/a4stack", (20.75, TD_TOP, -5.15), yaw=20)
+# Учительская: чайник, папка, цветок.
+deco(FURN, "TeacherKettle", "vintage_electric_kettle", (36.4, KT_TOP, 25.65), yaw=-30, scale=0.85)
+deco(FURN, "TeacherClipboard", "clipboard", (36.86, KT_TOP, 25.95), yaw=90)
+deco(FURN, "TeacherPlant", "pachira_aquatica_01/b", (42.45, 0, 22.8), scale=1.5, collide=(0.6, 1.1, 0.6))
+deco(FURN, "TeacherFireAlarm", "fire_alarm", (34.0, 1.45, 23.6), yaw=90)
+# Архив: настольная лампа, папки, ящики и коробки.
+deco(FURN, "ArchiveLamp", "desk_lamp_arm_01", (39.0, KT_TOP, 35.0), yaw=160)
+deco(FURN, "ArchiveBinder", "binder_notebook/closed", (40.0, KT_TOP, 34.6), yaw=-80)
+deco(FURN, "ArchiveBooks", "book_encyclopedia_set_01/row2", (39.85, KT_TOP, 35.2), yaw=180)
+deco(FURN, "ArchiveCrate1", "plastic_crate_01", (35.4, 0, 35.45), collide=(0.3, 0.26, 0.41))
+deco(FURN, "ArchiveCrate2", "plastic_crate_01", (35.4, 0.264, 35.45), yaw=12)
+deco(FURN, "ArchiveBox", "cardboard_box_01", (42.4, 0, 31.0), yaw=20, collide=(0.4, 0.34, 0.5))
+# Плакаты (tools/generate_school_posters.py): в MEMORY свежие, в REALITY выцветшие, с отклеившимся углом.
+POSTERS = [("PosterBells", (7.0, 1.55, -3.19), (0.45, 0.6), "bells", 0),
+           ("PosterNews", (16.7, 1.55, -3.19), (1.0, 0.64), "news", 0),
+           ("PosterRules", (27.0, 1.55, -3.19), (0.45, 0.6), "rules", 0),
+           ("PosterRulesSouth", (9.0, 1.55, -0.21), (0.45, 0.6), "rules", 180),
+           ("PosterBellsSouth", (26.0, 1.55, -0.21), (0.45, 0.6), "bells", 180)]
+for name, pos, size, img, yaw in POSTERS:
+    picture(MEM, name, pos, size, f"poster_{img}.png", yaw=yaw)
+    picture(REAL, name + "Old", pos, size, f"poster_{img}_old.png", yaw=yaw)
+# Стоячая доска у входа: «Добро пожаловать!» мелом.
+WELCOME = deco(FURN, "WelcomeBoard", "standing_chalkboard_01", (7.3, 0, 8.6), yaw=200, collide=(0.92, 1.5, 0.76))
+picture(MEM, "WelcomeText", (7.3 + 0.18 * math.sin(math.radians(200)), 0.95, 8.6 + 0.18 * math.cos(math.radians(200))),
+        (0.74, 0.55), "poster_welcome.png", yaw=200, pitch=18)
+picture(REAL, "WelcomeTextOld", (7.3 + 0.18 * math.sin(math.radians(200)), 0.95, 8.6 + 0.18 * math.cos(math.radians(200))),
+        (0.74, 0.55), "poster_welcome_old.png", yaw=200, pitch=18)
+
+# Старое крыло (REALITY): брошенная метла и мусор.
+deco(REAL, "WingBroom", "plastic_broom", (33.5, 0, -0.55), yaw=200)
+deco(REAL, "WingTrash", "trashbag", (49.45, 0, 10.6), yaw=30, collide=(0.5, 0.5, 0.5))
 
 exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((45.5, 1.0, 33.0)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((2.0, 2.0, 3.0))})

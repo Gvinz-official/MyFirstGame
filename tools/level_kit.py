@@ -306,7 +306,11 @@ def solid(parent, name, center, size, material, reality=None, yaw=0.0, script=No
 
 
 def PH_MODEL(asset_id):
-    """Модель Poly Haven (CC0), скачанная tools/fetch_polyhaven.py."""
+    """Модель Poly Haven (CC0), скачанная tools/fetch_polyhaven.py.
+    "asset/variant" — предмет, вырезанный из набора tools/split_polyhaven.py."""
+    if "/" in asset_id:
+        asset_id, variant = asset_id.split("/")
+        return S.ext_res("PackedScene", f"res://assets/models/polyhaven/{asset_id}/{asset_id}_{variant}.gltf")
     return S.ext_res("PackedScene", f"res://assets/models/polyhaven/{asset_id}/{asset_id}_1k.gltf")
 
 
@@ -477,6 +481,25 @@ def _opening_trim(parent, axis, z0, z1, a, b, yb, yt):
             strip("Apron", a - w, b + w, yb - 0.07, 0.08, depth=0.016)
 
 
+def _door_light_stops(parent, axis, w0, w1, a, b, yt):
+    """Невидимые «притворы» дверного проёма: только отбрасывают тень (cast_shadow = SHADOWS_ONLY).
+    Полотно двери уже проёма (щели 2 см по бокам и 5 см сверху), и свет из освещённой комнаты
+    проходил в щели закрытой двери: на стене напротив появлялась светлая рамка «из ниоткуда».
+    Без коллизии и невидимы, поэтому не мешают двери открываться."""
+    _wall_n[0] += 1
+    n = _wall_n[0]
+    s, t = 0.06, 0.09
+    parts = [(a, a + s, 0.0, yt), (b - s, b, 0.0, yt), (a, b, yt - t, yt)]
+    for k, (p0, p1, y0, y1) in enumerate(parts):
+        if axis == "x":
+            center, size = ((p0 + p1) / 2, (y0 + y1) / 2, (w0 + w1) / 2), (p1 - p0, y1 - y0, w1 - w0)
+        else:
+            center, size = ((w0 + w1) / 2, (y0 + y1) / 2, (p0 + p1) / 2), (w1 - w0, y1 - y0, p1 - p0)
+        S.node(f"DoorStop{n:02d}_{k}", "MeshInstance3D", parent, {
+            "transform": tf(center), "cast_shadow": "3",
+            "mesh": S.sub("BoxMesh", {"size": vec3(*size)}, key=("stop", size))})
+
+
 def wall_x(parent, z0, z1, x0, x1, openings=(), reality=WALL_R):
     """Стена вдоль оси X (между z0..z1). openings = [(a, b, y_bottom, y_top), ...] по X."""
     cur = x0
@@ -486,6 +509,8 @@ def wall_x(parent, z0, z1, x0, x1, openings=(), reality=WALL_R):
         wall_box(parent, a, b, yt, H, z0, z1, reality)
         if z1 - z0 <= 0.4:
             _opening_trim(parent, "x", z0, z1, a, b, yb, yt)
+        if yb <= 0.001 and abs(yt - DOOR_H) < 0.001:
+            _door_light_stops(parent, "x", z0, z1, a, b, yt)
         cur = b
     wall_box(parent, cur, x1, 0, H, z0, z1, reality)
 
@@ -499,6 +524,8 @@ def wall_z(parent, x0, x1, z0, z1, openings=(), reality=WALL_R):
         wall_box(parent, x0, x1, yt, H, a, b, reality)
         if x1 - x0 <= 0.4:
             _opening_trim(parent, "z", x0, x1, a, b, yb, yt)
+        if yb <= 0.001 and abs(yt - DOOR_H) < 0.001:
+            _door_light_stops(parent, "z", x0, x1, a, b, yt)
         cur = b
     wall_box(parent, x0, x1, 0, H, cur, z1, reality)
 
