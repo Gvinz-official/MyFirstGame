@@ -692,6 +692,99 @@ card = S.node("Card", None, MEM, {"transform": tf((-11.93, 1.6, -4.0)), "item_fl
 picture(card, "Pic", (0.0, 0, 0), (0.36, 0.24), "ar_birthday_card.png", yaw=90)
 
 # ================================================================================================
+# Наполнение: лаборатория, кабинет Элиаса, комната отдыха, коридор (жилые, обжитые помещения)
+# ================================================================================================
+TOP = 0.78                                                     # высота столешницы ar_lab_desk
+# --- Лаборатория записи: вторая капсула, стойки, кабели, рабочие столы с бумагами.
+examinable(PROPS, "LabCapsule2", (-9.8, 0, 15.4), [((0, 1.0, 0), (1.1, 2.0, 1.1), None)], DQ["capsule_deco"],
+           "Осмотреть капсулу", model="ar_capsule")
+for k, z in enumerate((9.9, 11.0)):
+    prop(PROPS, f"LabRack{k}", (-11.5, 0, z), [((0, 1.1, 0), (0.7, 2.2, 1.0), None)], yaw=90, model="ar_server_rack")
+for k, (a, b) in enumerate((((-11.1, 10.4), (-10.3, 12.0)), ((-11.1, 11.0), (-10.3, 15.4)), ((-7.0, 18.2), (-9.4, 15.6)),
+                            ((-7.0, 18.2), (-9.4, 12.4)))):
+    ln = math.hypot(b[0] - a[0], b[1] - a[1])
+    S.node(f"LabCable{k}", "MeshInstance3D", PROPS, {
+        "transform": tf(((a[0] + b[0]) / 2, 0.012, (a[1] + b[1]) / 2), math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))),
+        "mesh": box_mesh((0.035, 0.024, ln), AR["rack_black"])})
+prop(PROPS, "LabDesk2", (-4.3, 0, 9.55), [((0, 0.4, 0), (1.6, 0.8, 0.8), None)], yaw=0, model="ar_lab_desk")
+deco(PROPS, "LabRecorder", "portable_cassette_player", (-6.9, TOP, 9.6), yaw=10)
+deco(PROPS, "LabBinder", "binder_notebook", (-6.2, TOP, 9.5), yaw=-15)
+deco(PROPS, "LabLamp", "desk_lamp_arm_01", (-5.85, TOP, 9.75), yaw=200, scale=0.9)
+deco(PROPS, "LabClip", "clipboard", (-4.6, TOP, 9.6), yaw=80)
+deco(PROPS, "LabStationery", "stationery_supplies", (-3.85, TOP, 9.7), yaw=20)
+deco(PROPS, "LabNotepads", "office_notepads", (-4.2, TOP, 9.45), yaw=-30)
+prop(PROPS, "LabChair2", (-4.3, 0, 10.5), [((0, 0.5, 0), (0.6, 1.0, 0.6), None)], yaw=170, model="ar_office_chair")
+prop(PROPS, "LabCart", (-4.0, 0, 12.6), [((0, 0.45, 0), (0.6, 0.9, 0.9), None)], yaw=90, model="ar_tray_cart")
+picture(PROPS, "LabRules", (-4.6, 1.6, 19.98), (0.6, 0.8), "ar_core_rules.png", yaw=180)
+picture(PROPS, "LabWarning", (-11.98, 1.7, 17.0), (0.5, 0.35), "ar_warning_core.png", yaw=90)
+picture(PROPS, "LabLogo", (-11.98, 2.1, 13.2), (1.0, 0.5), "ar_logo.png", yaw=90)
+potted_plant(PROPS, "LabPlant", (-2.6, 0, 19.4))
+deco(REAL, "LabGlass", "trashbag", (-5.0, 0, 15.6), yaw=70, collide=(0.5, 0.5, 0.45))
+S.node("LabDebris", None, REAL, {"transform": tf((-8.0, 0, 13.6), 40)}, instance=MODEL("ar_glass_shards"))
+prop(REAL, "LabFallenChair", (-5.6, 0, 16.0), [], yaw=130, collide=False, model="chair_fallen")
+for k, (x, z, yaw) in enumerate(((-6.8, 13.0, 20), (-5.9, 11.4, 140), (-8.6, 10.6, 75))):
+    picture(REAL, f"LabPaper{k}", (x, 0.004, z), (0.21, 0.3), "ar_note_anna1.png", yaw=yaw, pitch=-90)
+
+# --- Кабинет Элиаса: ковёр, книжные шкафы, диван у стены, мелочи на столе, дипломы, часы.
+picture(PROPS, "OfficeRug", (-7.6, 0.006, 4.0), (3.2, 2.4), "rug_teacher.png", pitch=-90)
+for k, x in enumerate((-6.3, -5.3)):
+    prop(PROPS, f"OfficeBooks{k}", (x, 0, 8.75), [((0, 0.95, 0), (0.9, 1.9, 0.4), None)], model="bookshelf")
+prop(PROPS, "OfficeSofa", (-6.2, 0, -0.5), [((0, 0.42, 0), (2.2, 0.84, 0.9), None)], yaw=180, model="sofa")
+prop(PROPS, "OfficeTable", (-6.2, 0, 0.8), [((0, 0.2, 0), (1.0, 0.4, 0.5), None)], model="coffee_table")
+deco(PROPS, "OfficeTea", "tea_set_01", (-6.0, 0.42, 0.8), yaw=-20, scale=0.6)
+deco(PROPS, "OfficeLamp", "desk_lamp_arm_01", (-8.75, TOP, 4.65), yaw=140, scale=0.9)
+deco(PROPS, "OfficeBinder", "binder_notebook", (-8.35, TOP, 3.55), yaw=95)
+deco(PROPS, "OfficeGlasses", "round_spectacles", (-8.3, TOP, 3.95), yaw=30)
+deco(PROPS, "OfficeStapler", "vintage_stapler", (-8.75, TOP, 3.7), yaw=-60)
+prop(PROPS, "OfficeCoatRack", (-2.7, 0, 7.8), [((0, 0.9, 0), (0.5, 1.8, 0.5), None)], model="coat_rack")
+potted_plant(PROPS, "OfficePlant", (-2.7, 0, -0.4))
+potted_plant(PROPS, "OfficePlant2", (-11.4, 0, 8.5))
+for k, (z, img) in enumerate(((5.6, "ar_diploma1.png"), (2.4, "ar_diploma2.png"))):
+    picture(PROPS, f"OfficeDiploma{k}", (-11.98, 1.75, z), (0.42, 0.32), img, yaw=90)
+deco(PROPS, "OfficeClock", "wall_clock", (-11.95, 2.35, 4.0), yaw=-90)
+picture(PROPS, "OfficeFamily", (-6.5, 1.65, -0.98), (0.7, 0.48), "family_photo_restored.jpg")
+deco(REAL, "OfficeBox", "cardboard_box_01", (-4.2, 0, 6.8), yaw=25, collide=(0.5, 0.4, 0.4))
+for k, (x, z, yaw) in enumerate(((-7.2, 2.4, 30), (-4.8, 4.9, 160), (-9.9, 6.2, 80), (-5.6, 2.1, 110))):
+    picture(REAL, f"OfficePaper{k}", (x, 0.004, z), (0.21, 0.3), "ar_note_anna2.png", yaw=yaw, pitch=-90)
+
+# --- Комната отдыха: кухонный угол, диван и телевизор, кулер, растения.
+prop(PROPS, "LoungeCounters", (-9.4, 0, -11.68), [((0, 0.45, 0), (0.6, 0.9, 3.4), None)], yaw=90,
+     model="kitchen_counters")
+deco(PROPS, "LoungeMicrowave", "vintage_microwave", (-10.6, 0.92, -11.7), yaw=0)
+deco(PROPS, "LoungeKettle", "vintage_electric_kettle", (-9.5, 0.92, -11.75), yaw=30)
+deco(PROPS, "LoungeTea", "tea_set_01", (-8.6, 0.92, -11.7), yaw=10, scale=0.6)
+deco(PROPS, "LoungeApples", "food_apple_01", (-8.0, 0.92, -11.6), yaw=0)
+prop(PROPS, "LoungeTv", (-11.7, 0, -9.0), [((0, 0.25, 0), (0.5, 0.5, 1.6), None)], model="tv_stand")
+prop(PROPS, "LoungeSofa", (-2.55, 0, -9.0), [((0, 0.42, 0), (2.2, 0.84, 0.9), None)], yaw=90, model="sofa")
+prop(PROPS, "LoungeTable", (-3.9, 0, -9.0), [((0, 0.2, 0), (1.0, 0.4, 0.5), None)], yaw=90, model="coffee_table")
+deco(PROPS, "LoungeMugs", "russian_food_cans_01", (-3.9, 0.42, -9.2), yaw=40, scale=0.8)
+for k, (x, z) in enumerate(((-2.7, -11.4), (-11.4, -3.2), (-2.7, -1.6))):
+    potted_plant(PROPS, f"LoungePlant{k}", (x, 0, z))
+prop(PROPS, "LoungeCoatRack", (-11.5, 0, -6.2), [((0, 0.9, 0), (0.5, 1.8, 0.5), None)], model="coat_rack")
+deco(PROPS, "LoungeClock", "wall_clock", (-7.0, 2.25, -1.05), yaw=180)
+deco(REAL, "LoungeTrash", "trashbag", (-5.0, 0, -11.4), yaw=20, collide=(0.5, 0.5, 0.45))
+deco(REAL, "LoungeCans", "russian_food_cans_01", (-6.2, 0, -3.2), yaw=80)
+
+# --- Коридор: скамьи, кадки, доски объявлений, часы, огнетушители и плакаты между дверями.
+for k, z in enumerate((10.0, -3.0)):
+    prop(PROPS, f"CorrBench{k}", (1.6, 0, z), [((0, 0.45, 0), (2.0, 0.9, 0.7), None)], yaw=90, model="sq_bench")
+for k, z in enumerate((18.6, 6.2, -9.4, -20.8)):
+    potted_plant(PROPS, f"CorrPlant{k}", (1.55, 0, z))
+for k, z in enumerate((9.2, -0.8)):
+    mesh(PROPS, f"CorrBoard{k}", (-1.98, 1.6, z), (0.03, 0.9, 1.4), M["wood_light"])
+    for j, (dz, dy, img) in enumerate(((-0.4, 0.15, "ar_note_anna1.png"), (0.05, 0.1, "ar_diploma1.png"),
+                                       (0.45, 0.18, "ar_note_anna2.png"), (-0.15, -0.25, "ar_warning_glass.png"))):
+        picture(PROPS, f"CorrNote{k}_{j}", (-1.96, 1.6 + dy, z + dz), (0.26, 0.32), img, yaw=90)
+deco(PROPS, "CorrClock", "wall_clock", (1.95, 2.35, 3.5), yaw=90)
+for k, z in enumerate((12.4, -12.6)):
+    S.node(f"Extinguisher{k}", "MeshInstance3D", PROPS, {"transform": tf((-1.86, 0.45, z)), "mesh": S.sub(
+        "CylinderMesh", {"top_radius": "0.08", "bottom_radius": "0.09", "height": "0.55",
+                         "material": AR["balloon_red"]}, key=("extinguisher",))})
+    mesh(PROPS, f"ExtSign{k}", (-1.99, 1.05, z), (0.01, 0.2, 0.2), AR["balloon_red"])
+for k, (z, img) in enumerate(((1.0, "ar_logo.png"), (-13.5, "ar_core_rules.png"))):
+    picture(PROPS, f"CorrPoster{k}", (1.98, 1.7, z), (0.9, 0.6) if img == "ar_logo.png" else (0.5, 0.7), img, yaw=-90)
+
+# ================================================================================================
 # Коридор: кодовый замок хранилища
 # ================================================================================================
 kp = S.node("Keypad", "StaticBody3D", PROPS, {

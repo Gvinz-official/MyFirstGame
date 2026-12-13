@@ -455,6 +455,8 @@ ISL_C = [(c, r) for _n, c, r, _m, _b in ISL]
 
 def _near_path(x, y, z):
     """Не загораживать острова и мосты: внизу (y < 3.6) осколки только далеко от дорожек."""
+    if -13.0 < x < 5.0 and -38.0 < z < -21.0 and y < 10.0:
+        return True                                  # над комнатой не висят: не закрывают небо и не режут стены
     if y > 3.6 or y < -1.8:
         return False
     for (cx, cz), r in ISL_C:
@@ -490,6 +492,70 @@ for j in range(70):
                                                "spin_speed": f(RNG.uniform(8.0, 20.0))})
     S.node("Glass", "MeshInstance3D", n, {"mesh": S.sub("PrismMesh", {
         "size": f"Vector3({f(RNG.uniform(0.06, 0.16))}, {f(RNG.uniform(0.08, 0.2))}, 0.01)", "material": EDGE})})
+
+# ================================================================================================
+# Пол комнаты: углы комнаты выходят за круглый остров — закрываем их плитой (на 1 см ниже острова).
+# ================================================================================================
+room_floor = S.node("RoomFloor", "StaticBody3D", STATIC, {"transform": tf((-4.05, -0.11, -29.45)),
+                                                          "metadata/surface": '&"concrete"'})
+S.node("Mesh", "MeshInstance3D", room_floor, {"script": R_MAT, "reality_material": EN["room_r"],
+                                              "memory_material": EN["room_m"],
+                                              "mesh": box_mesh((11.1, 0.2, 9.9), EN["room_r"])})
+S.node("Collision", "CollisionShape3D", room_floor, {"shape": box_shape((11.1, 0.2, 9.9))})
+
+# ================================================================================================
+# Небо памяти: над комнатой медленно вращается «гироскоп» THE RECALL — светящиеся кольца;
+# от каждого острова вверх уходит столб света; вдали плывут огромные снимки-воспоминания.
+# ================================================================================================
+SKY = S.node("MemorySky", "Node3D", ".")
+for k, (rad, tilt, speed) in enumerate(((7.0, 18, 6.0), (9.5, -32, -4.0), (12.0, 55, 2.5), (15.0, -70, 1.5))):
+    hold = S.node(f"Ring{k}", "Node3D", SKY, {"transform": tf((-3.0, 14.0, -28.0), k * 40), "script": DRIFT,
+                                               "seed": str(k * 2), "bob_height": "0.6", "spin_speed": f(abs(speed))})
+    S.node("Torus", "MeshInstance3D", hold, {"transform": tf((0, 0, 0), 0, tilt), "cast_shadow": "0", "script": R_MAT,
+                                             "reality_material": EN["glow_r"], "memory_material": EN["glow_m"],
+                                             "mesh": S.sub("TorusMesh", {"inner_radius": f(rad - 0.12), "outer_radius": f(rad),
+                                                                         "rings": "96", "ring_segments": "8",
+                                                                         "material": EN["glow_r"]}, key=("ring", rad))})
+S.node("RecallHeart", "MeshInstance3D", SKY, {"transform": tf((-3.0, 14.0, -28.0)), "cast_shadow": "0", "script": R_MAT,
+                                              "reality_material": EN["glow_r"], "memory_material": EN["glow_m"],
+                                              "mesh": S.sub("SphereMesh", {"radius": "1.2", "height": "2.4",
+                                                                           "material": EN["glow_r"]})})
+light((-3.0, 14.0, -28.0), COLD, 2.5, WARM, 2.0, 22.0)
+_beam_grad = S.sub("Gradient", {"offsets": "PackedFloat32Array(0, 0.22, 0.49)",
+                                "colors": "PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)"})
+_beam_tex = S.sub("GradientTexture2D", {"gradient": _beam_grad, "fill_from": "Vector2(0, 0)", "fill_to": "Vector2(0, 1)",
+                                        "width": "4", "height": "64"})
+BEAM = {st: S.sub("StandardMaterial3D", {
+    "transparency": "1", "shading_mode": "0", "cull_mode": "2", "blend_mode": "1", "albedo_texture": _beam_tex,
+    "albedo_color": color(*col, 0.15)}) for st, col in ((REALITY, (0.45, 0.65, 1.0)), (MEMORY, (1.0, 0.75, 0.4)))}
+for name, (cx, cz), r_, _m, _b in ISL:
+    for st in (REALITY, MEMORY):
+        grp = reality_group(SKY, f"Beam{name}{st}", st)
+        S.node("Beam", "MeshInstance3D", grp, {"transform": tf((cx, 26.0, cz)), "cast_shadow": "0", "mesh": S.sub(
+            "CylinderMesh", {"top_radius": f(r_ * 0.35), "bottom_radius": f(r_ * 0.15), "height": "36.0",
+                             "radial_segments": "24", "cap_top": "false", "cap_bottom": "false",
+                             "material": BEAM[st]}, key=("beam", r_, st))})
+# Огромные снимки-воспоминания в рамах, плывущие вдали.
+for k, (img, pos, sz) in enumerate((("family_photo_restored.jpg", (-22, 8, -14), 7.0),
+                                     ("class_photo_full.jpg", (34, 6, -20), 8.0),
+                                     ("drawing_papa_lina.png", (6, 11, -50), 7.5),
+                                     ("drawing_lina_house.png", (-20, 4, -44), 6.0),
+                                     ("family_photo_torn.jpg", (30, 9, 6), 6.5))):
+    hold = S.node(f"BigMemory{k}", "Node3D", SKY, {"transform": tf(pos, math.degrees(math.atan2(-(pos[0] - 4), -(pos[2] + 14)))),
+                                                    "script": DRIFT, "seed": str(k + 400), "bob_height": "0.8",
+                                                    "spin_speed": "0.6"})
+    S.node("Pic", "MeshInstance3D", hold, {"cast_shadow": "0", "mesh": S.sub("QuadMesh", {
+        "size": f"Vector2({f(sz)}, {f(sz * 0.72)})", "material": _pic_glass(img)})})
+    S.node("Frame", "MeshInstance3D", hold, {"transform": tf((0, 0, -0.06)), "cast_shadow": "0",
+                                             "mesh": box_mesh((sz + 0.4, sz * 0.72 + 0.4, 0.08), EN["cable"])})
+# Крупные обломки города далеко внизу и по сторонам.
+for k, (model, pos, sc) in enumerate((("sq_tram", (-26, -9, -30), 1.0), ("sq_fountain", (32, -7, -36), 1.2),
+                                       ("sq_kiosk_burnt", (-24, -5, 2), 1.0), ("sq_tree_bare", (30, -4, -8), 1.4),
+                                       ("sq_spire", (10, -12, -52), 1.6))):
+    n = S.node(f"BigDrift{k}", "Node3D", DEBRIS, {"transform": tf_scaled(pos, sc, sc, sc, RNG.uniform(0, 360)),
+                                                   "script": DRIFT, "seed": str(k + 60), "bob_height": "0.5",
+                                                   "spin_speed": "1.2"})
+    S.node("Model", None, n, instance=MODEL(model))
 
 # Свойства корня.
 i_root = S.nodes.index(ROOT_PROPS)
