@@ -68,10 +68,7 @@ wall_x(WALLS, 6.0, 6.2, 0, 11, [(2.2, 3.8, 0.0, DOOR_H), (7.5, 8.5, 0.0, DOOR_H)
 wall_z(WALLS, 3.8, 4.0, 0, 4.4)
 wall_z(WALLS, 6.2, 6.4, 0, 4.4)
 wall_z(WALLS, 6.4, 6.6, 6.2, 11, [(8.0, 9.2, 0.0, DOOR_H)])
-# Лестничная площадка за входной дверью.
-wall_x(WALLS, 4.4, 4.6, 11 + T, 13.2, reality=(M["landing_wall"], M["landing_wall"]))
-wall_x(WALLS, 6.0, 6.2, 11 + T, 13.2, reality=(M["landing_wall"], M["landing_wall"]))
-wall_z(WALLS, 13.0, 13.2, 4.6, 6.0, reality=(M["landing_wall"], M["landing_wall"]))
+# Подъезд за входной дверью строится ниже (раздел «Подъезд»).
 
 # Полы и потолки (каждая комната на полстены шире, чтобы стыки были под стенами и в проёмах).
 FLOORS = S.node("Floors", "Node3D", G)
@@ -93,10 +90,6 @@ for name, (x0, x1, z0, z1, floor_mats) in ROOMS.items():
     solid(FLOORS, f"{name}Floor", ((x0e + x1e) / 2, -0.05, (z0e + z1e) / 2), size_f, floor_mats[0], reality=floor_mats,
           extra={"metadata/surface": surface["tile"]} if surface else None)
     solid(FLOORS, f"{name}Ceiling", ((x0e + x1e) / 2, H + 0.05, (z0e + z1e) / 2), size_f, CEIL_R[0], reality=CEIL_R)
-solid(FLOORS, "LandingFloor", (12.1, -0.05, 5.3), (1.8, 0.1, 1.6), M["landing"], extra={"metadata/surface": '&"concrete"'})
-solid(FLOORS, "LandingCeiling", (12.1, H + 0.05, 5.3), (1.8, 0.1, 1.6), M["landing_wall"])
-# Тёмный пролёт лестницы вниз: чёрная «пустота», в которую уходит площадка.
-mesh(FLOORS, "StairVoid", (12.6, 0.006, 5.3), (0.7, 0.02, 1.2), M["dark_void"])
 
 # Окна: светящееся «стекло» снаружи стены (лунный свет в REALITY, вечер в MEMORY) и рамы.
 WINDOWS = S.node("Windows", "Node3D", G)
@@ -141,9 +134,6 @@ LINA_LIGHT = room_light("LinaRoomLight", (8.7, 2.45, 2.2), 6.5, 0.25, 1.0, (1.0,
 CORRIDOR_LIGHT = room_light("CorridorLight", (5.5, 2.45, 5.3), 8.0, 0.18, 0.9)
 LIVING_LIGHT = room_light("LivingLight", (3.2, 2.45, 8.6), 7.5, 0.25, 1.1)
 KITCHEN_LIGHT = room_light("KitchenLight", (8.8, 2.45, 8.6), 6.5, 0.2, 1.0, (1.0, 0.9, 0.7))
-S.node("LandingLight", "OmniLight3D", LIGHTS, {"transform": tf((12.3, 2.3, 5.3)),
-                                               "light_color": color(0.85, 0.9, 1.0), "light_energy": "0.5",
-                                               "omni_range": "3.5"})
 
 # --- Двери ----------------------------------------------------------------------------------------
 DOORS = S.node("Doors", "Node3D")
@@ -410,10 +400,120 @@ S.node("DoorwayInner", "Marker3D", ev, {"transform": tf((7.2, 0, 3.75))})
 S.node("MusicBoxPoint", "Marker3D", ev, {"transform": tf((9.35, 0.8, 0.45))})
 
 # ================================================================================================
-# Финал: лестничная площадка за входной дверью.
+# Подъезд: площадка, марш вниз с перилами, пролёт, полуэтаж с окном. Элиас уходит вниз — в школу:
+# на площадке он говорит последнюю реплику, переход начинается сам, пока он спускается по лестнице.
 # ================================================================================================
-end = S.node("EndTrigger", "Area3D", ".", {"transform": tf((12.2, 1.0, 5.3)), "collision_layer": "0"})
-S.node("Shape", "CollisionShape3D", end, {"shape": box_shape((1.2, 2.0, 1.2))})
+import level_kit as _lk
+STAIR = S.node("Stairwell", "Node3D")
+SW = {"paint": mat("stair_paint", (0.17, 0.3, 0.25), 0.55, texture="worn_plaster_wall"),
+      "rail": mat("stair_rail", (0.1, 0.1, 0.11), 0.45, metal=0.6),
+      "hand": M["wood_dark"], "step": M["landing"], "wall": M["landing_wall"], "pit": M["dark_void"],
+      "edge": mat("stair_edge", (0.28, 0.28, 0.29), 0.5, metal=0.5)}
+SWR = (SW["wall"], SW["wall"])
+YD, YU = -1.65, 1.65                       # полуэтажи: нижний (куда идёт Элиас) и верхний
+_lk.TRIM = False
+for x0, x1, y0, y1, z0, z1 in [
+        (11.2, 18.3, -3.6, 4.4, 3.2, 3.4), (11.2, 18.3, -3.6, 4.4, 7.0, 7.2),           # север, юг
+        (18.1, 18.3, -3.6, 4.4, 3.4, 4.6), (18.1, 18.3, -3.6, 4.4, 5.8, 7.0),           # восток (окно)
+        (18.1, 18.3, -3.6, -0.85, 4.6, 5.8), (18.1, 18.3, 0.35, 4.4, 4.6, 5.8),
+        (13.15, 13.3, H, 4.4, 3.4, 7.0), (13.1, 13.3, -3.6, -0.12, 4.7, 5.7)]:          # над и под площадкой
+    wall_box(STAIR, x0, x1, y0, y1, z0, z1, reality=SWR)
+_lk.TRIM = True
+# Покраска нижней части стен (тёмно-зелёная до 1.4 м над ступенями/площадками) с тёмной полосой.
+for k, (c, sz) in enumerate([((12.2, 0.7, 3.41), (2.0, 1.4, 0.01)), ((12.2, 0.7, 6.99), (2.0, 1.4, 0.01)),
+                             ((17.3, YD + 0.7, 3.41), (1.6, 1.4, 0.01)), ((17.3, YD + 0.7, 6.99), (1.6, 1.4, 0.01)),
+                             ((18.09, YD + 0.7, 4.0), (0.01, 1.4, 1.2)), ((18.09, YD + 0.7, 6.4), (0.01, 1.4, 1.2)),
+                             ((17.3, YU + 0.7, 3.41), (1.6, 1.4, 0.01)), ((17.3, YU + 0.7, 6.99), (1.6, 1.4, 0.01))]):
+    mesh(STAIR, f"Paint{k}", c, sz, SW["paint"])
+SLOPE_PAINT = []   # наклонные полосы покраски вдоль маршей: строятся после _beam (ниже)
+# Полы, потолки, пролёт.
+solid(STAIR, "LandingFloor", (12.15, -0.05, 5.2), (2.1, 0.1, 3.6), SW["step"], extra={"metadata/surface": '&"concrete"'})
+solid(STAIR, "LandingCeiling", (12.2, H + 0.05, 5.2), (2.0, 0.1, 3.6), SW["wall"])
+solid(STAIR, "LowerLanding", (17.3, YD - 0.05, 5.2), (1.6, 0.1, 3.6), SW["step"], extra={"metadata/surface": '&"concrete"'})
+solid(STAIR, "UpperLanding", (17.3, YU - 0.1, 5.2), (1.6, 0.2, 3.6), SW["step"])
+solid(STAIR, "StairCeiling", (15.7, 4.45, 5.2), (4.8, 0.1, 3.6), SW["wall"])
+mesh(STAIR, "Pit", (14.85, -3.5, 5.2), (3.5, 0.02, 1.0), SW["pit"])
+stairs(STAIR, "FlightDown", (13.2, 0.0, 4.05), 90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"])
+stairs(STAIR, "FlightUp", (13.2, 0.0, 6.35), 90, 1.3, 11, -0.15, 0.3, SW["step"], edge=SW["edge"], collide=False)
+stairs(STAIR, "FlightBelow", (16.5, YD, 6.35), -90, 1.3, 11, 0.15, 0.3, SW["step"], edge=SW["edge"], collide=False)
+
+
+def _beam(name, a, b, size, material):
+    """Брусок от точки a до точки b (перила вдоль марша): длина по локальной Z."""
+    dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    yaw = math.degrees(math.atan2(dx, dz))
+    pitch = -math.degrees(math.atan2(dy, math.hypot(dx, dz)))
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz)
+    S.node(name, "MeshInstance3D", STAIR, {"transform": tf(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2),
+                                                           yaw, pitch),
+                                          "mesh": box_mesh((size[0], size[1], ln), material)})
+
+
+# Покраска вдоль маршей — наклонная полоса (верх идёт параллельно ступеням).
+for k, (z, dy) in enumerate(((3.405, -1.65), (6.995, 1.65))):
+    cos = 3.3 / math.hypot(3.3, 1.65)
+    _beam(f"PaintSlope{k}", (13.2, 0.55, z), (16.5, 0.55 + dy, z), (0.01, 1.7 * cos), SW["paint"])
+# Перила: поручень на стойках вдоль пролёта (марш вниз, марш вверх, площадки).
+RAILS = [((13.2, 0.0, 4.72), (16.5, YD, 4.72)), ((13.2, 0.0, 5.68), (16.5, YU, 5.68)),
+         ((13.22, 0.0, 4.72), (13.22, 0.0, 5.68)), ((16.48, YD, 4.72), (16.48, YD, 5.68)),
+         ((16.48, YU, 4.72), (16.48, YU, 5.68)), ((16.5, YD, 5.68), (13.2, YD - 1.65, 5.68))]
+for k, (a, b) in enumerate(RAILS):
+    _beam(f"Handrail{k}", (a[0], a[1] + 0.92, a[2]), (b[0], b[1] + 0.92, b[2]), (0.06, 0.05), SW["hand"])
+    _beam(f"RailBar{k}", (a[0], a[1] + 0.2, a[2]), (b[0], b[1] + 0.2, b[2]), (0.025, 0.025), SW["rail"])
+    n = max(2, int(math.dist(a, b) / 0.15))
+    for i in range(n + 1):
+        t = i / n
+        x, z = a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t
+        y = a[1] + (b[1] - a[1]) * t
+        if a[1] != b[1]:                   # на марше стойка стоит на своей ступени
+            y = a[1] + (b[1] - a[1]) * math.ceil(t * 11 - 1e-6) / 11
+        mesh(STAIR, f"Baluster{k}_{i}", (x, y + 0.46, z), (0.018, 0.92 + (a[1] + (b[1] - a[1]) * t - y), 0.018),
+             SW["rail"])
+# Невидимые ограждения: через перила в пролёт не перешагнуть и не перепрыгнуть.
+for k, (c, sz) in enumerate([((14.85, -0.1, 4.71), (3.4, 3.4, 0.06)), ((13.22, 0.8, 5.2), (0.06, 1.6, 1.0)),
+                             ((16.48, YD + 0.8, 5.2), (0.06, 1.6, 1.0)), ((14.85, YD + 0.8, 6.35), (3.4, 4.8, 1.3)),
+                             ((13.45, 1.1, 6.35), (0.5, 2.2, 1.3))]):
+    b = S.node(f"Guard{k}", "StaticBody3D", STAIR, {"transform": tf(c)})
+    S.node("Collision", "CollisionShape3D", b, {"shape": box_shape(sz)})
+# Окно полуэтажа: лунный свет / закат, рама, подоконник, батарея.
+mesh(STAIR, "WinGlass", (18.24, -0.25, 5.2), (0.02, 1.2, 1.2), M["window_r"], reality=(M["window_r"], M["window_m"]))
+for k, (c, sz) in enumerate([((18.1, -0.25, 5.2), (0.05, 1.2, 0.05)), ((18.1, -0.25, 5.2), (0.05, 0.05, 1.2)),
+                             ((18.12, -0.25, 4.62), (0.06, 1.2, 0.06)), ((18.12, -0.25, 5.78), (0.06, 1.2, 0.06))]):
+    mesh(STAIR, f"WinFrame{k}", c, sz, M["wood_dark"])
+mesh(STAIR, "WinSill", (17.98, -0.87, 5.2), (0.28, 0.05, 1.4), M["wood_dark"])
+prop(STAIR, "Radiator", (18.0, YD, 5.2), [], yaw=-90, collide=False, model="radiator")
+deco(STAIR, "SillPlant", "planter_pot_clay", (17.98, -0.845, 4.75), scale=0.8)
+deco(STAIR, "SillCan", "russian_food_cans_01", (17.98, -0.845, 5.6), yaw=30, scale=0.8)
+deco(REAL, "LowerTrash", "trashbag", (17.6, YD, 3.75), yaw=40, collide=(0.5, 0.5, 0.45))
+# Площадка: соседская дверь с ковриком, щиток, лампочка; на марше вверх — коробки и санки соседей.
+NEIGHBOR = examinable(STAIR, "NeighborDoor", (11.72, 0, 3.48), [((0, 1.05, 0.48), (0.08, 2.1, 0.9), None)],
+                      write_dialogue("apartment", "apt_neighbors", [("Элиас", "Соседи. Свет за дверью не горит уже много лет."),
+                                                                    ("Элиас", "Или мне так кажется.")]),
+                      "Постучать", yaw=90, model="door_panel")
+mesh(STAIR, "NeighborFrame", (12.2, 1.08, 3.41), (1.1, 2.2, 0.02), M["wood_dark"])
+mesh(STAIR, "NeighborMat", (12.2, 0.006, 3.85), (0.8, 0.012, 0.5), mat("door_mat", (0.25, 0.16, 0.1), 1.0))
+mesh(STAIR, "ElbaMat", (11.65, 0.006, 5.3), (0.5, 0.012, 0.8), mat("door_mat", (0.25, 0.16, 0.1), 1.0))
+deco(STAIR, "Panel", "utility_box_01", (12.95, 1.35, 6.98), yaw=180, scale=0.8)
+deco(STAIR, "UpBoxes", "cardboard_box_01", (13.36, 0.15, 6.05), yaw=8, scale=0.8)
+deco(STAIR, "UpBoxes2", "cardboard_box_01", (13.66, 0.3, 6.6), yaw=-20, scale=0.75)
+deco(STAIR, "UpCrate", "wooden_crate_01", (13.97, 0.45, 6.15), yaw=14, scale=0.6)
+deco(STAIR, "OldSuitcase", "vintage_suitcase", (11.6, 0.0, 6.7), yaw=95)
+S.node("BulbWire", "MeshInstance3D", STAIR, {"transform": tf((12.2, H - 0.12, 5.2)),
+                                              "mesh": box_mesh((0.01, 0.24, 0.01), SW["rail"])})
+S.node("Bulb", "MeshInstance3D", STAIR, {"transform": tf((12.2, H - 0.28, 5.2)), "mesh": S.sub(
+    "SphereMesh", {"radius": "0.045", "height": "0.09", "material": mat("bulb", (1.0, 0.85, 0.6), 1.0,
+                                                                        emission=(1.0, 0.8, 0.5), energy=3.0)})})
+S.node("LandingLight", "OmniLight3D", LIGHTS, {"transform": tf((12.2, H - 0.4, 5.2)),
+                                               "light_color": color(1.0, 0.82, 0.6), "light_energy": "0.9",
+                                               "omni_range": "6.0", "shadow_enabled": "true"})
+S.node("WindowLight", "OmniLight3D", LIGHTS, {"transform": tf((17.5, -0.2, 5.2)),
+                                              "light_color": color(0.6, 0.7, 0.95), "light_energy": "0.6",
+                                              "omni_range": "5.5"})
+# Зоны: на площадке — последняя реплика, на марше вниз — переход (Элиас идёт дальше, экран лишь моргает).
+leave = S.node("LeaveTrigger", "Area3D", ".", {"transform": tf((12.3, 1.0, 5.2)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", leave, {"shape": box_shape((1.6, 2.0, 3.4))})
+end = S.node("EndTrigger", "Area3D", ".", {"transform": tf((16.6, -0.6, 4.05)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", end, {"shape": box_shape((3.0, 2.6, 1.3))})
 
 # ================================================================================================
 # Декорации: модели Poly Haven (CC0, assets/models/polyhaven/CREDITS.md). Следы жизни в квартире.
@@ -449,6 +549,7 @@ deco(DECO, "Boots", "rubber_boots", (8.75, 0, 5.78), yaw=180, scale=0.75)
 
 # Подключения сигналов.
 S.nodes.append('[connection signal="body_entered" from="EndTrigger" to="." method="_on_end_trigger_body_entered"]')
+S.nodes.append('[connection signal="body_entered" from="LeaveTrigger" to="." method="_on_leave_trigger_body_entered"]')
 
 # sound_source для радио и путь до двери спальни для «хлопка» задаются через NodePath.
 for i, n in enumerate(S.nodes):

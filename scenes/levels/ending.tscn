@@ -1,4 +1,4 @@
-[gd_scene load_steps=237 format=3]
+[gd_scene load_steps=428 format=3]
 
 [ext_resource type="Script" path="res://scripts/reality/reality_visibility.gd" id="1_reality_visibili"]
 [ext_resource type="Script" path="res://scripts/reality/reality_material.gd" id="2_reality_material"]
@@ -157,6 +157,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/furniture/sq_clock_gear_2.glb" id="155_sq_clock_gear_2"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/sq_planter.glb" id="156_sq_planter"]
 [ext_resource type="PackedScene" path="res://assets/models/furniture/ar_capsule_broken.glb" id="157_ar_capsule_broke"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/family_photo_restored.jpg" id="158_family_photo_res"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/class_photo_full.jpg" id="159_class_photo_full"]
+[ext_resource type="Texture2D" path="res://assets/textures/pictures/drawing_school_car.png" id="160_drawing_school_c"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -482,6 +485,912 @@ emission_energy_multiplier = 1.2
 [sub_resource type="QuadMesh" id="QuadMesh_79"]
 material = SubResource("StandardMaterial3D_78")
 size = Vector2(0.6, 0.38)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.75, 0.9, 1.0, 0.35)
+metallic = 0.6
+roughness = 0.05
+emission_enabled = true
+emission = Color(0.45, 0.7, 1.0, 1)
+emission_energy_multiplier = 1.1
+rim_enabled = true
+rim = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81"]
+shading_mode = 0
+albedo_color = Color(0.7, 0.9, 1.0, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_82"]
+left_to_right = 0.7018
+size = Vector3(0.7664, 0.7796, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_83"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("158_family_photo_res")
+albedo_color = Color(1, 1, 1, 0.85)
+roughness = 0.1
+emission_enabled = true
+emission_texture = ExtResource("158_family_photo_res")
+emission_energy_multiplier = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_84"]
+left_to_right = 0.7109
+size = Vector3(1.1582, 1.7816, 0.012)
+material = SubResource("StandardMaterial3D_83")
+
+[sub_resource type="PrismMesh" id="PrismMesh_85"]
+left_to_right = 0.7756
+size = Vector3(1.5629, 1.5379, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_86"]
+left_to_right = 0.6847
+size = Vector3(1.5501, 2.1634, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("143_drawing_papa_lin")
+albedo_color = Color(1, 1, 1, 0.85)
+roughness = 0.1
+emission_enabled = true
+emission_texture = ExtResource("143_drawing_papa_lin")
+emission_energy_multiplier = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_88"]
+left_to_right = 0.4963
+size = Vector3(1.5992, 1.7017, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_89"]
+left_to_right = 0.5741
+size = Vector3(1.6776, 2.4346, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_90"]
+left_to_right = 0.2915
+size = Vector3(1.3721, 1.2487, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_91"]
+left_to_right = 0.5242
+size = Vector3(1.5044, 2.1377, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_92"]
+left_to_right = 0.7112
+size = Vector3(0.8246, 1.1686, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_93"]
+left_to_right = 0.7639
+size = Vector3(0.9099, 1.1975, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_94"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("144_drawing_lina_hou")
+albedo_color = Color(1, 1, 1, 0.85)
+roughness = 0.1
+emission_enabled = true
+emission_texture = ExtResource("144_drawing_lina_hou")
+emission_energy_multiplier = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_95"]
+left_to_right = 0.5042
+size = Vector3(1.2836, 1.4599, 0.012)
+material = SubResource("StandardMaterial3D_94")
+
+[sub_resource type="PrismMesh" id="PrismMesh_96"]
+left_to_right = 0.747
+size = Vector3(0.6292, 0.5779, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_97"]
+left_to_right = 0.6246
+size = Vector3(1.063, 1.0206, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_98"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("159_class_photo_full")
+albedo_color = Color(1, 1, 1, 0.85)
+roughness = 0.1
+emission_enabled = true
+emission_texture = ExtResource("159_class_photo_full")
+emission_energy_multiplier = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_99"]
+left_to_right = 0.5851
+size = Vector3(1.0115, 1.5951, 0.012)
+material = SubResource("StandardMaterial3D_98")
+
+[sub_resource type="PrismMesh" id="PrismMesh_100"]
+left_to_right = 0.205
+size = Vector3(1.0748, 1.0348, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_101"]
+left_to_right = 0.3135
+size = Vector3(0.8043, 1.0291, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_102"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("160_drawing_school_c")
+albedo_color = Color(1, 1, 1, 0.85)
+roughness = 0.1
+emission_enabled = true
+emission_texture = ExtResource("160_drawing_school_c")
+emission_energy_multiplier = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_103"]
+left_to_right = 0.4698
+size = Vector3(1.4506, 1.5212, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_104"]
+left_to_right = 0.8547
+size = Vector3(0.8297, 1.0048, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_105"]
+left_to_right = 0.2334
+size = Vector3(0.7504, 0.7679, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_106"]
+left_to_right = 0.3851
+size = Vector3(1.199, 1.1543, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_107"]
+left_to_right = 0.6704
+size = Vector3(1.2575, 1.1555, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_108"]
+left_to_right = 0.1861
+size = Vector3(1.4276, 1.4572, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_109"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("128_family_photo_tor")
+albedo_color = Color(1, 1, 1, 0.85)
+roughness = 0.1
+emission_enabled = true
+emission_texture = ExtResource("128_family_photo_tor")
+emission_energy_multiplier = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_110"]
+left_to_right = 0.7777
+size = Vector3(1.4935, 1.9996, 0.012)
+material = SubResource("StandardMaterial3D_109")
+
+[sub_resource type="PrismMesh" id="PrismMesh_111"]
+left_to_right = 0.1908
+size = Vector3(1.6937, 2.506, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_112"]
+left_to_right = 0.6709
+size = Vector3(1.2169, 1.5658, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_113"]
+left_to_right = 0.5572
+size = Vector3(1.4051, 2.0525, 0.012)
+material = SubResource("StandardMaterial3D_83")
+
+[sub_resource type="PrismMesh" id="PrismMesh_114"]
+left_to_right = 0.8814
+size = Vector3(0.9098, 1.2238, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_115"]
+left_to_right = 0.7704
+size = Vector3(1.3241, 1.7634, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_116"]
+left_to_right = 0.1324
+size = Vector3(1.6335, 1.9219, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_117"]
+left_to_right = 0.643
+size = Vector3(0.5865, 0.6609, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_118"]
+left_to_right = 0.571
+size = Vector3(1.5576, 1.9697, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_119"]
+left_to_right = 0.8647
+size = Vector3(1.513, 1.7087, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_120"]
+left_to_right = 0.6018
+size = Vector3(1.2348, 1.8921, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_121"]
+left_to_right = 0.4857
+size = Vector3(0.8586, 1.1654, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_122"]
+left_to_right = 0.6777
+size = Vector3(1.3641, 1.9102, 0.012)
+material = SubResource("StandardMaterial3D_94")
+
+[sub_resource type="PrismMesh" id="PrismMesh_123"]
+left_to_right = 0.7303
+size = Vector3(1.124, 1.5111, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_124"]
+left_to_right = 0.6606
+size = Vector3(0.5274, 0.7936, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_125"]
+left_to_right = 0.5431
+size = Vector3(0.9985, 1.257, 0.012)
+material = SubResource("StandardMaterial3D_98")
+
+[sub_resource type="PrismMesh" id="PrismMesh_126"]
+left_to_right = 0.7329
+size = Vector3(1.4562, 1.797, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_127"]
+left_to_right = 0.5868
+size = Vector3(1.3223, 2.0847, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_128"]
+left_to_right = 0.1666
+size = Vector3(1.6248, 1.6378, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_129"]
+left_to_right = 0.2768
+size = Vector3(1.2021, 1.4021, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_130"]
+left_to_right = 0.3219
+size = Vector3(1.4987, 1.6379, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_131"]
+left_to_right = 0.3967
+size = Vector3(1.2142, 1.4488, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_132"]
+left_to_right = 0.4893
+size = Vector3(0.5113, 0.6261, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_133"]
+left_to_right = 0.8711
+size = Vector3(1.5298, 2.1851, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_134"]
+left_to_right = 0.7241
+size = Vector3(1.6953, 1.7098, 0.012)
+material = SubResource("StandardMaterial3D_109")
+
+[sub_resource type="PrismMesh" id="PrismMesh_135"]
+left_to_right = 0.1978
+size = Vector3(1.3878, 1.372, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_136"]
+left_to_right = 0.7284
+size = Vector3(0.8796, 1.1709, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_137"]
+left_to_right = 0.8167
+size = Vector3(1.3774, 1.4786, 0.012)
+material = SubResource("StandardMaterial3D_83")
+
+[sub_resource type="PrismMesh" id="PrismMesh_138"]
+left_to_right = 0.2051
+size = Vector3(1.1979, 1.3, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_139"]
+left_to_right = 0.6952
+size = Vector3(0.9446, 1.0987, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_140"]
+left_to_right = 0.1457
+size = Vector3(1.0287, 0.9381, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_141"]
+left_to_right = 0.6906
+size = Vector3(0.9447, 0.9911, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_142"]
+left_to_right = 0.7747
+size = Vector3(1.141, 1.1648, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_143"]
+left_to_right = 0.3355
+size = Vector3(1.4706, 2.09, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_144"]
+left_to_right = 0.8843
+size = Vector3(0.9481, 1.2506, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_145"]
+left_to_right = 0.4839
+size = Vector3(1.0471, 1.6193, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_146"]
+left_to_right = 0.379
+size = Vector3(1.5831, 2.0543, 0.012)
+material = SubResource("StandardMaterial3D_94")
+
+[sub_resource type="PrismMesh" id="PrismMesh_147"]
+left_to_right = 0.7888
+size = Vector3(0.9795, 1.2779, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_148"]
+left_to_right = 0.7576
+size = Vector3(1.466, 2.3058, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_149"]
+left_to_right = 0.3227
+size = Vector3(1.0733, 1.1791, 0.012)
+material = SubResource("StandardMaterial3D_98")
+
+[sub_resource type="PrismMesh" id="PrismMesh_150"]
+left_to_right = 0.5414
+size = Vector3(0.5951, 0.8623, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_151"]
+left_to_right = 0.1827
+size = Vector3(1.1943, 1.399, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_152"]
+left_to_right = 0.639
+size = Vector3(0.9145, 1.4512, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_153"]
+left_to_right = 0.8111
+size = Vector3(1.4332, 2.0338, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_154"]
+left_to_right = 0.7453
+size = Vector3(1.1203, 1.0886, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_155"]
+left_to_right = 0.338
+size = Vector3(1.671, 2.1901, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_156"]
+left_to_right = 0.3357
+size = Vector3(0.6929, 0.7518, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_157"]
+left_to_right = 0.8897
+size = Vector3(1.0824, 1.6323, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_158"]
+left_to_right = 0.6035
+size = Vector3(1.5511, 2.4377, 0.012)
+material = SubResource("StandardMaterial3D_109")
+
+[sub_resource type="PrismMesh" id="PrismMesh_159"]
+left_to_right = 0.5499
+size = Vector3(1.2374, 1.1375, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_160"]
+left_to_right = 0.8343
+size = Vector3(0.8502, 1.3249, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_161"]
+left_to_right = 0.3424
+size = Vector3(1.0848, 1.6117, 0.012)
+material = SubResource("StandardMaterial3D_83")
+
+[sub_resource type="PrismMesh" id="PrismMesh_162"]
+left_to_right = 0.5813
+size = Vector3(1.6628, 1.659, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_163"]
+left_to_right = 0.3884
+size = Vector3(1.2187, 1.4952, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_164"]
+left_to_right = 0.5201
+size = Vector3(0.9667, 1.264, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_165"]
+left_to_right = 0.1267
+size = Vector3(1.5363, 1.493, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_166"]
+left_to_right = 0.1393
+size = Vector3(0.9155, 0.9259, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_167"]
+left_to_right = 0.7017
+size = Vector3(1.3976, 1.6061, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_168"]
+left_to_right = 0.1293
+size = Vector3(1.1245, 1.422, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_169"]
+left_to_right = 0.5203
+size = Vector3(1.0192, 1.272, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_170"]
+left_to_right = 0.417
+size = Vector3(1.3392, 1.5107, 0.012)
+material = SubResource("StandardMaterial3D_94")
+
+[sub_resource type="PrismMesh" id="PrismMesh_171"]
+left_to_right = 0.5392
+size = Vector3(1.0958, 1.7444, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_172"]
+left_to_right = 0.7234
+size = Vector3(0.7258, 0.9537, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_173"]
+left_to_right = 0.8367
+size = Vector3(1.2397, 1.6878, 0.012)
+material = SubResource("StandardMaterial3D_98")
+
+[sub_resource type="PrismMesh" id="PrismMesh_174"]
+left_to_right = 0.3828
+size = Vector3(0.8847, 1.3747, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_175"]
+left_to_right = 0.2297
+size = Vector3(1.5094, 1.7855, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_176"]
+left_to_right = 0.8719
+size = Vector3(1.3468, 2.0458, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_177"]
+left_to_right = 0.225
+size = Vector3(0.747, 0.9047, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_178"]
+left_to_right = 0.4336
+size = Vector3(1.4017, 1.9161, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_179"]
+left_to_right = 0.3161
+size = Vector3(1.4563, 1.5763, 0.012)
+material = SubResource("StandardMaterial3D_102")
+
+[sub_resource type="PrismMesh" id="PrismMesh_180"]
+left_to_right = 0.8936
+size = Vector3(0.793, 1.082, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_181"]
+left_to_right = 0.2344
+size = Vector3(1.4059, 1.8038, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_182"]
+left_to_right = 0.6112
+size = Vector3(1.4024, 2.2168, 0.012)
+material = SubResource("StandardMaterial3D_109")
+
+[sub_resource type="PrismMesh" id="PrismMesh_183"]
+left_to_right = 0.3859
+size = Vector3(1.1499, 1.5579, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_184"]
+left_to_right = 0.3344
+size = Vector3(1.3707, 1.6886, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_185"]
+left_to_right = 0.5025
+size = Vector3(1.1549, 1.2221, 0.012)
+material = SubResource("StandardMaterial3D_83")
+
+[sub_resource type="PrismMesh" id="PrismMesh_186"]
+left_to_right = 0.5483
+size = Vector3(0.5483, 0.8471, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_187"]
+left_to_right = 0.3322
+size = Vector3(1.7153, 1.7984, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_188"]
+left_to_right = 0.5021
+size = Vector3(1.0388, 1.0591, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_189"]
+left_to_right = 0.4908
+size = Vector3(0.5294, 0.6549, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_190"]
+left_to_right = 0.7988
+size = Vector3(0.6266, 0.6821, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_191"]
+left_to_right = 0.3262
+size = Vector3(1.5779, 2.279, 0.012)
+material = SubResource("StandardMaterial3D_87")
+
+[sub_resource type="PrismMesh" id="PrismMesh_192"]
+left_to_right = 0.2529
+size = Vector3(0.9183, 0.8545, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_193"]
+left_to_right = 0.2763
+size = Vector3(1.4456, 2.1212, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_194"]
+left_to_right = 0.558
+size = Vector3(1.0068, 1.3687, 0.012)
+material = SubResource("StandardMaterial3D_94")
+
+[sub_resource type="PrismMesh" id="PrismMesh_195"]
+left_to_right = 0.2573
+size = Vector3(0.779, 0.8304, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_196"]
+left_to_right = 0.6749
+size = Vector3(0.845, 0.8067, 0.012)
+material = SubResource("StandardMaterial3D_80")
+
+[sub_resource type="PrismMesh" id="PrismMesh_197"]
+left_to_right = 0.8388
+size = Vector3(1.1063, 1.6072, 0.012)
+material = SubResource("StandardMaterial3D_98")
+
+[sub_resource type="PrismMesh" id="PrismMesh_198"]
+size = Vector3(0.1555, 0.1926, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_199"]
+size = Vector3(0.0754, 0.0845, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_200"]
+size = Vector3(0.1231, 0.1628, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_201"]
+size = Vector3(0.0914, 0.1529, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_202"]
+size = Vector3(0.1549, 0.0818, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_203"]
+size = Vector3(0.1498, 0.1249, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_204"]
+size = Vector3(0.0848, 0.138, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_205"]
+size = Vector3(0.0843, 0.1702, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_206"]
+size = Vector3(0.1246, 0.1324, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_207"]
+size = Vector3(0.0601, 0.1391, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_208"]
+size = Vector3(0.0786, 0.1827, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_209"]
+size = Vector3(0.0947, 0.0859, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_210"]
+size = Vector3(0.114, 0.1732, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_211"]
+size = Vector3(0.08, 0.1435, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_212"]
+size = Vector3(0.0613, 0.1751, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_213"]
+size = Vector3(0.1416, 0.1526, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_214"]
+size = Vector3(0.1036, 0.1875, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_215"]
+size = Vector3(0.1369, 0.09, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_216"]
+size = Vector3(0.1475, 0.1118, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_217"]
+size = Vector3(0.1466, 0.0805, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_218"]
+size = Vector3(0.0829, 0.1497, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_219"]
+size = Vector3(0.0688, 0.1785, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_220"]
+size = Vector3(0.0793, 0.1886, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_221"]
+size = Vector3(0.0726, 0.1802, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_222"]
+size = Vector3(0.1135, 0.1522, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_223"]
+size = Vector3(0.1288, 0.1477, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_224"]
+size = Vector3(0.1191, 0.1042, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_225"]
+size = Vector3(0.1304, 0.1156, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_226"]
+size = Vector3(0.111, 0.1552, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_227"]
+size = Vector3(0.1112, 0.1961, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_228"]
+size = Vector3(0.1395, 0.1662, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_229"]
+size = Vector3(0.1545, 0.156, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_230"]
+size = Vector3(0.1599, 0.17, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_231"]
+size = Vector3(0.0698, 0.0905, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_232"]
+size = Vector3(0.1453, 0.0958, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_233"]
+size = Vector3(0.0957, 0.136, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_234"]
+size = Vector3(0.1567, 0.1992, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_235"]
+size = Vector3(0.115, 0.1047, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_236"]
+size = Vector3(0.0714, 0.0822, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_237"]
+size = Vector3(0.1044, 0.1158, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_238"]
+size = Vector3(0.1035, 0.1046, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_239"]
+size = Vector3(0.1107, 0.1026, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_240"]
+size = Vector3(0.1413, 0.1942, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_241"]
+size = Vector3(0.1562, 0.1618, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_242"]
+size = Vector3(0.1511, 0.0909, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_243"]
+size = Vector3(0.1252, 0.0802, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_244"]
+size = Vector3(0.1364, 0.1091, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_245"]
+size = Vector3(0.1512, 0.1929, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_246"]
+size = Vector3(0.1031, 0.106, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_247"]
+size = Vector3(0.0851, 0.1008, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_248"]
+size = Vector3(0.0971, 0.1265, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_249"]
+size = Vector3(0.0979, 0.1823, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_250"]
+size = Vector3(0.1136, 0.1289, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_251"]
+size = Vector3(0.1484, 0.1912, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_252"]
+size = Vector3(0.0753, 0.1917, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_253"]
+size = Vector3(0.0655, 0.149, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_254"]
+size = Vector3(0.1213, 0.1576, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_255"]
+size = Vector3(0.1289, 0.1851, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_256"]
+size = Vector3(0.1363, 0.1004, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_257"]
+size = Vector3(0.1038, 0.0955, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_258"]
+size = Vector3(0.0955, 0.1621, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_259"]
+size = Vector3(0.126, 0.1229, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_260"]
+size = Vector3(0.1193, 0.1602, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_261"]
+size = Vector3(0.134, 0.1592, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_262"]
+size = Vector3(0.0657, 0.0953, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_263"]
+size = Vector3(0.1086, 0.1649, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_264"]
+size = Vector3(0.0776, 0.1009, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_265"]
+size = Vector3(0.1068, 0.1094, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_266"]
+size = Vector3(0.1312, 0.1198, 0.01)
+material = SubResource("StandardMaterial3D_81")
+
+[sub_resource type="PrismMesh" id="PrismMesh_267"]
+size = Vector3(0.1319, 0.1016, 0.01)
+material = SubResource("StandardMaterial3D_81")
 
 [node name="Ending" type="Node3D" node_paths=PackedStringArray("game_ui", "hollow", "lina_choice", "console_choice", "islands", "core_lights", "night_light")]
 script = ExtResource("69_ending")
@@ -2110,3 +3019,1805 @@ script = ExtResource("73_drift")
 seed = 9
 
 [node name="Model" parent="Debris/Drift9" instance=ExtResource("157_ar_capsule_broke")]
+
+[node name="Shards" type="Node3D" parent="."]
+
+[node name="Shard0" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5653, -0.2863, 0.7736, 0, 0.9379, 0.347, -0.8249, 0.1962, -0.5301, 19.3162, -3.3971, -24.1809)
+script = ExtResource("73_drift")
+seed = 20
+bob_height = 0.1502
+spin_speed = 8.6628
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard0"]
+mesh = SubResource("PrismMesh_82")
+
+[node name="Shard1" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.7794, 0.3411, 0.5255, 0, 0.8387, -0.5445, -0.6265, -0.4244, -0.6537, 0.4593, 5.1869, -32.1179)
+script = ExtResource("73_drift")
+seed = 21
+bob_height = 0.2692
+spin_speed = 4.2853
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard1"]
+mesh = SubResource("PrismMesh_84")
+
+[node name="Shard2" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1058, 0.0805, 0.9911, 0, 0.9967, -0.0809, -0.9944, -0.0086, -0.1055, 19.6799, 6.4971, -14.8872)
+script = ExtResource("73_drift")
+seed = 22
+bob_height = 0.3864
+spin_speed = 5.6875
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard2"]
+mesh = SubResource("PrismMesh_85")
+
+[node name="Shard3" type="Node3D" parent="Shards"]
+transform = Transform3D(0.7379, -0.003, -0.6749, 0, 1, -0.0044, 0.6749, 0.0032, 0.7379, -11.0628, -3.0417, -33.1228)
+script = ExtResource("73_drift")
+seed = 23
+bob_height = 0.3059
+spin_speed = 8.5973
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard3"]
+mesh = SubResource("PrismMesh_86")
+
+[node name="Shard4" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9449, -0.2339, -0.229, 0, 0.6996, -0.7145, 0.3274, 0.6751, 0.6611, -11.1884, -1.3417, -37.8755)
+script = ExtResource("73_drift")
+seed = 24
+bob_height = 0.3361
+spin_speed = 3.5352
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard4"]
+mesh = SubResource("PrismMesh_88")
+
+[node name="Shard5" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9046, 0.2799, -0.3214, 0, 0.7541, 0.6567, 0.4262, 0.5941, -0.6822, 1.5285, -2.2254, 4.036)
+script = ExtResource("73_drift")
+seed = 25
+bob_height = 0.3215
+spin_speed = 8.7502
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard5"]
+mesh = SubResource("PrismMesh_89")
+
+[node name="Shard6" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5711, -0.3106, 0.7599, 0, 0.9257, 0.3783, -0.8209, -0.2161, 0.5286, 23.164, -0.4629, -21.7039)
+script = ExtResource("73_drift")
+seed = 26
+bob_height = 0.1811
+spin_speed = 4.7163
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard6"]
+mesh = SubResource("PrismMesh_90")
+
+[node name="Shard7" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3973, -0.2701, 0.877, 0, 0.9557, 0.2943, -0.9177, -0.1169, 0.3797, -14.2443, 3.4147, -17.9406)
+script = ExtResource("73_drift")
+seed = 27
+bob_height = 0.3046
+spin_speed = 6.6764
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard7"]
+mesh = SubResource("PrismMesh_91")
+
+[node name="Shard8" type="Node3D" parent="Shards"]
+transform = Transform3D(0.8239, -0.4507, 0.3436, 0, 0.6063, 0.7952, -0.5667, -0.6552, 0.4995, 10.4063, 1.8919, -1.4686)
+script = ExtResource("73_drift")
+seed = 28
+bob_height = 0.229
+spin_speed = 4.3785
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard8"]
+mesh = SubResource("PrismMesh_92")
+
+[node name="Shard9" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.4187, -0.7503, -0.5117, 0, 0.5634, -0.8262, 0.9081, -0.3459, -0.2359, 0.8901, 5.1863, -16.5807)
+script = ExtResource("73_drift")
+seed = 29
+bob_height = 0.3383
+spin_speed = 7.1227
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard9"]
+mesh = SubResource("PrismMesh_93")
+
+[node name="Shard10" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3531, 0.2006, -0.9138, 0, 0.9768, 0.2144, 0.9356, 0.0757, -0.3449, -7.9235, 4.8648, -38.3516)
+script = ExtResource("73_drift")
+seed = 30
+bob_height = 0.2147
+spin_speed = 6.0376
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard10"]
+mesh = SubResource("PrismMesh_95")
+
+[node name="Shard11" type="Node3D" parent="Shards"]
+transform = Transform3D(0.4355, 0.2862, -0.8535, 0, 0.9481, 0.3179, 0.9002, -0.1385, 0.4129, -3.4025, 5.3775, -23.4382)
+script = ExtResource("73_drift")
+seed = 31
+bob_height = 0.252
+spin_speed = 4.2866
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard11"]
+mesh = SubResource("PrismMesh_96")
+
+[node name="Shard12" type="Node3D" parent="Shards"]
+transform = Transform3D(0.1495, -0.1421, 0.9785, 0, 0.9896, 0.1437, -0.9888, -0.0215, 0.1479, 12.7203, 3.1953, 3.3378)
+script = ExtResource("73_drift")
+seed = 32
+bob_height = 0.3342
+spin_speed = 6.664
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard12"]
+mesh = SubResource("PrismMesh_97")
+
+[node name="Shard13" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.961, -0.174, 0.2148, 0, 0.777, 0.6295, -0.2764, 0.605, -0.7467, 16.2706, 0.9272, -36.4051)
+script = ExtResource("73_drift")
+seed = 33
+bob_height = 0.1496
+spin_speed = 5.4184
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard13"]
+mesh = SubResource("PrismMesh_99")
+
+[node name="Shard14" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.952, -0.2484, -0.1788, 0, 0.5843, -0.8115, 0.3061, -0.7726, -0.5563, -9.7609, 4.4224, 3.7569)
+script = ExtResource("73_drift")
+seed = 34
+bob_height = 0.2827
+spin_speed = 6.5063
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard14"]
+mesh = SubResource("PrismMesh_100")
+
+[node name="Shard15" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0399, -0.0199, -0.999, 0, 0.9998, -0.0199, 0.9992, 0.0008, 0.0399, 11.0309, 5.5693, -34.6259)
+script = ExtResource("73_drift")
+seed = 35
+bob_height = 0.1203
+spin_speed = 4.9774
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard15"]
+mesh = SubResource("PrismMesh_101")
+
+[node name="Shard16" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9889, -0.122, 0.0845, 0, 0.5694, 0.822, -0.1484, 0.8129, -0.5631, 16.8472, -3.4171, -31.2957)
+script = ExtResource("73_drift")
+seed = 36
+bob_height = 0.35
+spin_speed = 6.6899
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard16"]
+mesh = SubResource("PrismMesh_103")
+
+[node name="Shard17" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8695, -0.1383, -0.4742, 0, 0.96, -0.28, 0.494, -0.2435, -0.8347, -15.6991, 0.2072, -27.3555)
+script = ExtResource("73_drift")
+seed = 37
+bob_height = 0.3517
+spin_speed = 7.9876
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard17"]
+mesh = SubResource("PrismMesh_104")
+
+[node name="Shard18" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9914, 0.0621, 0.1155, 0, 0.8807, -0.4736, -0.1311, 0.4695, 0.8731, 6.8872, 5.4948, -17.8034)
+script = ExtResource("73_drift")
+seed = 38
+bob_height = 0.3383
+spin_speed = 7.4518
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard18"]
+mesh = SubResource("PrismMesh_105")
+
+[node name="Shard19" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9697, 0.0907, 0.227, 0, 0.9287, -0.3708, -0.2445, 0.3596, 0.9005, -15.5125, 7.4679, -13.7347)
+script = ExtResource("73_drift")
+seed = 39
+bob_height = 0.1828
+spin_speed = 3.8002
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard19"]
+mesh = SubResource("PrismMesh_106")
+
+[node name="Shard20" type="Node3D" parent="Shards"]
+transform = Transform3D(0.8222, 0.2532, -0.5098, 0, 0.8956, 0.4449, 0.5692, -0.3658, 0.7364, 8.0172, -0.9588, -0.9682)
+script = ExtResource("73_drift")
+seed = 40
+bob_height = 0.1654
+spin_speed = 7.7483
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard20"]
+mesh = SubResource("PrismMesh_107")
+
+[node name="Shard21" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8054, 0.5064, -0.3082, 0, 0.5199, 0.8543, 0.5928, 0.688, -0.4187, 0.822, 3.866, -13.906)
+script = ExtResource("73_drift")
+seed = 41
+bob_height = 0.2363
+spin_speed = 6.6178
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard21"]
+mesh = SubResource("PrismMesh_108")
+
+[node name="Shard22" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5011, 0.1068, 0.8588, 0, 0.9924, -0.1234, -0.8654, -0.0618, -0.4972, 15.6125, -2.4825, -30.4645)
+script = ExtResource("73_drift")
+seed = 42
+bob_height = 0.1545
+spin_speed = 3.9315
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard22"]
+mesh = SubResource("PrismMesh_110")
+
+[node name="Shard23" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9195, -0.2277, 0.3203, 0, 0.815, 0.5795, -0.393, -0.5329, 0.7494, 21.3987, -1.8685, -10.5406)
+script = ExtResource("73_drift")
+seed = 43
+bob_height = 0.2407
+spin_speed = 6.4708
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard23"]
+mesh = SubResource("PrismMesh_111")
+
+[node name="Shard24" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.2213, -0.0077, 0.9752, 0, 1, 0.0079, -0.9752, 0.0018, -0.2213, 23.7045, 2.6193, -30.1866)
+script = ExtResource("73_drift")
+seed = 44
+bob_height = 0.274
+spin_speed = 8.1298
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard24"]
+mesh = SubResource("PrismMesh_112")
+
+[node name="Shard25" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0304, 0.0515, -0.9982, 0, 0.9987, 0.0515, 0.9995, -0.0016, 0.0304, 3.3288, -2.7093, -11.0879)
+script = ExtResource("73_drift")
+seed = 45
+bob_height = 0.3359
+spin_speed = 8.6904
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard25"]
+mesh = SubResource("PrismMesh_113")
+
+[node name="Shard26" type="Node3D" parent="Shards"]
+transform = Transform3D(0.7705, -0.1848, 0.61, 0, 0.957, 0.29, -0.6374, -0.2234, 0.7374, 15.2254, 7.0578, -38.4838)
+script = ExtResource("73_drift")
+seed = 46
+bob_height = 0.1727
+spin_speed = 4.5484
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard26"]
+mesh = SubResource("PrismMesh_114")
+
+[node name="Shard27" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9845, 0.0463, 0.1694, 0, 0.9647, -0.2634, -0.1756, -0.2593, -0.9497, 10.4329, 6.9469, 6.4578)
+script = ExtResource("73_drift")
+seed = 47
+bob_height = 0.1209
+spin_speed = 3.1307
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard27"]
+mesh = SubResource("PrismMesh_115")
+
+[node name="Shard28" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5074, 0.1332, -0.8513, 0, 0.988, 0.1546, 0.8617, 0.0785, -0.5013, 22.4657, -3.9859, -39.7178)
+script = ExtResource("73_drift")
+seed = 48
+bob_height = 0.3142
+spin_speed = 7.0192
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard28"]
+mesh = SubResource("PrismMesh_116")
+
+[node name="Shard29" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.0387, 0.1948, 0.9801, 0, 0.9808, -0.195, -0.9993, -0.0075, -0.038, -6.5964, -1.3925, 3.6041)
+script = ExtResource("73_drift")
+seed = 49
+bob_height = 0.1877
+spin_speed = 5.5462
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard29"]
+mesh = SubResource("PrismMesh_117")
+
+[node name="Shard30" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5183, 0.3485, 0.781, 0, 0.9132, -0.4075, -0.8552, 0.2112, 0.4733, 16.3896, 4.0694, -31.0901)
+script = ExtResource("73_drift")
+seed = 50
+bob_height = 0.2595
+spin_speed = 4.4407
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard30"]
+mesh = SubResource("PrismMesh_118")
+
+[node name="Shard31" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8834, 0.3788, -0.2758, 0, 0.5886, 0.8084, 0.4686, 0.7142, -0.52, 18.16, 4.7936, -4.3394)
+script = ExtResource("73_drift")
+seed = 51
+bob_height = 0.2818
+spin_speed = 5.1539
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard31"]
+mesh = SubResource("PrismMesh_119")
+
+[node name="Shard32" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3664, -0.3243, 0.8721, 0, 0.9373, 0.3486, -0.9304, -0.1277, 0.3434, 17.8163, -1.8727, -8.5361)
+script = ExtResource("73_drift")
+seed = 52
+bob_height = 0.1263
+spin_speed = 3.4227
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard32"]
+mesh = SubResource("PrismMesh_120")
+
+[node name="Shard33" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.6597, 0.6208, -0.4236, 0, 0.5636, 0.826, 0.7515, 0.5449, -0.3718, -14.6541, -2.3503, -22.5234)
+script = ExtResource("73_drift")
+seed = 53
+bob_height = 0.2765
+spin_speed = 4.1628
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard33"]
+mesh = SubResource("PrismMesh_121")
+
+[node name="Shard34" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8585, -0.2286, 0.4591, 0, 0.8952, 0.4458, -0.5128, 0.3827, -0.7685, -1.822, 5.5055, -16.6775)
+script = ExtResource("73_drift")
+seed = 54
+bob_height = 0.383
+spin_speed = 5.5023
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard34"]
+mesh = SubResource("PrismMesh_122")
+
+[node name="Shard35" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5134, 0.6864, 0.5151, 0, 0.6003, -0.7998, -0.8582, -0.4106, -0.3082, 21.1003, 1.9805, -36.7798)
+script = ExtResource("73_drift")
+seed = 55
+bob_height = 0.3708
+spin_speed = 4.6726
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard35"]
+mesh = SubResource("PrismMesh_123")
+
+[node name="Shard36" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5988, 0.4857, -0.6368, 0, 0.7951, 0.6065, 0.8009, -0.3632, 0.4761, 21.7451, 3.0279, -1.7027)
+script = ExtResource("73_drift")
+seed = 56
+bob_height = 0.3412
+spin_speed = 8.8287
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard36"]
+mesh = SubResource("PrismMesh_124")
+
+[node name="Shard37" type="Node3D" parent="Shards"]
+transform = Transform3D(0.84, 0.0913, 0.5348, 0, 0.9857, -0.1683, -0.5426, 0.1414, 0.828, -11.599, -0.8864, -18.8736)
+script = ExtResource("73_drift")
+seed = 57
+bob_height = 0.3042
+spin_speed = 5.9842
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard37"]
+mesh = SubResource("PrismMesh_125")
+
+[node name="Shard38" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3056, 0.5015, 0.8094, 0, 0.8501, -0.5267, -0.9521, -0.161, -0.2598, -14.9884, -3.3812, -3.779)
+script = ExtResource("73_drift")
+seed = 58
+bob_height = 0.1847
+spin_speed = 3.2748
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard38"]
+mesh = SubResource("PrismMesh_126")
+
+[node name="Shard39" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9921, -0.0187, 0.1238, 0, 0.9888, 0.1496, -0.1252, -0.1484, 0.981, 14.5106, -3.8016, -17.4104)
+script = ExtResource("73_drift")
+seed = 59
+bob_height = 0.1858
+spin_speed = 7.011
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard39"]
+mesh = SubResource("PrismMesh_127")
+
+[node name="Shard40" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8492, 0.183, 0.4953, 0, 0.938, -0.3466, -0.5281, -0.2943, -0.7966, -7.8545, -0.6349, 3.4447)
+script = ExtResource("73_drift")
+seed = 60
+bob_height = 0.3421
+spin_speed = 4.0301
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard40"]
+mesh = SubResource("PrismMesh_128")
+
+[node name="Shard41" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0463, -0.7658, -0.6414, 0, 0.6421, -0.7666, 0.9989, 0.0355, 0.0297, -11.7828, 2.6732, -13.2217)
+script = ExtResource("73_drift")
+seed = 61
+bob_height = 0.3157
+spin_speed = 5.8943
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard41"]
+mesh = SubResource("PrismMesh_129")
+
+[node name="Shard42" type="Node3D" parent="Shards"]
+transform = Transform3D(0.6054, -0.4914, 0.6262, 0, 0.7867, 0.6173, -0.796, -0.3737, 0.4762, 4.0926, -0.0139, -35.447)
+script = ExtResource("73_drift")
+seed = 62
+bob_height = 0.1819
+spin_speed = 3.0255
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard42"]
+mesh = SubResource("PrismMesh_130")
+
+[node name="Shard43" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9573, -0.184, -0.2232, 0, 0.7716, -0.6362, 0.2892, 0.609, 0.7386, -8.6033, 4.5073, -35.336)
+script = ExtResource("73_drift")
+seed = 63
+bob_height = 0.3717
+spin_speed = 7.9796
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard43"]
+mesh = SubResource("PrismMesh_131")
+
+[node name="Shard44" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.94, -0.0767, 0.3324, 0, 0.9744, 0.2249, -0.3411, 0.2114, -0.9159, 6.964, 0.072, 2.9956)
+script = ExtResource("73_drift")
+seed = 64
+bob_height = 0.3663
+spin_speed = 6.428
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard44"]
+mesh = SubResource("PrismMesh_132")
+
+[node name="Shard45" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3341, 0.3796, -0.8627, 0, 0.9153, 0.4027, 0.9425, 0.1346, -0.3058, -13.18, 1.3026, -0.3214)
+script = ExtResource("73_drift")
+seed = 65
+bob_height = 0.2767
+spin_speed = 5.8965
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard45"]
+mesh = SubResource("PrismMesh_133")
+
+[node name="Shard46" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8196, -0.462, 0.3388, 0, 0.5914, 0.8064, -0.573, 0.6609, -0.4847, -12.7153, 2.2619, -5.597)
+script = ExtResource("73_drift")
+seed = 66
+bob_height = 0.2658
+spin_speed = 6.0083
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard46"]
+mesh = SubResource("PrismMesh_134")
+
+[node name="Shard47" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5415, -0.0794, 0.837, 0, 0.9955, 0.0944, -0.8407, 0.0511, -0.5391, 19.7762, -0.2045, -9.3704)
+script = ExtResource("73_drift")
+seed = 67
+bob_height = 0.3845
+spin_speed = 6.629
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard47"]
+mesh = SubResource("PrismMesh_135")
+
+[node name="Shard48" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5759, -0.1119, 0.8098, 0, 0.9906, 0.1369, -0.8175, -0.0789, 0.5705, 9.4625, 3.0244, -4.4094)
+script = ExtResource("73_drift")
+seed = 68
+bob_height = 0.3586
+spin_speed = 5.2449
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard48"]
+mesh = SubResource("PrismMesh_136")
+
+[node name="Shard49" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3939, -0.7755, 0.4933, 0, 0.5367, 0.8438, -0.9191, -0.3324, 0.2114, 14.3579, 2.8421, -37.2322)
+script = ExtResource("73_drift")
+seed = 69
+bob_height = 0.1616
+spin_speed = 8.7865
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard49"]
+mesh = SubResource("PrismMesh_137")
+
+[node name="Shard50" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0937, 0.7375, -0.6688, 0, 0.6718, 0.7408, 0.9956, -0.0694, 0.0629, 22.924, 5.2187, 1.1719)
+script = ExtResource("73_drift")
+seed = 70
+bob_height = 0.1321
+spin_speed = 4.4126
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard50"]
+mesh = SubResource("PrismMesh_138")
+
+[node name="Shard51" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8953, -0.2591, 0.3623, 0, 0.8134, 0.5817, -0.4455, 0.5208, -0.7282, 5.4202, 4.3914, -39.0816)
+script = ExtResource("73_drift")
+seed = 71
+bob_height = 0.3414
+spin_speed = 5.6689
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard51"]
+mesh = SubResource("PrismMesh_139")
+
+[node name="Shard52" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9997, 0.0181, -0.0154, 0, 0.6475, 0.762, 0.0237, 0.7618, -0.6473, 3.4697, 7.203, -20.8409)
+script = ExtResource("73_drift")
+seed = 72
+bob_height = 0.3297
+spin_speed = 7.5693
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard52"]
+mesh = SubResource("PrismMesh_140")
+
+[node name="Shard53" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3053, -0.5762, 0.7581, 0, 0.7962, 0.6051, -0.9522, 0.1848, -0.2431, 12.2676, 2.4616, -40.7214)
+script = ExtResource("73_drift")
+seed = 73
+bob_height = 0.1808
+spin_speed = 4.8065
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard53"]
+mesh = SubResource("PrismMesh_141")
+
+[node name="Shard54" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5542, 0.1901, 0.8104, 0, 0.9736, -0.2284, -0.8324, -0.1266, -0.5395, 6.4945, 2.041, 7.0744)
+script = ExtResource("73_drift")
+seed = 74
+bob_height = 0.2248
+spin_speed = 7.5963
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard54"]
+mesh = SubResource("PrismMesh_142")
+
+[node name="Shard55" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8896, 0.1906, 0.4151, 0, 0.9088, -0.4172, -0.4568, -0.3711, -0.8085, 17.3836, 1.6691, -39.8125)
+script = ExtResource("73_drift")
+seed = 75
+bob_height = 0.1275
+spin_speed = 7.4656
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard55"]
+mesh = SubResource("PrismMesh_143")
+
+[node name="Shard56" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.432, 0.7437, -0.5101, 0, 0.5656, 0.8247, 0.9019, 0.3562, -0.2443, 11.0826, 3.7979, -2.3163)
+script = ExtResource("73_drift")
+seed = 76
+bob_height = 0.177
+spin_speed = 6.3534
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard56"]
+mesh = SubResource("PrismMesh_144")
+
+[node name="Shard57" type="Node3D" parent="Shards"]
+transform = Transform3D(0.8765, -0.3499, -0.3306, 0, 0.6868, -0.7269, 0.4813, 0.6371, 0.602, 6.4683, 6.6234, 3.2086)
+script = ExtResource("73_drift")
+seed = 77
+bob_height = 0.2478
+spin_speed = 8.6511
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard57"]
+mesh = SubResource("PrismMesh_145")
+
+[node name="Shard58" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1969, -0.0608, 0.9785, 0, 0.9981, 0.0621, -0.9804, 0.0122, -0.1965, -7.0351, -3.2749, -7.9084)
+script = ExtResource("73_drift")
+seed = 78
+bob_height = 0.3454
+spin_speed = 6.9201
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard58"]
+mesh = SubResource("PrismMesh_146")
+
+[node name="Shard59" type="Node3D" parent="Shards"]
+transform = Transform3D(0.4705, -0.6646, -0.5805, 0, 0.6579, -0.7531, 0.8824, 0.3543, 0.3095, -6.3149, 4.0694, 8.7692)
+script = ExtResource("73_drift")
+seed = 79
+bob_height = 0.1396
+spin_speed = 5.5326
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard59"]
+mesh = SubResource("PrismMesh_147")
+
+[node name="Shard60" type="Node3D" parent="Shards"]
+transform = Transform3D(0.813, -0.374, -0.4462, 0, 0.7664, -0.6423, 0.5822, 0.5222, 0.6231, -7.8841, 4.9002, -19.2718)
+script = ExtResource("73_drift")
+seed = 80
+bob_height = 0.2718
+spin_speed = 5.4714
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard60"]
+mesh = SubResource("PrismMesh_148")
+
+[node name="Shard61" type="Node3D" parent="Shards"]
+transform = Transform3D(0.2172, -0.5961, -0.773, 0, 0.7919, -0.6106, 0.9761, 0.1326, 0.172, -8.5019, -0.4454, -15.009)
+script = ExtResource("73_drift")
+seed = 81
+bob_height = 0.1674
+spin_speed = 4.2251
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard61"]
+mesh = SubResource("PrismMesh_149")
+
+[node name="Shard62" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9564, 0.1065, 0.272, 0, 0.9312, -0.3646, -0.2921, -0.3487, -0.8906, -2.1561, -3.4101, -38.6374)
+script = ExtResource("73_drift")
+seed = 82
+bob_height = 0.3761
+spin_speed = 5.5719
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard62"]
+mesh = SubResource("PrismMesh_150")
+
+[node name="Shard63" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1452, -0.7782, 0.611, 0, 0.6175, 0.7865, -0.9894, 0.1142, -0.0897, 23.7218, 5.5382, -11.5742)
+script = ExtResource("73_drift")
+seed = 83
+bob_height = 0.2305
+spin_speed = 7.1689
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard63"]
+mesh = SubResource("PrismMesh_151")
+
+[node name="Shard64" type="Node3D" parent="Shards"]
+transform = Transform3D(0.7963, 0.4964, 0.3456, 0, 0.5714, -0.8207, -0.6049, 0.6535, 0.455, 16.836, 4.8742, -34.7282)
+script = ExtResource("73_drift")
+seed = 84
+bob_height = 0.2937
+spin_speed = 8.205
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard64"]
+mesh = SubResource("PrismMesh_152")
+
+[node name="Shard65" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5413, -0.3316, -0.7727, 0, 0.919, -0.3943, 0.8408, 0.2135, 0.4975, 8.635, -0.567, -38.6704)
+script = ExtResource("73_drift")
+seed = 85
+bob_height = 0.3862
+spin_speed = 7.1856
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard65"]
+mesh = SubResource("PrismMesh_153")
+
+[node name="Shard66" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9991, 0.0147, 0.0388, 0, 0.9354, -0.3537, -0.0415, 0.3534, 0.9345, 19.5466, 1.9793, -39.8444)
+script = ExtResource("73_drift")
+seed = 86
+bob_height = 0.2785
+spin_speed = 8.3868
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard66"]
+mesh = SubResource("PrismMesh_154")
+
+[node name="Shard67" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9874, -0.0688, 0.1427, 0, 0.9008, 0.4343, -0.1584, 0.4288, -0.8894, -14.529, 0.2076, 6.5023)
+script = ExtResource("73_drift")
+seed = 87
+bob_height = 0.346
+spin_speed = 6.0246
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard67"]
+mesh = SubResource("PrismMesh_155")
+
+[node name="Shard68" type="Node3D" parent="Shards"]
+transform = Transform3D(0.2113, 0.5866, -0.7818, 0, 0.7999, 0.6001, 0.9774, -0.1268, 0.169, 13.7936, 3.8831, -8.8702)
+script = ExtResource("73_drift")
+seed = 88
+bob_height = 0.3291
+spin_speed = 8.6606
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard68"]
+mesh = SubResource("PrismMesh_156")
+
+[node name="Shard69" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1919, 0.5456, 0.8158, 0, 0.8312, -0.5559, -0.9814, -0.1067, -0.1595, -9.7604, -3.2674, -11.8286)
+script = ExtResource("73_drift")
+seed = 89
+bob_height = 0.1419
+spin_speed = 3.2791
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard69"]
+mesh = SubResource("PrismMesh_157")
+
+[node name="Shard70" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5386, 0.6158, -0.575, 0, 0.6825, 0.7309, 0.8425, 0.3937, -0.3676, -1.4024, 4.9587, -38.3642)
+script = ExtResource("73_drift")
+seed = 90
+bob_height = 0.2349
+spin_speed = 5.098
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard70"]
+mesh = SubResource("PrismMesh_158")
+
+[node name="Shard71" type="Node3D" parent="Shards"]
+transform = Transform3D(0.644, -0.3046, 0.7018, 0, 0.9173, 0.3981, -0.765, -0.2564, 0.5907, 16.9205, 6.2821, -11.6743)
+script = ExtResource("73_drift")
+seed = 91
+bob_height = 0.3572
+spin_speed = 4.8875
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard71"]
+mesh = SubResource("PrismMesh_159")
+
+[node name="Shard72" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.4729, -0.4661, 0.7477, 0, 0.8486, 0.529, -0.8811, 0.2502, -0.4013, 8.6075, 5.4967, 5.3314)
+script = ExtResource("73_drift")
+seed = 92
+bob_height = 0.3054
+spin_speed = 4.27
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard72"]
+mesh = SubResource("PrismMesh_160")
+
+[node name="Shard73" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5313, 0.5189, 0.6697, 0, 0.7905, -0.6125, -0.8472, 0.3254, 0.4199, -15.9629, 6.3461, -9.9129)
+script = ExtResource("73_drift")
+seed = 93
+bob_height = 0.1816
+spin_speed = 7.1247
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard73"]
+mesh = SubResource("PrismMesh_161")
+
+[node name="Shard74" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.648, -0.4647, 0.6035, 0, 0.7923, 0.6101, -0.7616, 0.3953, -0.5134, 20.5361, 6.6179, 9.2951)
+script = ExtResource("73_drift")
+seed = 94
+bob_height = 0.3559
+spin_speed = 7.5092
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard74"]
+mesh = SubResource("PrismMesh_162")
+
+[node name="Shard75" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9456, 0.0633, 0.3191, 0, 0.9809, -0.1945, -0.3253, -0.1839, -0.9275, -1.6817, 3.3328, -41.0699)
+script = ExtResource("73_drift")
+seed = 95
+bob_height = 0.2174
+spin_speed = 6.4968
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard75"]
+mesh = SubResource("PrismMesh_163")
+
+[node name="Shard76" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.4815, 0.6202, 0.6192, 0, 0.7065, -0.7077, -0.8764, -0.3408, -0.3402, -15.1614, -1.2896, -36.9794)
+script = ExtResource("73_drift")
+seed = 96
+bob_height = 0.2361
+spin_speed = 7.7281
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard76"]
+mesh = SubResource("PrismMesh_164")
+
+[node name="Shard77" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1787, 0.8064, 0.5637, 0, 0.5729, -0.8196, -0.9839, -0.1465, -0.1024, 2.8286, -3.0224, -32.8973)
+script = ExtResource("73_drift")
+seed = 97
+bob_height = 0.3292
+spin_speed = 8.1149
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard77"]
+mesh = SubResource("PrismMesh_165")
+
+[node name="Shard78" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9982, -0.0339, -0.0493, 0, 0.8238, -0.5669, 0.0599, -0.5659, -0.8223, -7.2562, 6.1967, -2.6272)
+script = ExtResource("73_drift")
+seed = 98
+bob_height = 0.1222
+spin_speed = 6.2619
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard78"]
+mesh = SubResource("PrismMesh_166")
+
+[node name="Shard79" type="Node3D" parent="Shards"]
+transform = Transform3D(0.346, 0.2731, -0.8976, 0, 0.9567, 0.2911, 0.9382, -0.1007, 0.331, 6.6046, 5.602, -25.8541)
+script = ExtResource("73_drift")
+seed = 99
+bob_height = 0.2745
+spin_speed = 6.4025
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard79"]
+mesh = SubResource("PrismMesh_167")
+
+[node name="Shard80" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9939, 0.0829, -0.0729, 0, 0.6603, 0.751, 0.1104, -0.7464, 0.6563, -13.74, -1.0488, -3.6768)
+script = ExtResource("73_drift")
+seed = 100
+bob_height = 0.1483
+spin_speed = 8.5111
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard80"]
+mesh = SubResource("PrismMesh_168")
+
+[node name="Shard81" type="Node3D" parent="Shards"]
+transform = Transform3D(0.386, 0.3548, 0.8515, 0, 0.9231, -0.3846, -0.9225, 0.1485, 0.3563, 12.6254, 6.8466, -37.1283)
+script = ExtResource("73_drift")
+seed = 101
+bob_height = 0.1489
+spin_speed = 6.7101
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard81"]
+mesh = SubResource("PrismMesh_169")
+
+[node name="Shard82" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.6659, -0.0496, 0.7444, 0, 0.9978, 0.0665, -0.746, 0.0443, -0.6645, -12.1726, 0.0104, -3.494)
+script = ExtResource("73_drift")
+seed = 102
+bob_height = 0.1464
+spin_speed = 4.9584
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard82"]
+mesh = SubResource("PrismMesh_170")
+
+[node name="Shard83" type="Node3D" parent="Shards"]
+transform = Transform3D(0.2015, 0.8286, -0.5223, 0, 0.5333, 0.8459, 0.9795, -0.1704, 0.1074, -6.1848, -3.9153, -4.9118)
+script = ExtResource("73_drift")
+seed = 103
+bob_height = 0.2223
+spin_speed = 8.0482
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard83"]
+mesh = SubResource("PrismMesh_171")
+
+[node name="Shard84" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5415, -0.0868, -0.8362, 0, 0.9947, -0.1032, 0.8407, -0.0559, -0.5386, 17.6386, -3.6894, -7.6725)
+script = ExtResource("73_drift")
+seed = 104
+bob_height = 0.1942
+spin_speed = 4.5327
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard84"]
+mesh = SubResource("PrismMesh_172")
+
+[node name="Shard85" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9965, -0.067, 0.049, 0, 0.5905, 0.8071, -0.083, -0.8043, 0.5884, 2.5977, 5.061, -12.9766)
+script = ExtResource("73_drift")
+seed = 105
+bob_height = 0.3325
+spin_speed = 5.5542
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard85"]
+mesh = SubResource("PrismMesh_173")
+
+[node name="Shard86" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.995, -0.064, -0.0763, 0, 0.7662, -0.6426, 0.0996, -0.6394, -0.7624, -9.9795, -2.1169, -31.7183)
+script = ExtResource("73_drift")
+seed = 106
+bob_height = 0.1905
+spin_speed = 4.8964
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard86"]
+mesh = SubResource("PrismMesh_174")
+
+[node name="Shard87" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9744, 0.133, 0.1811, 0, 0.806, -0.5919, -0.2247, 0.5767, 0.7854, 16.5745, 6.1957, -28.2848)
+script = ExtResource("73_drift")
+seed = 107
+bob_height = 0.2547
+spin_speed = 5.9146
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard87"]
+mesh = SubResource("PrismMesh_175")
+
+[node name="Shard88" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9399, 0.1668, 0.2979, 0, 0.8725, -0.4886, -0.3414, -0.4592, -0.8201, 4.8631, 3.6576, -6.8216)
+script = ExtResource("73_drift")
+seed = 108
+bob_height = 0.3594
+spin_speed = 6.001
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard88"]
+mesh = SubResource("PrismMesh_176")
+
+[node name="Shard89" type="Node3D" parent="Shards"]
+transform = Transform3D(0.6121, 0.2307, -0.7564, 0, 0.9565, 0.2917, 0.7908, -0.1786, 0.5855, 11.741, 4.2223, -31.9327)
+script = ExtResource("73_drift")
+seed = 109
+bob_height = 0.2001
+spin_speed = 5.1318
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard89"]
+mesh = SubResource("PrismMesh_177")
+
+[node name="Shard90" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8793, -0.3995, -0.2595, 0, 0.5447, -0.8386, 0.4763, -0.7374, -0.4789, 7.6542, -3.3053, -3.7102)
+script = ExtResource("73_drift")
+seed = 110
+bob_height = 0.2269
+spin_speed = 7.2039
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard90"]
+mesh = SubResource("PrismMesh_178")
+
+[node name="Shard91" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9055, -0.2303, -0.3563, 0, 0.8398, -0.5429, 0.4243, 0.4916, 0.7605, 19.7029, -3.3735, 5.9492)
+script = ExtResource("73_drift")
+seed = 111
+bob_height = 0.3092
+spin_speed = 5.2759
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard91"]
+mesh = SubResource("PrismMesh_179")
+
+[node name="Shard92" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8851, 0.351, 0.3056, 0, 0.6567, -0.7541, -0.4654, -0.6675, -0.5813, -9.5762, 4.3357, -3.6679)
+script = ExtResource("73_drift")
+seed = 112
+bob_height = 0.1918
+spin_speed = 5.9054
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard92"]
+mesh = SubResource("PrismMesh_180")
+
+[node name="Shard93" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9322, -0.273, -0.2377, 0, 0.6567, -0.7542, 0.362, -0.703, -0.6121, 15.7722, 6.4637, -38.6218)
+script = ExtResource("73_drift")
+seed = 113
+bob_height = 0.3598
+spin_speed = 4.014
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard93"]
+mesh = SubResource("PrismMesh_181")
+
+[node name="Shard94" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9354, 0.0265, 0.3526, 0, 0.9972, -0.0748, -0.3536, 0.07, 0.9328, 8.9559, 1.3253, -33.8178)
+script = ExtResource("73_drift")
+seed = 114
+bob_height = 0.1458
+spin_speed = 8.8003
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard94"]
+mesh = SubResource("PrismMesh_182")
+
+[node name="Shard95" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1618, 0.7553, -0.6352, 0, 0.6436, 0.7653, 0.9868, 0.1238, -0.1041, 11.3576, 0.6524, -35.0674)
+script = ExtResource("73_drift")
+seed = 115
+bob_height = 0.2982
+spin_speed = 5.5337
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard95"]
+mesh = SubResource("PrismMesh_183")
+
+[node name="Shard96" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5802, -0.0317, 0.8139, 0, 0.9992, 0.0389, -0.8145, 0.0226, -0.5797, 13.2461, 2.923, 3.1915)
+script = ExtResource("73_drift")
+seed = 116
+bob_height = 0.2836
+spin_speed = 8.6179
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard96"]
+mesh = SubResource("PrismMesh_184")
+
+[node name="Shard97" type="Node3D" parent="Shards"]
+transform = Transform3D(0.1621, 0.1223, 0.9792, 0, 0.9923, -0.1239, -0.9868, 0.0201, 0.1609, 4.5706, 7.3829, -27.086)
+script = ExtResource("73_drift")
+seed = 117
+bob_height = 0.3402
+spin_speed = 3.5484
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard97"]
+mesh = SubResource("PrismMesh_185")
+
+[node name="Shard98" type="Node3D" parent="Shards"]
+transform = Transform3D(0.743, -0.286, -0.6052, 0, 0.9041, -0.4272, 0.6693, 0.3174, 0.6717, -13.1381, -0.2185, 4.036)
+script = ExtResource("73_drift")
+seed = 118
+bob_height = 0.3864
+spin_speed = 4.3353
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard98"]
+mesh = SubResource("PrismMesh_186")
+
+[node name="Shard99" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3392, -0.1997, -0.9193, 0, 0.9772, -0.2123, 0.9407, 0.072, 0.3315, 24.1895, -3.0905, 9.2062)
+script = ExtResource("73_drift")
+seed = 119
+bob_height = 0.3611
+spin_speed = 8.5708
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard99"]
+mesh = SubResource("PrismMesh_187")
+
+[node name="Shard100" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9909, -0.0915, 0.0991, 0, 0.7348, 0.6783, -0.1349, -0.6721, 0.7281, -11.5994, -0.9693, -15.1072)
+script = ExtResource("73_drift")
+seed = 120
+bob_height = 0.3241
+spin_speed = 4.0581
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard100"]
+mesh = SubResource("PrismMesh_188")
+
+[node name="Shard101" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1369, 0.481, 0.866, 0, 0.8742, -0.4855, -0.9906, -0.0665, -0.1197, 27.0154, 0.0556, -11.0278)
+script = ExtResource("73_drift")
+seed = 121
+bob_height = 0.1377
+spin_speed = 6.7796
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard101"]
+mesh = SubResource("PrismMesh_189")
+
+[node name="Shard102" type="Node3D" parent="Shards"]
+transform = Transform3D(0.957, 0.0305, 0.2885, 0, 0.9945, -0.1052, -0.2901, 0.1007, 0.9517, -2.346, 4.7719, -32.3964)
+script = ExtResource("73_drift")
+seed = 122
+bob_height = 0.1621
+spin_speed = 8.0383
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard102"]
+mesh = SubResource("PrismMesh_190")
+
+[node name="Shard103" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8914, 0.2937, 0.3453, 0, 0.7617, -0.6479, -0.4533, -0.5775, -0.679, 11.544, -3.4766, -0.2988)
+script = ExtResource("73_drift")
+seed = 123
+bob_height = 0.2056
+spin_speed = 7.445
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard103"]
+mesh = SubResource("PrismMesh_191")
+
+[node name="Shard104" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.0145, -0.7185, -0.6953, 0, 0.6954, -0.7186, 0.9999, -0.0104, -0.0101, 24.4538, 6.6827, -11.0461)
+script = ExtResource("73_drift")
+seed = 124
+bob_height = 0.3655
+spin_speed = 4.571
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard104"]
+mesh = SubResource("PrismMesh_192")
+
+[node name="Shard105" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1359, -0.088, -0.9868, 0, 0.9961, -0.0888, 0.9907, -0.0121, -0.1353, 19.8917, 6.6673, -35.7899)
+script = ExtResource("73_drift")
+seed = 125
+bob_height = 0.2348
+spin_speed = 3.5408
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard105"]
+mesh = SubResource("PrismMesh_193")
+
+[node name="Shard106" type="Node3D" parent="Shards"]
+transform = Transform3D(0.411, -0.4874, -0.7704, 0, 0.8451, -0.5347, 0.9116, 0.2197, 0.3473, 27.5588, 3.0207, -13.7215)
+script = ExtResource("73_drift")
+seed = 126
+bob_height = 0.2804
+spin_speed = 7.0001
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard106"]
+mesh = SubResource("PrismMesh_194")
+
+[node name="Shard107" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9191, -0.3329, 0.2109, 0, 0.5353, 0.8447, -0.3941, -0.7763, 0.492, 7.4265, 4.3786, -12.5669)
+script = ExtResource("73_drift")
+seed = 127
+bob_height = 0.1296
+spin_speed = 7.776
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard107"]
+mesh = SubResource("PrismMesh_195")
+
+[node name="Shard108" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3353, 0.7399, -0.5832, 0, 0.6191, 0.7853, 0.9421, -0.2634, 0.2076, -5.7781, 3.3062, -37.6927)
+script = ExtResource("73_drift")
+seed = 128
+bob_height = 0.3097
+spin_speed = 4.8891
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard108"]
+mesh = SubResource("PrismMesh_196")
+
+[node name="Shard109" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.7582, 0.4479, 0.4738, 0, 0.7267, -0.687, -0.652, -0.5209, -0.551, 12.667, 5.7865, -0.9248)
+script = ExtResource("73_drift")
+seed = 129
+bob_height = 0.3558
+spin_speed = 4.6694
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Shard109"]
+mesh = SubResource("PrismMesh_197")
+
+[node name="Crumb0" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0047, 0.1127, -0.9936, 0, 0.9936, 0.1127, 1, -0.0005, 0.0047, 2.5105, 5.2941, -18.5114)
+script = ExtResource("73_drift")
+seed = 200
+bob_height = 0.2
+spin_speed = 19.9196
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb0"]
+mesh = SubResource("PrismMesh_198")
+
+[node name="Crumb1" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1279, -0.8868, -0.4442, 0, 0.4479, -0.8941, 0.9918, -0.1144, -0.0573, 15.3514, 6.143, -17.4327)
+script = ExtResource("73_drift")
+seed = 201
+bob_height = 0.2
+spin_speed = 15.1663
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb1"]
+mesh = SubResource("PrismMesh_199")
+
+[node name="Crumb2" type="Node3D" parent="Shards"]
+transform = Transform3D(0.1072, 0.6447, 0.7569, 0, 0.7613, -0.6484, -0.9942, 0.0695, 0.0816, -0.7956, 4.177, -7.0189)
+script = ExtResource("73_drift")
+seed = 202
+bob_height = 0.2
+spin_speed = 13.3023
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb2"]
+mesh = SubResource("PrismMesh_200")
+
+[node name="Crumb3" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.353, 0.7113, 0.6078, 0, 0.6497, -0.7602, -0.9356, -0.2684, -0.2293, -7.8222, 5.4534, 2.3127)
+script = ExtResource("73_drift")
+seed = 203
+bob_height = 0.2
+spin_speed = 19.1682
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb3"]
+mesh = SubResource("PrismMesh_201")
+
+[node name="Crumb4" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9052, 0.4073, -0.1215, 0, 0.2858, 0.9583, 0.425, 0.8674, -0.2587, 14.0023, 5.6668, -27.0625)
+script = ExtResource("73_drift")
+seed = 204
+bob_height = 0.2
+spin_speed = 14.6575
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb4"]
+mesh = SubResource("PrismMesh_202")
+
+[node name="Crumb5" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0463, -0.5735, 0.8179, 0, 0.8188, 0.5741, -0.9989, -0.0266, 0.0379, -2.2868, 4.2134, -21.8537)
+script = ExtResource("73_drift")
+seed = 205
+bob_height = 0.2
+spin_speed = 19.1787
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb5"]
+mesh = SubResource("PrismMesh_203")
+
+[node name="Crumb6" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9268, 0.0569, -0.3713, 0, 0.9885, 0.1515, 0.3756, -0.1404, 0.9161, -6.5125, 5.4255, -12.9326)
+script = ExtResource("73_drift")
+seed = 206
+bob_height = 0.2
+spin_speed = 12.0726
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb6"]
+mesh = SubResource("PrismMesh_204")
+
+[node name="Crumb7" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.2766, 0.101, 0.9557, 0, 0.9945, -0.1051, -0.961, -0.0291, -0.2751, 16.5384, 4.9875, -21.9236)
+script = ExtResource("73_drift")
+seed = 207
+bob_height = 0.2
+spin_speed = 9.6632
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb7"]
+mesh = SubResource("PrismMesh_205")
+
+[node name="Crumb8" type="Node3D" parent="Shards"]
+transform = Transform3D(0.235, 0.5669, 0.7895, 0, 0.8123, -0.5833, -0.972, 0.1371, 0.1909, -5.6146, 5.2843, -3.3541)
+script = ExtResource("73_drift")
+seed = 208
+bob_height = 0.2
+spin_speed = 8.1063
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb8"]
+mesh = SubResource("PrismMesh_206")
+
+[node name="Crumb9" type="Node3D" parent="Shards"]
+transform = Transform3D(0.325, -0.8801, -0.3462, 0, 0.3661, -0.9306, 0.9457, 0.3024, 0.119, -3.3601, 4.7043, -12.2281)
+script = ExtResource("73_drift")
+seed = 209
+bob_height = 0.2
+spin_speed = 10.5348
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb9"]
+mesh = SubResource("PrismMesh_207")
+
+[node name="Crumb10" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9352, 0.284, 0.2115, 0, 0.5974, -0.802, -0.3541, 0.75, 0.5586, 2.3865, 5.823, -19.0705)
+script = ExtResource("73_drift")
+seed = 210
+bob_height = 0.2
+spin_speed = 14.6042
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb10"]
+mesh = SubResource("PrismMesh_208")
+
+[node name="Crumb11" type="Node3D" parent="Shards"]
+transform = Transform3D(0.7097, -0.3697, -0.5998, 0, 0.8513, -0.5247, 0.7046, 0.3723, 0.6041, 16.8698, 5.8945, 1.0014)
+script = ExtResource("73_drift")
+seed = 211
+bob_height = 0.2
+spin_speed = 17.7116
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb11"]
+mesh = SubResource("PrismMesh_209")
+
+[node name="Crumb12" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5967, 0.2027, -0.7764, 0, 0.9676, 0.2526, 0.8024, -0.1507, 0.5774, 16.9542, 5.8135, -7.1045)
+script = ExtResource("73_drift")
+seed = 212
+bob_height = 0.2
+spin_speed = 12.607
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb12"]
+mesh = SubResource("PrismMesh_210")
+
+[node name="Crumb13" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9015, -0.1277, -0.4135, 0, 0.9555, -0.2952, 0.4328, -0.2661, -0.8613, -8.0236, 4.2532, -9.2703)
+script = ExtResource("73_drift")
+seed = 213
+bob_height = 0.2
+spin_speed = 15.3679
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb13"]
+mesh = SubResource("PrismMesh_211")
+
+[node name="Crumb14" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3297, 0.7388, 0.5877, 0, 0.6226, -0.7826, -0.9441, 0.258, 0.2053, 9.0887, 4.4901, -2.5569)
+script = ExtResource("73_drift")
+seed = 214
+bob_height = 0.2
+spin_speed = 19.3497
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb14"]
+mesh = SubResource("PrismMesh_212")
+
+[node name="Crumb15" type="Node3D" parent="Shards"]
+transform = Transform3D(0.4636, -0.7058, 0.5357, 0, 0.6046, 0.7965, -0.886, -0.3693, 0.2803, 7.3275, 3.9847, -35.109)
+script = ExtResource("73_drift")
+seed = 215
+bob_height = 0.2
+spin_speed = 10.0358
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb15"]
+mesh = SubResource("PrismMesh_213")
+
+[node name="Crumb16" type="Node3D" parent="Shards"]
+transform = Transform3D(0.97, -0.069, 0.2331, 0, 0.9589, 0.2837, -0.2431, -0.2752, 0.9302, -6.4357, 5.5689, -9.1674)
+script = ExtResource("73_drift")
+seed = 216
+bob_height = 0.2
+spin_speed = 13.5482
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb16"]
+mesh = SubResource("PrismMesh_214")
+
+[node name="Crumb17" type="Node3D" parent="Shards"]
+transform = Transform3D(0.2744, -0.8224, -0.4983, 0, 0.5182, -0.8552, 0.9616, 0.2347, 0.1422, 6.1847, 3.8444, -16.6539)
+script = ExtResource("73_drift")
+seed = 217
+bob_height = 0.2
+spin_speed = 11.4999
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb17"]
+mesh = SubResource("PrismMesh_215")
+
+[node name="Crumb18" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8203, 0.0664, -0.568, 0, 0.9932, 0.1161, 0.5719, 0.0952, -0.8148, 13.7802, 4.3715, 1.4788)
+script = ExtResource("73_drift")
+seed = 218
+bob_height = 0.2
+spin_speed = 18.4522
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb18"]
+mesh = SubResource("PrismMesh_216")
+
+[node name="Crumb19" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1837, 0.4127, 0.8921, 0, 0.9076, -0.4199, -0.983, -0.0771, -0.1667, -5.0721, 5.4855, -35.475)
+script = ExtResource("73_drift")
+seed = 219
+bob_height = 0.2
+spin_speed = 14.9637
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb19"]
+mesh = SubResource("PrismMesh_217")
+
+[node name="Crumb20" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9301, -0.3321, 0.1567, 0, 0.4267, 0.9044, -0.3672, -0.8412, 0.3969, -2.67, 6.493, -4.1765)
+script = ExtResource("73_drift")
+seed = 220
+bob_height = 0.2
+spin_speed = 15.0703
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb20"]
+mesh = SubResource("PrismMesh_218")
+
+[node name="Crumb21" type="Node3D" parent="Shards"]
+transform = Transform3D(0.6392, 0.7447, 0.1919, 0, 0.2495, -0.9684, -0.769, 0.619, 0.1595, 8.5752, 3.8363, 4.9481)
+script = ExtResource("73_drift")
+seed = 221
+bob_height = 0.2
+spin_speed = 10.675
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb21"]
+mesh = SubResource("PrismMesh_219")
+
+[node name="Crumb22" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.2838, -0.0985, 0.9538, 0, 0.9947, 0.1027, -0.9589, 0.0292, -0.2823, 1.1783, 3.9077, -6.1455)
+script = ExtResource("73_drift")
+seed = 222
+bob_height = 0.2
+spin_speed = 10.2174
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb22"]
+mesh = SubResource("PrismMesh_220")
+
+[node name="Crumb23" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9222, -0.2179, -0.3196, 0, 0.8262, -0.5634, 0.3868, 0.5196, 0.7619, 16.4036, 5.9868, 1.3619)
+script = ExtResource("73_drift")
+seed = 223
+bob_height = 0.2
+spin_speed = 17.7093
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb23"]
+mesh = SubResource("PrismMesh_221")
+
+[node name="Crumb24" type="Node3D" parent="Shards"]
+transform = Transform3D(0.4648, 0.5037, 0.7282, 0, 0.8224, -0.5689, -0.8854, 0.2644, 0.3822, 5.4204, 6.1773, -2.7957)
+script = ExtResource("73_drift")
+seed = 224
+bob_height = 0.2
+spin_speed = 15.0847
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb24"]
+mesh = SubResource("PrismMesh_222")
+
+[node name="Crumb25" type="Node3D" parent="Shards"]
+transform = Transform3D(0.4307, -0.6371, -0.6392, 0, 0.7083, -0.706, 0.9025, 0.3041, 0.3051, -4.7976, 4.547, -34.4265)
+script = ExtResource("73_drift")
+seed = 225
+bob_height = 0.2
+spin_speed = 17.3363
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb25"]
+mesh = SubResource("PrismMesh_223")
+
+[node name="Crumb26" type="Node3D" parent="Shards"]
+transform = Transform3D(0.6015, -0.5865, 0.5425, 0, 0.679, 0.7341, -0.7989, -0.4416, 0.4084, 2.3903, 5.4462, -12.3867)
+script = ExtResource("73_drift")
+seed = 226
+bob_height = 0.2
+spin_speed = 17.7668
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb26"]
+mesh = SubResource("PrismMesh_224")
+
+[node name="Crumb27" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3264, -0.5135, 0.7936, 0, 0.8396, 0.5433, -0.9452, 0.1773, -0.274, 12.9347, 4.7287, -15.2573)
+script = ExtResource("73_drift")
+seed = 227
+bob_height = 0.2
+spin_speed = 12.3591
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb27"]
+mesh = SubResource("PrismMesh_225")
+
+[node name="Crumb28" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9997, -0.0129, -0.0219, 0, 0.8619, -0.5071, 0.0254, 0.507, 0.8616, 13.5459, 5.833, -16.4189)
+script = ExtResource("73_drift")
+seed = 228
+bob_height = 0.2
+spin_speed = 12.5399
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb28"]
+mesh = SubResource("PrismMesh_226")
+
+[node name="Crumb29" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9828, 0.07, -0.1706, 0, 0.9253, 0.3794, 0.1844, -0.3728, 0.9094, 19.4495, 5.9874, -11.6036)
+script = ExtResource("73_drift")
+seed = 229
+bob_height = 0.2
+spin_speed = 12.1256
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb29"]
+mesh = SubResource("PrismMesh_227")
+
+[node name="Crumb30" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5499, -0.7569, 0.3532, 0, 0.4229, 0.9062, -0.8352, -0.4983, 0.2325, 5.006, 5.2549, -8.4722)
+script = ExtResource("73_drift")
+seed = 230
+bob_height = 0.2
+spin_speed = 9.9709
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb30"]
+mesh = SubResource("PrismMesh_228")
+
+[node name="Crumb31" type="Node3D" parent="Shards"]
+transform = Transform3D(0.8418, -0.2267, 0.49, 0, 0.9076, 0.4198, -0.5399, -0.3534, 0.764, 0.1963, 4.0597, -26.0082)
+script = ExtResource("73_drift")
+seed = 231
+bob_height = 0.2
+spin_speed = 11.813
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb31"]
+mesh = SubResource("PrismMesh_229")
+
+[node name="Crumb32" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9725, -0.1147, -0.2027, 0, 0.8703, -0.4925, 0.233, -0.4789, -0.8464, 4.819, 5.3523, -26.6772)
+script = ExtResource("73_drift")
+seed = 232
+bob_height = 0.2
+spin_speed = 9.5211
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb32"]
+mesh = SubResource("PrismMesh_230")
+
+[node name="Crumb33" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3703, 0.5412, 0.755, 0, 0.8127, -0.5826, -0.9289, 0.2157, 0.3009, 1.2542, 4.7627, -10.8354)
+script = ExtResource("73_drift")
+seed = 233
+bob_height = 0.2
+spin_speed = 15.5038
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb33"]
+mesh = SubResource("PrismMesh_231")
+
+[node name="Crumb34" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.1644, 0.6743, 0.7199, 0, 0.7298, -0.6836, -0.9864, -0.1124, -0.12, 0.6565, 5.9767, 5.4901)
+script = ExtResource("73_drift")
+seed = 234
+bob_height = 0.2
+spin_speed = 19.318
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb34"]
+mesh = SubResource("PrismMesh_232")
+
+[node name="Crumb35" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9311, -0.148, -0.3334, 0, 0.914, -0.4057, 0.3648, -0.3778, -0.851, -4.8299, 5.1813, 5.1763)
+script = ExtResource("73_drift")
+seed = 235
+bob_height = 0.2
+spin_speed = 10.26
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb35"]
+mesh = SubResource("PrismMesh_233")
+
+[node name="Crumb36" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9777, 0.1344, 0.1616, 0, 0.7688, -0.6395, -0.2101, -0.6252, -0.7516, 12.4003, 5.4651, -20.0965)
+script = ExtResource("73_drift")
+seed = 236
+bob_height = 0.2
+spin_speed = 13.3184
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb36"]
+mesh = SubResource("PrismMesh_234")
+
+[node name="Crumb37" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.7915, -0.3542, -0.4981, 0, 0.815, -0.5795, 0.6112, -0.4586, -0.6451, 3.5888, 6.3853, -7.1611)
+script = ExtResource("73_drift")
+seed = 237
+bob_height = 0.2
+spin_speed = 12.6591
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb37"]
+mesh = SubResource("PrismMesh_235")
+
+[node name="Crumb38" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5547, 0.2948, 0.7781, 0, 0.9351, -0.3543, -0.832, 0.1965, 0.5187, 9.9164, 6.0982, -24.672)
+script = ExtResource("73_drift")
+seed = 238
+bob_height = 0.2
+spin_speed = 8.8088
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb38"]
+mesh = SubResource("PrismMesh_236")
+
+[node name="Crumb39" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9951, 0.0588, 0.0794, 0, 0.8035, -0.5953, -0.0988, 0.5924, 0.7996, 16.1322, 6.1736, -23.9748)
+script = ExtResource("73_drift")
+seed = 239
+bob_height = 0.2
+spin_speed = 18.9465
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb39"]
+mesh = SubResource("PrismMesh_237")
+
+[node name="Crumb40" type="Node3D" parent="Shards"]
+transform = Transform3D(0.4355, 0.7679, -0.4698, 0, 0.5218, 0.853, 0.9002, -0.3715, 0.2273, 2.0316, 4.9119, -25.6083)
+script = ExtResource("73_drift")
+seed = 240
+bob_height = 0.2
+spin_speed = 8.796
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb40"]
+mesh = SubResource("PrismMesh_238")
+
+[node name="Crumb41" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8537, 0.3378, 0.3962, 0, 0.761, -0.6488, -0.5207, -0.5539, -0.6497, 5.5597, 5.4394, -25.9882)
+script = ExtResource("73_drift")
+seed = 241
+bob_height = 0.2
+spin_speed = 8.1557
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb41"]
+mesh = SubResource("PrismMesh_239")
+
+[node name="Crumb42" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3977, 0.4769, -0.7838, 0, 0.8543, 0.5198, 0.9175, 0.2067, -0.3398, -6.8893, 5.1038, -16.4447)
+script = ExtResource("73_drift")
+seed = 242
+bob_height = 0.2
+spin_speed = 10.7409
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb42"]
+mesh = SubResource("PrismMesh_240")
+
+[node name="Crumb43" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0361, 0.1362, -0.99, 0, 0.9907, 0.1363, 0.9993, -0.0049, 0.0358, 9.5098, 5.9826, -21.8234)
+script = ExtResource("73_drift")
+seed = 243
+bob_height = 0.2
+spin_speed = 10.2706
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb43"]
+mesh = SubResource("PrismMesh_241")
+
+[node name="Crumb44" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3771, 0.747, 0.5475, 0, 0.5911, -0.8066, -0.9262, 0.3041, 0.2229, 1.5128, 5.0695, -5.203)
+script = ExtResource("73_drift")
+seed = 244
+bob_height = 0.2
+spin_speed = 9.1264
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb44"]
+mesh = SubResource("PrismMesh_242")
+
+[node name="Crumb45" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9997, -0.0193, 0.012, 0, 0.5287, 0.8488, -0.0228, 0.8486, -0.5286, 5.0413, 4.6133, 2.1853)
+script = ExtResource("73_drift")
+seed = 245
+bob_height = 0.2
+spin_speed = 18.7753
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb45"]
+mesh = SubResource("PrismMesh_243")
+
+[node name="Crumb46" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5185, 0.3749, 0.7685, 0, 0.8987, -0.4385, -0.8551, -0.2274, -0.466, 16.5426, 3.8015, -0.9888)
+script = ExtResource("73_drift")
+seed = 246
+bob_height = 0.2
+spin_speed = 9.8677
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb46"]
+mesh = SubResource("PrismMesh_244")
+
+[node name="Crumb47" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3591, 0.7756, -0.5192, 0, 0.5563, 0.831, 0.9333, 0.2984, -0.1998, 1.2623, 4.1922, -4.9602)
+script = ExtResource("73_drift")
+seed = 247
+bob_height = 0.2
+spin_speed = 15.1795
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb47"]
+mesh = SubResource("PrismMesh_245")
+
+[node name="Crumb48" type="Node3D" parent="Shards"]
+transform = Transform3D(0.5581, -0.5605, -0.6118, 0, 0.7374, -0.6755, 0.8298, 0.377, 0.4115, -2.1386, 4.0027, -17.4672)
+script = ExtResource("73_drift")
+seed = 248
+bob_height = 0.2
+spin_speed = 13.09
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb48"]
+mesh = SubResource("PrismMesh_246")
+
+[node name="Crumb49" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8832, -0.2183, 0.4151, 0, 0.8851, 0.4655, -0.469, 0.4111, -0.7817, -3.9147, 4.6984, -34.0291)
+script = ExtResource("73_drift")
+seed = 249
+bob_height = 0.2
+spin_speed = 12.5516
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb49"]
+mesh = SubResource("PrismMesh_247")
+
+[node name="Crumb50" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9044, -0.0866, 0.4178, 0, 0.9792, 0.2029, -0.4267, -0.1835, 0.8856, 15.1591, 6.443, -30.624)
+script = ExtResource("73_drift")
+seed = 250
+bob_height = 0.2
+spin_speed = 18.8506
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb50"]
+mesh = SubResource("PrismMesh_248")
+
+[node name="Crumb51" type="Node3D" parent="Shards"]
+transform = Transform3D(0.7301, -0.6664, -0.1513, 0, 0.2214, -0.9752, 0.6833, 0.712, 0.1617, 10.6357, 4.9703, -30.3746)
+script = ExtResource("73_drift")
+seed = 251
+bob_height = 0.2
+spin_speed = 9.4298
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb51"]
+mesh = SubResource("PrismMesh_249")
+
+[node name="Crumb52" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.8709, -0.4314, -0.2355, 0, 0.4792, -0.8777, 0.4915, -0.7644, -0.4173, 12.7243, 5.8753, 4.3561)
+script = ExtResource("73_drift")
+seed = 252
+bob_height = 0.2
+spin_speed = 9.645
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb52"]
+mesh = SubResource("PrismMesh_250")
+
+[node name="Crumb53" type="Node3D" parent="Shards"]
+transform = Transform3D(0.6779, -0.4291, 0.597, 0, 0.812, 0.5836, -0.7352, -0.3956, 0.5505, 4.779, 5.4582, 4.8412)
+script = ExtResource("73_drift")
+seed = 253
+bob_height = 0.2
+spin_speed = 15.005
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb53"]
+mesh = SubResource("PrismMesh_251")
+
+[node name="Crumb54" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.2637, -0.3973, -0.879, 0, 0.9112, -0.4119, 0.9646, -0.1086, -0.2403, 19.0892, 5.116, -27.1707)
+script = ExtResource("73_drift")
+seed = 254
+bob_height = 0.2
+spin_speed = 9.3752
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb54"]
+mesh = SubResource("PrismMesh_252")
+
+[node name="Crumb55" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9979, -0.0405, 0.0506, 0, 0.7804, 0.6253, -0.0648, 0.624, -0.7787, -4.9126, 5.9672, -29.5954)
+script = ExtResource("73_drift")
+seed = 255
+bob_height = 0.2
+spin_speed = 14.3013
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb55"]
+mesh = SubResource("PrismMesh_253")
+
+[node name="Crumb56" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.5976, 0.3555, -0.7186, 0, 0.8963, 0.4434, 0.8018, 0.265, -0.5357, 1.4277, 5.9593, -26.8984)
+script = ExtResource("73_drift")
+seed = 256
+bob_height = 0.2
+spin_speed = 14.069
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb56"]
+mesh = SubResource("PrismMesh_254")
+
+[node name="Crumb57" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.3983, 0.129, -0.9081, 0, 0.9901, 0.1406, 0.9172, 0.056, -0.3944, 21.0431, 6.0039, -30.1223)
+script = ExtResource("73_drift")
+seed = 257
+bob_height = 0.2
+spin_speed = 18.0671
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb57"]
+mesh = SubResource("PrismMesh_255")
+
+[node name="Crumb58" type="Node3D" parent="Shards"]
+transform = Transform3D(0.938, -0.3077, 0.1596, 0, 0.4605, 0.8877, -0.3467, -0.8326, 0.4319, 19.9083, 5.9594, -6.8561)
+script = ExtResource("73_drift")
+seed = 258
+bob_height = 0.2
+spin_speed = 16.1344
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb58"]
+mesh = SubResource("PrismMesh_256")
+
+[node name="Crumb59" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9905, 0.0574, 0.1246, 0, 0.9082, -0.4185, -0.1372, 0.4145, 0.8996, 16.874, 5.8691, -26.092)
+script = ExtResource("73_drift")
+seed = 259
+bob_height = 0.2
+spin_speed = 18.3623
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb59"]
+mesh = SubResource("PrismMesh_257")
+
+[node name="Crumb60" type="Node3D" parent="Shards"]
+transform = Transform3D(0.3376, 0.335, -0.8797, 0, 0.9345, 0.3559, 0.9413, -0.1201, 0.3155, 21.2662, 4.2037, -0.0416)
+script = ExtResource("73_drift")
+seed = 260
+bob_height = 0.2
+spin_speed = 15.0871
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb60"]
+mesh = SubResource("PrismMesh_258")
+
+[node name="Crumb61" type="Node3D" parent="Shards"]
+transform = Transform3D(0.8827, 0.1442, -0.4472, 0, 0.9518, 0.3068, 0.4698, -0.2708, 0.8402, -5.2134, 5.8167, -31.4369)
+script = ExtResource("73_drift")
+seed = 261
+bob_height = 0.2
+spin_speed = 19.1163
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb61"]
+mesh = SubResource("PrismMesh_259")
+
+[node name="Crumb62" type="Node3D" parent="Shards"]
+transform = Transform3D(0.0951, -0.9731, 0.2099, 0, 0.2109, 0.9775, -0.9955, -0.093, 0.0201, -0.3295, 6.4589, -13.1916)
+script = ExtResource("73_drift")
+seed = 262
+bob_height = 0.2
+spin_speed = 8.6813
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb62"]
+mesh = SubResource("PrismMesh_260")
+
+[node name="Crumb63" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.9963, -0.0037, -0.0858, 0, 0.9991, -0.0431, 0.0859, -0.043, -0.9954, 6.6308, 6.2248, 3.4722)
+script = ExtResource("73_drift")
+seed = 263
+bob_height = 0.2
+spin_speed = 10.7001
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb63"]
+mesh = SubResource("PrismMesh_261")
+
+[node name="Crumb64" type="Node3D" parent="Shards"]
+transform = Transform3D(0.999, -0.0296, 0.0343, 0, 0.7568, 0.6536, -0.0453, -0.6529, 0.756, 9.9829, 4.7496, -12.7564)
+script = ExtResource("73_drift")
+seed = 264
+bob_height = 0.2
+spin_speed = 16.8506
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb64"]
+mesh = SubResource("PrismMesh_262")
+
+[node name="Crumb65" type="Node3D" parent="Shards"]
+transform = Transform3D(0.667, 0.4341, 0.6055, 0, 0.8127, -0.5827, -0.7451, 0.3886, 0.5421, 11.2319, 5.7647, -32.6052)
+script = ExtResource("73_drift")
+seed = 265
+bob_height = 0.2
+spin_speed = 16.5578
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb65"]
+mesh = SubResource("PrismMesh_263")
+
+[node name="Crumb66" type="Node3D" parent="Shards"]
+transform = Transform3D(0.705, -0.5701, 0.422, 0, 0.595, 0.8038, -0.7093, -0.5666, 0.4194, 9.2424, 5.1403, -16.9301)
+script = ExtResource("73_drift")
+seed = 266
+bob_height = 0.2
+spin_speed = 18.269
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb66"]
+mesh = SubResource("PrismMesh_264")
+
+[node name="Crumb67" type="Node3D" parent="Shards"]
+transform = Transform3D(0.9775, 0.0291, -0.2088, 0, 0.9905, 0.1378, 0.2108, -0.1347, 0.9682, 3.9794, 6.3248, -18.2712)
+script = ExtResource("73_drift")
+seed = 267
+bob_height = 0.2
+spin_speed = 12.708
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb67"]
+mesh = SubResource("PrismMesh_265")
+
+[node name="Crumb68" type="Node3D" parent="Shards"]
+transform = Transform3D(-0.2008, 0.653, -0.7302, 0, 0.7454, 0.6666, 0.9796, 0.1339, -0.1497, 6.2456, 6.3387, -23.2623)
+script = ExtResource("73_drift")
+seed = 268
+bob_height = 0.2
+spin_speed = 12.0715
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb68"]
+mesh = SubResource("PrismMesh_266")
+
+[node name="Crumb69" type="Node3D" parent="Shards"]
+transform = Transform3D(0.7847, -0.3873, -0.484, 0, 0.7807, -0.6249, 0.6199, 0.4903, 0.6126, -0.2465, 5.039, -29.9718)
+script = ExtResource("73_drift")
+seed = 269
+bob_height = 0.2
+spin_speed = 16.4448
+
+[node name="Glass" type="MeshInstance3D" parent="Shards/Crumb69"]
+mesh = SubResource("PrismMesh_267")

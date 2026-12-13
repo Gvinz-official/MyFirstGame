@@ -176,6 +176,37 @@ def screen(name, lines, color=(110, 220, 255)):
     save(im.filter(ImageFilter.GaussianBlur(0.6)), name)
 
 
+def diploma(name, title, lines, seal=(150, 40, 40)):
+    """Грамота / диплом в рамке на стене кабинета (вертикальный лист)."""
+    w, h = 600, 800
+    im = Image.new("RGB", (w, h), (244, 238, 220))
+    d = ImageDraw.Draw(im)
+    d.rectangle((18, 18, w - 19, h - 19), outline=(160, 130, 70), width=6)
+    d.rectangle((34, 34, w - 35, h - 35), outline=(190, 165, 110), width=2)
+    center_text(d, (40, 70, w - 40, 160), title, fit(d, title, SERIF, 54, w - 120), (90, 60, 30))
+    f = font(SERIF.replace("Bold", ""), 26) if os.path.exists(SERIF.replace("-Bold", "")) else font(SANS_R, 26)
+    for k, line in enumerate(lines):
+        center_text(d, (40, 220 + k * 46, w - 40, 260 + k * 46), line, fit(d, line, SANS_R, 28, w - 120), (60, 50, 40))
+    d.ellipse((w // 2 - 60, h - 220, w // 2 + 60, h - 100), fill=seal)
+    d.ellipse((w // 2 - 46, h - 206, w // 2 + 46, h - 114), outline=(230, 200, 180), width=3)
+    save(aged(im, 0.2, sum(map(ord, name)) % 100), name)
+
+
+def schedule(name):
+    """Распорядок экспериментов на стене шлюза."""
+    w, h = 900, 600
+    im = Image.new("RGB", (w, h), (236, 238, 240))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, w, 70), fill=(170, 40, 40))
+    center_text(d, (0, 0, w, 70), "ПОРЯДОК ДОПУСКА К ЯДРУ", font(SANS, 38), (250, 250, 250))
+    rows = ["1. Снять металлические предметы.", "2. Пройти дезинфекцию (3 мин).", "3. Подтвердить личность ладонью.",
+            "4. Не смотреть в капсулы дольше 10 с.", "5. При отторжении образа — покинуть зал.",
+            "6. Донор не должен оставаться один."]
+    for k, row in enumerate(rows):
+        d.text((40, 100 + k * 76), row, font=font(SANS_R, 32), fill=(30, 36, 44))
+    save(aged(im, 0.35, 7), name)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     logo()
@@ -198,3 +229,8 @@ if __name__ == "__main__":
     screen("ar_screen_vault.png", ["> ДОСТУП: ХРАНИЛИЩЕ", "> ВВЕДИТЕ КОД ____", "> подсказка:", "  день, который", "  ты пропустил"])
     screen("ar_screen_core.png", ["THE RECALL v.3", "ОБРАЗ: ЛИНА ВЕЙН", "СТАБИЛЬНОСТЬ: 38%", "ДОНОР: ПОДКЛЮЧЁН",
                                   "ПАМЯТЬ: ПЕРЕПОЛНЕНА"], color=(255, 120, 110))
+    diploma("ar_diploma1.png", "ДИПЛОМ", ["кандидата наук", "Вайс Анна Сергеевна", "Нейрофизиология памяти", "", "1996"])
+    diploma("ar_diploma2.png", "ГРАМОТА", ["за создание системы", "THE RECALL", "MEMORY FOUNDATION", "", "2001"],
+            seal=(40, 70, 140))
+    schedule("ar_core_rules.png")
+    warning("ar_warning_core.png", "ВНИМАНИЕ", "Ядро под напряжением памяти.")

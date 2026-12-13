@@ -26,6 +26,7 @@ const AUTOSAVE_FLAGS: Array[StringName] = [
 @export var front_door_delay: float = 5.0
 
 var _ending: bool = false
+var _left: bool = false
 
 
 func _ready() -> void:
@@ -61,15 +62,34 @@ func _on_memory_added(memory: MemoryData) -> void:
 		_autosave.call_deferred()
 
 
-## Вызывается зоной EndTrigger на лестничной площадке: Элиас уходит вниз по лестнице — в школу.
+## Зона LeaveTrigger на площадке: Элиас вышел из квартиры — последняя реплика, пока он идёт к лестнице.
+func _say_leave() -> void:
+	if _left:
+		return
+	_left = true
+	DialogueManager.play(leave_dialogue)
+
+
+## Вызывается зоной EndTrigger на марше вниз: Элиас спускается — переход в школу идёт на ходу.
 func finish_demo() -> void:
 	if _ending:
 		return
 	_ending = true
 	PuzzleManager.set_flag(&"apartment_done")
-	DialogueManager.play(leave_dialogue)
-	await _wait(2.5)
+	if not _left:
+		_say_leave()
+		await _wait(1.5)
+	var waited: float = 0.0
+	while DialogueManager.is_playing() and waited < 6.0:
+		await _wait(0.2)
+		waited += 0.2
 	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
+
+
+func _on_leave_trigger_body_entered(body: Node3D) -> void:
+	# На площадку можно выйти только через открытую входную дверь.
+	if body.is_in_group("player"):
+		_say_leave()
 
 
 func _on_end_trigger_body_entered(body: Node3D) -> void:

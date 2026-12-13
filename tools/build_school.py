@@ -228,14 +228,101 @@ room("F3", 37, 47, 11, 14, S_CORR)
 room("F4", 37, 40, 14, 22.1, S_CORR)
 room("TeacherRoom", 34, 43, 22.1, 30.1, S_WOOD)
 room("Archive", 34, 43, 30.1, 36, S_WOOD)
-solid(FLOORS, "YardFloor", (45.0, -0.05, 33.0), (4.0, 0.1, 4.0), M["landing"], extra={"metadata/surface": '&"concrete"'})
-mesh(FLOORS, "YardFog", (47.1, 1.6, 33.0), (0.1, 3.2, 4.0), SM["fog"])
-mesh(FLOORS, "YardFogN", (45.0, 1.6, 30.9), (4.0, 3.2, 0.1), SM["fog"])
-mesh(FLOORS, "YardFogS", (45.0, 1.6, 35.1), (4.0, 3.2, 0.1), SM["fog"])
-S.node("YardBounds", "StaticBody3D", FLOORS, {"transform": tf((45.0, 1.6, 33.0))})
-for i, (off, size) in enumerate([((2.1, 0, 0), (0.1, 3.2, 4.2)), ((0, 0, -2.1), (4.2, 3.2, 0.1)),
-                                 ((0, 0, 2.1), (4.2, 3.2, 0.1))]):
-    S.node(f"Shape{i}", "CollisionShape3D", f"{FLOORS}/YardBounds", {"transform": tf(off), "shape": box_shape(size)})
+# Школьный двор (под открытым небом): асфальт, забор с воротами, деревья, фонарь, скамейки.
+# Элиас выходит из школы, Лина говорит последнюю реплику, переход начинается у открытых ворот.
+YARD = S.node("Yard", "Node3D", G)
+YARD_REAL = reality_group(YARD, "YardReality", REALITY)
+YM = {"asphalt": mat("yard_asphalt", (0.36, 0.37, 0.4), texture="asphalt_02"),
+      "brick": mat("school_brick", (0.55, 0.42, 0.36), texture="plaster_brick_01"),
+      "fence": mat("yard_fence", (0.14, 0.2, 0.17), 0.5, metal=0.5),
+      "curb": mat("yard_curb", (0.5, 0.5, 0.5), texture="concrete_floor_worn_001"),
+      "grass": mat("yard_grass", (0.12, 0.16, 0.1), 1.0),
+      "chalk": mat("yard_chalk", (0.85, 0.85, 0.8), 1.0)}
+solid(YARD, "YardFloor", (51.6, -0.05, 33.0), (16.8, 0.1, 22.0), YM["asphalt"], extra={"metadata/surface": '&"concrete"'})
+for k, (c, sz) in enumerate([((48.0, 0.0, 23.6), (9.0, 0.04, 2.6)), ((48.0, 0.0, 42.4), (9.0, 0.04, 2.6)),
+                             ((57.6, 0.0, 24.4), (2.4, 0.04, 4.0)), ((57.6, 0.0, 41.6), (2.4, 0.04, 4.0))]):
+    mesh(YARD, f"Lawn{k}", c, sz, YM["grass"])
+    mesh(YARD, f"Curb{k}", (c[0], 0.06, c[2] + (sz[2] / 2 + 0.06) * (1 if c[2] < 33 else -1)), (sz[0], 0.12, 0.12),
+         YM["curb"])
+# Фасад школы со стороны двора: кирпич, над дверью козырёк и фонарь.
+for k, (z0, z1, y0, y1) in enumerate([(22.0, 32.4, 0.0, 9.6), (33.6, 44.0, 0.0, 9.6), (32.4, 33.6, 2.15, 9.6)]):
+    solid(YARD, f"Facade{k}", (43.27, (y0 + y1) / 2, (z0 + z1) / 2), (0.1, y1 - y0, z1 - z0), YM["brick"])
+for k, y in enumerate((3.0, 6.2, 9.5)):
+    mesh(YARD, f"FacadeBand{k}", (43.36, y, 33.0), (0.1, 0.18 if k < 2 else 0.35, 22.0), YM["curb"])
+WIN_YARD = (mat("yard_glass", (0.04, 0.05, 0.07), 0.1, metal=0.6), M["window_m"])
+k = 0
+for y in (1.6, 4.6, 7.8):                                   # тёмные окна трёх этажей
+    for z in (24.0, 26.8, 29.6, 36.4, 39.2, 42.0):
+        mesh(YARD, f"FacadeWin{k}", (43.33, y, z), (0.02, 1.4, 1.4), WIN_YARD[0], reality=WIN_YARD)
+        mesh(YARD, f"FacadeSill{k}", (43.4, y - 0.74, z), (0.14, 0.06, 1.6), YM["curb"])
+        mesh(YARD, f"FacadeMull{k}", (43.34, y, z), (0.03, 1.4, 0.05), YM["curb"])
+        k += 1
+mesh(YARD, "Canopy", (44.0, 2.45, 33.0), (1.5, 0.08, 2.2), YM["curb"])
+mesh(YARD, "Porch", (43.9, 0.06, 33.0), (1.3, 0.12, 2.4), YM["curb"])
+picture(YARD, "SchoolSign", (43.33, 2.75, 33.0), (1.6, 0.4), "school_sign.png", yaw=90)
+# Забор: стойки и прутья по периметру, ворота открыты наружу.
+FENCE = [((43.3, 22.4), (59.0, 22.4)), ((43.3, 43.6), (59.0, 43.6)), ((59.0, 22.4), (59.0, 31.6)),
+         ((59.0, 34.4), (59.0, 43.6))]
+for k, (a, b) in enumerate(FENCE):
+    ln = math.dist(a, b)
+    along_x = abs(a[1] - b[1]) < 0.01
+    c = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    for j, y in enumerate((0.12, 1.75)):
+        mesh(YARD, f"FenceRail{k}_{j}", (c[0], y, c[1]), (ln, 0.05, 0.05) if along_x else (0.05, 0.05, ln), YM["fence"])
+    n = int(ln / 0.14)
+    for i in range(n + 1):
+        t = i / n
+        x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        mesh(YARD, f"FenceBar{k}_{i}", (x, 0.95, z), (0.022, 1.9, 0.022), YM["fence"])
+    for i in range(int(ln / 2.5) + 1):
+        t = min(1.0, i * 2.5 / ln)
+        x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        mesh(YARD, f"FencePost{k}_{i}", (x, 1.0, z), (0.08, 2.0, 0.08), YM["fence"])
+    body = S.node(f"FenceWall{k}", "StaticBody3D", YARD, {"transform": tf((c[0], 1.5, c[1]))})
+    S.node("Collision", "CollisionShape3D", body, {"shape": box_shape((ln, 3.0, 0.2) if along_x else (0.2, 3.0, ln))})
+for k, (z, yaw) in enumerate(((31.6, -110), (34.4, 110))):     # створки ворот распахнуты наружу
+    gate = S.node(f"GateLeaf{k}", "Node3D", YARD, {"transform": tf((59.0, 0, z), yaw)})
+    for j, y in enumerate((0.15, 1.0, 1.8)):
+        mesh(gate, f"Rail{j}", (0, y, 0.7 if z < 33 else -0.7), (0.04, 0.05, 1.4), YM["fence"])
+    for i in range(10):
+        mesh(gate, f"Bar{i}", (0, 0.97, (0.07 + i * 0.14) * (1 if z < 33 else -1)), (0.022, 1.7, 0.022), YM["fence"])
+# Деревья, фонари, скамейки, турник, урна, классики мелом на асфальте.
+for i, (x, z, yaw) in enumerate([(46.5, 23.8, 20), (52.0, 23.4, 140), (49.5, 42.3, 260), (57.5, 42.0, 80),
+                                 (57.8, 24.2, 200)]):
+    prop(YARD, f"Tree{i}", (x, 0.0, z), [((0, 1.5, 0), (0.4, 3.0, 0.4), None)], yaw=yaw, model="sq_tree_bare")
+for i, (x, z) in enumerate([(56.8, 30.6), (46.2, 41.0)]):
+    prop(YARD, f"YardLamp{i}", (x, 0, z), [((0, 2.2, 0), (0.3, 4.4, 0.3), None)], model="sq_street_lamp")
+    S.node(f"YardLampLight{i}", "OmniLight3D", YARD, {"transform": tf((x, 4.05, z)), "light_color": color(1.0, 0.72, 0.42),
+                                                     "light_energy": "1.8", "omni_range": "11.0",
+                                                     "shadow_enabled": "true" if i == 0 else "false"})
+for i, (x, z, yaw) in enumerate([(50.0, 25.3, 0), (54.0, 25.3, 0), (52.0, 40.7, 180)]):
+    prop(YARD, f"YardBench{i}", (x, 0, z), [((0, 0.45, 0), (2.0, 0.9, 0.7), None)], yaw=yaw, model="sq_bench")
+prop(YARD, "YardBin", (56.0, 0, 25.3), [((0, 0.4, 0), (0.6, 0.8, 0.6), None)], model="sq_bin")
+for k, (c, sz) in enumerate([((53.0, 1.1, 37.5), (0.06, 2.2, 0.06)), ((53.0, 1.1, 39.5), (0.06, 2.2, 0.06)),
+                             ((53.0, 2.2, 38.5), (0.04, 0.04, 2.0))]):
+    mesh(YARD, f"Bar{k}", c, sz, YM["fence"])
+for k, (dx, dz) in enumerate([(0, 0), (0.62, 0), (1.24, -0.3), (1.24, 0.3), (1.86, 0), (2.48, -0.3), (2.48, 0.3), (3.1, 0)]):
+    x, z = 47.5 + dx, 29.0 + dz
+    for j, (ox, oz, sx, sz) in enumerate([(-0.28, 0, 0.03, 0.56), (0.28, 0, 0.03, 0.56), (0, -0.28, 0.56, 0.03),
+                                          (0, 0.28, 0.56, 0.03)]):
+        mesh(YARD_REAL, f"Hop{k}_{j}", (x + ox, 0.004, z + oz), (sx, 0.006, sz), YM["chalk"])
+deco(YARD_REAL, "YardTrash", "trashbag", (58.2, 0, 35.8), yaw=60, collide=(0.5, 0.5, 0.45))
+deco(YARD, "YardFootball", "football/deflated", (48.7, 0.0, 36.4))
+# За забором — туман и темнота: дальше города не видно.
+_fog_grad = S.sub("Gradient", {"colors": "PackedColorArray(0.32, 0.36, 0.42, 0, 0.32, 0.36, 0.42, 0.85)"})
+_fog_tex = S.sub("GradientTexture2D", {"gradient": _fog_grad, "fill_from": "Vector2(0, 0)", "fill_to": "Vector2(0, 1)",
+                                       "width": "8", "height": "128"})
+FOG_FADE = S.sub("StandardMaterial3D", {"transparency": "1", "shading_mode": "0", "cull_mode": "2",
+                                        "albedo_texture": _fog_tex})
+for k, (c, sz, yaw) in enumerate([((66.0, 4.0, 33.0), (40.0, 8.0), -90), ((51.0, 4.0, 16.0), (32.0, 8.0), 0),
+                                  ((51.0, 4.0, 50.0), (32.0, 8.0), 180)]):
+    S.node(f"YardFog{k}", "MeshInstance3D", YARD, {"transform": tf(c, yaw), "mesh": S.sub(
+        "QuadMesh", {"size": f"Vector2({f(sz[0])}, {f(sz[1])})", "material": FOG_FADE})})
+solid(YARD, "OutsideGround", (63.0, -0.06, 33.0), (8.0, 0.1, 30.0), YM["asphalt"])
+for k, (c, sz) in enumerate([((65.0, 1.5, 33.0), (0.2, 3.0, 30.0)), ((62.0, 1.5, 21.0), (6.0, 3.0, 0.2)),
+                             ((62.0, 1.5, 45.0), (6.0, 3.0, 0.2))]):
+    b = S.node(f"OutsideBound{k}", "StaticBody3D", YARD, {"transform": tf(c)})
+    S.node("Collision", "CollisionShape3D", b, {"shape": box_shape(sz)})
 
 # Окна классов: лунный свет в REALITY, день в MEMORY.
 WINDOWS = S.node("Windows", "Node3D", G)
@@ -398,7 +485,8 @@ for r_i in range(3):
 cupboard = examinable(FURN, "Cupboard1A", (8.4, 0, -10.6), [((0, 1.0, 0), (0.6, 2.0, 1.2), M["wood_dark"])],
                       DLG_S["cupboard"], "Осмотреть шкаф", yaw=180, model="school_cupboard")
 MUSIC_POINT = S.node("MusicPoint", "Marker3D", ".", {"transform": tf((8.8, 1.2, -10.6))})
-drawing = S.node("LinaDrawing", None, REAL, {"transform": tf((8.85, 1.05, -10.0), 80),
+# Рисунок выпал из шкафа для поделок и лежит на полу перед ним.
+drawing = S.node("LinaDrawing", None, REAL, {"transform": tf((9.05, 0.002, -10.35), 80),
                                               "item_flag": '&"school_trace_drawing"', "display_name": '"рисунок Лины"',
                                               "pickup_dialogue": DLG_S["drawing"]}, instance=PICKUP)
 picture(drawing, "Mesh", (0, 0.004, 0), (0.3, 0.225), "drawing_school_car.png", pitch=-90)
@@ -529,7 +617,6 @@ TD_TOP = 0.7725   # верх учительского стола
 KT_TOP = 0.76     # верх кухонного стола (учительская, архив)
 RC_TOP = 1.14     # верх стойки вахты
 # Холл: вахта, забытые вещи, пожарная сигнализация, цветок.
-deco(FURN, "ReceptionClipboard", "clipboard", (7.05, RC_TOP, 3.0), yaw=12)
 deco(FURN, "ReceptionStapler", "vintage_stapler", (8.25, RC_TOP, 3.1), yaw=-30)
 deco(FURN, "ReceptionBinder", "binder_notebook/closed", (7.6, RC_TOP, 2.95), yaw=88)
 deco(FURN, "LobbyFireAlarm", "fire_alarm", (10.0, 1.45, 7.5), yaw=-90)
@@ -583,17 +670,41 @@ for name, pos, size, img, yaw in POSTERS:
     picture(REAL, name + "Old", pos, size, f"poster_{img}_old.png", yaw=yaw)
 # Стоячая доска у входа: «Добро пожаловать!» мелом.
 WELCOME = deco(FURN, "WelcomeBoard", "standing_chalkboard_01", (7.3, 0, 8.6), yaw=200, collide=(0.92, 1.5, 0.76))
-picture(MEM, "WelcomeText", (7.3 + 0.18 * math.sin(math.radians(200)), 0.95, 8.6 + 0.18 * math.cos(math.radians(200))),
-        (0.74, 0.55), "poster_welcome.png", yaw=200, pitch=18)
-picture(REAL, "WelcomeTextOld", (7.3 + 0.18 * math.sin(math.radians(200)), 0.95, 8.6 + 0.18 * math.cos(math.radians(200))),
-        (0.74, 0.55), "poster_welcome_old.png", yaw=200, pitch=18)
+# Надпись — дочерний узел доски: в 6 мм перед её передней наклонной стороной (наклон 12°).
+for grp, img in ((reality_group(WELCOME, "TextMemory", MEMORY), "poster_welcome.png"),
+                 (reality_group(WELCOME, "TextReality", REALITY), "poster_welcome_old.png")):
+    picture(grp, "Text", (0.014, 0.88, 0.187), (0.66, 0.5), img, pitch=-12.0)
+
+# Ковёр в учительской: под журнальным столиком у дивана.
+picture(MEM, "TeacherRug", (41.0, 0.006, 28.0), (2.0, 2.8), "rug_teacher.png", pitch=-90)
+picture(REAL, "TeacherRugOld", (41.0, 0.006, 28.0), (2.0, 2.8), "rug_teacher_old.png", pitch=-90)
+
+# Старое крыло: батареи, скамейки, шкафчики, цветы вдоль стен (проход не уже 2.4 м — там идёт погоня).
+for i, (x, z, yaw) in enumerate([(36.5, -3.2, 0), (45.5, -3.2, 0), (47.0, 3.5, 90), (50.0, 8.0, -90),
+                                 (42.5, 11.0, 0), (40.0, 19.5, -90)]):
+    prop(FURN, f"WingRadiator{i}", (x, 0, z), [], yaw=yaw, collide=False, model="radiator")
+for i, (x, z, yaw) in enumerate([(43.6, -0.42, 90), (49.58, 4.0, 0), (43.2, 13.58, 90)]):
+    prop(FURN, f"WingBench{i}", (x, 0, z), [((0, 0.42, 0), (0.35, 0.05, 4.0), None)], yaw=yaw, model="school_bench")
+for i in range(4):
+    prop(FURN, f"WingLockerF4_{i}", (37.2, 0, 15.0 + i * 0.62), [((0, 0.9, 0), (0.6, 1.8, 0.4), None)], yaw=90,
+         model="locker")
+for i, (x, z) in enumerate([(49.45, -2.65), (49.45, 13.45), (37.55, 13.45), (37.55, 21.55)]):
+    deco(FURN, f"WingPlant{i}", "pachira_aquatica_01/b", (x, 0, z), scale=1.5, collide=(0.55, 1.1, 0.55))
+for i, (pos, img, yaw) in enumerate([((41.0, 1.55, -3.19), "rules", 0), ((49.99, 1.55, 11.5), "bells", -90),
+                                     ((44.0, 1.55, 11.01), "news", 0)]):
+    size = (1.0, 0.64) if img == "news" else (0.45, 0.6)
+    picture(MEM, f"WingPoster{i}", pos, size, f"poster_{img}.png", yaw=yaw)
+    picture(REAL, f"WingPosterOld{i}", pos, size, f"poster_{img}_old.png", yaw=yaw)
 
 # Старое крыло (REALITY): брошенная метла и мусор.
 deco(REAL, "WingBroom", "plastic_broom", (33.5, 0, -0.55), yaw=200)
 deco(REAL, "WingTrash", "trashbag", (49.45, 0, 10.6), yaw=30, collide=(0.5, 0.5, 0.5))
 
-exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((45.5, 1.0, 33.0)), "collision_layer": "0"})
+exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((59.6, 1.0, 33.0)), "collision_layer": "0"})
 S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((2.0, 2.0, 3.0))})
+yard_area = S.node("YardTrigger", "Area3D", ".", {"transform": tf((45.0, 1.0, 33.0)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", yard_area, {"shape": box_shape((2.4, 2.0, 4.0))})
+S.nodes.append('[connection signal="body_entered" from="YardTrigger" to="." method="_on_yard_trigger_body_entered"]')
 S.nodes.append('[connection signal="body_entered" from="ExitTrigger" to="." '
                'method="_on_exit_trigger_body_entered"]')
 S.nodes.append('[connection signal="false_memory_applied" from="ClassRegister" to="." method="on_false_memory"]')

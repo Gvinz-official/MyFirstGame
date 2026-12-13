@@ -34,6 +34,7 @@ const NEXT_LEVEL_SCENE: String = "res://scenes/main/square_game.tscn"
 @export var final_drawing_dialogue: DialogueData
 
 var _ending: bool = false
+var _said_goodbye: bool = false
 var _music_player: AudioStreamPlayer3D
 
 
@@ -94,17 +95,30 @@ func on_false_memory(_memory: MemoryData) -> void:
 	DialogueManager.queue(distortion_dialogue)
 
 
-## Вызывается зоной ExitTrigger во дворе школы.
+## Зона YardTrigger у двери во двор: Элиас вышел — последняя реплика звучит, пока он идёт к воротам.
+func _say_goodbye() -> void:
+	if _said_goodbye:
+		return
+	_said_goodbye = true
+	DialogueManager.play(_final_dialogue())
+
+
+## Вызывается зоной ExitTrigger у открытых ворот двора: переход идёт на ходу, без остановки.
 func finish_demo() -> void:
 	if _ending:
 		return
 	_ending = true
 	PuzzleManager.set_flag(&"school_done")
-	DialogueManager.play(_final_dialogue())
-	await _wait(1.0)
+	if not _said_goodbye:
+		_say_goodbye()
+		await _wait(1.0)
 	await _wait_dialogue_end()
-	await _wait(0.5)
 	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
+
+
+func _on_yard_trigger_body_entered(body: Node3D) -> void:
+	if body.is_in_group("player"):
+		_say_goodbye()
 
 
 func _on_exit_trigger_body_entered(body: Node3D) -> void:

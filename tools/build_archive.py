@@ -421,14 +421,48 @@ def _stripe_runs(x, z0, z1, doors, half=0.6):
 for k, (c, s) in enumerate(_stripe_runs(-1.99, -22.0, 20.0, (-6.0, 4.0, 14.5)) +
                            _stripe_runs(1.99, -22.0, 20.0, (-16.0,)) + [
                             ((45, 0.15, -45.99), (18, 0.3, 0.02)), ((47, 0.15, -42.01), (22, 0.3, 0.02)),
-                            ((54.01, 0.15, -61), (0.02, 0.3, 30)), ((57.99, 0.15, -61), (0.02, 0.3, 34)),
-                            ((47, 0.15, -76.01), (14, 0.3, 0.02)), ((49, 0.15, -79.99), (18, 0.3, 0.02))]):
+                            ((54.01, 0.15, -61), (0.02, 0.3, 30)), ((57.99, 0.15, -61), (0.02, 0.3, 38)),
+                            ((47, 0.15, -76.21), (14, 0.3, 0.02)), ((49, 0.15, -79.99), (18, 0.3, 0.02))]):
     mesh(STATIC, f"Stripe{k}", c, s, STRIPE[0], reality=STRIPE)
-# Трубы под потолком коридоров.
-for k, (c, s) in enumerate([((-1.6, 2.95, -1.0), (0.14, 0.14, 42)), ((-1.3, 3.0, -1.0), (0.08, 0.08, 42)),
-                            ((47, 2.95, -45.6), (22, 0.14, 0.14)), ((57.6, 2.95, -61), (0.14, 0.14, 38)),
-                            ((49, 2.95, -79.6), (18, 0.14, 0.14))]):
-    mesh(STATIC, f"Pipe{k}", c, s, AR["pipe"])
+# Трубы под потолком коридоров: круглые, на хомутах, на поворотах — колено; концы уходят в стены.
+PIPE_BRACKET = mat("ar_pipe_bracket", (0.2, 0.21, 0.22), 0.5, metal=0.7)
+
+
+def pipe_run(name, a, b, radius, y):
+    """Труба вдоль оси X или Z от точки a до b (x, z) на высоте y, с хомутами каждые 2 м."""
+    along_x = abs(a[1] - b[1]) < 0.001
+    ln = abs(b[0] - a[0]) if along_x else abs(b[1] - a[1])
+    c = ((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2)
+    S.node(name, "MeshInstance3D", STATIC, {
+        "transform": tf(c, 90 if along_x else 0, 90),
+        "mesh": S.sub("CylinderMesh", {"top_radius": f(radius), "bottom_radius": f(radius), "height": f(ln),
+                                       "radial_segments": "12", "rings": "1", "material": AR["pipe"]},
+                      key=("pipe", radius, round(ln, 3)))})
+    for i in range(int(ln / 2.0) + 1):
+        t = min(ln, 0.6 + i * 2.0)
+        if t > ln - 0.3:
+            break
+        px = a[0] + (b[0] - a[0]) * t / ln
+        pz = a[1] + (b[1] - a[1]) * t / ln
+        mesh(STATIC, f"{name}Clamp{i}", (px, y, pz), (0.05, radius * 2 + 0.03, radius * 2 + 0.03) if along_x
+             else (radius * 2 + 0.03, radius * 2 + 0.03, 0.05), PIPE_BRACKET)
+        mesh(STATIC, f"{name}Hanger{i}", (px, (y + 3.2) / 2 + radius / 2, pz), (0.025, 3.2 - y - radius, 0.025),
+             PIPE_BRACKET)
+
+
+def pipe_elbow(name, x, y, z, radius):
+    S.node(name, "MeshInstance3D", STATIC, {"transform": tf((x, y, z)), "mesh": S.sub(
+        "SphereMesh", {"radius": f(radius * 1.25), "height": f(radius * 2.5), "radial_segments": "12", "rings": "6",
+                       "material": AR["pipe"]}, key=("elbow", radius))})
+
+
+pipe_run("PipeCorrA", (-1.6, 19.8), (-1.6, -22.0), 0.07, 2.92)
+pipe_run("PipeCorrB", (-1.3, 19.8), (-1.3, -22.0), 0.04, 3.0)
+pipe_run("PipeChaseA", (36.2, -45.6), (57.6, -45.6), 0.07, 2.92)
+pipe_run("PipeChaseB", (57.6, -45.6), (57.6, -79.6), 0.07, 2.92)
+pipe_run("PipeChaseC", (57.6, -79.6), (40.2, -79.6), 0.07, 2.92)
+pipe_elbow("PipeElbow0", 57.6, 2.92, -45.6, 0.07)
+pipe_elbow("PipeElbow1", 57.6, 2.92, -79.6, 0.07)
 
 # ================================================================================================
 # Свет
@@ -639,16 +673,16 @@ S.node("BirthdayMemory", None, party, {"transform": tf((-7.5, 1.25, -6.5)), "mem
 S.node("CakeLight", "OmniLight3D", party, {"transform": tf((-7.5, 1.1, -6.5)), "light_color": color(1.0, 0.75, 0.4),
                                            "light_energy": "1.2", "omni_range": "4.0"})
 # Праздник пробивается сквозь стены (в воспоминании): шары, гирлянда, надпись, открытка на доске.
-deco = S.node("PartyDeco", "Node3D", MEM)
+party = S.node("PartyDeco", "Node3D", MEM)
 for k, (x, z) in enumerate(((-11.4, -11.4), (-11.4, -1.6), (-2.7, -11.4))):
-    S.node(f"Balloons{k}", None, deco, {"transform": tf((x, 0, z), k * 60)}, instance=MODEL("ar_balloons"))
-label(deco, "Banner", (-7.0, 2.6, -11.95), "С ДНЁМ РОЖДЕНИЯ, ЛИНА!", size=72, rgb=(0.95, 0.35, 0.4), pixel=0.004)
+    S.node(f"Balloons{k}", None, party, {"transform": tf((x, 0, z), k * 60)}, instance=MODEL("ar_balloons"))
+label(party, "Banner", (-7.0, 2.6, -11.95), "С ДНЁМ РОЖДЕНИЯ, ЛИНА!", size=72, rgb=(0.95, 0.35, 0.4), pixel=0.004)
 # Гирлянда: флажки висят на шнуре, натянутом между боковыми стенами.
 CORD_Y, CORD_Z = 2.92, -11.88
-mesh(deco, "GarlandCord", (-7.0, CORD_Y, CORD_Z), (9.96, 0.012, 0.012), AR["rack_black"])
+mesh(party, "GarlandCord", (-7.0, CORD_Y, CORD_Z), (9.96, 0.012, 0.012), AR["rack_black"])
 for k in range(9):
     x = -10.8 + k * 0.95
-    S.node(f"Flag{k}", "MeshInstance3D", deco, {
+    S.node(f"Flag{k}", "MeshInstance3D", party, {
         "transform": tf((x, CORD_Y - 0.175, CORD_Z - 0.01), 0, 180),
         "mesh": S.sub("PrismMesh", {"material": [AR["balloon_red"], AR["balloon_blue"], AR["balloon_yellow"]][k % 3],
                                     "size": "Vector3(0.3, 0.35, 0.01)"}, key=("flag", k % 3))})
@@ -792,6 +826,48 @@ for k, z in enumerate((-36.9, -36.2)):
     prop(PROPS, f"AnnaCab{k}", (35.55, 0, z), [((0, 0.65, 0), (0.65, 1.3, 0.5), None)], yaw=-90,
          model="ar_file_cabinet")
 prop(PROPS, "AnnaShelf", (26.6, 0, -25.4), [((0, 1.0, 0), (0.6, 2.0, 1.4), None)], model="archive_shelf")
+# Обстановка кабинета: ковёр, кресла для посетителей, книжные шкафы, уголок с диваном, дипломы, часы.
+picture(PROPS, "AnnaRug", (31.0, 0.006, -26.6), (3.2, 2.4), "rug_teacher.png", pitch=-90)
+for k, x in enumerate((30.3, 31.7)):
+    prop(PROPS, f"AnnaVisitor{k}", (x, 0, -27.75), [((0, 0.45, 0), (0.5, 0.9, 0.5), None)], yaw=180, model="chair")
+for k, z in enumerate((-27.0, -28.0)):
+    prop(PROPS, f"AnnaBooks{k}", (26.45, 0, z - 0.4 * k), [((0, 0.95, 0), (0.9, 1.9, 0.4), None)], yaw=-90,
+         model="bookshelf")
+prop(PROPS, "AnnaSofa", (26.75, 0, -34.6), [((0, 0.42, 0), (2.2, 0.84, 0.9), None)], yaw=-90, model="sofa")
+prop(PROPS, "AnnaTable", (28.1, 0, -34.6), [((0, 0.2, 0), (1.0, 0.4, 0.5), None)], yaw=90, model="coffee_table")
+deco(PROPS, "AnnaTea", "tea_set_01", (28.1, 0.42, -34.6), yaw=30, scale=0.6)
+deco(PROPS, "AnnaPlant0", "pachira_aquatica_01/b", (26.7, 0, -37.4), scale=1.6, collide=(0.55, 1.1, 0.55))
+deco(PROPS, "AnnaPlant1", "pachira_aquatica_01/b", (35.4, 0, -24.6), scale=1.4, collide=(0.55, 1.1, 0.55))
+prop(PROPS, "AnnaCoatRack", (28.2, 0, -37.4), [((0, 0.9, 0), (0.5, 1.8, 0.5), None)], model="coat_rack")
+deco(PROPS, "AnnaClock", "wall_clock", (31.0, 2.25, -23.95))
+for k, (x, img) in enumerate(((28.6, "ar_diploma1.png"), (33.4, "ar_diploma2.png"))):
+    mesh(PROPS, f"DiplomaFrame{k}", (x, 1.75, -23.99), (0.52, 0.68, 0.02), AR["lab_metal"])
+    picture(PROPS, f"Diploma{k}", (x, 1.75, -23.975), (0.45, 0.6), img)
+for k, z in enumerate((-26.0, -27.6)):
+    prop(PROPS, f"AnnaArchive{k}", (35.6, 0, z), [((0, 1.0, 0), (0.6, 2.0, 1.4), None)], yaw=180, model="archive_shelf")
+# Стол для совещаний посреди кабинета: четыре стула, папки и чашки; флипчарт с графиком у стены.
+prop(PROPS, "AnnaMeeting", (31.6, 0, -32.4), [((0, 0.38, 0), (1.6, 0.76, 0.9), None)], yaw=90, model="kitchen_table")
+for k, (x, z, yaw) in enumerate(((31.6, -33.55, 0), (31.6, -31.25, 180), (30.75, -32.4, 90), (32.45, -32.4, -90))):
+    prop(PROPS, f"AnnaMeetChair{k}", (x, 0, z), [((0, 0.45, 0), (0.5, 0.9, 0.5), None)], yaw=yaw, model="chair")
+deco(PROPS, "AnnaMeetClip", "clipboard", (31.8, 0.761, -32.2), yaw=-70)
+deco(PROPS, "AnnaMeetTea", "tea_set_01", (31.5, 0.76, -32.75), yaw=140, scale=0.45)
+FLIP = deco(PROPS, "AnnaFlipchart", "standing_chalkboard_01", (35.0, 0, -34.4), yaw=-60, collide=(0.92, 1.5, 0.76))
+picture(FLIP, "Chart", (0.014, 0.88, 0.187), (0.66, 0.5), "ar_screen_core.png", pitch=-12.0)
+deco(PROPS, "AnnaPlant2", "pachira_aquatica_01/b", (35.4, 0, -37.4), scale=1.5, collide=(0.55, 1.1, 0.55))
+# На столе: лампа, папки, очки, рамка с фото.
+deco(PROPS, "AnnaLamp", "desk_lamp_arm_01", (31.65, 0.775, -26.25), yaw=200, scale=0.8)
+deco(PROPS, "AnnaClip", "clipboard", (31.25, 0.776, -26.55), yaw=170)
+deco(PROPS, "AnnaGlasses", "round_spectacles", (30.9, 0.776 + 0.023, -26.8), yaw=20)
+deco(PROPS, "AnnaFrame", "standing_picture_frame_01", (30.2, 0.775, -26.25), yaw=160)
+deco(PROPS, "AnnaStapler", "vintage_stapler", (31.95, 0.776, -26.7), yaw=-20)
+# В настоящем — разгром: коробки с делами, рассыпанные записки, опрокинутый стул.
+for k, (x, z, yaw) in enumerate(((33.4, -36.6, 20), (34.0, -37.4, -15), (28.9, -30.9, 60))):
+    deco(REAL, f"AnnaBox{k}", "cardboard_box_01", (x, 0, z), yaw=yaw, collide=(0.45, 0.32, 0.55))
+for k, (x, z, yaw) in enumerate(((32.4, -29.8, 30), (30.2, -30.6, -40), (33.1, -31.4, 75), (28.7, -29.3, 120),
+                                 (29.6, -35.6, 10), (34.4, -28.9, -60))):
+    picture(REAL, f"AnnaPaper{k}", (x, 0.004, z), (0.21, 0.29), f"ar_note_anna{1 + k % 2}.png", yaw=yaw, pitch=-90)
+prop(REAL, "AnnaChairFallen", (33.6, 0, -30.2), [], yaw=70, collide=False, model="chair_fallen")
+deco(REAL, "AnnaTrash", "trashbag", (35.4, 0, -33.2), yaw=40, collide=(0.5, 0.5, 0.45))
 
 # ================================================================================================
 # Палата 6 («Пустая комната»): три места, три воспоминания; под кроватью — последнее сообщение Лины
@@ -892,6 +968,36 @@ S.node("Chase", "Node3D", ".", {
     "start_dialogue": DQ["chase_start"], "hidden_dialogue": DQ["chase_hidden"], "end_dialogue": DQ["chase_end"]},
     node_paths=["trigger", "finish_area", "hollow", "spawn", "waypoints", "hiding_spots", "lights", "slam_door"])
 
+# Стены коридора погони: поручни, двери других кабинетов (заперты), вентрешётки, извещатели.
+RAIL = mat("ar_handrail", (0.55, 0.57, 0.6), 0.35, metal=0.8)
+VENT = mat("ar_vent", (0.16, 0.17, 0.18), 0.6, metal=0.5)
+for k, (c, sz) in enumerate([((45.1, 0.9, -45.94), (17.8, 0.05, 0.05)), ((47.1, 0.9, -42.06), (21.8, 0.05, 0.05)),
+                             ((54.06, 0.9, -61.0), (0.05, 0.05, 29.8)), ((57.94, 0.9, -61.0), (0.05, 0.05, 37.8)),
+                             ((47.1, 0.9, -76.26), (13.8, 0.05, 0.05)), ((49.1, 0.9, -79.94), (17.8, 0.05, 0.05))]):
+    mesh(STATIC, f"ChaseRail{k}", c, sz, RAIL)
+    along_x = sz[0] > sz[2]
+    ln = sz[0] if along_x else sz[2]
+    for i in range(int(ln / 2.0)):
+        t = -ln / 2 + 1.0 + i * 2.0
+        bc = (c[0] + t, 0.9, c[2] + (0.03 if c[2] < -60 and False else 0)) if along_x else (c[0], 0.9, c[2] + t)
+        mesh(STATIC, f"ChaseRailBr{k}_{i}", bc, (0.03, 0.03, 0.08) if along_x else (0.08, 0.03, 0.03), RAIL)
+# Полотно door_panel: толщина по локальной X, ширина 0.96 по локальной Z от петель (z = 0).
+for k, (axis, plane, face, center) in enumerate((("z", -42.08, -42.0, 40.6), ("z", -42.08, -42.0, 49.5),
+                                                 ("x", 57.92, 58.0, -51.5), ("x", 54.08, 54.0, -62.5),
+                                                 ("z", -76.28, -76.2, 51.0), ("z", -79.92, -80.0, 42.0))):
+    pos = (center - 0.48, 0, plane) if axis == "z" else (plane, 0, center - 0.48)
+    S.node(f"ChaseOfficeDoor{k}", None, STATIC, {"transform": tf(pos, 90 if axis == "z" else 0)},
+           instance=MODEL("door_panel"))
+    fz = face + (plane - face) / 8
+    fr = (center, 1.08, fz) if axis == "z" else (fz, 1.08, center)
+    mesh(STATIC, f"ChaseDoorFrame{k}", fr, (1.1, 2.2, 0.02) if axis == "z" else (0.02, 2.2, 1.1), AR["lab_metal"])
+for k, (c, sz) in enumerate([((44.0, 2.75, -42.02), (0.6, 0.3, 0.02)), ((52.0, 2.75, -45.98), (0.6, 0.3, 0.02)),
+                             ((57.98, 2.75, -60.0), (0.02, 0.3, 0.6)), ((54.02, 2.75, -71.0), (0.02, 0.3, 0.6)),
+                             ((48.0, 2.75, -79.98), (0.6, 0.3, 0.02))]):
+    mesh(STATIC, f"ChaseVent{k}", c, sz, VENT)
+for k, (x, z, yaw) in enumerate(((38.5, -42.02, 180), (57.98, -70.0, -90), (45.0, -79.98, 0))):
+    deco(STATIC, f"ChaseAlarm{k}", "fire_alarm", (x, 1.9, z), yaw=yaw)
+
 # ================================================================================================
 # Шлюз и дверь ядра (жертва воспоминанием), зал ядра
 # ================================================================================================
@@ -925,6 +1031,93 @@ for k in range(8):                                             # капсулы 
         continue                                               # проход от двери
     examinable(PROPS, f"CoreCapsule{k}", (x, 0, z), [((0, 1.0, 0), (1.1, 2.0, 1.1), None)], DQ["capsule_deco"],
                "Осмотреть капсулу", yaw=-math.degrees(a) - 90, model="ar_capsule" if k % 3 else "ar_capsule_broken")
+# Зал ядра: пульты лицом к ядру, стойки вдоль стен, кабели по полу, галерея с перилами наверху,
+# светящееся кольцо на полу и парящие осколки памяти вокруг ядра.
+for k in range(4):
+    a = math.radians(45 + k * 90)
+    x, z = 20.0 + math.cos(a) * 4.4, -78.0 + math.sin(a) * 4.4
+    prop(PROPS, f"CoreConsole{k}", (x, 0, z), [((0, 0.7, -0.1), (2.2, 1.4, 0.8), None)],
+         yaw=math.degrees(math.atan2(20.0 - x, -78.0 - z)), model="ar_console")
+for k, (x, z, yaw) in enumerate([(12.6, -70.0, 90), (12.6, -73.0, 90), (12.6, -83.0, 90), (12.6, -86.0, 90),
+                                 (16.0, -89.4, 0), (24.0, -89.4, 0), (16.0, -66.6, 180), (24.0, -66.6, 180)]):
+    prop(PROPS, f"CoreRack{k}", (x, 0, z), [((0, 1.1, 0), (0.7, 2.2, 1.0), None)], yaw=yaw, model="ar_server_rack")
+CABLE = mat("ar_cable", (0.05, 0.05, 0.06), 0.6)
+for k in range(10):                                  # кабели от ядра к капсулам и пультам
+    a = k / 10 * math.tau + 0.2
+    r0, r1 = 2.7, 6.3
+    cx, cz = 20.0 + math.cos(a) * (r0 + r1) / 2, -78.0 + math.sin(a) * (r0 + r1) / 2
+    if cx > 25.0 and abs(cz + 78.0) < 2.0:
+        continue                                     # проход от двери свободен
+    mesh(PROPS, f"Cable{k}", (cx, 0.03, cz), (0.07, 0.06, r1 - r0), CABLE, yaw=-math.degrees(a) + 90)
+RING = mat("ar_ring", (0.3, 0.7, 1.0), 1.0, emission=(0.4, 0.8, 1.0), energy=1.6)
+for k in range(48):
+    a = k / 48 * math.tau
+    if abs(math.cos(a) * 5.6) > 4.8 and math.cos(a) > 0 and abs(math.sin(a) * 5.6) < 1.4:
+        continue
+    mesh(PROPS, f"FloorRing{k}", (20.0 + math.cos(a) * 5.6, 0.012, -78.0 + math.sin(a) * 5.6), (0.08, 0.01, 0.66),
+         RING, yaw=-math.degrees(a))
+GAL_Y = 4.2                                          # галерея обслуживания вдоль стен (недоступна)
+for k, (c, sz) in enumerate([((13.2, GAL_Y, -78.0), (2.4, 0.15, 24.0)), ((28.8, GAL_Y, -78.0), (2.4, 0.15, 24.0)),
+                             ((20.8, GAL_Y, -67.2), (13.2, 0.15, 2.4)), ((20.8, GAL_Y, -88.8), (13.2, 0.15, 2.4))]):
+    mesh(PROPS, f"Gallery{k}", c, sz, AR["lab_metal"])
+for k, (a, b) in enumerate([((14.4, -66.0), (14.4, -90.0)), ((27.6, -66.0), (27.6, -90.0)),
+                            ((14.4, -68.4), (27.6, -68.4)), ((14.4, -87.6), (27.6, -87.6))]):
+    along_x = abs(a[1] - b[1]) < 0.01
+    ln = math.dist(a, b)
+    c = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    mesh(PROPS, f"GalRail{k}", (c[0], GAL_Y + 1.0, c[1]), (ln, 0.05, 0.05) if along_x else (0.05, 0.05, ln),
+         PIPE_BRACKET)
+    for i in range(int(ln / 1.2) + 1):
+        t = i * 1.2 / ln
+        mesh(PROPS, f"GalPost{k}_{i}", (a[0] + (b[0] - a[0]) * t, GAL_Y + 0.5, a[1] + (b[1] - a[1]) * t),
+             (0.04, 1.0, 0.04), PIPE_BRACKET)
+for k, (x, z) in enumerate([(14.4, -68.4), (27.6, -68.4), (14.4, -87.6), (27.6, -87.6)]):
+    mesh(PROPS, f"GalLeg{k}", (x, GAL_Y / 2, z), (0.16, GAL_Y, 0.16), PIPE_BRACKET)
+for k in range(6):                                   # кабели свисают с потолка к ядру
+    a = k / 6 * math.tau
+    mesh(PROPS, f"HangCable{k}", (20.0 + math.cos(a) * 1.9, 6.6, -78.0 + math.sin(a) * 1.9), (0.06, 2.8, 0.06), CABLE)
+SHARD_GLASS = S.sub("StandardMaterial3D", {"transparency": "1", "cull_mode": "2",
+                                           "albedo_color": "Color(0.75, 0.9, 1.0, 0.25)", "metallic": "0.6",
+                                           "roughness": "0.05", "emission_enabled": "true",
+                                           "emission": "Color(0.4, 0.7, 1.0, 1)", "emission_energy_multiplier": "0.5"})
+DRIFT = SCR("fx/drift.gd")
+for k in range(22):                                  # осколки памяти вокруг ядра — выше головы
+    a = RNG.uniform(0, math.tau)
+    rr = RNG.uniform(2.6, 6.5)
+    n = S.node(f"CoreShard{k}", "Node3D", PROPS, {
+        "transform": tf((20.0 + math.cos(a) * rr, RNG.uniform(2.6, 6.8), -78.0 + math.sin(a) * rr),
+                        RNG.uniform(0, 360), RNG.uniform(-50, 50)),
+        "script": DRIFT, "seed": str(k), "bob_height": "0.2", "spin_speed": f(RNG.uniform(4, 10))})
+    S.node("Glass", "MeshInstance3D", n, {"mesh": S.sub("PrismMesh", {
+        "left_to_right": f(RNG.uniform(0.1, 0.9)),
+        "size": f"Vector3({f(RNG.uniform(0.25, 0.7))}, {f(RNG.uniform(0.35, 0.9))}, 0.012)", "material": SHARD_GLASS})})
+for k, (x, z, yaw) in enumerate([(24.5, -73.0, 30), (15.2, -84.5, -60), (16.0, -72.6, 120)]):
+    prop(REAL, f"CoreGlass{k}", (x, 0, z), [], yaw=yaw, collide=False, model="ar_glass_shards")
+picture(PROPS, "CoreWarning", (29.78, 1.7, -74.6), (0.5, 0.62), "ar_warning_core.png", yaw=-90)
+picture(PROPS, "CoreRulesIn", (29.78, 1.7, -81.4), (0.9, 0.6), "ar_core_rules.png", yaw=-90)
+
+# Шлюз: шкафчики персонала, скамья, тележка, разметка у двери ядра, правила допуска, кабели.
+for k in range(4):
+    prop(PROPS, f"LockLocker{k}", (32.0 + k * 0.62, 0, -72.45), [((0, 1.0, 0), (0.6, 2.0, 0.5), None)], yaw=180,
+         model="ar_locker_tall")
+prop(PROPS, "LockBench", (34.4, 0, -73.6), [((0, 0.42, 0), (0.35, 0.05, 2.4), None)], yaw=90, model="school_bench")
+S.node("LockCart", None, PROPS, {"transform": tf((38.4, 0, -81.3), 200)}, instance=MODEL("ar_tray_cart"))
+S.node("LockGurney", None, PROPS, {"transform": tf((36.0, 0, -83.0), 90)}, instance=MODEL("ar_hospital_bed"))
+gb = S.node("LockGurneyBody", "StaticBody3D", PROPS, {"transform": tf((36.0, 0.5, -83.0))})
+S.node("Collision", "CollisionShape3D", gb, {"shape": box_shape((2.1, 1.0, 1.0))})
+HAZ_Y = mat("ar_hazard_y", (0.85, 0.65, 0.05), 0.7)
+HAZ_K = mat("ar_hazard_k", (0.05, 0.05, 0.05), 0.7)
+for k in range(8):
+    mesh(PROPS, f"Hazard{k}", (30.9, 0.006, -79.75 + k * 0.5), (1.2, 0.008, 0.25), HAZ_Y if k % 2 == 0 else HAZ_K)
+picture(PROPS, "LockRules", (35.0, 1.6, -83.98), (1.2, 0.8), "ar_core_rules.png")
+picture(PROPS, "LockWarning", (30.02, 1.75, -74.8), (0.45, 0.56), "ar_warning_core.png", yaw=90)
+for k, (c, sz) in enumerate([((39.8, 0.03, -76.0), (0.07, 0.06, 3.0)), ((37.5, 0.03, -74.55), (4.6, 0.06, 0.07)),
+                             ((35.2, 0.03, -76.0), (0.07, 0.06, 2.9))]):
+    mesh(PROPS, f"LockCable{k}", c, sz, CABLE)
+for k, (x, z, yaw) in enumerate(((33.0, -82.6, 30), (38.8, -73.2, -20))):
+    S.node(f"LockStaff{k}", None, MEM, {"transform": tf((x, 0, z), yaw)}, instance=MODEL("ar_staff"))
+deco(REAL, "LockBox", "cardboard_box_01", (39.2, 0, -73.4), yaw=25, collide=(0.45, 0.32, 0.55))
+prop(REAL, "LockGlass", (32.5, 0, -80.8), [], yaw=10, collide=False, model="ar_glass_shards")
 area(".", "CoreTrigger", (24.0, 1.0, -78.0), (1.4, 2.0, 7.0), None, {})
 i_n = next(i for i, blk in enumerate(S.nodes) if blk.startswith('[node name="CoreTrigger"'))
 S.nodes[i_n] = S.nodes[i_n].replace("\nscript = None", "")

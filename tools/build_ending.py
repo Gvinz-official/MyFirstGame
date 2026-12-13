@@ -427,6 +427,70 @@ for k, (model, pos) in enumerate((("ar_server_rack", (-13, -2.5, -8)), ("sq_tram
                                                 "script": DRIFT, "seed": str(k)})
     S.node("Model", None, n, instance=MODEL(model))
 
+# ================================================================================================
+# Осколки памяти: разбитое стекло висит в пустоте вокруг островов. В части осколков проступают
+# обрывки воспоминаний (фото, рисунки Лины); все медленно плывут и поворачиваются.
+# ================================================================================================
+SHARDS = S.node("Shards", "Node3D", ".")
+GLASS = S.sub("StandardMaterial3D", {"transparency": "1", "cull_mode": "2",
+                                     "albedo_color": "Color(0.75, 0.9, 1.0, 0.35)", "metallic": "0.6",
+                                     "roughness": "0.05", "emission_enabled": "true",
+                                     "emission": "Color(0.45, 0.7, 1.0, 1)", "emission_energy_multiplier": "1.1",
+                                     "rim_enabled": "true", "rim": "0.8"})
+EDGE = S.sub("StandardMaterial3D", {"shading_mode": "0", "albedo_color": "Color(0.7, 0.9, 1.0, 1)"})
+MEMORY_PICS = ["family_photo_restored.jpg", "drawing_papa_lina.png", "drawing_lina_house.png", "class_photo_full.jpg",
+               "drawing_school_car.png", "family_photo_torn.jpg"]
+
+
+def _pic_glass(img):
+    return S.sub("StandardMaterial3D", {
+        "transparency": "1", "cull_mode": "2", "albedo_texture": S.ext_res("Texture2D", f"res://assets/textures/pictures/{img}"),
+        "albedo_color": "Color(1, 1, 1, 0.85)", "roughness": "0.1", "emission_enabled": "true",
+        "emission_texture": S.ext_res("Texture2D", f"res://assets/textures/pictures/{img}"),
+        "emission_energy_multiplier": "1.3"}, key=("shardpic", img))
+
+
+ISL_C = [(c, r) for _n, c, r, _m, _b in ISL]
+
+
+def _near_path(x, y, z):
+    """Не загораживать острова и мосты: внизу (y < 3.6) осколки только далеко от дорожек."""
+    if y > 3.6 or y < -1.8:
+        return False
+    for (cx, cz), r in ISL_C:
+        if math.hypot(x - cx, z - cz) < r + 2.5:
+            return True
+    return -6.0 < x < 18.0 and -32.0 < z < 3.0 and min(abs(x), abs(x - 14.0), abs(z + 14.0), abs(z + 28.0)) < 2.6
+
+
+k = 0
+tries = 0
+while k < 110 and tries < 4000:
+    tries += 1
+    x, y, z = RNG.uniform(-16, 28), RNG.uniform(-4.0, 7.5), RNG.uniform(-42, 10)
+    if _near_path(x, y, z):
+        continue
+    pic = k % 3 == 1
+    sz = RNG.uniform(0.9, 1.7) if pic else RNG.uniform(0.5, 1.8)
+    mat_ = _pic_glass(MEMORY_PICS[(k // 4) % len(MEMORY_PICS)]) if pic else GLASS
+    n = S.node(f"Shard{k}", "Node3D", SHARDS, {"transform": tf((x, y, z), RNG.uniform(0, 360), RNG.uniform(-60, 60)),
+                                               "script": DRIFT, "seed": str(k + 20),
+                                               "bob_height": f(RNG.uniform(0.12, 0.4)),
+                                               "spin_speed": f(RNG.uniform(3.0, 9.0))})
+    S.node("Glass", "MeshInstance3D", n, {"mesh": S.sub("PrismMesh", {
+        "left_to_right": f(RNG.uniform(0.1, 0.9)), "size": f"Vector3({f(sz)}, {f(sz * RNG.uniform(0.9, 1.6))}, 0.012)",
+        "material": mat_})})
+    k += 1
+# Мелкая стеклянная крошка ближе к островам — блёстки в свете (без коллизий, выше голов).
+for j in range(70):
+    x, z = RNG.uniform(-10, 22), RNG.uniform(-36, 6)
+    y = RNG.uniform(3.8, 6.5)
+    n = S.node(f"Crumb{j}", "Node3D", SHARDS, {"transform": tf((x, y, z), RNG.uniform(0, 360), RNG.uniform(-80, 80)),
+                                               "script": DRIFT, "seed": str(j + 200), "bob_height": "0.2",
+                                               "spin_speed": f(RNG.uniform(8.0, 20.0))})
+    S.node("Glass", "MeshInstance3D", n, {"mesh": S.sub("PrismMesh", {
+        "size": f"Vector3({f(RNG.uniform(0.06, 0.16))}, {f(RNG.uniform(0.08, 0.2))}, 0.01)", "material": EDGE})})
+
 # Свойства корня.
 i_root = S.nodes.index(ROOT_PROPS)
 S.nodes[i_root] += "\n" + "\n".join([

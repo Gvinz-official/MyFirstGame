@@ -119,6 +119,63 @@ def welcome():
     return im
 
 
+def rug():
+    """Ковёр учительской: бордовое поле, медальон, орнаментальная кайма, бахрома по коротким краям."""
+    w, h = 640, 900
+    rnd = random.Random(9)
+    im = Image.new("RGB", (w, h), (118, 32, 34))
+    d = ImageDraw.Draw(im)
+    fr = 26                                                          # бахрома
+    d.rectangle((0, 0, w, fr), fill=(214, 200, 170))
+    d.rectangle((0, h - fr, w, h), fill=(214, 200, 170))
+    for x in range(0, w, 7):
+        d.line((x, 0, x + rnd.randint(-2, 2), fr), fill=(170, 155, 125), width=2)
+        d.line((x, h - fr, x + rnd.randint(-2, 2), h), fill=(170, 155, 125), width=2)
+    # Кайма: тёмно-синяя полоса с ромбами.
+    for k, (inset, col) in enumerate([(fr + 12, (30, 36, 70)), (fr + 64, (118, 32, 34))]):
+        d.rectangle((12 + (inset - fr - 12) if k else 12, inset, w - 13 - ((inset - fr - 12) if k else 0), h - inset - 1),
+                    fill=col)
+    for y in range(fr + 22, h - fr - 22, 34):
+        for x in (38, w - 38):
+            d.polygon([(x, y - 12), (x + 12, y), (x, y + 12), (x - 12, y)], fill=(214, 170, 90))
+    for x in range(64, w - 64, 34):
+        for y in (fr + 38, h - fr - 38):
+            d.polygon([(x, y - 12), (x + 12, y), (x, y + 12), (x - 12, y)], fill=(214, 170, 90))
+    # Медальон в центре и угловые узоры.
+    cx, cy = w // 2, h // 2
+    for r, col in [(190, (30, 36, 70)), (160, (180, 120, 60)), (120, (118, 32, 34)), (70, (214, 170, 90)),
+                   (34, (30, 36, 70))]:
+        d.polygon([(cx, cy - r * 1.35), (cx + r, cy), (cx, cy + r * 1.35), (cx - r, cy)], fill=col)
+    for qx, qy in ((120, 170), (w - 120, 170), (120, h - 170), (w - 120, h - 170)):
+        d.ellipse((qx - 40, qy - 40, qx + 40, qy + 40), fill=(30, 36, 70))
+        d.ellipse((qx - 18, qy - 18, qx + 18, qy + 18), fill=(214, 170, 90))
+    # Ворс: мелкий шум.
+    px = im.load()
+    for _ in range(w * h // 5):
+        x, y = rnd.randrange(w), rnd.randrange(h)
+        r, g, b = px[x, y]
+        dv = rnd.randint(-14, 10)
+        px[x, y] = (max(0, r + dv), max(0, g + dv), max(0, b + dv))
+    return im
+
+
+def worn(im, seed):
+    """REALITY для ковра: выцветший, пыльный, в пятнах (без загнутых углов)."""
+    rnd = random.Random(seed)
+    im = ImageEnhance.Color(im).enhance(0.45)
+    im = ImageEnhance.Brightness(im).enhance(0.75)
+    im = Image.blend(im, Image.new("RGB", im.size, (120, 110, 90)), 0.2)
+    w, h = im.size
+    stain = Image.new("L", im.size, 0)
+    sd = ImageDraw.Draw(stain)
+    for _ in range(6):
+        r = rnd.randint(w // 10, w // 5)
+        x, y = rnd.randrange(w), rnd.randrange(h)
+        sd.ellipse((x - r, y - r, x + r, y + r), fill=rnd.randint(50, 100))
+    stain = stain.filter(ImageFilter.GaussianBlur(w // 20))
+    return Image.composite(Image.new("RGB", im.size, (70, 60, 45)), im, stain)
+
+
 def aged(im, seed):
     """REALITY: выцветший, пожелтевший, с пятнами сырости и надрывом в углу."""
     rnd = random.Random(seed)
@@ -142,6 +199,16 @@ def aged(im, seed):
     return im
 
 
+def school_sign():
+    """Табличка над входом со стороны двора: синяя эмаль, белые буквы."""
+    im = Image.new("RGB", (800, 200), (28, 52, 104))
+    d = ImageDraw.Draw(im)
+    d.rectangle((8, 8, 791, 191), outline=(220, 224, 230), width=6)
+    centered(d, 30, "ШКОЛА № 17", font(BOLD, 74), (236, 238, 242), 800)
+    centered(d, 122, "средняя общеобразовательная", font(REG, 34), (200, 208, 222), 800)
+    return worn(im, 5)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for i, (name, make) in enumerate([("bells", bells), ("rules", rules), ("news", newspaper), ("welcome", welcome)]):
@@ -149,6 +216,12 @@ def main():
         im.save(os.path.join(OUT, f"poster_{name}.png"))
         aged(im, 100 + i).save(os.path.join(OUT, f"poster_{name}_old.png"))
         print("ok", name)
+    r = rug()
+    r.save(os.path.join(OUT, "rug_teacher.png"))
+    worn(r, 77).save(os.path.join(OUT, "rug_teacher_old.png"))
+    print("ok rug")
+    school_sign().save(os.path.join(OUT, "school_sign.png"))
+    print("ok sign")
 
 
 if __name__ == "__main__":

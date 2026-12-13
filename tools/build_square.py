@@ -475,10 +475,7 @@ mesh(HALL, "Pediment", (0, 13.4, -21.6), (28.6, 0.8, 1.0), TRIM_R[0], reality=TR
 for i, (z0, z1) in enumerate(((-19.6, -20.0), (-20.0, -20.4), (-20.4, -22.0))):
     hgt = 0.1 * (i + 1)
     solid(HALL, f"Step{i}", (0, hgt / 2, (z0 + z1) / 2), (8.0, hgt, z0 - z1), SQ["stone_granite"])
-# Вестибюль за дверями: пол на уровне верхней ступени, стены по бокам.
-solid(HALL, "VestibuleFloor", (0, 0.15, -23.65), (2.6, 0.3, 3.3), SQ["stone_dark"])
-for k, x in enumerate((-1.4, 1.4)):
-    solid(HALL, f"VestibuleSide{k}", (x, 2.0, -23.65), (0.3, 4.0, 3.3), SQ["void"])
+# Вестибюль ратуши за дверями (строится ниже, раздел «Вестибюль ратуши»).
 picture(HALL, "Sign", (0, 4.85, -20.88), (3.4, 0.45), "sq_townhall_sign.png", emission=0.25)
 # Двери: закрыты, пока часы не решены; потом — тёплый свет из вестибюля.
 closed = flag_group(HALL, "DoorClosed", "square_townhall_open", when_set=False)
@@ -486,16 +483,99 @@ for k, x in enumerate((-0.6, 0.6)):
     examinable(closed, f"DoorLeaf{k}", (x, 0, -21.9), [((0, 2.0, 0), (1.18, 4.0, 0.16), SQ["door_wood"])],
                DLG_Q["hall_closed"], "Открыть двери")
 opened = flag_group(HALL, "DoorOpen", "square_townhall_open")
-mesh(opened, "Vestibule", (0, 2.0, -23.6), (2.4, 4.0, 3.0), SQ["hall_glow"])
 S.node("HallLight", "OmniLight3D", opened, {"transform": tf((0, 2.5, -21.0)), "light_color": color(1.0, 0.75, 0.45),
                                             "light_energy": "1.6", "omni_range": "7.0"})
 for k, x in enumerate((-1.45, 1.45)):
     mesh(opened, f"LeafOpen{k}", (x, 2.0, -22.4), (0.16, 4.0, 1.18), SQ["door_wood"])
 DOOR_POINT = S.node("DoorPoint", "Marker3D", HALL, {"transform": tf((0, 1.5, -21.5))})
-exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((0, 1.0, -23.4)), "collision_layer": "0"})
-S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((2.2, 2.0, 2.0))})
+
+# ================================================================================================
+# Вестибюль ратуши: мраморный пол, колонны, люстра, стойка, скамьи, стена «пропавших»;
+# в глубине — широкая лестница вниз, в городской архив. Переход начинается на её ступенях.
+# ================================================================================================
+FOY = S.node("Foyer", "Node3D", HALL)
+FM = {"wall_r": mat("foyer_wall_r", (0.42, 0.38, 0.33), texture="painted_plaster_wall"),
+      "wall_m": mat("foyer_wall_m", (0.95, 0.86, 0.7), texture="painted_plaster_wall"),
+      "panel": mat("foyer_panel", (0.32, 0.2, 0.12), 0.6, texture="dark_wood"),
+      "ceil_r": mat("foyer_ceil_r", (0.35, 0.33, 0.3), texture="white_plaster_02"),
+      "ceil_m": mat("foyer_ceil_m", (0.95, 0.92, 0.85), texture="white_plaster_02"),
+      "brass": mat("foyer_brass", (0.75, 0.55, 0.25), 0.35, metal=0.9),
+      "lamp": mat("foyer_lamp", (1.0, 0.85, 0.6), 1.0, emission=(1.0, 0.78, 0.45), energy=2.5),
+      "dark": SQ["void"]}
+FW = (FM["wall_r"], FM["wall_m"])
+FC = (FM["ceil_r"], FM["ceil_m"])
+FY, FH = 0.3, 5.0                                   # пол вестибюля (верхняя ступень) и высота зала
+# Пол: целиком перед лестницей и по бокам от её проёма.
+for k, (x0, x1, z0, z1) in enumerate([(-5.0, 5.0, -27.5, -22.4), (-5.0, -1.7, -31.0, -27.5), (1.7, 5.0, -31.0, -27.5)]):
+    solid(FOY, f"Floor{k}", ((x0 + x1) / 2, FY - 0.05, (z0 + z1) / 2), (x1 - x0, 0.1, z1 - z0), HALL_R[0],
+          reality=HALL_R, extra={"metadata/surface": '&"tile"'})
+solid(FOY, "Ceiling", (0, FY + FH + 0.05, -26.7), (10.4, 0.1, 8.8), FC[0], reality=FC)
+for k, (c, sz) in enumerate([((-5.1, FY + FH / 2, -26.7), (0.2, FH, 8.8)), ((5.1, FY + FH / 2, -26.7), (0.2, FH, 8.8)),
+                             ((-3.35, FY + FH / 2, -31.1), (3.3, FH, 0.2)), ((3.35, FY + FH / 2, -31.1), (3.3, FH, 0.2)),
+                             ((0, FY + FH / 2 + 0.05, -31.1), (3.4, FH - 0.1, 0.2))]):
+    solid(FOY, f"Wall{k}", c, sz, FW[0], reality=FW)
+# Деревянные панели по низу стен и карниз.
+for k, (c, sz) in enumerate([((-4.99, FY + 0.6, -26.7), (0.02, 1.2, 8.6)), ((4.99, FY + 0.6, -26.7), (0.02, 1.2, 8.6)),
+                             ((-3.35, FY + 0.6, -30.99), (3.3, 1.2, 0.02)), ((3.35, FY + 0.6, -30.99), (3.3, 1.2, 0.02))]):
+    mesh(FOY, f"Panel{k}", c, sz, FM["panel"])
+    mesh(FOY, f"PanelCap{k}", (c[0], FY + 1.22, c[2]), (max(sz[0], 0.06), 0.05, max(sz[2], 0.06)), FM["panel"])
+    mesh(FOY, f"Cornice{k}", (c[0], FY + FH - 0.1, c[2]), (max(sz[0], 0.12), 0.2, max(sz[2], 0.12)), TRIM_R[0],
+         reality=TRIM_R)
+# Лестница вниз и проход под аркой в темноту.
+stairs(FOY, "DownStairs", (0, FY, -27.5), 180, 3.4, 14, 0.15, 0.3, SQ["stone_granite"], edge=FM["brass"])
+YB = FY - 14 * 0.15
+solid(FOY, "LowerFloor", (0, YB - 0.05, -33.6), (3.4, 0.1, 4.0), SQ["stone_dark"])
+for k, x in enumerate((-1.8, 1.8)):
+    solid(FOY, f"StairWall{k}", (x, (YB + FY) / 2 - 0.4, -30.6), (0.2, FY - YB + 0.8, 6.2), SQ["stone_dark"])
+solid(FOY, "PassageCeiling", (0, FY + 0.15, -33.5), (3.8, 0.3, 4.4), SQ["stone_dark"])
+mesh(FOY, "PassageDark", (0, YB + 1.1, -35.55), (3.4, 2.6, 0.05), FM["dark"])
+for k, x in enumerate((-1.68, 1.68)):                     # балюстрада вокруг проёма лестницы
+    mesh(FOY, f"Balustrade{k}", (x, FY + 0.45, -29.25), (0.12, 0.9, 3.5), SQ["stone_granite"])
+    mesh(FOY, f"BalCap{k}", (x, FY + 0.93, -29.25), (0.2, 0.06, 3.6), SQ["stone_granite"])
+    b = S.node(f"BalGuard{k}", "StaticBody3D", FOY, {"transform": tf((x, FY + 0.8, -29.25))})
+    S.node("Collision", "CollisionShape3D", b, {"shape": box_shape((0.2, 1.6, 3.5))})
+picture(FOY, "ArchiveSign", (0, FY + 2.75, -30.98), (2.4, 0.5), "sq_archive_sign.png", emission=0.3)
+# Колонны, люстра, стойка, скамьи, кадки.
+for k, (x, z) in enumerate([(-3.4, -24.4), (3.4, -24.4), (-3.4, -28.6), (3.4, -28.6)]):
+    prop(FOY, f"Column{k}", (x, FY, z), [((0, 2.3, 0), (1.1, 4.6, 1.1), None)], model="sq_column")
+S.node("ChainA", "MeshInstance3D", FOY, {"transform": tf((0, FY + FH - 0.5, -26.0)), "cast_shadow": "0",
+                                         "mesh": box_mesh((0.03, 1.0, 0.03), FM["brass"])})
+S.node("ChandelierRing", "MeshInstance3D", FOY, {"transform": tf((0, FY + FH - 1.05, -26.0)), "cast_shadow": "0", "mesh": S.sub(
+    "TorusMesh", {"inner_radius": "0.55", "outer_radius": "0.62", "material": FM["brass"]})})
+for k in range(8):
+    a = k / 8 * math.tau
+    S.node(f"Candle{k}", "MeshInstance3D", FOY, {
+        "transform": tf((math.cos(a) * 0.585, FY + FH - 0.95, -26.0 + math.sin(a) * 0.585)), "cast_shadow": "0",
+        "mesh": S.sub("SphereMesh", {"radius": "0.05", "height": "0.1", "material": FM["lamp"]})})
+S.node("ChandelierLight", "OmniLight3D", FOY, {"transform": tf((0, FY + FH - 1.3, -26.0)),
+                                               "light_color": color(1.0, 0.78, 0.5), "light_energy": "1.6",
+                                               "omni_range": "11.0", "shadow_enabled": "true"})
+S.node("StairsLight", "OmniLight3D", FOY, {"transform": tf((0, YB + 1.5, -33.0)), "light_color": color(0.55, 0.65, 0.95),
+                                           "light_energy": "0.8", "omni_range": "5.0"})
+prop(FOY, "Counter", (-3.9, FY, -26.4), [((0, 0.5, 0), (2.0, 1.0, 0.8), None)], yaw=90, model="reception_desk")
+deco(FOY, "CounterLamp", "desk_lamp_arm_01", (-4.1, FY + 1.0, -25.8), yaw=120, scale=0.9)
+deco(FOY, "CounterClip", "clipboard", (-3.75, FY + 1.0, -26.6), yaw=95)
+for k, z in enumerate((-24.6, -28.4)):
+    prop(FOY, f"Bench{k}", (4.4, FY, z), [((0, 0.45, 0), (2.0, 0.9, 0.7), None)], yaw=-90, model="sq_bench")
+for k, (x, z) in enumerate([(-4.4, -23.1), (4.4, -23.1), (-4.4, -30.4), (4.4, -30.4)]):
+    deco(FOY, f"Plant{k}", "pachira_aquatica_01/b", (x, FY, z), scale=1.6, collide=(0.55, 1.1, 0.55))
+# Стена «пропавших»: объявления, которые никто не снял (левая стена).
+for k in range(9):
+    z = -23.6 - (k % 3) * 0.75 - (k // 3) * 0.08 - (2.9 if k >= 6 else 0)
+    y = FY + 1.75 + (k // 3 % 2) * 0.72 - (0.72 if k >= 6 else 0)
+    picture(FOY, f"Missing{k}", (-4.98, y, z), (0.5, 0.7), "sq_poster_missing.png", yaw=90)
+for k, (x, z) in enumerate([(-1.9, -27.1), (1.9, -27.1)]):
+    prop(FOY, f"Stanchion{k}", (x, FY, z), [((0, 0.5, 0), (0.25, 1.0, 0.25), None)], model="sq_bollard")
+FREAL = reality_group(FOY, "FoyerReality", REALITY)
+for k, (x, z, yaw) in enumerate([(-1.0, -24.2, 30), (1.6, -25.4, -50), (-2.6, -27.0, 110), (2.4, -23.4, 10)]):
+    picture(FREAL, f"Paper{k}", (x, FY + 0.004, z), (0.21, 0.3), "sq_poster_missing.png", yaw=yaw, pitch=-90)
+# Зоны: в дверях — последняя реплика площади, на ступенях — переход в архив (на ходу).
+hall_area = S.node("HallTrigger", "Area3D", ".", {"transform": tf((0, 1.3, -23.6)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", hall_area, {"shape": box_shape((2.6, 2.0, 1.6))})
+S.nodes.append('[connection signal="body_entered" from="HallTrigger" to="." method="_on_hall_trigger_body_entered"]')
+exit_area = S.node("ExitTrigger", "Area3D", ".", {"transform": tf((0, -0.4, -30.4)), "collision_layer": "0"})
+S.node("Shape", "CollisionShape3D", exit_area, {"shape": box_shape((3.2, 2.4, 1.4))})
 S.nodes.append('[connection signal="body_entered" from="ExitTrigger" to="." method="_on_exit_trigger_body_entered"]')
-solid(HALL, "VestibuleBack", (0, 2, -25.3), (2.6, 4, 0.3), SQ["void"])
 
 # Башня над ратушей.
 solid(HALL, "Tower", (0, 18.75, -26.0), (7.0, 11.5, 7.0), HALL_R[0], reality=HALL_R)
@@ -798,7 +878,7 @@ rain_mesh = S.sub("QuadMesh", {"material": S.sub("StandardMaterial3D", {
     "transparency": "1", "shading_mode": "0", "albedo_color": color(0.7, 0.75, 0.85, 0.35),
     "billboard_mode": "2"}), "size": "Vector2(0.015, 0.45)"})
 S.node("Rain", "CPUParticles3D", REAL, {
-    "script": RAIN, "indoor_boxes": "Array[AABB]([AABB(22, -1, -10, 8.5, 6, 12), AABB(-1.4, -1, -25.3, 2.8, 6, 3.4), AABB(-15.8, -1, 12.75, 11.6, 5, 2.5)])", "amount": "1400", "lifetime": "0.9", "preprocess": "1.0", "local_coords": "false",
+    "script": RAIN, "min_center_z": "-9.0", "indoor_boxes": "Array[AABB]([AABB(22, -1, -10, 8.5, 6, 12), AABB(-5.2, -2.5, -35.8, 10.4, 9, 13.4), AABB(-15.8, -1, 12.75, 11.6, 5, 2.5)])", "amount": "1400", "lifetime": "0.9", "preprocess": "1.0", "local_coords": "false",
     "mesh": rain_mesh, "emission_shape": "3", "emission_box_extents": vec3(13, 0.5, 13),
     "direction": vec3(0.08, -1, 0.04), "spread": "3.0", "initial_velocity_min": "11.0",
     "initial_velocity_max": "14.0", "gravity": vec3(0, -9.8, 0)})

@@ -22,6 +22,7 @@ const AUTOSAVE_FLAGS: Array[StringName] = [
 @export var final_dialogue: DialogueData
 
 var _ending: bool = false
+var _said_final: bool = false
 
 
 func _ready() -> void:
@@ -64,20 +65,33 @@ func _on_clock_solved() -> void:
 	DialogueManager.queue(clock_solved_dialogue)
 
 
-## Вызывается зоной ExitTrigger в дверях ратуши: финальная реплика площади и спуск в архив.
+## Зона HallTrigger в дверях ратуши: финальная реплика площади, пока Элиас идёт через вестибюль.
+func _say_final() -> void:
+	if _said_final:
+		return
+	_said_final = true
+	DialogueManager.play(final_dialogue)
+
+
+## Вызывается зоной ExitTrigger на лестнице вниз: переход в архив идёт на ходу.
 func finish_demo() -> void:
 	if _ending:
 		return
 	_ending = true
 	PuzzleManager.set_flag(&"square_done")
-	DialogueManager.play(final_dialogue)
-	await _wait(1.0)
+	if not _said_final:
+		_say_final()
+		await _wait(1.0)
 	var waited: float = 0.0
 	while DialogueManager.is_playing() and waited < 15.0:
 		await _wait(0.2)
 		waited += 0.2
-	await _wait(0.5)
 	SaveManager.go_to_scene(NEXT_LEVEL_SCENE)
+
+
+func _on_hall_trigger_body_entered(body: Node3D) -> void:
+	if body.is_in_group("player") and PuzzleManager.has_flag(&"square_townhall_open"):
+		_say_final()
 
 
 func _on_exit_trigger_body_entered(body: Node3D) -> void:

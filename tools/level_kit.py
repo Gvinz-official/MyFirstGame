@@ -584,3 +584,28 @@ def write_memory(file_name, memory_id, title, description, emotion, owner, tags,
     with open(os.path.join(ROOT, "resources", "memories", f"{file_name}.tres"), "w", encoding="utf-8") as fh:
         fh.write(text)
     return S.ext_res("Resource", f"res://resources/memories/{file_name}.tres")
+
+
+def stairs(parent, name, top, yaw, width, steps, rise, tread, material, edge=None, collide=True):
+    """Лестничный марш. top — середина верхнего края марша на уровне пола площадки (x, y, z);
+    марш идёт по направлению yaw (локальная +Z узла: (sin yaw, 0, cos yaw)), rise > 0 — вниз, rise < 0 — вверх.
+    Ступени — видимые коробки до низа марша; ходит игрок по невидимому пандусу по линии носков ступеней
+    (у CharacterBody3D нет «шага вверх», а по пандусу 27° он идёт и вниз, и вверх)."""
+    path = S.node(name, "Node3D", parent, {"transform": tf(top, yaw)})
+    run = steps * tread
+    low = min(0.0, -steps * rise) - 0.25
+    for i in range(steps):
+        y_top = -(i + 1) * rise if rise > 0 else -(i + 1) * rise
+        y0 = low
+        h = y_top - y0
+        mesh(path, f"Step{i}", (0, y0 + h / 2, (i + 0.5) * tread), (width, h, tread), material)
+        if edge is not None:
+            mesh(path, f"Nose{i}", (0, y_top - 0.015, i * tread + 0.02), (width, 0.035, 0.045), edge)
+    if collide:
+        ang = math.degrees(math.atan2(rise, tread))
+        length = math.hypot(run, steps * rise) + 0.3
+        body = S.node(f"{name}Ramp", "StaticBody3D", path, {
+            "transform": tf((0, -steps * rise / 2 - 0.1 * math.cos(math.radians(ang)), run / 2), 0, ang),
+            "metadata/surface": '&"concrete"'})
+        S.node("Collision", "CollisionShape3D", body, {"shape": box_shape((width, 0.2, length))})
+    return path

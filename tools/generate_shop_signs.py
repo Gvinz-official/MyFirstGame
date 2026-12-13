@@ -65,6 +65,9 @@ def main():
         im.save(os.path.join(OUT, f"sq_shop_{k}.png"))
         aged(im, 50 + k).save(os.path.join(OUT, f"sq_shop_{k}_old.png"))
     print("ok", len(SHOPS), "signs")
+    # Табличка над лестницей в вестибюле ратуши.
+    sign("ГОРОДСКОЙ АРХИВ  ↓", (40, 34, 30)).save(os.path.join(OUT, "sq_archive_sign.png"))
+    print("ok archive sign")
 
 
 if __name__ == "__main__":

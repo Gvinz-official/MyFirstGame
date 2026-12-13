@@ -6,6 +6,8 @@ extends Node3D
 @export var height: float = 6.0
 ## Объёмы помещений в мировых координатах.
 @export var indoor_boxes: Array[AABB] = []
+## Облако не заходит севернее этой линии (центр по Z не меньше): за фасадом ратуши дождя нет.
+@export var min_center_z: float = -1.0e9
 
 var _camera: Camera3D
 
@@ -15,7 +17,7 @@ func _process(_delta: float) -> void:
 		_camera = get_viewport().get_camera_3d()
 		return
 	var p: Vector3 = _camera.global_position
-	global_position = Vector3(p.x, p.y + height, p.z)
+	global_position = Vector3(p.x, p.y + height, maxf(p.z, min_center_z))
 	var inside: bool = false
 	for box in indoor_boxes:
 		if box.has_point(p):
