@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Смотритель"
+text = "Ты прошёл. Оно бежало за тобой твоими же шагами."
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_line")
+speaker = "Смотритель"
+text = "За этой дверью — ядро. Оно пустит тебя, только если ты отдашь ему что-то своё."
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("1_line")
+speaker = "Смотритель"
+text = "Выбирай внимательно. Некоторые воспоминания стоят дороже двери."
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"ar_c1_greet"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2")])

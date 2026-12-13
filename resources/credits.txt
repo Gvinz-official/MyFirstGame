@@ -1,0 +1,74 @@
+## THE LAST ONE WHO REMEMBERS
+Последний, кто помнит
+
+# Автор игры
+Gvinz
+
+# Идея, сюжет и геймдизайн
+Gvinz
+
+# Программирование, уровни и модели
+Gvinz
+при участии Claude (Anthropic)
+
+# Голоса
+Элиас Вейн — голос Deniel
+Лина — голос Klara
+Смотритель — голос Fuad
+Анна Вайс — голос Elena Pushkina
+Сгенерированы в ElevenLabs (elevenlabs.io)
+
+# Музыка и звуки
+Музыка меню и финала, звуки и эмбиент — ElevenLabs (elevenlabs.io)
+Звуки архива и финала — синтез проекта
+
+# Текстуры
+Poly Haven (polyhaven.com), лицензия CC0
+
+# 3D-модели Poly Haven (CC0)
+Adam Nekola
+Amal Kumar
+Benny Weimer
+DaDrood
+Dario Barresi
+Gabriel Radić
+Gonçalo Felício
+Greg Zaal
+GurJas Studios
+James Ray Cock
+John Malcolm
+Jurita Burger
+Kosan Aziz
+Kuutti Siitonen
+L
+Mateusz Sadek
+Maximilian Schuster
+Oliver Harries
+ParzivalCG
+PierreB3D
+Plat251
+ProgrammerOnCoffee
+Rahul Chaudhary
+Rico Cilliers
+Rob Tuytel
+SV Garip
+Sean Buckley
+Serhii Khromov
+Slinc
+Ulan Cabanilla
+Yann Kervran
+
+# Фотографии на стенах
+Сгенерированы в ElevenLabs и доработаны в проекте
+
+# Рисунки Лины, плакаты и вывески
+Нарисованы скриптами проекта
+
+# Движок
+Godot Engine (godotengine.org), лицензия MIT
+
+# Спасибо
+Всем, кто прошёл эту историю до конца.
+Тем, кто помнит.
+
+## Спасибо за игру

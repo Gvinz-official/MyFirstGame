@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_008"
+title = "Восьмой день рождения"
+description = "Четырнадцатое марта. Она задула свечи без меня: я задержался в лаборатории — запись шла хорошо. Вечером мне прислали фото торта. На нём было восемь свечей и пустой стул."
+emotion = 4
+owner_name = "Элиас Вейн"
+tags = PackedStringArray("archive", "lina")
+sacrifice_cost = 2
+linked_events = Array[StringName]([])

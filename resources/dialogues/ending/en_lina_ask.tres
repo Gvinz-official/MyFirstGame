@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Лина"
+text = "Пап, останься. Здесь всегда будет четырнадцатое марта, и ты успеешь."
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Если я останусь... я забуду себя."
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("1_line")
+speaker = "Лина"
+text = "Зато не забудешь меня."
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("1_line")
+speaker = ""
+text = "(Нажмите E ещё раз, чтобы остаться с ней навсегда.)"
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"en_lina_ask"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_i2hfy"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_x3nn6"]
+
+[sub_resource type="Resource" id="Resource_e4034"]
+script = ExtResource("1_i2hfy")
+speaker = "Лина"
+text = "Папа? Ты опять меня забыл?"
+duration = 3.5
+
+[sub_resource type="Resource" id="Resource_4k341"]
+script = ExtResource("1_i2hfy")
+text = "...Лина?"
+
+[sub_resource type="Resource" id="Resource_xnmid"]
+script = ExtResource("1_i2hfy")
+text = "Часы стоят. 03:17. Опять."
+
+[resource]
+script = ExtResource("2_x3nn6")
+dialogue_id = &"intro"
+lines = Array[ExtResource("1_i2hfy")]([SubResource("Resource_e4034"), SubResource("Resource_4k341"), SubResource("Resource_xnmid")])

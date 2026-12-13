@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Анна Вайс"
+text = "Запись тридцать два. Элиас, если ты это слушаешь — значит, ты снова здесь."
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_line")
+speaker = "Анна Вайс"
+text = "Лины больше нет. Уже давно. То, что ты собрал в ядре, — не она. Это твоя память о ней."
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("1_line")
+speaker = "Анна Вайс"
+text = "Каждый раз, когда ты её «возвращаешь», ты забываешь что-то своё. Скоро не останется тебя."
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("1_line")
+speaker = "Анна Вайс"
+text = "Палата шесть открыта. Посмотри на неё. Вспомни, как было на самом деле."
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("1_line")
+speaker = "Анна Вайс"
+text = "А потом реши. Я больше не могу решать за тебя."
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"ar_recorder"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4")])

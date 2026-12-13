@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_007"
+title = "Монетка в фонтане"
+description = "Лина бросает в фонтан монетку и загадывает вслух: «Чтобы папа никогда-никогда не опаздывал». Я смеюсь и говорю, что желания нельзя говорить вслух — иначе не сбудутся."
+emotion = 4
+owner_name = "Элиас Вейн"
+tags = PackedStringArray("square", "lina")
+sacrifice_cost = 1
+linked_events = Array[StringName]([])

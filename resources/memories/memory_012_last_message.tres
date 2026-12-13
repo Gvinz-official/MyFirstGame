@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_012"
+title = "Последнее сообщение"
+description = "Запись с больничного телефона. Её голос, совсем тихий: «Пап, не грусти. Если я усну надолго — ты всё равно живи. И включай мне звёзды». Этого не придумал архив. Это сказала она."
+emotion = 1
+owner_name = "Лина Вейн"
+tags = PackedStringArray("archive", "lina", "last_message")
+sacrifice_cost = 3
+linked_events = Array[StringName]([&"ending_last_memory"])

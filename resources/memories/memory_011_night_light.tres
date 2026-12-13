@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_011"
+title = "Ночник со звёздами"
+description = "Я принёс из дома её ночник. Медсестра разрешила. Лина сказала, что теперь палата похожа на небо, и что звёзды не дадут ей потеряться."
+emotion = 2
+owner_name = "Элиас Вейн"
+tags = PackedStringArray("archive", "lina", "ward")
+sacrifice_cost = 1
+linked_events = Array[StringName]([])

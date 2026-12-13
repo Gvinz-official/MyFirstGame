@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/apartment.tscn" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="3_ui"]
+
+[node name="Game" type="Node3D"]
+
+[node name="Apartment" parent="." node_paths=PackedStringArray("game_ui") instance=ExtResource("1_level")]
+game_ui = NodePath("../GameUI")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.05, 2.9)
+
+[node name="GameUI" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_ui")]
+player = NodePath("../Player")

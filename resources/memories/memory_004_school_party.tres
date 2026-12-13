@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_004"
+title = "Школьный праздник"
+description = "Актовый зал в гирляндах. Я стою у окна с зелёным рюкзаком и жду маму. Концерт давно закончился, а она всё не приходит."
+emotion = 3
+owner_name = "Daniel Cross"
+tags = PackedStringArray("school", "false")
+sacrifice_cost = 0
+linked_events = Array[StringName]([&"school_false_memory"])

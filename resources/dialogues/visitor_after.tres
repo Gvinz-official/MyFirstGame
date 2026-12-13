@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_s437q"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_7i84b"]
+
+[sub_resource type="Resource" id="Resource_84cdl"]
+script = ExtResource("1_s437q")
+text = "Оно ходило моими шагами."
+
+[sub_resource type="Resource" id="Resource_v3fae"]
+script = ExtResource("1_s437q")
+text = "И открыло дверь, которую открывал только я."
+
+[resource]
+script = ExtResource("2_7i84b")
+dialogue_id = &"visitor_after"
+lines = Array[ExtResource("1_s437q")]([SubResource("Resource_84cdl"), SubResource("Resource_v3fae")])

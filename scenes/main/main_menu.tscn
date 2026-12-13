@@ -1,0 +1,206 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="2_settings"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_background.webp" id="4_bg"]
+[ext_resource type="Shader" path="res://assets/ui/menu_background.gdshader" id="5_shader"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/menu_theme_loop.ogg" id="6_music"]
+
+[sub_resource type="ShaderMaterial" id="BackgroundMaterial"]
+shader = ExtResource("5_shader")
+
+[sub_resource type="SystemFont" id="SerifItalic"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif")
+font_italic = true
+antialiasing = 1
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.022, 0.03, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("BackgroundMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Menu" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Items" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchor_left = 0.078
+anchor_top = 0.5
+anchor_right = 0.078
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_right = 320.0
+offset_bottom = 230.0
+theme_override_constants/separation = 4
+
+[node name="ContinueButton" type="Button" parent="Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Продолжить"
+alignment = 0
+
+[node name="NewGameButton" type="Button" parent="Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Новая игра"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Настройки"
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Авторы"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Выход"
+alignment = 0
+
+[node name="StatusLabel" type="Label" parent="Menu/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Tagline" type="Label" parent="Menu"]
+layout_mode = 1
+anchor_left = 0.078
+anchor_top = 0.9
+anchor_right = 0.078
+anchor_bottom = 0.9
+offset_right = 420.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.74, 0.74, 0.72, 1)
+theme_override_fonts/font = SubResource("SerifItalic")
+theme_override_font_sizes/font_size = 17
+text = "Некоторые воспоминания
+не должны быть найдены..."
+
+[node name="TestRoomButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -48.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 14
+text = "Тестовая комната (разработка)"
+alignment = 2
+
+[node name="CreditsPanel" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CreditsPanel"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="CreditsPanel/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CreditsPanel/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Авторы"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="CreditsPanel/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.75, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "The Last One Who Remembers
+Игра: Gvinz
+
+Движок: Godot Engine 4.8 (MIT)
+Голоса и звуки созданы с помощью ElevenLabs (elevenlabs.io)
+Текстуры: Poly Haven (CC0)
+Модели: процедурно в Blender"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CreditsBackButton" type="Button" parent="CreditsPanel/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Назад"
+alignment = 0
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_music")
+volume_db = -40.0
+bus = &"Music"
+
+[node name="SettingsPanel" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

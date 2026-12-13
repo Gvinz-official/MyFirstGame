@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_006"
+title = "Последний трамвай"
+description = "Остановка, дождь, зелёный рюкзак тянет плечи. Мама сказала: «Садись на четырёхчасовой, я встречу». Трамвай пришёл пустой. Это не моё воспоминание."
+emotion = 5
+owner_name = "Daniel Cross"
+tags = PackedStringArray("square", "borrowed")
+sacrifice_cost = 0
+linked_events = Array[StringName]([&"square_borrowed_memory"])

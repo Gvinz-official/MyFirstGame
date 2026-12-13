@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hide"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/wardrobe_hide.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="Shape_wardrobe"]
+size = Vector3(1, 2, 0.6)
+
+[node name="Wardrobe" type="StaticBody3D"]
+script = ExtResource("1_hide")
+prompt = "Спрятаться в шкаф"
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_wardrobe")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="ViewPoint" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.6, 0.12)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.85)

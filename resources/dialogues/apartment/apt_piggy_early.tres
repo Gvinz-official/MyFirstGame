@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Кошка-копилка Лины. Внутри что-то звякает."
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"apt_piggy_early"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0")])

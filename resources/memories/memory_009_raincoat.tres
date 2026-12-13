@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_009"
+title = "Жёлтый дождевик"
+description = "Лина в больничном коридоре, жёлтый дождевик поверх пижамы: «Я готова, пойдём домой». Врачи сказали — ещё неделя. Она повесила дождевик на крючок у двери, чтобы не забыть."
+emotion = 3
+owner_name = "Элиас Вейн"
+tags = PackedStringArray("archive", "lina", "ward")
+sacrifice_cost = 1
+linked_events = Array[StringName]([])

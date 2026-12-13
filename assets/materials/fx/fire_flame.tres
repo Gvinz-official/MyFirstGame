@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/fx/fire_flame.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="noise"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="tex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("noise")
+
+[resource]
+render_priority = 1
+shader = ExtResource("1")
+shader_parameter/noise_tex = SubResource("tex")

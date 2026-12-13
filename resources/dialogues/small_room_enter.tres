@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_np8fi"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_q0usq"]
+
+[sub_resource type="Resource" id="Resource_8ymyq"]
+script = ExtResource("1_np8fi")
+speaker = "Лина"
+text = "Ты нашёл мою комнату. Ты же обещал больше не заходить."
+duration = 4.0
+
+[resource]
+script = ExtResource("2_q0usq")
+dialogue_id = &"small_room_enter"
+lines = Array[ExtResource("1_np8fi")]([SubResource("Resource_8ymyq")])

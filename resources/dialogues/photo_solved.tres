@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_hqn44"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_hwgxp"]
+
+[sub_resource type="Resource" id="Resource_n3ijy"]
+script = ExtResource("1_hqn44")
+text = "Вот. Мы с Линой у моря."
+
+[sub_resource type="Resource" id="Resource_h3t50"]
+script = ExtResource("1_hqn44")
+text = "Нет... Нас было двое. Кто стоит у неё за спиной?"
+
+[sub_resource type="Resource" id="Resource_tqbjw"]
+script = ExtResource("1_hqn44")
+text = "На обороте её почерком: «Секреты Лины — под ковром»."
+
+[resource]
+script = ExtResource("2_hwgxp")
+dialogue_id = &"photo_solved"
+lines = Array[ExtResource("1_hqn44")]([SubResource("Resource_n3ijy"), SubResource("Resource_h3t50"), SubResource("Resource_tqbjw")])

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("1_line")
+speaker = "Лина"
+text = "Ты остаёшься? Правда?"
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Правда."
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("1_line")
+speaker = ""
+text = "(Где-то далеко гаснут острова — дом, школа, площадь.)"
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("1_line")
+speaker = "Лина"
+text = "Пап, расскажи, как ты жил без меня?"
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "Я... не помню."
+
+[sub_resource type="Resource" id="Line_5"]
+script = ExtResource("1_line")
+speaker = "Лина"
+text = "А как тебя зовут?"
+
+[sub_resource type="Resource" id="Line_6"]
+script = ExtResource("1_line")
+speaker = "Элиас"
+text = "..."
+
+[resource]
+script = ExtResource("2_data")
+dialogue_id = &"en_ending_b"
+lines = Array[ExtResource("1_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5"), SubResource("Line_6")])

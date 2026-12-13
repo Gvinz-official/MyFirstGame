@@ -1,0 +1,101 @@
+[gd_resource type="Theme" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/menu_button_brush.png" id="1_brush"]
+
+[sub_resource type="SystemFont" id="SerifFont"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif")
+antialiasing = 1
+subpixel_positioning = 1
+
+[sub_resource type="StyleBoxEmpty" id="ButtonNormal"]
+content_margin_left = 26.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="ButtonBrush"]
+content_margin_left = 26.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 6.0
+texture = ExtResource("1_brush")
+texture_margin_left = 8.0
+texture_margin_right = 140.0
+axis_stretch_horizontal = 0
+axis_stretch_vertical = 0
+
+[sub_resource type="StyleBoxTexture" id="ButtonPressed"]
+content_margin_left = 26.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 6.0
+texture = ExtResource("1_brush")
+texture_margin_left = 8.0
+texture_margin_right = 140.0
+modulate_color = Color(0.78, 0.78, 0.78, 1)
+
+[sub_resource type="StyleBoxFlat" id="PanelDark"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+bg_color = Color(0.02, 0.025, 0.035, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.82, 0.86, 0.18)
+
+[sub_resource type="StyleBoxEmpty" id="ToggleEmpty"]
+
+[sub_resource type="StyleBoxFlat" id="OptionNormal"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.05)
+border_width_bottom = 1
+border_color = Color(0.8, 0.82, 0.86, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="OptionFocus"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.12)
+border_width_bottom = 2
+border_color = Color(0.92, 0.92, 0.9, 0.9)
+
+[resource]
+default_font = SubResource("SerifFont")
+default_font_size = 20
+Button/font_sizes/font_size = 26
+Button/colors/font_color = Color(0.84, 0.84, 0.82, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+Button/colors/font_focus_color = Color(0.07, 0.07, 0.08, 1)
+Button/colors/font_hover_color = Color(0.07, 0.07, 0.08, 1)
+Button/colors/font_hover_pressed_color = Color(0.07, 0.07, 0.08, 1)
+Button/colors/font_pressed_color = Color(0.07, 0.07, 0.08, 1)
+Button/styles/disabled = SubResource("ButtonNormal")
+Button/styles/focus = SubResource("ButtonBrush")
+Button/styles/hover = SubResource("ButtonBrush")
+Button/styles/hover_pressed = SubResource("ButtonPressed")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonPressed")
+Label/colors/font_color = Color(0.82, 0.82, 0.8, 1)
+PanelContainer/styles/panel = SubResource("PanelDark")
+CheckButton/styles/normal = SubResource("ToggleEmpty")
+CheckButton/styles/hover = SubResource("ToggleEmpty")
+CheckButton/styles/hover_pressed = SubResource("ToggleEmpty")
+CheckButton/styles/pressed = SubResource("ToggleEmpty")
+CheckButton/styles/focus = SubResource("OptionFocus")
+CheckButton/styles/disabled = SubResource("ToggleEmpty")
+OptionButton/colors/font_color = Color(0.84, 0.84, 0.82, 1)
+OptionButton/colors/font_focus_color = Color(0.95, 0.95, 0.93, 1)
+OptionButton/colors/font_hover_color = Color(0.95, 0.95, 0.93, 1)
+OptionButton/colors/font_pressed_color = Color(0.95, 0.95, 0.93, 1)
+OptionButton/font_sizes/font_size = 20
+OptionButton/styles/normal = SubResource("OptionNormal")
+OptionButton/styles/hover = SubResource("OptionFocus")
+OptionButton/styles/pressed = SubResource("OptionFocus")
+OptionButton/styles/focus = SubResource("OptionFocus")

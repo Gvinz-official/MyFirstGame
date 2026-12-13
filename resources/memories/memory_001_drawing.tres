@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MemoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory/memory_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+memory_id = &"memory_001"
+title = "Детский рисунок"
+description = "Рисунок мелками: мужчина и девочка держатся за руки. Внизу неровная подпись: «Папа и Лина». Угол листа обожжён, хотя пожара здесь никогда не было."
+emotion = 1
+owner_name = "Elias Vane"
+tags = PackedStringArray("lina", "apartment", "childhood")
+sacrifice_cost = 1
+linked_events = Array[StringName]([&"apartment_first_drawing"])
