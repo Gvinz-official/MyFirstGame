@@ -329,10 +329,10 @@ def deco(parent, name, asset_id, pos, yaw=0.0, scale=1.0, pitch=0.0, collide=Non
 
 PLANT_KINDS = [  # (модель, масштаб растения, в глиняном горшке)
     ("pachira_aquatica_01/a", 1.0, True),
-    ("anthurium_botany_01/a", 1.8, False),
+    ("anthurium_botany_01/a", 1.25, True),
     ("pachira_aquatica_01/c", 1.0, True),
     ("pachira_aquatica_01/b", 1.4, True),
-    ("anthurium_botany_01/c", 2.2, False),
+    ("anthurium_botany_01/c", 1.45, True),
     ("pachira_aquatica_01/d", 0.8, True),
 ]
 _plant_counter = [0]

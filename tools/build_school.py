@@ -148,12 +148,12 @@ ROOT_PROPS = S.nodes[-1]
 env_r = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.01, 0.012, 0.016),
     "ambient_light_source": "2", "ambient_light_color": color(0.28, 0.33, 0.38), "ambient_light_energy": "0.3",
-    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.04, 0.05, 0.06), "fog_density": "0.04",
+    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.04, 0.05, 0.06), "fog_density": "0.04", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
 })
 env_m = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.55, 0.62, 0.7),
     "ambient_light_source": "2", "ambient_light_color": color(0.75, 0.72, 0.62), "ambient_light_energy": "0.6",
-    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.7, 0.68, 0.6), "fog_density": "0.006",
+    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.7, 0.68, 0.6), "fog_density": "0.006", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
 })
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
     "environment": env_r, "script": R_ENV, "reality_environment": env_r, "memory_environment": env_m})

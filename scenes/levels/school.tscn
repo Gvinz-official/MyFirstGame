@@ -227,6 +227,10 @@ tonemap_mode = 2
 fog_enabled = true
 fog_light_color = Color(0.04, 0.05, 0.06, 1)
 fog_density = 0.04
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 0.9
 
 [sub_resource type="Environment" id="Environment_2"]
 background_mode = 1
@@ -238,6 +242,10 @@ tonemap_mode = 2
 fog_enabled = true
 fog_light_color = Color(0.7, 0.68, 0.6, 1)
 fog_density = 0.006
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 0.9
 
 [sub_resource type="BoxMesh" id="BoxMesh_3"]
 material = ExtResource("116_school_wall_r")
@@ -8195,8 +8203,11 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.86, 0.76, 25.95)
 [node name="TeacherPlant" type="StaticBody3D" parent="Furniture"]
 transform = Transform3D(-0.6947, 0, 0.7193, 0, 1, 0, -0.7193, 0, -0.6947, 42.45, 0, 22.8)
 
+[node name="Pot" parent="Furniture/TeacherPlant" instance=ExtResource("182_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Furniture/TeacherPlant" instance=ExtResource("193_anthurium_botany")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/TeacherPlant"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -8529,8 +8540,11 @@ shape = SubResource("BoxShape3D_394")
 [node name="WingPlant2" type="StaticBody3D" parent="Furniture"]
 transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 37.55, 0, 13.45)
 
+[node name="Pot" parent="Furniture/WingPlant2" instance=ExtResource("182_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Furniture/WingPlant2" instance=ExtResource("214_anthurium_botany")]
-transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+transform = Transform3D(1.45, 0, 0, 0, 1.45, 0, 0, 0, 1.45, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Furniture/WingPlant2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)

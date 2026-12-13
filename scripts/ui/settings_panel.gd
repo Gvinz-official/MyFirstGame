@@ -42,6 +42,8 @@ func _ready() -> void:
 	_add_fps_option()
 	_add_check("Подсказки «Я застрял»", func() -> bool: return SettingsManager.hints_enabled,
 		SettingsManager.set_hints_enabled)
+	_add_check("Киноэффекты (цвет, виньетка, зерно, пыль)", func() -> bool: return SettingsManager.film_effects,
+		SettingsManager.set_film_effects)
 	_add_check("Контур предметов под прицелом", func() -> bool: return SettingsManager.interact_outline,
 		SettingsManager.set_interact_outline)
 	_back_button.pressed.connect(_on_back_pressed)

@@ -7464,8 +7464,11 @@ shape = SubResource("BoxShape3D_278")
 [node name="OfficePlant" type="StaticBody3D" parent="Props"]
 transform = Transform3D(-0.6947, 0, 0.7193, 0, 1, 0, -0.7193, 0, -0.6947, -2.7, 0, -0.4)
 
+[node name="Pot" parent="Props/OfficePlant" instance=ExtResource("240_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Props/OfficePlant" instance=ExtResource("254_anthurium_botany")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/OfficePlant"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -7605,8 +7608,11 @@ shape = SubResource("BoxShape3D_269")
 [node name="LoungePlant1" type="StaticBody3D" parent="Props"]
 transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, -11.4, 0, -3.2)
 
+[node name="Pot" parent="Props/LoungePlant1" instance=ExtResource("240_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Props/LoungePlant1" instance=ExtResource("268_anthurium_botany")]
-transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+transform = Transform3D(1.45, 0, 0, 0, 1.45, 0, 0, 0, 1.45, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/LoungePlant1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -7687,8 +7693,11 @@ shape = SubResource("BoxShape3D_269")
 [node name="CorrPlant1" type="StaticBody3D" parent="Props"]
 transform = Transform3D(-0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, -0.9976, 1.55, 0, 6.2)
 
+[node name="Pot" parent="Props/CorrPlant1" instance=ExtResource("240_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Props/CorrPlant1" instance=ExtResource("254_anthurium_botany")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/CorrPlant1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -8835,8 +8844,11 @@ transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 [node name="AnnaPlant0" type="StaticBody3D" parent="Props"]
 transform = Transform3D(0.9563, 0, 0.2924, 0, 1, 0, -0.2924, 0, 0.9563, 26.7, 0, -37.4)
 
+[node name="Pot" parent="Props/AnnaPlant0" instance=ExtResource("240_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Props/AnnaPlant0" instance=ExtResource("268_anthurium_botany")]
-transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+transform = Transform3D(1.45, 0, 0, 0, 1.45, 0, 0, 0, 1.45, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Props/AnnaPlant0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)

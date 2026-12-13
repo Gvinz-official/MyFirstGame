@@ -190,6 +190,10 @@ tonemap_mode = 2
 fog_enabled = true
 fog_light_color = Color(0.04, 0.045, 0.06, 1)
 fog_density = 0.035
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 0.9
 
 [sub_resource type="Environment" id="Environment_2"]
 background_mode = 1
@@ -201,6 +205,10 @@ tonemap_mode = 2
 fog_enabled = true
 fog_light_color = Color(0.3, 0.22, 0.15, 1)
 fog_density = 0.01
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 0.9
 
 [sub_resource type="BoxMesh" id="BoxMesh_3"]
 material = ExtResource("19_wall_r")

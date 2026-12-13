@@ -6854,8 +6854,11 @@ shape = SubResource("BoxShape3D_312")
 [node name="Plant1" type="StaticBody3D" parent="Static/TownHall/Foyer"]
 transform = Transform3D(-0.6947, 0, 0.7193, 0, 1, 0, -0.7193, 0, -0.6947, 4.4, 0.3, -23.1)
 
+[node name="Pot" parent="Static/TownHall/Foyer/Plant1" instance=ExtResource("228_planter_pot_clay")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
 [node name="Model" parent="Static/TownHall/Foyer/Plant1" instance=ExtResource("230_anthurium_botany")]
-transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.4, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Static/TownHall/Foyer/Plant1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)

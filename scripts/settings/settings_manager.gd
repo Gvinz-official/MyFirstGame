@@ -32,6 +32,7 @@ var render_scale: float = 1.0
 var dynamic_resolution: bool = false
 var hints_enabled: bool = true      # подсказка «Я застрял» (HintManager)
 var interact_outline: bool = true   # контур предмета под прицелом
+var film_effects: bool = true       # киноэффекты: цвет реальностей, виньетка, зерно, пылинки
 var target_fps: int = 60
 var fps_limit: int = 120
 var show_fps: bool = false
@@ -110,6 +111,11 @@ func set_dynamic_resolution(value: bool) -> void:
 	settings_changed.emit()
 
 
+func set_film_effects(value: bool) -> void:
+	film_effects = value
+	settings_changed.emit()
+
+
 func set_interact_outline(value: bool) -> void:
 	interact_outline = value
 	settings_changed.emit()
@@ -169,6 +175,7 @@ func load_settings() -> void:
 		show_fps = bool(config.get_value("display", "show_fps", show_fps))
 		hints_enabled = bool(config.get_value("gameplay", "hints_enabled", hints_enabled))
 		interact_outline = bool(config.get_value("gameplay", "interact_outline", interact_outline))
+		film_effects = bool(config.get_value("graphics", "film_effects", film_effects))
 	# Первый запуск: файла ещё нет, применяются значения по умолчанию.
 	apply_all()
 	settings_changed.emit()
@@ -188,6 +195,7 @@ func save_settings() -> void:
 	config.set_value("display", "show_fps", show_fps)
 	config.set_value("gameplay", "hints_enabled", hints_enabled)
 	config.set_value("gameplay", "interact_outline", interact_outline)
+	config.set_value("graphics", "film_effects", film_effects)
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
 		push_warning("SettingsManager: failed to save settings (%s)" % error_string(error))

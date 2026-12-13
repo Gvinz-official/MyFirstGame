@@ -36,13 +36,13 @@ env_r = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.01, 0.01, 0.015),
     "ambient_light_source": "2", "ambient_light_color": color(0.3, 0.33, 0.42), "ambient_light_energy": "0.32",
     "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.04, 0.045, 0.06),
-    "fog_density": "0.035",
+    "fog_density": "0.035", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
 })
 env_m = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.05, 0.035, 0.025),
     "ambient_light_source": "2", "ambient_light_color": color(0.62, 0.5, 0.38), "ambient_light_energy": "0.55",
     "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.3, 0.22, 0.15),
-    "fog_density": "0.01",
+    "fog_density": "0.01", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
 })
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
     "environment": env_r, "script": R_ENV, "reality_environment": env_r, "memory_environment": env_m})
