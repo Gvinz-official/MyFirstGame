@@ -7,6 +7,7 @@ extends Control
 signal main_menu_requested
 
 const CREDITS_PATH := "res://resources/credits.txt"
+const MUSIC_PATH := "res://assets/audio/music/ending_theme.ogg"
 const SERIF := ["Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif"]
 
 @export var fade_time: float = 2.5
@@ -25,6 +26,7 @@ var _roll_box: VBoxContainer
 var _skip_hint: Label
 var _rolling := false
 var _skip := false
+var _music: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -32,6 +34,11 @@ func _ready() -> void:
 	_final.modulate.a = 0.0
 	_menu_button.modulate.a = 0.0
 	_build_roll()
+	_music = AudioStreamPlayer.new()
+	_music.bus = &"Music"
+	_music.process_mode = Node.PROCESS_MODE_ALWAYS
+	_music.stream = load(MUSIC_PATH)
+	add_child(_music)
 
 
 ## Тексты карточки (цитата, заголовок, подзаголовок) — например, для концовки игры.
@@ -51,6 +58,7 @@ func play() -> void:
 	_roll.visible = false
 	_thanks.pivot_offset = size / 2.0
 	_thanks.scale = Vector2.ONE
+	_start_music()
 	await _tween_prop(self, "modulate:a", 1.0, fade_time)
 	await get_tree().create_timer(0.8, true, false, true).timeout
 	await _tween_prop(_content, "modulate:a", 1.0, 1.5)
@@ -63,6 +71,15 @@ func play() -> void:
 	zoom.tween_property(_thanks, "scale", Vector2(1.06, 1.06), 20.0).set_trans(Tween.TRANS_SINE)
 	await _tween_prop(_menu_button, "modulate:a", 1.0, 1.0)
 	_menu_button.grab_focus()
+
+
+## Музыка финала: мягко нарастает вместе с затемнением и звучит до конца титров.
+func _start_music() -> void:
+	if _music.stream == null or _music.playing:
+		return
+	_music.volume_db = -30.0
+	_music.play()
+	_tween_prop(_music, "volume_db", 0.0, 4.0)
 
 
 func is_rolling() -> bool:

@@ -94,7 +94,7 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
    (с 03:17 — 11 нажатий). Бьёт колокол, ратуша открывается.
 8. Войти в ратушу — финальная реплика и спуск в Архив памяти.
 
-Озвучены ключевые реплики Смотрителя (голос Fuad), остальные пока субтитрами.
+Все реплики площади озвучены, Смотритель — голос Fuad.
 
 Люди толпы и Смотритель — модели `tools/blender/build_square_props.py` (`_figure`): пальто с лацканами,
 пуговицами, карманами и поясом, рукава с манжетами, кисти с пальцами, ботинки с каблуком, шарфы, шляпы, кепки,
@@ -139,7 +139,7 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
    Смотритель предупреждает: некоторые воспоминания стоят дороже двери (например, «Последнее сообщение»).
 9. **Ядро THE RECALL** — финальная реплика и переход в последнюю главу «Финал».
 
-Реплики архива пока только субтитрами (озвучка — после обновления кредитов ElevenLabs).
+Все реплики архива озвучены (запись Анны Вайс — голос Elena Pushkina).
 Генератор: `python3 tools/build_archive.py`, модели — `tools/blender/build_archive_props.py`,
 вывески и записки — `tools/generate_archive_textures.py`, звуки (стекло, поднос, фон) — `tools/generate_archive_audio.py`.
 Скрипты событий: `scripts/horror/stealth_event.gd` (скрытность), `noise_zone.gd` (шумные зоны),
@@ -167,7 +167,7 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 - **C — «Последнее воспоминание» (скрытая):** отключить ядро, сохранив «Последнее сообщение» Лины
   (найти под кроватью в палате 6 архива и не отдать его у двери ядра). Элиас уходит, сохранив последнее настоящее воспоминание.
 
-Реплики финала пока только субтитрами. Генератор: `python3 tools/build_ending.py`,
+Все реплики финала озвучены; под титры играет своя музыка (`assets/audio/music/ending_theme.ogg`). Генератор: `python3 tools/build_ending.py`,
 скрипты — `scripts/levels/ending.gd`, `scripts/interactables/ending_choice.gd`, `scripts/fx/drift.gd`.
 
 ## Переходы, осмотр, журнал
@@ -299,7 +299,9 @@ Psychological horror / mystery / puzzle adventure, first person. Godot **4.8**, 
 
 ## Озвучка
 
-Все реплики Элиаса и Лины озвучены (ElevenLabs, голоса Deniel и Klara).
+Озвучены все 374 реплики игры (ElevenLabs Eleven v4, платный тариф Starter с коммерческой лицензией):
+Элиас — Deniel, Лина — Klara, Смотритель — Fuad, Анна Вайс — Elena Pushkina.
+Звуки, эмбиент, музыка меню и финала и две фотографии тоже перегенерированы на Starter (см. `assets/audio/CREDITS.md`).
 Файлы лежат в `assets/audio/voice/` и называются `<id диалога>_<номер реплики>.ogg`:
 `DialogueManager` сам находит голос для реплики и играет его на шине **Voice**.
 Если файла нет, реплика просто показывается субтитром, как раньше. Субтитр держится

@@ -15,10 +15,11 @@ Gvinz
 Элиас Вейн — голос Deniel
 Лина — голос Klara
 Смотритель — голос Fuad
+Анна Вайс — голос Elena Pushkina
 Сгенерированы в ElevenLabs (elevenlabs.io)
 
 # Музыка и звуки
-Музыка меню, звуки и эмбиент — ElevenLabs (elevenlabs.io)
+Музыка меню и финала, звуки и эмбиент — ElevenLabs (elevenlabs.io)
 Звуки архива и финала — синтез проекта
 
 # Текстуры

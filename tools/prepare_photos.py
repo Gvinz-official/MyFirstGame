@@ -78,11 +78,11 @@ def class_photo():
     src = Image.open(os.path.join(SRC, "class_photo.png")).convert("RGB")
     d = ImageDraw.Draw(src)
     # Табличка: по-русски.
-    d.rectangle((524, 600, 710, 715), fill=(28, 28, 30))
+    d.rectangle((548, 576, 714, 680), fill=(28, 28, 30))
     font = ImageFont.truetype(FONT, 18)
     for i, line in enumerate(("ШКОЛА № 17", "2 «Б» КЛАСС", "2001 – 2002")):
         tw = font.getlength(line)
-        d.text((617 - tw / 2, 616 + i * 30), line, font=font, fill=(222, 222, 214))
+        d.text((631 - tw / 2, 588 + i * 30), line, font=font, fill=(222, 222, 214))
     full = aged(src.crop((64, 0, 1216, 720)), warm=0.6)
     full.save(os.path.join(OUT, "class_photo_full.jpg"), quality=90)
     # Без Лины: на её месте выцветшее пятно цвета стены, мягкие края.
@@ -90,8 +90,9 @@ def class_photo():
     mask = Image.new("L", full.size, 0)
     md = ImageDraw.Draw(mask)
     ox = 64
-    md.ellipse((205 - ox, 195, 315 - ox, 300), fill=255)          # голова
-    md.rounded_rectangle((190 - ox, 280, 332 - ox, 470), 30, fill=255)  # плечи и туловище
+    md.ellipse((222 - ox, 228, 352 - ox, 338), fill=255)          # голова с хвостиками
+    md.rounded_rectangle((205 - ox, 318, 354 - ox, 398), 26, fill=255)  # плечи и туловище
+    md.rounded_rectangle((205 - ox, 390, 264 - ox, 490), 18, fill=255)  # колени (рядом мальчик спереди)
     mask = mask.filter(ImageFilter.GaussianBlur(9))
     wall = full.crop((420 - ox, 10, 470 - ox, 40)).resize((1, 1)).getpixel((0, 0))
     blank = Image.new("RGB", full.size, wall)

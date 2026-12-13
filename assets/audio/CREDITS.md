@@ -1,9 +1,20 @@
 # Audio credits
 
+## License (all ElevenLabs assets)
+
+On 2026-12-13 every ElevenLabs asset in this folder was **regenerated on the paid
+ElevenLabs Starter plan**, which includes a commercial license: voice-over (all 374 lines),
+all sound effects, footsteps, ambience loops, UI sounds and music. The older Free-plan
+versions were replaced. Sound effects: ElevenLabs Sound Effects API; music: ElevenLabs Music
+(instrumental). Attribution is not required on a paid plan, but the game credits keep the line
+*Voices, sound effects and music generated with ElevenLabs (elevenlabs.io).*
+Re-check the current ElevenLabs terms before release.
+
+
 ## assets/audio/sfx/ — first batch
 
-These seven sound effects were generated with **ElevenLabs Sound Effects v3**
-(`eleven_text_to_sound_v3`) on 2026-12-11, then converted to mono 44.1 kHz WAV,
+These seven sound effects were generated with **ElevenLabs Sound Effects**
+(first on 2026-12-11, regenerated on Starter on 2026-12-13), then converted to mono 44.1 kHz WAV,
 peak-normalized and (footstep) trimmed with ffmpeg.
 
 | File | Prompt (short) | Length |
@@ -47,11 +58,6 @@ peak-normalized and (footstep) trimmed with ffmpeg.
 
 `footstep.wav` (heavier step) is now used only as The Hollow's default footstep.
 
-**License:** generated on the ElevenLabs **Free** plan. Free-plan output is for
-non-commercial use and requires attribution to ElevenLabs. Before any commercial
-release, regenerate these sounds on a paid plan (or replace them) and re-check the
-current ElevenLabs terms.
-
 Credit line for the game's credits: *Sound effects generated with ElevenLabs (elevenlabs.io).*
 
 ## Placeholders
@@ -61,20 +67,19 @@ Credit line for the game's credits: *Sound effects generated with ElevenLabs (el
 
 ## Voice-over (`voice/`)
 
-131 spoken dialogue lines, generated with **ElevenLabs Text to Speech (Eleven v4)**,
-Russian, one take per line.
+374 spoken dialogue lines (apartment, school, square, archive, ending), generated with
+**ElevenLabs Text to Speech (Eleven v4)**, Russian, one take per line.
 
 | Character | ElevenLabs voice | Lines |
 |---|---|---|
-| Elias | Deniel (library voice) | 117 |
-| Lina | Klara (library voice) | 14 |
+| Elias | Deniel (library voice) | 309 |
+| Lina | Klara (library voice) | 28 |
+| Caretaker | Fuad (library voice) | 31 |
+| Anna Weiss | Elena Pushkina (library voice) | 6 |
 
 Files are named `<dialogue_id>_<line index>.ogg` (DialogueManager finds them by this
 name). Processing: leading/trailing silence trimmed, loudness normalized to -18 LUFS,
 mono 44.1 kHz Ogg Vorbis. Remark lines without a speaker are not voiced.
-
-**License:** generated on the ElevenLabs **Free** plan: non-commercial use only, with
-attribution. Regenerate on a paid plan before any commercial release.
 
 Credit line: *Voices generated with ElevenLabs (elevenlabs.io).*
 
@@ -82,11 +87,11 @@ Credit line: *Voices generated with ElevenLabs (elevenlabs.io).*
 
 | File | Description | Model |
 |---|---|---|
-| music/menu_theme_loop.ogg | slow dark piano lullaby over string drones and rain, 56 s seamless loop (crossfaded tail) | ElevenLabs Music v2.5, instrumental |
+| music/menu_theme_loop.ogg | slow dark piano lullaby over string drones and rain, 56 s seamless loop (crossfaded tail) | ElevenLabs Music, instrumental |
+| music/ending_theme.ogg | bittersweet piano, strings and cello for the ending and credits roll, 150 s, fade-out | ElevenLabs Music, instrumental |
 | ui/ui_hover.wav | muted low piano touch with an airy breath (button hover) | Sound Effects v3 |
 | ui/ui_click.wav | dull page-turn snap with a hollow thud (button press) | Sound Effects v3 |
 
-Same Free-plan license as above: non-commercial use, attribution to ElevenLabs.
 
 ## Central Square
 
@@ -100,10 +105,7 @@ Same Free-plan license as above: non-commercial use, attribution to ElevenLabs.
 | ambience/ambience_square_night.ogg | night square, drizzle on stone, distant wind, 22 s loop | Sound Effects v3 |
 | ambience/ambience_square_memory.ogg | warm evening square, muffled crowd murmur, distant tram bell, loop | Sound Effects v3 |
 
-Voice: 13 key lines (`voice/sq_*.ogg`) with Eleven v4. New character voice:
-**Caretaker (Смотритель)** — Fuad (library voice). Elias and Lina use the same voices as above.
 
-Same Free-plan license: non-commercial use only, attribution to ElevenLabs.
 
 ## Memory Archive (synthesized, project's own)
 
