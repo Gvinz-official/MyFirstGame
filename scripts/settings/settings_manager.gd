@@ -19,6 +19,17 @@ const TARGET_FPS_OPTIONS: Array[int] = [30, 60, 120]
 ## Ограничение кадров в секунду (0 — без ограничения). При включённой VSync FPS не выше частоты монитора.
 const FPS_LIMIT_OPTIONS: Array[int] = [30, 60, 120, 144, 0]
 ## Как часто регулятор динамического разрешения пересчитывает FPS и на сколько меняет масштаб.
+## Действия, которые игрок может переназначить (Esc — пауза — не переназначается).
+const REBINDABLE_ACTIONS: Array[StringName] = [&"move_forward", &"move_back", &"move_left", &"move_right", &"jump",
+	&"interact", &"toggle_reality", &"open_journal", &"toggle_flashlight", &"hint"]
+const ACTION_NAMES: Dictionary = {
+	&"move_forward": "Вперёд", &"move_back": "Назад", &"move_left": "Влево", &"move_right": "Вправо",
+	&"jump": "Прыжок", &"interact": "Действие / осмотр", &"toggle_reality": "Сменить реальность",
+	&"open_journal": "Журнал воспоминаний", &"toggle_flashlight": "Фонарик", &"hint": "Подсказка «Я застрял»",
+}
+## Размер субтитров: подпись и размер шрифта (при высоте окна 720).
+const SUBTITLE_SIZES: Array[int] = [18, 22, 28, 34]
+const SUBTITLE_SIZE_NAMES: Array[String] = ["Маленький", "Средний", "Крупный", "Очень крупный"]
 const _MEASURE_SECONDS: float = 1.0
 const _SCALE_STEP: float = 0.05
 
@@ -33,6 +44,7 @@ var dynamic_resolution: bool = false
 var hints_enabled: bool = true      # подсказка «Я застрял» (HintManager)
 var interact_outline: bool = true   # контур предмета под прицелом
 var film_effects: bool = true       # киноэффекты: цвет реальностей, виньетка, зерно, пылинки
+var subtitle_size: int = 1          # индекс в SUBTITLE_SIZES
 var target_fps: int = 60
 var fps_limit: int = 120
 var show_fps: bool = false
@@ -116,6 +128,59 @@ func set_film_effects(value: bool) -> void:
 	settings_changed.emit()
 
 
+func set_subtitle_size(index: int) -> void:
+	subtitle_size = clampi(index, 0, SUBTITLE_SIZES.size() - 1)
+	settings_changed.emit()
+
+
+func get_subtitle_font_size() -> int:
+	return SUBTITLE_SIZES[subtitle_size]
+
+
+## Физическая клавиша действия (KEY_NONE, если не назначена).
+func get_action_key(action: StringName) -> Key:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			var key_event := event as InputEventKey
+			return key_event.physical_keycode if key_event.physical_keycode != KEY_NONE else key_event.keycode
+	return KEY_NONE
+
+
+func get_action_key_text(action: StringName) -> String:
+	var key := get_action_key(action)
+	return "—" if key == KEY_NONE else OS.get_keycode_string(key)
+
+
+## Назначить действию клавишу. Если клавиша уже занята другим действием, действия меняются клавишами.
+func set_action_key(action: StringName, key: Key) -> void:
+	if key == KEY_NONE or key == KEY_ESCAPE or not InputMap.has_action(action):
+		return
+	var old_key := get_action_key(action)
+	for other in REBINDABLE_ACTIONS:
+		if other != action and get_action_key(other) == key:
+			_bind_key(other, old_key)
+	_bind_key(action, key)
+	settings_changed.emit()
+
+
+## Вернуть все клавиши как в project.godot.
+func reset_keys() -> void:
+	InputMap.load_from_project_settings()
+	settings_changed.emit()
+
+
+func _bind_key(action: StringName, key: Key) -> void:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			InputMap.action_erase_event(action, event)
+	if key == KEY_NONE:
+		return
+	var new_event := InputEventKey.new()
+	new_event.physical_keycode = key
+	new_event.device = -1
+	InputMap.action_add_event(action, new_event)
+
+
 func set_interact_outline(value: bool) -> void:
 	interact_outline = value
 	settings_changed.emit()
@@ -176,6 +241,11 @@ func load_settings() -> void:
 		hints_enabled = bool(config.get_value("gameplay", "hints_enabled", hints_enabled))
 		interact_outline = bool(config.get_value("gameplay", "interact_outline", interact_outline))
 		film_effects = bool(config.get_value("graphics", "film_effects", film_effects))
+		subtitle_size = clampi(int(config.get_value("gameplay", "subtitle_size", subtitle_size)), 0,
+			SUBTITLE_SIZES.size() - 1)
+		for action in REBINDABLE_ACTIONS:
+			if config.has_section_key("keys", String(action)):
+				_bind_key(action, int(config.get_value("keys", String(action))) as Key)
 	# Первый запуск: файла ещё нет, применяются значения по умолчанию.
 	apply_all()
 	settings_changed.emit()
@@ -196,6 +266,9 @@ func save_settings() -> void:
 	config.set_value("gameplay", "hints_enabled", hints_enabled)
 	config.set_value("gameplay", "interact_outline", interact_outline)
 	config.set_value("graphics", "film_effects", film_effects)
+	config.set_value("gameplay", "subtitle_size", subtitle_size)
+	for action in REBINDABLE_ACTIONS:
+		config.set_value("keys", String(action), int(get_action_key(action)))
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
 		push_warning("SettingsManager: failed to save settings (%s)" % error_string(error))

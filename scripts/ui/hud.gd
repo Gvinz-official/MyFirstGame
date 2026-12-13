@@ -32,6 +32,8 @@ var _stuck: Label
 
 
 func _ready() -> void:
+	SettingsManager.settings_changed.connect(_apply_subtitle_size)
+	_apply_subtitle_size()
 	_prompt.text = ""
 	_toast.modulate.a = 0.0
 	RealityManager.reality_changed.connect(_on_reality_changed)
@@ -155,6 +157,14 @@ func _on_game_saved() -> void:
 	_saved_tween = create_tween()
 	_saved_tween.tween_interval(1.5)
 	_saved_tween.tween_property(_saved, "modulate:a", 0.0, 0.8)
+
+
+## Размер субтитров из настроек; поле растёт вверх, чтобы крупный текст в две строки помещался.
+func _apply_subtitle_size() -> void:
+	var px: int = SettingsManager.get_subtitle_font_size()
+	for key in ["normal_font_size", "italics_font_size", "bold_font_size", "bold_italics_font_size"]:
+		_subtitle.add_theme_font_size_override(key, px)
+	_subtitle.offset_top = -110.0 - px * 3.7
 
 
 ## Название клавиши первого клавиатурного события действия, например "E".

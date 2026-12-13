@@ -11,6 +11,17 @@ const SAVE_PATH: String = "user://savegame.json"
 ## Автоматический чекпоинт перед хоррор-событиями; используется при поимке игрока.
 const CHECKPOINT_PATH: String = "user://checkpoint.json"
 const SAVE_VERSION: int = 1
+## Прогресс между прохождениями (не зависит от слота): пройдена ли игра и какие концовки открыты.
+## Открывает выбор главы в главном меню.
+const PROGRESS_PATH: String = "user://progress.cfg"
+## Главы для выбора: название и сцена-обёртка.
+const CHAPTERS: Array[Dictionary] = [
+	{"title": "Глава 1. Квартира", "scene": "res://scenes/main/game.tscn"},
+	{"title": "Глава 2. Школа", "scene": "res://scenes/main/school_game.tscn"},
+	{"title": "Глава 3. Центральная площадь", "scene": "res://scenes/main/square_game.tscn"},
+	{"title": "Глава 4. Архив памяти", "scene": "res://scenes/main/archive_game.tscn"},
+	{"title": "Глава 5. Финал", "scene": "res://scenes/main/ending_game.tscn"},
+]
 
 
 ## Новая игра: сбрасывает прогресс всех систем и загружает сцену уровня с начала.
@@ -110,3 +121,28 @@ func _finish_load(player_data: Dictionary, path: String) -> void:
 		player.apply_save_data(player_data)
 	print("[SaveManager] Loaded %s" % path)
 	game_loaded.emit()
+
+
+## Отметить прохождение игры и увиденную концовку ("A", "B" или "C").
+func mark_game_finished(ending: String) -> void:
+	var config := ConfigFile.new()
+	config.load(PROGRESS_PATH)
+	config.set_value("progress", "finished", true)
+	if not ending.is_empty():
+		config.set_value("endings", ending, true)
+	config.save(PROGRESS_PATH)
+
+
+func is_game_finished() -> bool:
+	var config := ConfigFile.new()
+	return config.load(PROGRESS_PATH) == OK and bool(config.get_value("progress", "finished", false))
+
+
+func get_seen_endings() -> Array[String]:
+	var result: Array[String] = []
+	var config := ConfigFile.new()
+	if config.load(PROGRESS_PATH) == OK:
+		for ending in ["A", "B", "C"]:
+			if bool(config.get_value("endings", ending, false)):
+				result.append(ending)
+	return result

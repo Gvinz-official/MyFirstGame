@@ -201,6 +201,8 @@ func _dim_core(keep_night_light: bool) -> void:
 func _finish(line: String, title: String, sub: String) -> void:
 	PuzzleManager.set_flag(&"game_finished")
 	PuzzleManager.set_flag(&"demo_finished")
+	var found := RegEx.create_from_string("Концовка ([ABC])").search(title)
+	SaveManager.mark_game_finished(found.get_string(1) if found else "")
 	if game_ui != null and game_ui.has_method("show_ending"):
 		game_ui.show_ending(line, title, sub)
 	elif game_ui != null and game_ui.has_method("show_demo_end"):

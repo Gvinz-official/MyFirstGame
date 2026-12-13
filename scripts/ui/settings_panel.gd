@@ -14,6 +14,8 @@ const VOLUME_LABELS: Dictionary = {
 }
 
 var _refreshers: Array[Callable] = []
+var _waiting_action: StringName = &""     # действие, которому ждём новую клавишу
+var _waiting_button: Button
 
 @onready var _grid: GridContainer = %Grid
 @onready var _back_button: Button = %BackButton
@@ -21,6 +23,7 @@ var _refreshers: Array[Callable] = []
 
 
 func _ready() -> void:
+	_wrap_grid_in_scroll()
 	_add_slider("Чувствительность мыши", SettingsManager.MIN_MOUSE_SENSITIVITY,
 		SettingsManager.MAX_MOUSE_SENSITIVITY, 0.05,
 		func() -> float: return SettingsManager.mouse_sensitivity,
@@ -46,6 +49,11 @@ func _ready() -> void:
 		SettingsManager.set_film_effects)
 	_add_check("Контур предметов под прицелом", func() -> bool: return SettingsManager.interact_outline,
 		SettingsManager.set_interact_outline)
+	_add_subtitle_option()
+	_add_section("Управление")
+	for action in SettingsManager.REBINDABLE_ACTIONS:
+		_add_key_row(action)
+	_add_reset_keys_row()
 	_back_button.pressed.connect(_on_back_pressed)
 	visibility_changed.connect(_on_visibility_changed)
 	_scale_note.text = "Масштаб уменьшает только 3D-картинку (интерфейс остаётся чётким). " \
@@ -63,6 +71,29 @@ func _on_visibility_changed() -> void:
 func _on_back_pressed() -> void:
 	SettingsManager.save_settings()
 	back_requested.emit()
+
+
+## Пока ждём клавишу для действия, любое нажатие клавиатуры идёт туда (Esc — отмена).
+func _input(event: InputEvent) -> void:
+	if _waiting_action == &"" or not visible:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var key_event := event as InputEventKey
+		var key: Key = key_event.physical_keycode if key_event.physical_keycode != KEY_NONE else key_event.keycode
+		if key != KEY_ESCAPE:
+			SettingsManager.set_action_key(_waiting_action, key)
+		_stop_waiting()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed:
+		_stop_waiting()
+		get_viewport().set_input_as_handled()
+
+
+func _stop_waiting() -> void:
+	_waiting_action = &""
+	_waiting_button = null
+	for refresh in _refreshers:
+		refresh.call()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -141,3 +172,76 @@ func _add_fps_limit_option() -> void:
 		SettingsManager.set_fps_limit(option.get_item_id(index)))
 	_refreshers.append(refresh)
 	refresh.call()
+
+
+## Строк стало много: таблица настроек прокручивается, а кнопка «Назад» всегда видна.
+func _wrap_grid_in_scroll() -> void:
+	var parent := _grid.get_parent()
+	var index := _grid.get_index()
+	var scroll := ScrollContainer.new()
+	scroll.name = "Scroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(0, 430)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.remove_child(_grid)
+	scroll.add_child(_grid)
+	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(scroll)
+	parent.move_child(scroll, index)
+	# Перенос сбрасывает владельца: возвращаем, чтобы %Grid по-прежнему находился по уникальному имени.
+	scroll.owner = self
+	_grid.owner = self
+	_grid.unique_name_in_owner = true
+
+
+func _add_section(text: String) -> void:
+	var label := Label.new()
+	label.text = text.to_upper()
+	label.add_theme_color_override("font_color", Color(0.85, 0.66, 0.36))
+	label.custom_minimum_size = Vector2(0, 40)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_grid.add_child(label)
+	_grid.add_child(Control.new())
+
+
+func _add_subtitle_option() -> void:
+	_add_label("Размер субтитров")
+	var option := OptionButton.new()
+	for i in SettingsManager.SUBTITLE_SIZE_NAMES.size():
+		option.add_item(SettingsManager.SUBTITLE_SIZE_NAMES[i], i)
+	_grid.add_child(option)
+	var refresh := func() -> void: option.select(SettingsManager.subtitle_size)
+	option.item_selected.connect(SettingsManager.set_subtitle_size)
+	_refreshers.append(refresh)
+	refresh.call()
+
+
+func _add_key_row(action: StringName) -> void:
+	_add_label(SettingsManager.ACTION_NAMES.get(action, String(action)))
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(200, 0)
+	_grid.add_child(button)
+	var refresh := func() -> void:
+		button.text = "Нажмите клавишу…" if _waiting_action == action else SettingsManager.get_action_key_text(action)
+	button.pressed.connect(func() -> void:
+		_waiting_action = action
+		_waiting_button = button
+		for r in _refreshers:
+			r.call())
+	_refreshers.append(refresh)
+	refresh.call()
+
+
+func _add_reset_keys_row() -> void:
+	var note := Label.new()
+	note.text = "Нажмите на клавишу и затем новую. Esc — отмена."
+	note.add_theme_color_override("font_color", Color(0.6, 0.62, 0.7))
+	note.add_theme_font_size_override("font_size", 14)
+	_grid.add_child(note)
+	var reset := Button.new()
+	reset.text = "Сбросить управление"
+	reset.pressed.connect(func() -> void:
+		SettingsManager.reset_keys()
+		for r in _refreshers:
+			r.call())
+	_grid.add_child(reset)
