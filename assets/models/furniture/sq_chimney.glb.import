@@ -42,6 +42,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "cast_iron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/cast_iron.tres",
@@ -56,6 +61,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/stone_granite.tres",
 "use_external/path": "res://assets/materials/stone_granite.tres"
+},
+"zinc": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/zinc.tres",
+"use_external/path": "res://assets/materials/zinc.tres"
 }
 }
 }

@@ -42,6 +42,16 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"balloon_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/balloon_blue.tres",
+"use_external/path": "res://assets/materials/balloon_blue.tres"
+},
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "chrome": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/chrome.tres",
@@ -57,10 +67,10 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/lab_white.tres",
 "use_external/path": "res://assets/materials/lab_white.tres"
 },
-"screen_glow": {
+"photo": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/screen_glow.tres",
-"use_external/path": "res://assets/materials/screen_glow.tres"
+"use_external/fallback_path": "res://assets/materials/photo.tres",
+"use_external/path": "res://assets/materials/photo.tres"
 }
 }
 }
