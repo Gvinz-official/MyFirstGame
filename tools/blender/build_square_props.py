@@ -547,14 +547,23 @@ def sq_spire(m: Model):
 
 
 def _hand(m: Model, length, width):
+    """Кованая стрелка: втулка с гайкой, стержень с ажурной «лопаткой» (кольцо с завитками),
+    противовес-хвост, наконечник-ромб с рёбрами."""
     m.floor_shadow = False
-    m.cyl((0, 0, 0.02), width * 1.2, 0.04, "cast_iron", seg=16, rot=(90, 0, 0))   # втулка
-    m.box((0, length * 0.42, 0.03), (width * 0.35, length * 0.8, 0.025), "cast_iron", bevel=0.005)
-    m.box((0, -length * 0.12, 0.03), (width * 0.5, length * 0.25, 0.025), "cast_iron", bevel=0.005)   # хвост
-    m.ellipsoid((0, -length * 0.25, 0.03), (width * 0.6, width * 0.6, 0.015), "cast_iron", seg=12)
-    m.ellipsoid((0, length * 0.6, 0.03), (width * 0.55, width * 0.9, 0.015), "cast_iron", seg=12)    # «лопатка»
-    m.box((0, length * 0.92, 0.03), (width * 0.3, length * 0.16, 0.02), "cast_iron", bevel=0.004,
+    m.cyl((0, 0, 0.02), width * 1.2, 0.04, "cast_iron", seg=20, rot=(90, 0, 0), bevel=0.006)   # втулка
+    m.cyl((0, 0, 0.05), width * 0.5, 0.025, "brass", seg=6, rot=(90, 0, 0), bevel=0.003)       # гайка
+    m.box((0, length * 0.42, 0.03), (width * 0.3, length * 0.8, 0.025), "cast_iron", bevel=0.006, seg=2)
+    m.box((0, length * 0.42, 0.044), (width * 0.1, length * 0.76, 0.006), "cast_iron", bevel=0.002)  # ребро
+    m.box((0, -length * 0.12, 0.03), (width * 0.45, length * 0.25, 0.025), "cast_iron", bevel=0.006, seg=2)
+    m.ellipsoid((0, -length * 0.25, 0.03), (width * 0.65, width * 0.65, 0.018), "cast_iron", seg=16)
+    m.torus((0, length * 0.6, 0.03), width * 0.55, width * 0.12, "cast_iron", seg=20, rot=(90, 0, 0))   # ажур
+    for s in (-1, 1):                                                                  # завитки
+        m.torus((s * width * 0.3, length * 0.6, 0.03), width * 0.22, width * 0.06, "cast_iron", seg=14,
+                rot=(90, 0, 0))
+    m.ellipsoid((0, length * 0.6, 0.03), (width * 0.15, width * 0.15, 0.02), "cast_iron", seg=10)
+    m.box((0, length * 0.92, 0.03), (width * 0.32, length * 0.16, 0.022), "cast_iron", bevel=0.005,
           rot=(0, 0, 45))
+    m.box((0, length * 0.92, 0.043), (width * 0.08, length * 0.2, 0.006), "cast_iron", bevel=0.002)
 
 
 @model
@@ -569,21 +578,34 @@ def sq_clock_hand_minute(m: Model):
 
 
 def _gear(m: Model, c, radius, teeth, mat="brass", thick=0.035, spokes=4, phase=0.0):
-    """Шестерня в плоскости XY (ось — вдоль Z): обод, зубья, спицы, ступица с осью."""
+    """Шестерня в плоскости XY (ось — вдоль Z): обод с фаской, трапециевидные зубья, спицы с рёбрами,
+    ступица со шпонкой и заклёпками, стальная ось."""
     x, y, z = c
     rim = max(0.012, radius * 0.09)
-    m.torus((x, y, z), radius - rim, rim, mat, seg=max(16, teeth), seg_minor=6, rot=(90, 0, 0))
+    m.torus((x, y, z), radius - rim, rim, mat, seg=max(20, teeth), seg_minor=6, rot=(90, 0, 0))
+    m.torus((x, y, z), radius - rim * 1.9, rim * 0.35, mat, seg=max(20, teeth), seg_minor=4, rot=(90, 0, 0))
     tooth = 2 * math.pi * radius / teeth * 0.5
     for k in range(teeth):
         a = phase + k / teeth * math.tau
-        m.box((x + math.cos(a) * (radius + rim * 0.6), y + math.sin(a) * (radius + rim * 0.6), z),
-              (rim * 2.2, tooth, thick), mat, bevel=0.002, rot=(0, 0, math.degrees(a)))
+        r0 = radius + rim * 0.5
+        m.box((x + math.cos(a) * r0, y + math.sin(a) * r0, z), (rim * 1.8, tooth, thick), mat, bevel=0.002,
+              rot=(0, 0, math.degrees(a)))
+        m.box((x + math.cos(a) * (r0 + rim), y + math.sin(a) * (r0 + rim), z), (rim * 0.6, tooth * 0.6, thick),
+              mat, bevel=0.001, rot=(0, 0, math.degrees(a)))                           # вершина зуба
     for k in range(spokes):
         a = phase + k / spokes * math.pi
         m.box((x, y, z), (radius * 2 - rim * 2, rim * 1.1, thick * 0.6), mat, bevel=0.002,
               rot=(0, 0, math.degrees(a)))
-    m.cyl((x, y, z), radius * 0.18 + 0.01, thick * 1.6, mat, seg=14, rot=(90, 0, 0), bevel=0.003)
-    m.cyl((x, y, z - 0.08), 0.012, 0.2, "metal", seg=8, rot=(90, 0, 0))
+        m.box((x, y, z + thick * 0.35), (radius * 2 - rim * 2.4, rim * 0.35, thick * 0.2), mat, bevel=0.001,
+              rot=(0, 0, math.degrees(a)))                                             # ребро спицы
+    hub = radius * 0.18 + 0.01
+    m.cyl((x, y, z), hub, thick * 1.6, mat, seg=18, rot=(90, 0, 0), bevel=0.004)
+    for k in range(4):                                                                 # заклёпки
+        a = phase + k / 4 * math.tau + math.pi / 4
+        m.cyl((x + math.cos(a) * hub * 0.65, y + math.sin(a) * hub * 0.65, z + thick * 0.8), hub * 0.12,
+              0.006, "metal", seg=8, rot=(90, 0, 0))
+    m.box((x, y + 0.012 + hub * 0.2, z + thick * 0.8), (0.01, hub * 0.4, 0.006), "metal", bevel=0.0)   # шпонка
+    m.cyl((x, y, z - 0.08), 0.012, 0.2, "metal", seg=10, rot=(90, 0, 0))
 
 
 @model
@@ -927,17 +949,27 @@ def sq_balcony(m: Model):
 
 @model
 def sq_downpipe(m: Model):
-    """Водосточная труба высотой 12 м (по высоте масштабируется): воронка сверху, колено и отлив внизу,
-    хомуты через 1.5 м. Начало — у стены внизу, труба на +Z 0.12."""
-    m.cyl((0, 6.0, 0.12), 0.055, 11.6, "zinc", seg=12)
-    m.cyl((0, 11.85, 0.14), 0.07, 0.3, "zinc", seg=12, radius_top=0.16)             # воронка
-    m.box((0, 12.0, 0.1), (0.36, 0.05, 0.25), "zinc", bevel=0.01)
+    """Водосточная труба высотой 12 м (по высоте масштабируется): воронка с «короной», колено и отлив
+    внизу, звенья с фальцевыми стыками, хомуты на штырях через 1.5 м, ржавые потёки."""
+    m.cyl((0, 6.0, 0.12), 0.055, 11.6, "zinc", seg=14)
+    for k in range(11):                                                               # стыки звеньев
+        m.cyl((0, 0.7 + k * 1.05, 0.12), 0.058, 0.04, "zinc", seg=14)
+    m.box((0, 6.0, 0.176), (0.012, 11.0, 0.004), "roof_metal", bevel=0.0)                    # потёк
+    m.cyl((0, 11.85, 0.14), 0.07, 0.3, "zinc", seg=14, radius_top=0.16)             # воронка
+    for k in range(8):                                                                 # «корона»
+        a = k / 8 * math.tau
+        m.box((math.cos(a) * 0.16, 12.02, 0.14 + math.sin(a) * 0.16), (0.03, 0.05, 0.02), "zinc", bevel=0.004,
+              rot=(0, -math.degrees(a), 0))
+    m.box((0, 12.0, 0.08), (0.36, 0.05, 0.22), "zinc", bevel=0.01)
     for k in range(8):
         y = 0.9 + k * 1.5
-        m.torus((0, y, 0.12), 0.06, 0.012, "zinc", seg=12, seg_minor=4)
-        m.box((0, y, 0.04), (0.03, 0.03, 0.1), "cast_iron", bevel=0.003)
-    _tube(m, (0, 0.25, 0.12), (0, 0.12, 0.3), 0.055, "zinc", seg=12)
+        m.torus((0, y, 0.12), 0.06, 0.011, "zinc", seg=14, seg_minor=4)
+        m.box((0.06, y, 0.12), (0.03, 0.025, 0.02), "zinc", bevel=0.003)                # ушко хомута
+        m.cyl((0, y, 0.03), 0.008, 0.1, "cast_iron", seg=6, rot=(90, 0, 0))            # штырь
+        m.cyl((0, y, 0.0), 0.02, 0.01, "cast_iron", seg=8, rot=(90, 0, 0))
+    _tube(m, (0, 0.25, 0.12), (0, 0.12, 0.3), 0.055, "zinc", seg=14)
     m.box((0, 0.03, 0.42), (0.18, 0.04, 0.35), "zinc", bevel=0.01)
+    m.box((0, 0.055, 0.42), (0.15, 0.01, 0.32), "glass_dark", bevel=0.0)              # вода в отливе
 
 
 @model
