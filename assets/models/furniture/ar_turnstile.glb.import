@@ -76,6 +76,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/rubber.tres",
 "use_external/path": "res://assets/materials/rubber.tres"
+},
+"screen_glow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/screen_glow.tres",
+"use_external/path": "res://assets/materials/screen_glow.tres"
 }
 }
 }
