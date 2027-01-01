@@ -65,3 +65,10 @@ The people in the generated photos are fictional.
 | `end_thanks.webp` | Final "Спасибо за игру!" artwork, provided by the project author | Project's own asset (check the terms of the tool it was made with before a commercial release) |
 | `../ui/icon.png`, `../ui/icon.ico` | Game icon (teddy bear by the broken window), cropped from artwork provided by the project author (`tools/source_images/icon_source.webp`) | Project's own asset (check the terms of the tool it was made with before a commercial release) |
 | `journal_paper.png` | Drawn procedurally by `tools/generate_ui_journal.py` (Pillow) | Project's own asset |
+
+## Added with tools/fetch_polyhaven_textures.py
+
+| Folder | Poly Haven asset | Real size | Authors | Page |
+|---|---|---|---|---|
+| bark_brown_02 | Bark Brown 02 | 1 m | Rob Tuytel | https://polyhaven.com/a/bark_brown_02 |
+

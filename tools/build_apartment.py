@@ -406,7 +406,7 @@ S.node("MusicBoxPoint", "Marker3D", ev, {"transform": tf((9.35, 0.8, 0.45))})
 import level_kit as _lk
 STAIR = S.node("Stairwell", "Node3D")
 SW = {"paint": mat("stair_paint", (0.17, 0.3, 0.25), 0.55, texture="worn_plaster_wall"),
-      "rail": mat("stair_rail", (0.1, 0.1, 0.11), 0.45, metal=0.6),
+      "rail": mat("stair_rail", (0.1, 0.1, 0.11), 0.45, metal=0.6, detail="metal_wear"),
       "hand": M["wood_dark"], "step": M["landing"], "wall": M["landing_wall"], "pit": M["dark_void"],
       "edge": mat("stair_edge", (0.28, 0.28, 0.29), 0.5, metal=0.5)}
 SWR = (SW["wall"], SW["wall"])

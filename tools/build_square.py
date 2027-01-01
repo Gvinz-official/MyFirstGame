@@ -76,10 +76,10 @@ SQ = {
     "crowd_grey": mat("crowd_grey", (0.36, 0.37, 0.4), 0.9, emission=(0.06, 0.065, 0.08), energy=0.4),
     "coat_dark": mat("coat_dark", (0.12, 0.12, 0.13), texture="caban"),
     "skin_pale": mat("skin_pale", (0.72, 0.68, 0.64), 0.7),
-    "bark": mat("bark", (0.22, 0.18, 0.15), 1.0),
+    "bark": mat("bark", (0.7, 0.62, 0.55), 1.0, texture="bark_brown_02"),
     "awning": mat("awning", (0.62, 0.18, 0.14), texture="rough_linen"),
     "window_frame": mat("window_frame", (0.8, 0.78, 0.72), 0.5),
-    "zinc": mat("zinc", (0.5, 0.52, 0.55), 0.4, metal=0.6),
+    "zinc": mat("zinc", (0.5, 0.52, 0.55), 0.4, metal=0.6, detail="metal_wear"),
     "roof_metal": mat("roof_metal", (0.45, 0.47, 0.5), texture="rusty_metal_02"),
     # Только сцена.
     "cobble_r": mat("cobble_r", (0.42, 0.45, 0.52), texture="cobblestone_pavement"),
@@ -92,7 +92,7 @@ SQ = {
     "hall_m": mat("hall_m", (1.0, 0.94, 0.84), texture="granite_tile"),
     "cafe_floor_r": mat("cafe_floor_r", (0.42, 0.42, 0.44), texture="granite_tile"),
     "cafe_floor_m": mat("cafe_floor_m", (0.95, 0.85, 0.72), texture="granite_tile"),
-    "rail": mat("rail", (0.35, 0.34, 0.33), 0.3, metal=0.8),
+    "rail": mat("rail", (0.35, 0.34, 0.33), 0.3, metal=0.8, detail="metal_wear"),
     "ice": mat("ice", (0.55, 0.68, 0.78), 0.08, metal=0.2, emission=(0.12, 0.18, 0.24), energy=0.5),
     "water": mat("water", (0.1, 0.2, 0.24), 0.04, metal=0.4),
     "puddle": mat("puddle", (0.07, 0.08, 0.1), 0.04, metal=0.35),
@@ -541,7 +541,7 @@ FM = {"wall_r": mat("foyer_wall_r", (0.42, 0.38, 0.33), texture="painted_plaster
       "panel": mat("foyer_panel", (0.32, 0.2, 0.12), 0.6, texture="dark_wood"),
       "ceil_r": mat("foyer_ceil_r", (0.35, 0.33, 0.3), texture="white_plaster_02"),
       "ceil_m": mat("foyer_ceil_m", (0.95, 0.92, 0.85), texture="white_plaster_02"),
-      "brass": mat("foyer_brass", (0.75, 0.55, 0.25), 0.35, metal=0.9),
+      "brass": mat("foyer_brass", (0.75, 0.55, 0.25), 0.35, metal=0.9, detail="metal_wear", normal_scale=0.6),
       "lamp": mat("foyer_lamp", (1.0, 0.85, 0.6), 1.0, emission=(1.0, 0.78, 0.45), energy=2.5),
       "dark": SQ["void"]}
 FW = (FM["wall_r"], FM["wall_m"])
