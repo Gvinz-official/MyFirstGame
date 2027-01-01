@@ -272,14 +272,14 @@ ROOT_PROPS = S.nodes[-1]
 env_r = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.0, 0.0, 0.0),
     "ambient_light_source": "2", "ambient_light_color": color(0.3, 0.32, 0.38), "ambient_light_energy": "0.5",
-    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.7", "glow_bloom": "0.08",
+    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.7", "glow_bloom": "0.0",
     "fog_enabled": "true", "fog_light_color": color(0.05, 0.04, 0.045), "fog_density": "0.035"})
 # MEMORY: чистая лаборатория, но без пересвета — приглушённый фон, контраст и ACES вместо «белой стены».
 env_m = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.3, 0.32, 0.35),
     "ambient_light_source": "2", "ambient_light_color": color(0.8, 0.83, 0.9), "ambient_light_energy": "0.22",
     "tonemap_mode": "3", "tonemap_exposure": "1.02", "tonemap_white": "6.0",
-    "glow_enabled": "true", "glow_intensity": "0.32", "glow_bloom": "0.03", "glow_hdr_threshold": "1.2",
+    "glow_enabled": "true", "glow_intensity": "0.32", "glow_bloom": "0.0", "glow_hdr_threshold": "1.2",
     "adjustment_enabled": "true", "adjustment_contrast": "1.12", "adjustment_saturation": "1.06",
     "fog_enabled": "true", "fog_light_color": color(0.5, 0.53, 0.58), "fog_density": "0.006"})
 S.node("WorldEnvironment", "WorldEnvironment", ".", {

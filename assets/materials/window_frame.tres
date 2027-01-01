@@ -3,6 +3,6 @@
 
 [resource]
 resource_name = "window_frame"
-albedo_color = Color(0.8, 0.78, 0.72, 1)
-roughness = 0.5
+albedo_color = Color(0.66, 0.64, 0.59, 1)
+roughness = 0.6
 vertex_color_use_as_albedo = true

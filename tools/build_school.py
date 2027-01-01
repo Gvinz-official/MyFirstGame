@@ -148,12 +148,12 @@ ROOT_PROPS = S.nodes[-1]
 env_r = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.01, 0.012, 0.016),
     "ambient_light_source": "2", "ambient_light_color": color(0.28, 0.33, 0.38), "ambient_light_energy": "0.3",
-    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.04, 0.05, 0.06), "fog_density": "0.04", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
+    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.04, 0.05, 0.06), "fog_density": "0.04", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.0", "glow_hdr_threshold": "1.0",
 })
 env_m = S.sub("Environment", {
-    "background_mode": "1", "background_color": color(0.55, 0.62, 0.7),
-    "ambient_light_source": "2", "ambient_light_color": color(0.75, 0.72, 0.62), "ambient_light_energy": "0.6",
-    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.7, 0.68, 0.6), "fog_density": "0.006", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
+    "background_mode": "1", "background_color": color(0.45, 0.5, 0.56),
+    "ambient_light_source": "2", "ambient_light_color": color(0.75, 0.72, 0.62), "ambient_light_energy": "0.42",
+    "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.7, 0.68, 0.6), "fog_density": "0.006", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.0", "glow_hdr_threshold": "1.0",
 })
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
     "environment": env_r, "script": R_ENV, "reality_environment": env_r, "memory_environment": env_m})
@@ -356,9 +356,9 @@ def light(name, pos, rng, reality_energy, memory_energy, memory_rgb=(1.0, 0.95, 
 
 
 LOBBY_L = light("LobbyLight", (5, 2.9, 5), 11, 0.45, 1.1)
-light("CorridorLight1", (8, 2.9, -1.7), 10, 0.35, 1.0)
-CORR2 = light("CorridorLight2", (19, 2.9, -1.7), 10, 0.25, 1.0)
-light("CorridorLight3", (29, 2.9, -1.7), 10, 0.35, 1.0)
+light("CorridorLight1", (8, 2.9, -1.7), 10, 0.35, 0.75)
+CORR2 = light("CorridorLight2", (19, 2.9, -1.7), 10, 0.25, 0.75)
+light("CorridorLight3", (29, 2.9, -1.7), 10, 0.35, 0.75)
 light("Class1ALight", (12.4, 2.9, -7.4), 9, 0.32, 1.2)
 C2B = light("Class2BLight", (21.5, 2.9, -7.4), 9, 0.38, 1.2)
 F_LIGHTS = [light("F1Light", (40, 2.9, -1.7), 10, 0.35, 0.8), light("F2Light", (48.5, 2.9, 6), 9, 0.32, 0.8),

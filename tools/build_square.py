@@ -78,7 +78,7 @@ SQ = {
     "skin_pale": mat("skin_pale", (0.72, 0.68, 0.64), 0.7),
     "bark": mat("bark", (0.7, 0.62, 0.55), 1.0, texture="bark_brown_02"),
     "awning": mat("awning", (0.62, 0.18, 0.14), texture="rough_linen"),
-    "window_frame": mat("window_frame", (0.8, 0.78, 0.72), 0.5),
+    "window_frame": mat("window_frame", (0.66, 0.64, 0.59), 0.6),
     "zinc": mat("zinc", (0.5, 0.52, 0.55), 0.4, metal=0.6, detail="metal_wear"),
     "roof_metal": mat("roof_metal", (0.45, 0.47, 0.5), texture="rusty_metal_02"),
     # Только сцена.
@@ -230,13 +230,13 @@ sky_m = S.sub("ProceduralSkyMaterial", {
 env_r = S.sub("Environment", {
     "background_mode": "2", "sky": S.sub("Sky", {"sky_material": sky_r}),
     "ambient_light_source": "2", "ambient_light_color": color(0.26, 0.31, 0.42), "ambient_light_energy": "0.65",
-    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.6", "glow_bloom": "0.05",
+    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.6", "glow_bloom": "0.0",
     "fog_enabled": "true", "fog_light_color": color(0.08, 0.09, 0.12), "fog_density": "0.032",
     "fog_sky_affect": "0.6"})
 env_m = S.sub("Environment", {
     "background_mode": "2", "sky": S.sub("Sky", {"sky_material": sky_m}),
     "ambient_light_source": "2", "ambient_light_color": color(0.7, 0.55, 0.45), "ambient_light_energy": "0.5",
-    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.5", "glow_bloom": "0.05",
+    "tonemap_mode": "2", "glow_enabled": "true", "glow_intensity": "0.5", "glow_bloom": "0.0",
     "fog_enabled": "true", "fog_light_color": color(0.6, 0.45, 0.35), "fog_density": "0.012",
     "fog_sky_affect": "0.4"})
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
