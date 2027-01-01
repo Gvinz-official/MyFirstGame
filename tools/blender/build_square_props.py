@@ -575,6 +575,17 @@ def sq_column(m: Model):
               rot=(0, -math.degrees(a), 0))
     m.cyl((0, 4.4, 0), 0.25, 0.14, "stone_granite", seg=20, radius_top=0.34)
     m.box((0, 4.55, 0), (0.78, 0.14, 0.78), "stone_granite", bevel=0.02)
+    m.torus((0, 0.58, 0), 0.29, 0.03, "stone_granite", seg=20)                      # торус базы
+    m.torus((0, 4.28, 0), 0.25, 0.025, "stone_granite", seg=20)                     # астрагал
+    for k in range(8):                                                            # овы капители
+        a = k / 8 * math.tau
+        m.ellipsoid((math.cos(a) * 0.3, 4.44, math.sin(a) * 0.3), (0.05, 0.04, 0.03), "stone_granite", seg=8,
+                    rot=(0, -math.degrees(a), 0))
+    m.box((0, 4.63, 0), (0.82, 0.03, 0.82), "stone_granite", bevel=0.01)           # абака
+    for k in range(3):                                                            # потёки от дождя
+        a = 0.6 + k * 0.7
+        m.box((math.cos(a) * 0.272, 3.2, math.sin(a) * 0.272), (0.04, 1.6, 0.003), "stone_dark", bevel=0.0,
+              rot=(0, 90 - math.degrees(a), 0))
 
 
 @model
@@ -592,6 +603,22 @@ def sq_spire(m: Model):
         x, z = math.cos(a) * 2.4, math.sin(a) * 2.4
         m.box((x, 1.6, z), (0.8, 1.1, 0.8), "roof_metal", bevel=0.03, rot=(0, -math.degrees(a), 0))
         m.box((x * 1.17, 1.6, z * 1.17), (0.04, 0.7, 0.5), "glass_dark", bevel=0.0, rot=(0, -math.degrees(a), 0))
+        m.cyl((x * 1.0, 2.2, z * 1.0), 0.42, 0.18, "roof_metal", seg=4, radius_top=0.05,
+              rot=(0, 45 - math.degrees(a), 0))                                   # крыша слухового окна
+        m.box((x * 1.175, 1.6, z * 1.175), (0.03, 0.72, 0.03), "cast_iron", bevel=0.0, rot=(0, -math.degrees(a), 0))
+    for k in range(8):                                                             # фальцы кровли по рёбрам
+        a = k / 8 * math.tau + math.pi / 8
+        _tube(m, (math.cos(a) * 3.15, 0.32, math.sin(a) * 3.15), (math.cos(a) * 0.5, 4.88, math.sin(a) * 0.5), 0.03,
+              "roof_metal", seg=5)
+    for k in range(3):                                                             # горизонтальные пояски
+        y = 1.2 + k * 1.2
+        r = 3.2 - (y - 0.3) / 4.6 * 2.7
+        m.torus((0, y, 0), r, 0.02, "roof_metal", seg=8, seg_minor=4, rot=(0, 22.5, 0))
+    for k in range(4):                                                             # буквы сторон света флюгера
+        a = k / 4 * math.tau
+        _tube(m, (0, 7.7, 0), (math.cos(a) * 0.3, 7.7, math.sin(a) * 0.3), 0.01, "cast_iron", seg=4)
+        m.box((math.cos(a) * 0.33, 7.7, math.sin(a) * 0.33), (0.06, 0.08, 0.01), "cast_iron", bevel=0.0,
+              rot=(0, 90 - math.degrees(a), 0))
 
 
 def _hand(m: Model, length, width):
@@ -1057,6 +1084,15 @@ def sq_balustrade(m: Model):
     for x in (-1.92, 1.92):
         m.box((x, 0.5, 0), (0.24, 0.98, 0.56), "stone_granite", bevel=0.02)
         m.ellipsoid((x, 1.12, 0), (0.13, 0.14, 0.13), "stone_granite", seg=10)
+    for x in (-1.92, 1.92):                                                        # филёнки тумб
+        m.box((x, 0.5, 0.281), (0.16, 0.6, 0.004), "stone_dark", bevel=0.0)
+        m.box((x, 1.02, 0), (0.28, 0.04, 0.6), "stone_granite", bevel=0.01)
+    m.box((0, 0.955, 0), (4.0, 0.01, 0.52), "stone_granite", bevel=0.004)          # профиль поручня
+    rnd = random.Random(19)
+    for k in range(6):                                                            # мох на цоколе и сколы
+        m.ellipsoid((rnd.uniform(-1.8, 1.8), 0.2, 0.25), (rnd.uniform(0.08, 0.2), 0.03, 0.02), "bark", seg=8)
+        m.box((rnd.uniform(-1.8, 1.8), 0.95, 0.25), (0.06, 0.03, 0.02), "stone_dark", bevel=0.005,
+              rot=(rnd.uniform(-20, 20), 0, rnd.uniform(-30, 30)))
 
 
 @model
@@ -1198,6 +1234,15 @@ def _bicycle(m: Model, frame_mat, lean=9.0):
     tube((0.04, rear[1], rear[2] - 0.12), (0.04, 0.78, -0.42), 0.006, "zinc")
     tube((-0.04, rear[1], rear[2] - 0.12), (-0.04, 0.78, -0.42), 0.006, "zinc")
     m.box(L((0, 0.79, -0.5)), (0.14, 0.01, 0.34), "zinc", bevel=0.003, rot=(0, 0, lean))
+    m.cyl(L((0.2, 1.04, 0.28)), 0.022, 0.018, "zinc", seg=12, rot=(0, 0, lean))          # звонок
+    m.ellipsoid(L((0, 0.7, 0.48)), (0.045, 0.045, 0.03), "zinc", seg=10)                  # фара
+    m.cyl(L((0, 0.7, 0.51)), 0.035, 0.005, "bulb", seg=10, rot=(90, 0, 0))
+    m.box(L((0, 0.78, -0.68)), (0.05, 0.03, 0.01), "led_red", bevel=0.003, rot=(0, 0, lean))   # задний катафот
+    for k in range(10):                                                           # цепь
+        t = k / 10
+        z = bb[2] + (rear[2] - bb[2]) * t
+        m.box(L((0.055, bb[1] + (rear[1] - bb[1]) * t + 0.06, z)), (0.006, 0.01, 0.05), "rack_black", bevel=0.0)
+        m.box(L((0.055, bb[1] + (rear[1] - bb[1]) * t - 0.06, z)), (0.006, 0.01, 0.05), "rack_black", bevel=0.0)
     # Подножка (на неё велосипед опирается при наклоне).
     _tube(m, L((-0.03, bb[1], bb[2] - 0.08)), (L((-0.03, bb[1], bb[2] - 0.08))[0] - 0.05, 0.0, bb[2] - 0.12), 0.009, "zinc",
           seg=5)
