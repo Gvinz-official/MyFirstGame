@@ -42,10 +42,30 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "ceramic": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/ceramic.tres",
 "use_external/path": "res://assets/materials/ceramic.tres"
+},
+"chrome": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/chrome.tres",
+"use_external/path": "res://assets/materials/chrome.tres"
+},
+"fabric_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/fabric_blue.tres",
+"use_external/path": "res://assets/materials/fabric_blue.tres"
+},
+"glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/glass.tres",
+"use_external/path": "res://assets/materials/glass.tres"
 },
 "mirror": {
 "use_external/enabled": true,

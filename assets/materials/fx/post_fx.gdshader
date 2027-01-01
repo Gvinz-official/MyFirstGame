@@ -20,6 +20,17 @@ vec3 saturation(vec3 c, float s) {
 	return mix(vec3(l), c, s);
 }
 
+// Настоящие цвета приглушены: насыщенность выше ~55 % мягко сжимается (ничто в природе не ярче 60 %).
+vec3 chroma_limit(vec3 c, float knee) {
+	float l = dot(c, vec3(0.299, 0.587, 0.114));
+	float mx = max(c.r, max(c.g, c.b));
+	float mn = min(c.r, min(c.g, c.b));
+	float sat = (mx - mn) / max(mx, 1e-4);
+	float target = sat <= knee ? sat : knee + (1.0 - knee) * (1.0 - exp(-(sat - knee) / (1.0 - knee))) * 0.45;
+	float k = sat > 1e-4 ? target / sat : 1.0;
+	return mix(vec3(l), c, k);
+}
+
 vec3 s_curve(vec3 c, float amount) {
 	c = clamp(c, 0.0, 1.0);
 	return mix(c, c * c * (3.0 - 2.0 * c), amount);
@@ -50,11 +61,14 @@ void fragment() {
 	real_c += vec3(0.0, 0.01, 0.022) * (1.0 - lum);
 	real_c = pow(max(real_c, vec3(0.0)), vec3(0.9));  // чуть приподнять тени, чтобы тьма читалась
 	real_c = s_curve(real_c, 0.15);
-	// MEMORY: тепло, мягко, чуть выцветшая плёнка.
-	vec3 mem_c = saturation(col, 1.05) * vec3(1.07, 1.0, 0.88);
-	mem_c = mix(mem_c, vec3(1.0, 0.93, 0.8), 0.05);
-	mem_c = s_curve(mem_c, 0.15) * 0.97;
+	// MEMORY: тепло, мягко, как вечерний свет на старой плёнке. Тёмное остаётся тёмным:
+	// точка чёрного опущена, экспозиция вечерняя, без молочной пелены.
+	vec3 mem_c = saturation(col, 0.92) * vec3(1.06, 1.0, 0.9);
+	mem_c = max(mem_c - vec3(0.07), vec3(0.0)) / 0.93;
+	mem_c = pow(mem_c, vec3(1.12)) * 0.86;
+	mem_c = s_curve(mem_c, 0.22);
 	col = mix(real_c, mem_c, memory_mix);
+	col = chroma_limit(col, 0.5);
 
 	// Виньетка: в напряжении и на ударах сердца сужается и краснеет.
 	float edge = smoothstep(0.25, 0.85, length(d) * (1.0 + tension * 0.3 + pulse * 0.12));

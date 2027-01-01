@@ -42,6 +42,21 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
+"coat_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/coat_dark.tres",
+"use_external/path": "res://assets/materials/coat_dark.tres"
+},
 "contact_shadow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
@@ -51,6 +66,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/fabric_blue.tres",
 "use_external/path": "res://assets/materials/fabric_blue.tres"
+},
+"fabric_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/fabric_red.tres",
+"use_external/path": "res://assets/materials/fabric_red.tres"
 },
 "wood_dark": {
 "use_external/enabled": true,

@@ -42,6 +42,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "contact_shadow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
@@ -52,10 +57,20 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/fabric_red.tres",
 "use_external/path": "res://assets/materials/fabric_red.tres"
 },
+"led_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/led_red.tres",
+"use_external/path": "res://assets/materials/led_red.tres"
+},
 "metal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/metal.tres",
 "use_external/path": "res://assets/materials/metal.tres"
+},
+"rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/rubber.tres",
+"use_external/path": "res://assets/materials/rubber.tres"
 },
 "white": {
 "use_external/enabled": true,

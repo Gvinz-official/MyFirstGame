@@ -36,13 +36,13 @@ env_r = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.01, 0.01, 0.015),
     "ambient_light_source": "2", "ambient_light_color": color(0.3, 0.33, 0.42), "ambient_light_energy": "0.32",
     "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.04, 0.045, 0.06),
-    "fog_density": "0.035", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
+    "fog_density": "0.035", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.0", "glow_hdr_threshold": "1.0",
 })
 env_m = S.sub("Environment", {
     "background_mode": "1", "background_color": color(0.05, 0.035, 0.025),
     "ambient_light_source": "2", "ambient_light_color": color(0.62, 0.5, 0.38), "ambient_light_energy": "0.55",
     "tonemap_mode": "2", "fog_enabled": "true", "fog_light_color": color(0.3, 0.22, 0.15),
-    "fog_density": "0.01", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.04", "glow_hdr_threshold": "0.9",
+    "fog_density": "0.01", "glow_enabled": "true", "glow_intensity": "0.55", "glow_bloom": "0.0", "glow_hdr_threshold": "1.0",
 })
 S.node("WorldEnvironment", "WorldEnvironment", ".", {
     "environment": env_r, "script": R_ENV, "reality_environment": env_r, "memory_environment": env_m})
@@ -406,7 +406,7 @@ S.node("MusicBoxPoint", "Marker3D", ev, {"transform": tf((9.35, 0.8, 0.45))})
 import level_kit as _lk
 STAIR = S.node("Stairwell", "Node3D")
 SW = {"paint": mat("stair_paint", (0.17, 0.3, 0.25), 0.55, texture="worn_plaster_wall"),
-      "rail": mat("stair_rail", (0.1, 0.1, 0.11), 0.45, metal=0.6),
+      "rail": mat("stair_rail", (0.1, 0.1, 0.11), 0.45, metal=0.6, detail="metal_wear"),
       "hand": M["wood_dark"], "step": M["landing"], "wall": M["landing_wall"], "pit": M["dark_void"],
       "edge": mat("stair_edge", (0.28, 0.28, 0.29), 0.5, metal=0.5)}
 SWR = (SW["wall"], SW["wall"])

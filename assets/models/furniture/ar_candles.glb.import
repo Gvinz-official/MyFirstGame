@@ -47,6 +47,16 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/balloon_blue.tres",
 "use_external/path": "res://assets/materials/balloon_blue.tres"
 },
+"balloon_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/balloon_red.tres",
+"use_external/path": "res://assets/materials/balloon_red.tres"
+},
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "candle": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/candle.tres",
@@ -56,6 +66,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/lab_white.tres",
 "use_external/path": "res://assets/materials/lab_white.tres"
+},
+"ribbon_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/ribbon_gold.tres",
+"use_external/path": "res://assets/materials/ribbon_gold.tres"
 }
 }
 }

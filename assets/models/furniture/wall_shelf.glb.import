@@ -42,15 +42,55 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
+"fabric_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/fabric_blue.tres",
+"use_external/path": "res://assets/materials/fabric_blue.tres"
+},
+"fabric_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/fabric_red.tres",
+"use_external/path": "res://assets/materials/fabric_red.tres"
+},
+"glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/glass.tres",
+"use_external/path": "res://assets/materials/glass.tres"
+},
+"leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/leather.tres",
+"use_external/path": "res://assets/materials/leather.tres"
+},
+"linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/linen.tres",
+"use_external/path": "res://assets/materials/linen.tres"
+},
 "metal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/metal.tres",
 "use_external/path": "res://assets/materials/metal.tres"
 },
+"photo": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/photo.tres",
+"use_external/path": "res://assets/materials/photo.tres"
+},
 "wood_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/wood_dark.tres",
 "use_external/path": "res://assets/materials/wood_dark.tres"
+},
+"wood_light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_light.tres",
+"use_external/path": "res://assets/materials/wood_light.tres"
 }
 }
 }

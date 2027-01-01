@@ -42,6 +42,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
 "chrome": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/chrome.tres",
@@ -71,6 +76,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/led_red.tres",
 "use_external/path": "res://assets/materials/led_red.tres"
+},
+"paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paper.tres",
+"use_external/path": "res://assets/materials/paper.tres"
 },
 "rack_black": {
 "use_external/enabled": true,

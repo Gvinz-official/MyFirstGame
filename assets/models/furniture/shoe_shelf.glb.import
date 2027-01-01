@@ -57,10 +57,20 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/fabric_red.tres",
 "use_external/path": "res://assets/materials/fabric_red.tres"
 },
+"rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/rubber.tres",
+"use_external/path": "res://assets/materials/rubber.tres"
+},
 "teddy": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/teddy.tres",
 "use_external/path": "res://assets/materials/teddy.tres"
+},
+"white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/white.tres",
+"use_external/path": "res://assets/materials/white.tres"
 },
 "wood_light": {
 "use_external/enabled": true,

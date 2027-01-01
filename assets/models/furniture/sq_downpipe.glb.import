@@ -52,6 +52,16 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
 "use_external/path": "res://assets/materials/contact_shadow.tres"
 },
+"glass_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/glass_dark.tres",
+"use_external/path": "res://assets/materials/glass_dark.tres"
+},
+"roof_metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/roof_metal.tres",
+"use_external/path": "res://assets/materials/roof_metal.tres"
+},
 "zinc": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/zinc.tres",

@@ -158,14 +158,20 @@ TEXTURES = {
     "painted_plaster_wall": (2.0, "2k"), "asphalt_02": (3.0, "1k"), "dark_brick_wall": (1.05, "1k"),
     "granite_tile": (2.3, "1k"), "rusty_metal_02": (1.0, "1k"), "green_metal_rust": (1.0, "1k"),
     "grey_roof_tiles": (3.0, "1k"),
+    # Кора деревьев площади.
+    "bark_brown_02": (1.0, "1k"),
 }
 
 
 MAT_DIR = os.path.join(ROOT, "assets", "materials")
 
 
+# Наборы только для рельефа и шероховатости (цвет материала остаётся своим): имя -> размер узора в метрах.
+DETAIL = {"metal_wear": 0.35}
+
+
 def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=False, texture=None, world=True,
-        vcol=True, normal_scale=1.0):
+        vcol=True, normal_scale=1.0, detail=None):
     """Пишет материал в assets/materials/<name>.tres и возвращает ссылку на него.
     Общие файлы нужны, чтобы модели из Blender (tools/blender/) использовали те же материалы.
     texture — набор из TEXTURES. Наложение мировое трипланарное: у коробок нет своей UV-развёртки,
@@ -189,6 +195,17 @@ def mat(name, rgb, rough=0.85, metal=0.0, emission=None, energy=1.0, unshaded=Fa
             "uv1_scale": vec3(scale, scale, scale),
             "uv1_triplanar": "true", "uv1_world_triplanar": "true" if world else "false",
         })
+    if detail:
+        # Своя бесшовная текстура износа (tools/generate_metal_wear.py): шероховатость в канале R
+        # умножается на заданную шероховатость, нормали дают мелкие царапины. Цвет не меняется.
+        scale = 1.0 / DETAIL[detail]
+        for kind, key in (("rough", "roughness_texture"), ("nor_gl", "normal_texture")):
+            ext.append(f"res://assets/textures/{detail}/{detail}_{kind}_1k.png")
+            props[key] = f'ExtResource("{len(ext)}")'
+        props["roughness"] = f(min(1.0, rough * 2.0))
+        props.update({"normal_enabled": "true", "normal_scale": f(normal_scale),
+                      "uv1_scale": vec3(scale, scale, scale),
+                      "uv1_triplanar": "true", "uv1_world_triplanar": "true" if world else "false"})
     if vcol:
         props["vertex_color_use_as_albedo"] = "true"
     if metal:
@@ -226,9 +243,9 @@ M = {
     "linen": mat("linen", (0.95, 0.93, 0.88), texture="rough_linen"),
     "upholstery": mat("upholstery", (0.8, 0.6, 0.5), texture="poly_wool_herringbone"),
     "leather": mat("leather", (0.85, 0.75, 0.7), texture="brown_leather"),
-    "white": mat("white", (0.8, 0.8, 0.78), 0.5),
-    "trim": mat("trim", (0.86, 0.85, 0.82), 0.55),
-    "metal": mat("metal", (0.55, 0.56, 0.58), 0.35, metal=0.6),
+    "white": mat("white", (0.68, 0.67, 0.64), 0.55),
+    "trim": mat("trim", (0.7, 0.68, 0.64), 0.6),
+    "metal": mat("metal", (0.55, 0.56, 0.58), 0.35, metal=0.6, detail="metal_wear"),
     "black": mat("black", (0.04, 0.04, 0.05), 0.6),
     "paper": mat("paper", (0.85, 0.82, 0.74), 0.9, emission=(0.35, 0.33, 0.28), energy=0.35),
     "photo": mat("photo", (0.55, 0.5, 0.42), 0.6),
@@ -254,11 +271,11 @@ M = {
     "dark_void": mat("dark_void", (0.0, 0.0, 0.0), 1.0, unshaded=True),
     # Только для моделей из tools/blender/: двери двигаются, поэтому у них узор в координатах объекта.
     "wood_door": mat("wood_door", (0.7, 0.62, 0.56), texture="american_walnut_veneer", world=False),
-    "chrome": mat("chrome", (0.78, 0.79, 0.8), 0.15, metal=0.95),
-    "brass": mat("brass", (0.78, 0.6, 0.3), 0.3, metal=0.9),
+    "chrome": mat("chrome", (0.78, 0.79, 0.8), 0.15, metal=0.95, detail="metal_wear", normal_scale=0.4),
+    "brass": mat("brass", (0.78, 0.6, 0.3), 0.3, metal=0.9, detail="metal_wear", normal_scale=0.6),
     "book_green": mat("book_green", (0.2, 0.32, 0.22), 0.8),
     "book_beige": mat("book_beige", (0.7, 0.62, 0.48), 0.85),
-    "radiator": mat("radiator", (0.82, 0.82, 0.8), 0.45, metal=0.2),
+    "radiator": mat("radiator", (0.82, 0.82, 0.8), 0.45, metal=0.2, detail="metal_wear", normal_scale=0.5),
     # Тень под мебелью: чёрная, прозрачность берётся из цвета вершин (запечена в Blender).
     "contact_shadow": S.ext_res("Material", "res://assets/materials/contact_shadow.tres"),
 }

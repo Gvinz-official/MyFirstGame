@@ -62,6 +62,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/led_red.tres",
 "use_external/path": "res://assets/materials/led_red.tres"
 },
+"paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paper.tres",
+"use_external/path": "res://assets/materials/paper.tres"
+},
 "rack_black": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/rack_black.tres",

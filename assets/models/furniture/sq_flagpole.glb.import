@@ -47,6 +47,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/awning.tres",
 "use_external/path": "res://assets/materials/awning.tres"
 },
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
 "cast_iron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/cast_iron.tres",
@@ -56,6 +61,16 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
 "use_external/path": "res://assets/materials/contact_shadow.tres"
+},
+"linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/linen.tres",
+"use_external/path": "res://assets/materials/linen.tres"
+},
+"ribbon_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/ribbon_gold.tres",
+"use_external/path": "res://assets/materials/ribbon_gold.tres"
 },
 "zinc": {
 "use_external/enabled": true,

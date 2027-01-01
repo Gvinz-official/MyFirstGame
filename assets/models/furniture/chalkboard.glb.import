@@ -57,6 +57,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/fabric_blue.tres",
 "use_external/path": "res://assets/materials/fabric_blue.tres"
 },
+"fabric_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/fabric_red.tres",
+"use_external/path": "res://assets/materials/fabric_red.tres"
+},
 "metal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/metal.tres",
@@ -66,6 +71,16 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/paper.tres",
 "use_external/path": "res://assets/materials/paper.tres"
+},
+"toy_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_blue.tres",
+"use_external/path": "res://assets/materials/toy_blue.tres"
+},
+"white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/white.tres",
+"use_external/path": "res://assets/materials/white.tres"
 },
 "wood_light": {
 "use_external/enabled": true,

@@ -47,6 +47,16 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/black.tres",
 "use_external/path": "res://assets/materials/black.tres"
 },
+"book_beige": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/book_beige.tres",
+"use_external/path": "res://assets/materials/book_beige.tres"
+},
+"chrome": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/chrome.tres",
+"use_external/path": "res://assets/materials/chrome.tres"
+},
 "clock_face": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/clock_face.tres",
@@ -57,10 +67,20 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
 "use_external/path": "res://assets/materials/contact_shadow.tres"
 },
+"led_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/led_red.tres",
+"use_external/path": "res://assets/materials/led_red.tres"
+},
 "metal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/metal.tres",
 "use_external/path": "res://assets/materials/metal.tres"
+},
+"rack_black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/rack_black.tres",
+"use_external/path": "res://assets/materials/rack_black.tres"
 },
 "wood_dark": {
 "use_external/enabled": true,
