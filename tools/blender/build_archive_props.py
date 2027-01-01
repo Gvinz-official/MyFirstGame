@@ -509,6 +509,20 @@ def ar_hospital_bed(m: Model):
     m.cushion((0, 0.58, 0), (W - 0.06, 0.16, L - 0.08), "linen", soft=0.4)
     m.pillow((0, 0.72, -L / 2 + 0.28), (0.6, 0.14, 0.36), "linen", puff=0.7, seed=5)
     m.drape((0, 0.67, 0.25), (W - 0.02, 1.3), "fabric_pink", drop=(0.18, 0.18, 0.0, 0.12))
+    for x in (-W / 2, W / 2):                                              # тормоза на колёсах
+        for z in (-L / 2 + 0.06, L / 2 - 0.06):
+            m.box((x + (0.05 if x > 0 else -0.05), 0.09, z), (0.05, 0.015, 0.03), "balloon_red", bevel=0.004)
+    m.cyl((0, 0.36, L / 2 + 0.04), 0.012, 0.08, "chrome", seg=8, rot=(90, 0, 0))   # рукоять подъёма
+    m.cyl((0, 0.36, L / 2 + 0.08), 0.03, 0.015, "chrome", seg=12, rot=(90, 0, 0))
+    _tube(m, (0, 0.36, L / 2 + 0.08), (0.06, 0.32, L / 2 + 0.09), 0.008, "chrome", seg=6)
+    m.box((0.18, 0.62, L / 2 + 0.02), (0.18, 0.24, 0.012), "lab_white", bevel=0.004)   # карта пациента
+    m.box((0.18, 0.62, L / 2 + 0.027), (0.15, 0.2, 0.002), "paper", bevel=0.0)
+    m.box((0.18, 0.73, L / 2 + 0.03), (0.06, 0.02, 0.012), "chrome", bevel=0.003)
+    m.box((-0.2, 0.86, -L / 2 - 0.012), (0.2, 0.06, 0.004), "paper", bevel=0.0)          # табличка с именем
+    m.box((-0.2, 0.86, -L / 2 - 0.015), (0.16, 0.012, 0.002), "balloon_blue", bevel=0.0)
+    for x in (-W / 2 - 0.02, W / 2 + 0.02):                                # заглушки бортиков
+        for z in (-0.6, 0.3):
+            m.ellipsoid((x, 0.72, z), (0.02, 0.02, 0.02), "lab_white", seg=8)
 
 
 @model
@@ -753,6 +767,22 @@ def ar_debris(m: Model):
         _tube(m, (rnd.uniform(-1, 1), 2.8, rnd.uniform(-1, 1)), (rnd.uniform(-1.4, 1.4), 0.03, rnd.uniform(-1, 1)),
               0.018, "rubber", seg=6)
     m.box((0.3, 0.35, 0.2), (1.2, 0.7, 0.5), "lab_metal", bevel=0.02, rot=(0, 30, 12))
+    # Обломки бетона, арматура, куски утеплителя, пыль.
+    for k in range(14):
+        sz = rnd.uniform(0.06, 0.22)
+        m.box((rnd.uniform(-1.4, 1.4), sz * 0.35, rnd.uniform(-1.1, 1.1)), (sz, sz * 0.7, sz * 0.9), "stone_granite",
+              bevel=sz * 0.2, seg=1, rot=(rnd.uniform(-30, 30), rnd.uniform(0, 180), rnd.uniform(-30, 30)))
+    for k in range(4):
+        a = rnd.uniform(0, math.pi)
+        x, z = rnd.uniform(-1, 1), rnd.uniform(-0.8, 0.8)
+        _tube(m, (x, 0.05, z), (x + math.cos(a) * 0.9, rnd.uniform(0.2, 0.7), z + math.sin(a) * 0.9), 0.008,
+              "rack_black", seg=5)
+    for k in range(3):
+        m.box((rnd.uniform(-1.2, 1.2), 0.04, rnd.uniform(-0.9, 0.9)), (0.4, 0.06, 0.3), "balloon_yellow",
+              bevel=0.02, seg=1, rot=(rnd.uniform(-10, 10), rnd.uniform(0, 180), 0))
+    for k in range(5):                                                     # пылевые кучки
+        m.ellipsoid((rnd.uniform(-1.3, 1.3), 0.0, rnd.uniform(-1, 1)), (rnd.uniform(0.2, 0.4), 0.03, rnd.uniform(0.15, 0.3)),
+                    "stone_granite", seg=10)
 
 
 @model

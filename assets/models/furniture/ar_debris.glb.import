@@ -42,6 +42,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"balloon_yellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/balloon_yellow.tres",
+"use_external/path": "res://assets/materials/balloon_yellow.tres"
+},
 "contact_shadow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
@@ -57,10 +62,20 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/lab_white.tres",
 "use_external/path": "res://assets/materials/lab_white.tres"
 },
+"rack_black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/rack_black.tres",
+"use_external/path": "res://assets/materials/rack_black.tres"
+},
 "rubber": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/rubber.tres",
 "use_external/path": "res://assets/materials/rubber.tres"
+},
+"stone_granite": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/stone_granite.tres",
+"use_external/path": "res://assets/materials/stone_granite.tres"
 }
 }
 }
