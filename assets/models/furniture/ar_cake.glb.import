@@ -47,6 +47,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/balloon_red.tres",
 "use_external/path": "res://assets/materials/balloon_red.tres"
 },
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
 "cake_cream": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/cake_cream.tres",
@@ -66,6 +71,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/memory_glow.tres",
 "use_external/path": "res://assets/materials/memory_glow.tres"
+},
+"wood_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_dark.tres",
+"use_external/path": "res://assets/materials/wood_dark.tres"
 }
 }
 }

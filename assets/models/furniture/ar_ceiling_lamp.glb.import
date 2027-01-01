@@ -47,10 +47,20 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/lab_metal.tres",
 "use_external/path": "res://assets/materials/lab_metal.tres"
 },
+"lab_white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/lab_white.tres",
+"use_external/path": "res://assets/materials/lab_white.tres"
+},
 "lamp_tube": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/lamp_tube.tres",
 "use_external/path": "res://assets/materials/lamp_tube.tres"
+},
+"metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/metal.tres",
+"use_external/path": "res://assets/materials/metal.tres"
 }
 }
 }

@@ -104,22 +104,42 @@ def sq_bench(m: Model):
 
 @model
 def sq_bin(m: Model):
-    """Урна: чугунная корзина на ножках."""
-    m.cyl((0, 0.45, 0), 0.24, 0.6, "cast_iron", seg=18, radius_top=0.27)
-    m.torus((0, 0.76, 0), 0.27, 0.025, "cast_iron", seg=20)
-    m.torus((0, 0.16, 0), 0.24, 0.02, "cast_iron", seg=20)
+    """Урна: чугунная корзина из вертикальных прутьев на трёх гнутых ножках, обручи, внутри вкладыш
+    и мусор (скомканная бумага, стаканчик)."""
+    m.torus((0, 0.76, 0), 0.27, 0.025, "cast_iron", seg=24)
+    m.torus((0, 0.46, 0), 0.255, 0.014, "cast_iron", seg=24)
+    m.torus((0, 0.16, 0), 0.24, 0.02, "cast_iron", seg=24)
+    for k in range(20):                                                               # прутья корзины
+        a = k / 20 * math.tau
+        _tube(m, (math.cos(a) * 0.24, 0.16, math.sin(a) * 0.24), (math.cos(a) * 0.27, 0.76, math.sin(a) * 0.27),
+              0.008, "cast_iron", seg=5)
+    m.cyl((0, 0.16, 0), 0.235, 0.012, "cast_iron", seg=20)                           # дно
+    m.cyl((0, 0.45, 0), 0.225, 0.58, "zinc", seg=18, radius_top=0.255)              # вкладыш
     for k in range(3):
         a = k / 3 * math.tau
-        _tube(m, (math.cos(a) * 0.2, 0.0, math.sin(a) * 0.2), (math.cos(a) * 0.22, 0.2, math.sin(a) * 0.22),
+        _tube(m, (math.cos(a) * 0.2, 0.0, math.sin(a) * 0.2), (math.cos(a) * 0.235, 0.18, math.sin(a) * 0.235),
               0.025, "cast_iron", seg=8)
-    m.cyl((0, 0.74, 0), 0.23, 0.02, "black", seg=18)
+        m.ellipsoid((math.cos(a) * 0.2, 0.01, math.sin(a) * 0.2), (0.035, 0.015, 0.035), "cast_iron", seg=8)
+    m.cyl((0, 0.7, 0), 0.24, 0.02, "black", seg=18)
+    m.ellipsoid((0.06, 0.74, 0.04), (0.06, 0.045, 0.05), "paper", seg=8)              # мусор
+    m.ellipsoid((-0.08, 0.73, -0.05), (0.045, 0.035, 0.05), "paper", seg=8)
+    m.cyl((-0.02, 0.77, 0.09), 0.03, 0.09, "paper", seg=10, radius_top=0.036, rot=(70, 20, 0))
 
 
 @model
 def sq_bollard(m: Model):
-    m.cyl((0, 0.4, 0), 0.11, 0.8, "cast_iron", seg=14, radius_top=0.09, bevel=0.01)
-    m.ellipsoid((0, 0.82, 0), (0.1, 0.07, 0.1), "cast_iron", seg=14)
-    m.torus((0, 0.6, 0), 0.1, 0.018, "cast_iron", seg=16)
+    """Чугунный столбик: цоколь, ствол с каннелюрами, поясок, шар-навершие, потёртости у основания."""
+    m.cyl((0, 0.04, 0), 0.15, 0.08, "cast_iron", seg=16, radius_top=0.13, bevel=0.01)
+    m.cyl((0, 0.44, 0), 0.105, 0.72, "cast_iron", seg=16, radius_top=0.088, bevel=0.01)
+    for k in range(8):                                                                # каннелюры
+        a = k / 8 * math.tau
+        _tube(m, (math.cos(a) * 0.104, 0.12, math.sin(a) * 0.104), (math.cos(a) * 0.088, 0.58, math.sin(a) * 0.088),
+              0.01, "cast_iron", seg=5)
+    m.torus((0, 0.6, 0), 0.098, 0.02, "cast_iron", seg=18)
+    m.torus((0, 0.11, 0), 0.115, 0.015, "cast_iron", seg=18)
+    m.cyl((0, 0.8, 0), 0.08, 0.04, "cast_iron", seg=16, radius_top=0.06, bevel=0.008)
+    m.ellipsoid((0, 0.86, 0), (0.07, 0.065, 0.07), "cast_iron", seg=16)
+    m.torus((0, 0.82, 0), 0.07, 0.01, "zinc", seg=16)                                  # стёртый до металла край
 
 
 @model
@@ -305,15 +325,24 @@ def sq_kiosk_burnt(m: Model):
 
 @model
 def sq_bucket(m: Model):
-    m.cyl((0, 0.15, 0), 0.12, 0.3, "zinc", seg=18, radius_top=0.15)
-    m.torus((0, 0.3, 0), 0.15, 0.008, "zinc", seg=20)
+    """Оцинкованное ведро: рёбра жёсткости, завальцованный край, ушки, дужка с деревянной ручкой,
+    немного воды на дне."""
+    m.cyl((0, 0.15, 0), 0.12, 0.3, "zinc", seg=22, radius_top=0.15)
+    m.torus((0, 0.3, 0), 0.15, 0.009, "zinc", seg=24)
+    for y in (0.08, 0.2):                                                             # рёбра
+        r = 0.12 + y / 0.3 * 0.03
+        m.torus((0, y, 0), r + 0.002, 0.004, "zinc", seg=22)
+    m.torus((0, 0.005, 0), 0.118, 0.006, "zinc", seg=22)
+    m.cyl((0, 0.05, 0), 0.118, 0.004, "glass_dark", seg=20)                           # вода
     for s in (-1, 1):
-        m.cyl((s * 0.15, 0.27, 0), 0.012, 0.02, "zinc", seg=8, rot=(0, 0, 90))
-    for k in range(9):                                                             # дужка
+        m.box((s * 0.152, 0.27, 0), (0.01, 0.04, 0.03), "zinc", bevel=0.004)
+        m.cyl((s * 0.158, 0.27, 0), 0.008, 0.015, "metal", seg=8, rot=(0, 0, 90))
+    for k in range(9):                                                                # дужка
         a = k / 8 * math.pi
         b = (k + 1) / 8 * math.pi
         _tube(m, (math.cos(a) * 0.155, 0.27 + math.sin(a) * 0.14, 0), (math.cos(b) * 0.155, 0.27 + math.sin(b) * 0.14, 0),
               0.004, "metal", seg=6)
+    m.cyl((0, 0.41, 0), 0.014, 0.1, "bench_wood", seg=10, rot=(0, 0, 90), bevel=0.004)
 
 
 # ================================================================================================
@@ -391,20 +420,36 @@ def sq_planter(m: Model):
 # ================================================================================================
 @model
 def sq_cafe_table(m: Model):
-    """Столик бистро: круглая столешница, чугунная нога, и два стула."""
-    m.cyl((0, 0.74, 0), 0.36, 0.03, "stone_granite", seg=24, bevel=0.01)
-    m.cyl((0, 0.37, 0), 0.03, 0.72, "cast_iron", seg=10)
-    m.cyl((0, 0.03, 0), 0.25, 0.04, "cast_iron", seg=16, radius_top=0.2)
+    """Столик бистро: мраморная столешница с латунным ободом, чугунная нога с «лапами», два венских
+    стула с гнутыми спинками; на столе пепельница и забытая чашка."""
+    m.cyl((0, 0.74, 0), 0.36, 0.03, "stone_granite", seg=28, bevel=0.01)
+    m.torus((0, 0.74, 0), 0.362, 0.012, "brass", seg=28)
+    m.cyl((0, 0.4, 0), 0.03, 0.66, "cast_iron", seg=12)
+    m.cyl((0, 0.7, 0), 0.06, 0.05, "cast_iron", seg=12, radius_top=0.1)
+    for y in (0.2, 0.55):
+        m.torus((0, y, 0), 0.035, 0.01, "cast_iron", seg=12)
+    for k in range(3):                                                                # лапы
+        a = k / 3 * math.tau
+        _tube(m, (0, 0.12, 0), (math.cos(a) * 0.26, 0.01, math.sin(a) * 0.26), 0.02, "cast_iron", seg=8)
+        m.ellipsoid((math.cos(a) * 0.27, 0.015, math.sin(a) * 0.27), (0.04, 0.02, 0.04), "cast_iron", seg=8)
+    m.cyl((0.12, 0.765, 0.08), 0.05, 0.02, "glass", seg=14, radius_top=0.055)          # пепельница
+    m.cyl((-0.1, 0.79, -0.05), 0.035, 0.07, "ceramic", seg=14, radius_top=0.04)         # чашка
+    m.cyl((-0.1, 0.758, -0.05), 0.065, 0.006, "ceramic", seg=16)                        # блюдце
     for s in (-1, 1):
         x = s * 0.62
-        m.cyl((x, 0.46, 0), 0.2, 0.03, "bench_wood", seg=18)
+        m.cyl((x, 0.46, 0), 0.2, 0.03, "bench_wood", seg=20, bevel=0.006)
+        m.torus((x, 0.44, 0), 0.19, 0.01, "cast_iron", seg=18)
         for k in range(4):
             a = k / 4 * math.tau + math.pi / 4
-            _tube(m, (x + math.cos(a) * 0.14, 0.0, math.sin(a) * 0.14), (x + math.cos(a) * 0.13, 0.45, math.sin(a) * 0.13),
+            _tube(m, (x + math.cos(a) * 0.15, 0.0, math.sin(a) * 0.15), (x + math.cos(a) * 0.13, 0.45, math.sin(a) * 0.13),
                   0.012, "cast_iron", seg=6)
-        _tube(m, (x + s * 0.15, 0.46, -0.1), (x + s * 0.2, 0.85, -0.12), 0.012, "cast_iron", seg=6)
-        _tube(m, (x + s * 0.15, 0.46, 0.1), (x + s * 0.2, 0.85, 0.12), 0.012, "cast_iron", seg=6)
-        m.box((x + s * 0.2, 0.82, 0), (0.03, 0.1, 0.3), "bench_wood", bevel=0.008)
+        m.torus((x, 0.18, 0), 0.14, 0.008, "cast_iron", seg=16)                       # кольцо ножек
+        # Гнутая спинка: дуга из отрезков.
+        pts = [(x + s * (0.15 + 0.06 * math.sin(t / 8 * math.pi)), 0.46 + 0.4 * math.sin(t / 8 * math.pi),
+                -0.12 * math.cos(t / 8 * math.pi)) for t in range(9)]
+        for a, b in zip(pts, pts[1:]):
+            _tube(m, a, b, 0.012, "cast_iron", seg=6)
+        m.box((x + s * 0.2, 0.8, 0), (0.025, 0.09, 0.26), "bench_wood", bevel=0.008, rot=(0, 0, s * -8))
 
 
 @model
