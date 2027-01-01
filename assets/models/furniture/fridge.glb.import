@@ -47,6 +47,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/black.tres",
 "use_external/path": "res://assets/materials/black.tres"
 },
+"book_green": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/book_green.tres",
+"use_external/path": "res://assets/materials/book_green.tres"
+},
 "ceramic": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/ceramic.tres",
@@ -71,6 +76,21 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/paper.tres",
 "use_external/path": "res://assets/materials/paper.tres"
+},
+"rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/rubber.tres",
+"use_external/path": "res://assets/materials/rubber.tres"
+},
+"toy_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_blue.tres",
+"use_external/path": "res://assets/materials/toy_blue.tres"
+},
+"toy_yellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_yellow.tres",
+"use_external/path": "res://assets/materials/toy_yellow.tres"
 }
 }
 }
