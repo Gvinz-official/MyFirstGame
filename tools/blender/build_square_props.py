@@ -328,7 +328,32 @@ def _kiosk(m: Model, burnt: bool):
     for x in (-0.9, 0.9):                                                           # кронштейны вывески
         m.box((x, 2.66, 1.12), (0.05, 0.2, 0.22), "cast_iron", bevel=0.005)
         _tube(m, (x, 2.56, 0.95), (x, 2.9, 1.2), 0.012, "cast_iron", seg=6)
+    m.box((0, 2.4, 1.52), (3.02, 0.06, 0.02), paint, bevel=0.005)                 # кант крыши
+    m.box((1.29, 1.2, 0.2), (0.02, 1.7, 0.7), paint, bevel=0.006)                   # боковая дверь
+    m.box((1.31, 1.2, 0.45), (0.02, 0.04, 0.12), "cast_iron", bevel=0.004)           # ручка
+    m.box((1.32, 1.1, 0.45), (0.025, 0.06, 0.04), "brass" if not burnt else "cast_iron", bevel=0.005)   # замок
+    for k in range(3):                                                              # вентиляционная решётка
+        m.box((-1.29, 2.1 - k * 0.05, 0.6), (0.02, 0.02, 0.35), "cast_iron", bevel=0.0)
+    m.box((0, 0.5, 1.305), (2.5, 0.02, 0.01), "cast_iron", bevel=0.002)             # молдинг цоколя
+    _tube(m, (0.0, 2.38, 1.35), (0.0, 2.3, 1.5), 0.01, "cast_iron", seg=5)          # лампа над окном
+    m.cyl((0.0, 2.27, 1.52), 0.08, 0.06, "lamp_shade" if not burnt else "charred", seg=14, radius_top=0.04)
+    if not burnt:
+        for k in range(4):                                                          # ценники
+            m.box((-0.9 + k * 0.6, 1.08, 1.296), (0.08, 0.05, 0.002), "white", bevel=0.0)
+        for k in range(3):                                                          # стопка газет на прилавке
+            m.box((-0.7, 1.0 + k * 0.012, 1.45), (0.35, 0.01, 0.26), "paper", bevel=0.001, rot=(0, k * 5 - 5, 0))
+        m.box((-0.7, 1.04, 1.45), (0.3, 0.002, 0.04), "black", bevel=0.0)
+        m.box((0.6, 1.03, 1.45), (0.18, 0.08, 0.14), "cast_iron", bevel=0.008)      # блюдце для мелочи
+        m.cyl((0.6, 1.075, 1.45), 0.04, 0.008, "brass", seg=12)
     if burnt:
+        rnd2 = random.Random(9)
+        for k in range(8):                                                          # копоть и пятна гари
+            sx = 1 if k % 2 else -1
+            m.box((sx * 1.307, rnd2.uniform(1.0, 2.2), rnd2.uniform(-1.0, 1.0)), (0.003, rnd2.uniform(0.2, 0.6), rnd2.uniform(0.2, 0.5)),
+                  "stone_dark", bevel=0.0)
+        for k in range(5):                                                          # обгоревшие газеты
+            m.box((rnd2.uniform(-1.0, 1.0), 0.988 + k * 0.003, rnd2.uniform(1.32, 1.52)), (0.18, 0.004, 0.14), "debris",
+                  bevel=0.0, rot=(rnd2.uniform(-5, 5), rnd2.uniform(0, 180), 0))
         for k in range(6):                                                          # обломки
             m.box((rnd.uniform(-1.4, 1.4), 0.05, rnd.uniform(1.4, 2.2)), (rnd.uniform(0.2, 0.6), 0.06, 0.15),
                   "charred", bevel=0.01, rot=(0, rnd.uniform(0, 180), 0))
@@ -415,6 +440,12 @@ def _branch(m, rnd, start, direction, length, radius, depth):
     end = [start[i] + direction[i] * length for i in range(3)]
     _tube(m, start, end, radius, "bark", seg=7 if depth < 2 else 5)
     if depth >= 4 or radius < 0.012:
+        for _ in range(rnd.choice((2, 3))):                                         # тонкие веточки
+            d = [direction[0] + rnd.uniform(-0.6, 0.6), direction[1] + rnd.uniform(0.0, 0.5),
+                 direction[2] + rnd.uniform(-0.6, 0.6)]
+            n = math.sqrt(sum(c * c for c in d))
+            tw = [end[i] + d[i] / n * length * 0.45 for i in range(3)]
+            _tube(m, end, tw, max(radius * 0.5, 0.003), "bark", seg=3)
         return
     for _ in range(rnd.choice((2, 2, 3))):
         yaw = rnd.uniform(0, math.tau)
