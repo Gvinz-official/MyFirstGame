@@ -914,6 +914,21 @@ def en_island(m: Model):
         r = rnd.uniform(0.3, 0.7)
         m.box((math.cos(a) * r, -rnd.uniform(1.0, 1.9), math.sin(a) * r), (0.05, 0.22, 0.05), "memory_glow",
               bevel=0.005, rot=(rnd.uniform(-30, 30), rnd.uniform(0, 90), rnd.uniform(-30, 30)))
+    for k in range(10):                                                            # камни, вросшие в борт
+        a = rnd.uniform(0, math.tau)
+        y = -rnd.uniform(0.15, 0.6)
+        m.ellipsoid((math.cos(a) * 1.0, y, math.sin(a) * 1.0), (0.09, 0.06, 0.08), "en_rock", seg=7,
+                    rot=(rnd.uniform(0, 40), math.degrees(a), 0))
+    for k in range(12):                                                            # трава по краю дёрна
+        a = k / 12 * math.tau + rnd.uniform(-0.15, 0.15)
+        base = (math.cos(a) * 1.0, -0.02, math.sin(a) * 1.0)
+        for j in range(3):
+            tip = (base[0] * 1.05 + rnd.uniform(-0.04, 0.04), -0.02 - rnd.uniform(0.05, 0.18), base[2] * 1.05 + rnd.uniform(-0.04, 0.04))
+            _tube(m, base, tip, 0.004, "bark", seg=3)
+    for k in range(8):                                                             # пыль-искры вокруг осколков
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.2, 0.8)
+        m.ellipsoid((math.cos(a) * r, -rnd.uniform(1.0, 2.2), math.sin(a) * r), (0.012, 0.012, 0.012), "memory_glow", seg=6)
 
 if __name__ == "__main__":
     os.makedirs(BF.OUT_DIR, exist_ok=True)
