@@ -57,6 +57,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/book_green.tres",
 "use_external/path": "res://assets/materials/book_green.tres"
 },
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
 "contact_shadow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
