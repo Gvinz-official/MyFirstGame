@@ -62,6 +62,21 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/linen.tres",
 "use_external/path": "res://assets/materials/linen.tres"
 },
+"paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paper.tres",
+"use_external/path": "res://assets/materials/paper.tres"
+},
+"toy_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_blue.tres",
+"use_external/path": "res://assets/materials/toy_blue.tres"
+},
+"toy_yellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/toy_yellow.tres",
+"use_external/path": "res://assets/materials/toy_yellow.tres"
+},
 "wood_light": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/wood_light.tres",
