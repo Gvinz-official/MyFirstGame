@@ -42,6 +42,16 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/black.tres",
+"use_external/path": "res://assets/materials/black.tres"
+},
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
 "contact_shadow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
@@ -56,6 +66,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/wood_dark.tres",
 "use_external/path": "res://assets/materials/wood_dark.tres"
+},
+"wood_light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_light.tres",
+"use_external/path": "res://assets/materials/wood_light.tres"
 }
 }
 }
