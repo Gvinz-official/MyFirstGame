@@ -47,6 +47,16 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/black.tres",
 "use_external/path": "res://assets/materials/black.tres"
 },
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
+"ceramic": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/ceramic.tres",
+"use_external/path": "res://assets/materials/ceramic.tres"
+},
 "contact_shadow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/contact_shadow.tres",
@@ -56,6 +66,16 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/fabric_red.tres",
 "use_external/path": "res://assets/materials/fabric_red.tres"
+},
+"glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/glass.tres",
+"use_external/path": "res://assets/materials/glass.tres"
+},
+"linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/linen.tres",
+"use_external/path": "res://assets/materials/linen.tres"
 },
 "metal": {
 "use_external/enabled": true,
