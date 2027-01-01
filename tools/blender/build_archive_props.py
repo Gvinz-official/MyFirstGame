@@ -313,10 +313,24 @@ def ar_server_rack(m: Model):
                 mat = rnd.choice(["led_green", "led_green", "led_red"])
                 m.box((-0.3 + j * 0.035, y + 0.04, z + side * 0.01), (0.014, 0.014, 0.004), mat, bevel=0.0)
         m.box((W / 2 - 0.06, H * 0.55, z + side * 0.015), (0.02, 0.2, 0.02), "chrome", bevel=0.006)
+        for k in range(18):                                              # перфорация двери
+            m.box((0, 0.12 + k * 0.11, z + side * 0.012), (W - 0.1, 0.006, 0.002), "lab_metal", bevel=0.0)
+        for k in range(9):                                               # этикетки юнитов
+            m.box((0.22, 0.29 + k * 0.205, z + side * 0.009), (0.08, 0.02, 0.001), "paper", bevel=0.0)
+        for x in (-W / 2 + 0.03, W / 2 - 0.03):                          # петли
+            for y in (0.3, H - 0.3):
+                m.cyl((x, y, z + side * 0.008), 0.01, 0.06, "chrome", seg=8)
+        m.cyl((W / 2 - 0.06, H * 0.55 + 0.13, z + side * 0.02), 0.01, 0.006, "black", seg=8, rot=(90, 0, 0))
     m.box((0, H + 0.02, 0), (W + 0.02, 0.04, D + 0.02), "lab_metal", bevel=0.006)
     m.box((0, 0.04, 0), (W - 0.04, 0.08, D - 0.04), "rubber", bevel=0.004)
     for k in range(4):                                                   # пучок кабелей уходит вверх
         _tube(m, (-0.25 + k * 0.15, H + 0.02, 0.0), (-0.25 + k * 0.15, H + 0.35, -0.2), 0.02, "rubber", seg=8)
+    for k in range(3):                                                   # тонкие цветные кабели
+        _tube(m, (0.2 + k * 0.05, H + 0.02, 0.1), (0.2 + k * 0.05, H + 0.35, 0.25), 0.007,
+              ("balloon_blue", "balloon_yellow", "balloon_red")[k], seg=6)
+    for x in (-W / 2 + 0.01, W / 2 - 0.01):                              # боковые вентиляционные щели
+        for k in range(10):
+            m.box((x, 0.5 + k * 0.12, 0), (0.002, 0.012, D - 0.3), "black", bevel=0.0)
 
 
 def _capsule(m: Model, broken: bool):
@@ -336,6 +350,21 @@ def _capsule(m: Model, broken: bool):
         _tube(m, (math.cos(a) * 0.5, 0.15, math.sin(a) * 0.5), (math.cos(a) * 0.85, 0.02, math.sin(a) * 0.85),
               0.03, "rubber", seg=8)
     m.box((0, 0.2, 0.55), (0.18, 0.12, 0.02), "screen_glow", bevel=0.004)
+    m.box((0, 0.2, 0.548), (0.2, 0.14, 0.018), "rack_black", bevel=0.004)
+    for k in range(12):                                                  # болты основания и крышки
+        a = k / 12 * math.tau
+        m.cyl((math.cos(a) * 0.52, 0.305, math.sin(a) * 0.52), 0.014, 0.012, "chrome", seg=6)
+        m.cyl((math.cos(a) * 0.48, top + 0.092, math.sin(a) * 0.48), 0.012, 0.012, "chrome", seg=6)
+    for k in range(3):                                                   # хомуты кабелей
+        a = k / 3 * math.tau
+        m.torus((math.cos(a) * 0.62, 0.1, math.sin(a) * 0.62), 0.035, 0.008, "chrome", seg=10,
+                rot=(0, -math.degrees(a), 60))
+    m.box((0.38, 0.22, 0.38), (0.12, 0.05, 0.004), "paper", bevel=0.0, rot=(0, -45, 0))   # табличка
+    for k in range(6):                                                   # трубки охлаждения на крышке
+        a = k / 6 * math.tau
+        _tube(m, (math.cos(a) * 0.3, top + 0.09, math.sin(a) * 0.3), (math.cos(a) * 0.12, top + 0.22, math.sin(a) * 0.12),
+              0.012, "lab_metal", seg=6)
+    m.cyl((0, top + 0.24, 0), 0.13, 0.05, "lab_metal", seg=18, bevel=0.01)
     if not broken:
         m.cyl((0, 1.1, 0), 0.42, 1.5, "capsule_glass", seg=28)
         m.ellipsoid((0, 1.1, 0), (0.13, 0.22, 0.13), "memory_glow", seg=18)
@@ -403,6 +432,12 @@ def ar_locker_tall(m: Model):
         m.box((-W / 4, 1.72 - k * 0.035, D / 2 + 0.011), (0.3, 0.012, 0.003), "rack_black", bevel=0.001)
     m.box((-0.04, 1.0, D / 2 + 0.02), (0.015, 0.16, 0.025), "chrome", bevel=0.005)
     m.box((0, H / 2, D / 2 - 0.12), (0.006, H - 0.2, 0.006), "rack_black", bevel=0.0)   # щель видна изнутри
+    for y in (0.35, 1.0, 1.65):                                          # петли левой дверцы
+        m.cyl((-W / 2 + 0.01, y, D / 2 + 0.005), 0.01, 0.07, "chrome", seg=8)
+    m.box((-W / 4, 1.85, D / 2 + 0.012), (0.12, 0.04, 0.002), "paper", bevel=0.0)        # табличка с именем
+    m.box((-W / 4, 0.4, D / 2 + 0.011), (0.3, 0.02, 0.002), "rack_black", bevel=0.0)     # нижние прорези
+    m.box((-W / 4, 0.44, D / 2 + 0.011), (0.3, 0.02, 0.002), "rack_black", bevel=0.0)
+    m.cyl((0.3, 1.76, -0.1), 0.04, 0.1, "lab_white", seg=12)                              # кружка на полке
 
 
 # ================================================================================================
@@ -542,8 +577,16 @@ def ar_balloons(m: Model):
     rnd = random.Random(5)
     for k, mat in enumerate(["balloon_red", "balloon_blue", "balloon_yellow", "balloon_red", "balloon_blue"]):
         p = (rnd.uniform(-0.3, 0.3), 1.5 + rnd.uniform(0, 0.4), rnd.uniform(-0.3, 0.3))
-        m.ellipsoid(p, (0.14, 0.17, 0.14), mat, seg=16)
-        _tube(m, (0, 0.0, 0), (p[0], p[1] - 0.17, p[2]), 0.003, "lab_white", seg=4)
+        m.ellipsoid(p, (0.14, 0.17, 0.14), mat, seg=20)
+        m.cyl((p[0], p[1] - 0.18, p[2]), 0.014, 0.025, mat, seg=10, radius_top=0.004)       # узелок
+        m.ellipsoid((p[0] - 0.05, p[1] + 0.06, p[2] + 0.1), (0.03, 0.045, 0.01), "lab_white", seg=8)   # блик
+        steps = 10
+        q0 = (0.0, 0.0, 0.0)
+        for i in range(1, steps + 1):                                    # ленточка с лёгкой спиралью
+            t = i / steps
+            q1 = (p[0] * t + 0.02 * math.sin(t * 12 + k), (p[1] - 0.19) * t, p[2] * t + 0.02 * math.cos(t * 12 + k))
+            _tube(m, q0, q1, 0.003, "ribbon_gold", seg=4)
+            q0 = q1
 
 
 # ================================================================================================
