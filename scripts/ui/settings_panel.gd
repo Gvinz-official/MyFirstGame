@@ -53,6 +53,7 @@ func _ready() -> void:
 		SettingsManager.set_film_effects)
 	_add_check("Контур предметов под прицелом", func() -> bool: return SettingsManager.interact_outline,
 		SettingsManager.set_interact_outline)
+	_add_shadow_option()
 	_add_subtitle_option()
 	_add_section("Управление")
 	for action in SettingsManager.REBINDABLE_ACTIONS:
@@ -206,6 +207,18 @@ func _add_section(text: String) -> void:
 	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_grid.add_child(label)
 	_grid.add_child(Control.new())
+
+
+func _add_shadow_option() -> void:
+	_add_label("Качество теней")
+	var option := OptionButton.new()
+	for i in SettingsManager.SHADOW_QUALITY_NAMES.size():
+		option.add_item(SettingsManager.SHADOW_QUALITY_NAMES[i], i)
+	_grid.add_child(option)
+	var refresh := func() -> void: option.select(SettingsManager.shadow_quality)
+	option.item_selected.connect(SettingsManager.set_shadow_quality)
+	_refreshers.append(refresh)
+	refresh.call()
 
 
 func _add_subtitle_option() -> void:
