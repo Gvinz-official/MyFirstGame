@@ -29,6 +29,8 @@ const ACTION_NAMES: Dictionary = {
 }
 ## Размер субтитров: подпись и размер шрифта (при высоте окна 720).
 const SUBTITLE_SIZES: Array[int] = [18, 22, 28, 34]
+## Качество теней (RenderBudget): сколько ближайших ламп отбрасывают тени и сколько каскадов у луны.
+const SHADOW_QUALITY_NAMES: Array[String] = ["Низкое", "Среднее", "Высокое"]
 const SUBTITLE_SIZE_NAMES: Array[String] = ["Маленький", "Средний", "Крупный", "Очень крупный"]
 const MIN_BRIGHTNESS: float = 0.7
 const MAX_BRIGHTNESS: float = 1.6
@@ -48,6 +50,7 @@ var dynamic_resolution: bool = false
 var hints_enabled: bool = true      # подсказка «Я застрял» (HintManager)
 var interact_outline: bool = true   # контур предмета под прицелом
 var film_effects: bool = true       # киноэффекты: цвет реальностей, виньетка, зерно, пылинки
+var shadow_quality: int = 1         # индекс в SHADOW_QUALITY_NAMES
 var subtitle_size: int = 1          # индекс в SUBTITLE_SIZES
 var target_fps: int = 60
 var fps_limit: int = 120
@@ -137,6 +140,11 @@ func set_dynamic_resolution(value: bool) -> void:
 
 func set_film_effects(value: bool) -> void:
 	film_effects = value
+	settings_changed.emit()
+
+
+func set_shadow_quality(index: int) -> void:
+	shadow_quality = clampi(index, 0, SHADOW_QUALITY_NAMES.size() - 1)
 	settings_changed.emit()
 
 
@@ -257,6 +265,8 @@ func load_settings() -> void:
 		hints_enabled = bool(config.get_value("gameplay", "hints_enabled", hints_enabled))
 		interact_outline = bool(config.get_value("gameplay", "interact_outline", interact_outline))
 		film_effects = bool(config.get_value("graphics", "film_effects", film_effects))
+		shadow_quality = clampi(int(config.get_value("graphics", "shadow_quality", shadow_quality)), 0,
+			SHADOW_QUALITY_NAMES.size() - 1)
 		subtitle_size = clampi(int(config.get_value("gameplay", "subtitle_size", subtitle_size)), 0,
 			SUBTITLE_SIZES.size() - 1)
 		for action in REBINDABLE_ACTIONS:
@@ -284,6 +294,7 @@ func save_settings() -> void:
 	config.set_value("gameplay", "hints_enabled", hints_enabled)
 	config.set_value("gameplay", "interact_outline", interact_outline)
 	config.set_value("graphics", "film_effects", film_effects)
+	config.set_value("graphics", "shadow_quality", shadow_quality)
 	config.set_value("gameplay", "subtitle_size", subtitle_size)
 	for action in REBINDABLE_ACTIONS:
 		config.set_value("keys", String(action), int(get_action_key(action)))
